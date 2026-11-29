@@ -66,7 +66,7 @@
     if (!entry) return '';
     const basis = { api: 'API', weights: L('权重版本', 'Checkpoint'), paper: L('研究配置', 'Research configuration'), benchmark: L('评测配置', 'Benchmark configuration'), release: L('发布配置', 'Release specification'), service: L('服务配置', 'Service specification') };
     const sourceLabel = { api: L('官方文档', 'Documentation'), weights: L('官方模型卡', 'Model card'), paper: L('研究资料', 'Research source'), benchmark: L('评测来源', 'Benchmark source'), release: L('发布资料', 'Release source'), service: L('服务文档', 'Service documentation') };
-    const modalities = { text: L('文本', 'Text'), image: L('图像', 'Image'), audio: L('音频', 'Audio'), video: L('视频', 'Video'), pdf: 'PDF', document: L('文档', 'Document') };
+    const modalities = { text: L('文本', 'Text'), image: L('图像', 'Image'), audio: L('音频', 'Audio'), video: L('视频', 'Video'), '3d': L('3D 资产', '3D asset'), pdf: 'PDF', document: L('文档', 'Document') };
     const tokens = value => `${escape(typeof value === 'number' ? value.toLocaleString('en-US') : value)} <span class="spec-unit">tokens</span>`;
     const variants = entry.variants.map(variant => {
       const rows = [];

@@ -5,12 +5,12 @@
     models: {
       zh: {
         title: '大模型时间线 · Model Atlas',
-        description: '查阅语言、多模态、图像与视频生成、世界模型的代表性发布，涵盖 GPT、Gemini、Seedance、Veo、可灵与 Genie。按机构、年份和任务筛选，查看公开来源、开放状态及已核实的模型规格。',
+        description: '查阅语言与多模态模型的代表性发布，涵盖语音识别、图像、视频与 3D 生成、世界模型和机器人动作。按机构、年份或任务浏览发布日期、模型规格及原始资料。',
         keywords: ['大模型时间线', '语言模型', '多模态模型', '图像生成模型', '视频生成模型', '世界模型', '上下文长度', 'API 价格'],
       },
       en: {
         title: 'Large Model Timeline · Model Atlas',
-        description: 'Explore major language, multimodal, image, video and world model releases, including GPT, Gemini, Seedance, Veo and Genie. Filter by task and trace dates, access and specifications to sources.',
+        description: 'Explore language and multimodal models, speech recognition, image, video and 3D generation, world models and robot actions. Browse by task, organization or year to find release dates, specifications and sources.',
         keywords: ['large model timeline', 'language models', 'multimodal models', 'image generation models', 'video generation models', 'world models', 'context window', 'API pricing'],
       },
     },

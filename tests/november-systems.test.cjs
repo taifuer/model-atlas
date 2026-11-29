@@ -26,6 +26,17 @@ test('M890 chip metrics distinguish interconnect bandwidth from supernode capabi
   assert.match(release.en.details, /supernode instance launched in August/);
 });
 
+test('Ascend deployment and FlashMLA support cite the chip generation used in each case', async () => {
+  const { ATLAS_CATALOG } = await catalog;
+  const training = ATLAS_CATALOG.get('hardware:ascend-910c-cloudmatrix384').release;
+  assert.match(training.en.details, /Xing4\.1-Preview with MindSpore on 8,192 Ascend 910C chips/);
+  assert.ok(training.sources.some(source => source.url === 'https://huggingface.co/XingChen-AGI/Xing4.1-Preview'));
+
+  const flashmla = ATLAS_CATALOG.get('technology:flashmla').release;
+  assert.match(flashmla.en.details, /November 26.*Ascend 950 kernel that fuses/);
+  assert.ok(flashmla.sources.some(source => source.url === 'https://github.com/deepseek-ai/FlashMLA/pull/255'));
+});
+
 test('desktop availability, Azure preview, and llama.cpp v1.0 stay with their original releases', async () => {
   const { ATLAS_CATALOG } = await catalog;
   const spark = ATLAS_CATALOG.get('hardware:nvidia-rtx-spark');

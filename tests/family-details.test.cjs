@@ -45,6 +45,32 @@ test('grouping represents every original release exactly once and keeps its date
   }
 });
 
+test('derived releases retain their publisher, access terms and searchable identity', async () => {
+  const window = await loadDetails('en');
+  window.ATLAS_FILTERS = require('../src/filters.js');
+  const catalog = window.ATLAS_CATALOG;
+  const cases = [
+    ['models:pika-h3-flex', 'models:minimax-h3', 'pika', 'open'],
+    ['models:sora-turbo', 'models:sora', 'openai', 'closed'],
+    ['models:hunyuan3d-2', 'models:hunyuan3d', 'tencent', 'open'],
+    ['models:hy3d-3-6', 'models:hunyuan3d', 'tencent', 'closed'],
+    ['agents:manus-1-5', 'agents:manus', 'manus', 'closed'],
+    ['agents:manus-2', 'agents:manus', 'manus', 'closed'],
+  ];
+  for (const [key, parent, publisher, status] of cases) {
+    const entry = catalog.get(key);
+    assert.equal(entry.parentKey, parent);
+    assert.equal(entry.company.id, publisher);
+    assert.equal(entry.release.openness.status, status);
+    assert.equal(catalog.search(entry.release.name)[0].key, key);
+    assert.ok(catalog.timelineUrl(entry, 'en').endsWith('#release-' + entry.release.id));
+  }
+  for (const id of ['whisper', 'hunyuan3d', 'hunyuan3d-2', 'hy3d-3-6']) {
+    assert.equal(window.MODEL_ATLAS_PRICES.entries[id], undefined, 'Audio minutes and 3D jobs do not use token rates');
+    assert.equal(window.MODEL_ATLAS_SCORES.entries[id], undefined, 'Text benchmark scores do not apply');
+  }
+});
+
 function expand(window, section, id) {
   const content = { innerHTML: '' };
   const disclosure = {

@@ -4,6 +4,8 @@
 
   const families = {
     MODEL_ATLAS: {
+      'sora': ['sora-turbo'],
+      'hunyuan3d': ['hunyuan3d-2', 'hy3d-3-6'],
       'imagen-4': ['imagen-3'],
       'o1-preview': ['o1'],
       'llama-3-1': ['llama-3-3'],
@@ -41,6 +43,7 @@
       'gpt-6-sol-luna': ['gpt-6-sol-luna-chatgpt-october'],
       'lfm-3': ['lfm-2-5-24b-a2b'],
       'minimax-m3': ['minimax-m3-1-flash'],
+      'minimax-h3': ['pika-h3-flex'],
       'gpt-6-1-sol': ['gpt-6-1-terra'],
       'muse-wonder': ['muse-ember'],
       'qwen-4-max': ['qwen-4-max-preview'],
@@ -55,7 +58,7 @@
       'replit-agent': ['replit-agent-4'],
       'opencode-1': ['opencode-2'],
       'cowork': ['cowork-unified'],
-      'manus-1-5': ['manus-2'],
+      'manus': ['manus-1-5', 'manus-2'],
       'pi-agent': ['pi-1-0'],
     },
     HARDWARE_ATLAS: {

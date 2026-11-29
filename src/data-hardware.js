@@ -1,7 +1,7 @@
 /* Curated hardware history. Event dates and configurations retain explicit source scope. */
 window.HARDWARE_ATLAS = {
-  "asOf": "2026-11-25",
-  "updatedAt": "2026-11-25",
+  "asOf": "2026-11-29",
+  "updatedAt": "2026-11-29",
   "accessFilter": false,
   "companies": [
     {
@@ -2200,7 +2200,7 @@ window.HARDWARE_ATLAS = {
       "category": "systems",
       "kind": "announcement",
       "summary": "384 颗昇腾 910C 通过高速互连组成统一计算系统。",
-      "details": "CloudMatrix 384 是基于 Atlas 900 A3 的云端实例。该节点记录云服务系统公布，不把它等同于 910C 芯片首发。",
+      "details": "CloudMatrix 384 是基于 Atlas 900 A3 的云端实例。2026 年 11 月，中国电信披露，Xing4.1-Preview 使用 MindSpore 框架在 8,192 颗昇腾 910C 上训练。",
       "sources": [
         {
           "url": "https://www.huaweicloud.com/news/2025/20250424094932570.html",
@@ -2211,15 +2211,20 @@ window.HARDWARE_ATLAS = {
           "url": "https://arxiv.org/abs/2506.12708",
           "title": "华为团队 · 系统论文",
           "titleEn": "Huawei team · System paper"
+        },
+        {
+          "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+          "title": "中国电信 · Xing4.1-Preview 模型卡",
+          "titleEn": "China Telecom · Xing4.1-Preview model card"
         }
       ],
       "tags": [],
       "milestone": true,
-      "dateNote": "官方公告明确发布活动发生于 2025-04-10。910C 芯片组成另据华为团队的系统论文核对。",
+      "dateNote": "华为云于 2025 年 4 月 10 日公布 CloudMatrix 384 系统。芯片配置见华为团队的系统论文。",
       "en": {
         "summary": "384 Ascend 910C processors are connected into a unified compute system.",
-        "details": "CloudMatrix 384 is a cloud instance built on Atlas 900 A3. This entry dates the system announcement, not the first release of the 910C chip.",
-        "dateNote": "The official announcement dates the event to April 10, 2025. The 910C chip configuration is documented in the Huawei-authored system paper.",
+        "details": "CloudMatrix 384 is a cloud instance built on Atlas 900 A3. In November 2026, China Telecom reported training Xing4.1-Preview with MindSpore on 8,192 Ascend 910C chips.",
+        "dateNote": "Huawei Cloud announced the CloudMatrix 384 system on April 10, 2025. The Huawei team's system paper documents its chip configuration.",
         "name": "Ascend 910C · CloudMatrix 384"
       }
     },
@@ -3086,7 +3091,7 @@ window.HARDWARE_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-11-29",
     "scope": "具有代表性的 GPU、专用加速器、算力系统及本地设备；日期优先依据一手资料，辅以署名媒体报道。区分产品公布、公开展示、供应计划与实际部署，规格保留芯片、板卡或系统范围。",
     "scopeEn": "Representative GPUs, custom accelerators, compute systems, and local devices. Dates prioritize primary sources with attributed reporting as needed. Announcements, demonstrations, availability plans, and deployments remain distinct; specifications retain chip, card, or system scope."
   }

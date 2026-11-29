@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-11-25",
-  "updatedAt": "2026-11-25",
+  "asOf": "2026-11-29",
+  "updatedAt": "2026-11-29",
   "companies": [
     {
       "id": "anthropic",
@@ -792,6 +792,45 @@ window.AGENT_ATLAS = {
         "summary": "A terminal agent reads code, edits files, runs tests, and uses command-line tools.",
         "details": "Launched alongside Claude 3.7 Sonnet in limited research preview. On November 2, 2026, Anthropic introduced message threads in public beta on the Messages API and confirmed they were enabled by default for most Claude Code users. Later requests transmit only new messages to reduce latency in long sessions; the model still reads the full context and token usage is unchanged.",
         "dateNote": ""
+      }
+    },
+    {
+      "id": "manus",
+      "date": "2025-03-05",
+      "name": "Manus",
+      "company": "manus",
+      "category": "general",
+      "kind": "preview",
+      "summary": "Manus 在首次公开演示中筛选简历、按预算查找房源并分析股票表现。",
+      "details": "联合创始人季逸超展示了智能体如何在云端解压简历、读取文件并把候选人整理成表格。它也可浏览网页、运行代码，并将分析结果做成网页。",
+      "dateNote": "北京时间 3 月 5 日 22:00，团队成员张涛（hidecloud）发布演示视频。3 月 6 日凌晨，网站访问量上升，试用仍需邀请码。",
+      "searchAliases": ["Manus AI", "初识 Manus AI", "Butterfly Effect", "蝴蝶效应"],
+      "tags": [
+        "任务规划",
+        "工具使用"
+      ],
+      "milestone": true,
+      "sources": [
+        {
+          "title": "Manus · 初识 Manus AI（首发视频）",
+          "titleEn": "Manus · Original launch video on Bilibili",
+          "url": "https://www.bilibili.com/video/BV1zZ9RYcEpL/"
+        },
+        {
+          "title": "Manus · 英文首发演示",
+          "titleEn": "Manus · Introducing Manus: The General AI Agent",
+          "url": "https://www.youtube.com/watch?v=K27diMbCsuw"
+        },
+        {
+          "title": "长江日报 · 首发现场采访（武汉市政府转载）",
+          "titleEn": "Changjiang Daily · Launch interview, republished by Wuhan’s municipal government",
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202503/t20250307_2548285.shtml"
+        }
+      ],
+      "en": {
+        "summary": "In its first public demo, Manus screened résumés, found properties within a budget and analyzed stock performance.",
+        "details": "Co-founder Yichao Ji showed the agent unpacking a résumé archive in the cloud, reading the files and compiling a spreadsheet of candidates. It could also browse websites, run code and present its analysis as a web page.",
+        "dateNote": "Team member Zhang Tao (hidecloud) posted the demo at 22:00 Beijing time on March 5. Traffic rose in the early hours of March 6, while access still required an invitation code."
       }
     },
     {
@@ -2325,7 +2364,7 @@ window.AGENT_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-11-29",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

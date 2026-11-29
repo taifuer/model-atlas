@@ -31,6 +31,9 @@ const checkTitleLinks = async page => {
     'https://www.lastexam.ai/blog/hle-diamond',
   ]));
   await expect(page.locator('#benchmark-artificial-analysis .benchmark-version')).toHaveText('Index v5.0.2');
+  const livebench = page.locator('#benchmark-livebench');
+  await expect(livebench.locator('.benchmark-scope')).toContainText(/长程智能体任务权重为 2，编程和设计各为 1\.5，其余各为 1|2 for Long Agentic, 1\.5 each for Coding and Design, and 1 for all other suites/);
+  await expect(livebench.getByRole('link', { name: /分项权重|Suite weights/ })).toHaveAttribute('href', 'https://livebench.ai/data/20261106/categories.json');
   const terminal = page.locator('#benchmark-terminal-bench');
   await expect(terminal.locator('.benchmark-version')).toHaveText('4.1');
   const scope = terminal.locator('.benchmark-scope');

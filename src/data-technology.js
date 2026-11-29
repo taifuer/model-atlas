@@ -1,8 +1,8 @@
 // Primary-source history of AI methods, computing frameworks, and deployment.
 (() => {
   const data = {
-  "asOf": "2026-11-25",
-  "updatedAt": "2026-11-25",
+  "asOf": "2026-11-29",
+  "updatedAt": "2026-11-29",
   "accessFilter": false,
   "companies": [
     {
@@ -2492,7 +2492,7 @@
       "category": "deployment",
       "kind": "release",
       "summary": "针对 MLA 解码优化 GPU 内核，支持可变长度序列与分页 KV 缓存。",
-      "details": "首版面向 NVIDIA Hopper GPU，支持 BF16，优化 MLA 解码；后续稀疏注意力内核被 vLLM 用于 DeepSeek-V3.2-Exp。2026 年 9 月 30 日增加昇腾 950 的稀疏注意力预填充与解码内核。该版改用新的 FP8 / FP4 KV 缓存格式，移除 Hopper 与前代模型支持；旧模型需使用历史版本。融合注意力前后操作的内核仍仅支持 CUDA。",
+      "details": "首版针对 NVIDIA Hopper GPU 优化了 BF16 MLA 解码。vLLM 后来在 DeepSeek-V3.2-Exp 中采用了稀疏注意力内核。2026 年 9 月 30 日发布的版本为昇腾 950 增加了稀疏注意力预填充与解码内核，启用新的 FP8 / FP4 KV 缓存格式。Hopper 与前代模型需使用旧版。11 月 26 日，DeepSeek 为昇腾 950 增加了融合内核，将归一化、旋转位置编码、注意力计算和类型转换合并执行。",
       "dateNote": "采用开源周正式公开日期，不采用更早的内部初始提交时间。",
       "tags": [],
       "milestone": false,
@@ -2517,11 +2517,16 @@
           "title": "DeepSeek · 当前平台支持与兼容性说明",
           "titleEn": "DeepSeek · Current platform support and compatibility",
           "url": "https://github.com/deepseek-ai/FlashMLA"
+        },
+        {
+          "title": "DeepSeek · 昇腾 950 融合内核",
+          "titleEn": "DeepSeek · Ascend 950 fused kernel",
+          "url": "https://github.com/deepseek-ai/FlashMLA/pull/255"
         }
       ],
       "en": {
         "summary": "GPU kernels optimize MLA decoding for variable-length sequences and paged KV caches.",
-        "details": "The initial Hopper release supports BF16 MLA decoding; later sparse kernels were integrated by vLLM for DeepSeek-V3.2-Exp. On September 30, 2026, sparse prefill and decoding kernels added Ascend 950 support. This release changes the FP8 / FP4 KV-cache format and drops Hopper and earlier models, which require a historical version. The fused attention-adjacent operations kernel remains CUDA-only.",
+        "details": "The first release optimized BF16 MLA decoding on NVIDIA Hopper. vLLM later adopted the sparse attention kernels for DeepSeek-V3.2-Exp. The September 30, 2026 release added sparse prefill and decoding kernels for Ascend 950 and introduced a new FP8 / FP4 KV-cache format. Hopper and earlier models require an older release. On November 26, DeepSeek added an Ascend 950 kernel that fuses normalization, rotary position encoding, attention and type conversion.",
         "dateNote": "Dated to the public Open Source Week launch, rather than an earlier internal initial commit."
       },
       "searchAliases": [
@@ -2954,7 +2959,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-11-29",
     "scope": "算法、计算框架、推理部署与容器沙箱中具有经典性、代表性或影响力的公开节点。",
     "method": "以原始论文、项目公告与发布记录核对日期，区分预览、正式可用和后续更新；不逐条收录常规软件版本。",
     "references": []

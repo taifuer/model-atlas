@@ -93,6 +93,8 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5-preview', 'step-5-preview'],
   ]);
   const reviewedHuggingFacePaths = new Map([
+    ['/tencent/Hunyuan3D-1', 'hunyuan3d'],
+    ['/tencent/Hunyuan3D-2', 'hunyuan3d-2'],
     ['/thinkingmachines/Inkling-2-Mini', 'inkling-2-mini'],
     ['/inclusionAI/Ling-3.2-air', 'ling-3-2-air'],
     ['/microsoft/Aion-1.0-Instruct-2.3B', 'aion-instruct'],
@@ -139,11 +141,18 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['/stepfun-ai/Step-3.5-Flash', 'step-3-5-flash'],
   ]);
   const reviewedRepositories = new Map([
+    ['/openai/whisper', 'whisper'],
+    ['/ggml-org/whisper.cpp', 'whisper'],
+    ['/Tencent-Hunyuan/Hunyuan3D-1', 'hunyuan3d'],
+    ['/Tencent-Hunyuan/Hunyuan3D-2', 'hunyuan3d-2'],
+    ['/kijai/ComfyUI-Hunyuan3DWrapper', 'hunyuan3d-2'],
+    ['/Tencent-Hunyuan/Hunyuan3D-2.1', 'hunyuan3d-2'],
     ["/Tencent-Hunyuan/Hy-MT3", "hy-mt3"],
     ["/Tencent/TiMiHOKGameTranslator", "hy-mt3"],
     ["/Tencent-Hunyuan/Hy4", "hunyuan-hy4"], ["/Tencent-Hunyuan/Hy4-flash", "hunyuan-hy4-flash"], ["/MiniMax-AI/MiniMax-H3-Image/blob/main/LICENSE", "minimax-h3-image"], ["/openai/DALL-E", "dall-e"], ["/openai/dalle-2-preview/blob/main/system-card.md", "dall-e-2"], ["/CompVis/stable-diffusion", "stable-diffusion-1"], ["/Stability-AI/generative-models", "sdxl-1"], ["/QwenLM/Qwen-Image", "qwen-image"]]);
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
+    ['https://www.jwview.com/jingwei/html/11-27/698693.shtml', 'hy3d-3-6'],
     ['https://www.ithome.com/1/004/705.htm', 'step-5-preview'],
     ['https://www.ithome.com/1/027/736.htm', 'seedance-2-5'],
     ['https://www.ithome.com/1/029/406.htm', 'seedrealtime'],
@@ -274,7 +283,15 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../src/data-agents.js'), 'utf8'), context);
   const agents = context.window.AGENT_ATLAS;
   const hosts = new Set(['zcode.z.ai', 'lkml.rescloud.iu.edu', 'cloud.google.com', 'jules.google', 'docs.replit.com', 'x.ai', 'devin.ai', 'docs.devin.ai', 'registry.npmjs.org', 'developer.cloud.tencent.com', 'docs.factory.com', 'open-vsx.org', 'blog.jetbrains.com', 'blog.kilo.ai', 'www.augmentcode.com', 'zed.dev', 'ampcode.com', 'factory.com', 'earendil.com', 'about.fb.com', 'www.microsoft.com', 'www.langchain.com', 'cognition.com', 'arxiv.org', 'replit.com', 'windsurf.com', 'cursor.com', 'www.anthropic.com', 'openai.com', 'github.blog', 'blog.google', 'antigravity.google', 'claude.com', 'support.claude.com', 'mariozechner.at', 'openclaw.ai', 'nousresearch.com', 'hermes-agent.nousresearch.com', 'www.deepseek.com', 'www.codebuddy.cn', 'cloud.tencent.com', 'qoder.com', 'qwenlm.github.io', 'kiro.dev', 'www.trae.ai', 'aider.chat', 'github.com', 'opencode.ai', 'manus.im', 'huggingface.co', 'goose-docs.ai', 'developers.googleblog.com', 'aws.amazon.com', 'blog.crewai.com', 'www.warp.dev']);
-  const supportingReports = new Map([['https://www.ithome.com/1/005/046.htm', 'zcode-open-source']]);
+  const reviewedLaunchVideos = new Map([
+    ['https://www.bilibili.com/video/BV1zZ9RYcEpL/', 'manus'],
+    ['https://www.youtube.com/watch?v=K27diMbCsuw', 'manus'],
+  ]);
+  const isPrimary = (source, id) => hosts.has(new URL(source.url).hostname) || reviewedLaunchVideos.get(source.url) === id;
+  const supportingReports = new Map([
+    ['https://www.ithome.com/1/005/046.htm', 'zcode-open-source'],
+    ['https://www.wuhan.gov.cn/sy/whyw/202503/t20250307_2548285.shtml', 'manus'],
+  ]);
   const ids = new Set();
   let previous = '';
   for (const entry of agents.releases) {
@@ -286,11 +303,11 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
     assert.ok(agents.kinds[entry.kind] && agents.themes[entry.date.slice(0, 4)]);
     assert.ok(entry.summary && entry.details && entry.en.summary && entry.en.details);
     if (entry.dateNote) assert.ok(entry.en.dateNote);
-    assert.ok(hosts.has(new URL(entry.sources[0].url).hostname), `First source must be primary: ${entry.id}`);
+    assert.ok(isPrimary(entry.sources[0], entry.id), `First source must be primary: ${entry.id}`);
     for (const source of entry.sources) {
       const url = new URL(source.url);
       assert.equal(url.protocol, 'https:');
-      if (!hosts.has(url.hostname)) {
+      if (!isPrimary(source, entry.id)) {
         assert.equal(supportingReports.get(source.url), entry.id, source.url);
         assert.ok(entry.dateNote && entry.en.dateNote, 'Corroborating reports retain the event date scope');
       }

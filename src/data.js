@@ -171,6 +171,180 @@ window.MODEL_ATLAS = (() => {
   }
   const releases = [
     {
+      "id": "whisper",
+      "date": "2022-09-21",
+      "name": "Whisper",
+      "company": "openai",
+      "kind": "weights",
+      "summary": "将多种语言的语音转写为原文，也可直接译成英文。OpenAI 同日公开模型权重和推理代码。",
+      "details": "Whisper 在 68 万小时的多语种、多任务音频上训练。首批模型从 3900 万到 15.5 亿参数，涵盖五种规模。独立项目 whisper.cpp 将模型移植到 C/C++，WhisperX 则为长音频转写增加了词级时间对齐。2023 年 3 月，OpenAI 推出基于 large-v2 的 whisper-1 托管 API，首发价为每分钟 0.006 美元。",
+      "dateNote": "日期采用 OpenAI 公开模型与推理代码的公告日。",
+      "tags": [
+        "语音识别",
+        "多语言"
+      ],
+      "searchAliases": [
+        "OpenAI Whisper",
+        "Whisper ASR",
+        "Whisper large-v1"
+      ],
+      "milestone": true,
+      "sources": [
+        {
+          "title": "OpenAI · Whisper 首次发布",
+          "titleEn": "OpenAI · Original Whisper release",
+          "url": "https://openai.com/index/whisper/"
+        },
+        {
+          "title": "OpenAI · 模型权重与推理代码",
+          "titleEn": "OpenAI · Model weights and inference code",
+          "url": "https://github.com/openai/whisper"
+        },
+        {
+          "title": "whisper.cpp · C/C++ 实现",
+          "titleEn": "whisper.cpp · C/C++ implementation",
+          "url": "https://github.com/ggml-org/whisper.cpp"
+        },
+        {
+          "title": "WhisperX · 长音频词级时间对齐",
+          "titleEn": "WhisperX · Word-level alignment for long-form audio",
+          "url": "https://arxiv.org/abs/2303.00747"
+        },
+        {
+          "title": "OpenAI · Whisper API 发布与计价",
+          "titleEn": "OpenAI · Whisper API launch and pricing",
+          "url": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/"
+        }
+      ]
+    },
+    {
+      "id": "hunyuan3d",
+      "date": "2024-11-05",
+      "name": "混元 3D",
+      "company": "tencent",
+      "kind": "release",
+      "summary": "腾讯公开 Hunyuan3D 1.0，可从文字描述或单张参考图生成带纹理的三维资产。",
+      "details": "首版提供标准和轻量两套模型。系统先生成物体的多个视图，再从这些视图重建三维几何和纹理。使用文字描述时，Hunyuan-DiT 先生成参考图。腾讯公开了推理代码和两套模型的权重。",
+      "dateNote": "论文于 11 月 4 日提交至 arXiv。模型许可和项目发布日志将首发日期记为 11 月 5 日。",
+      "tags": [
+        "3D 生成",
+        "开放权重"
+      ],
+      "searchAliases": [
+        "腾讯混元 3D",
+        "混元生3D",
+        "Tencent Hunyuan3D",
+        "Hunyuan3D 1.0",
+        "Hunyuan3D-1",
+        "Hy3D"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "腾讯 · Hunyuan3D 1.0 发布日志",
+          "titleEn": "Tencent · Hunyuan3D 1.0 release history",
+          "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1"
+        },
+        {
+          "title": "腾讯 · Hunyuan3D 1.0 模型卡",
+          "titleEn": "Tencent · Hunyuan3D 1.0 model card",
+          "url": "https://huggingface.co/tencent/Hunyuan3D-1"
+        },
+        {
+          "title": "原始论文 · Hunyuan3D 1.0",
+          "titleEn": "Research paper · Hunyuan3D 1.0",
+          "url": "https://arxiv.org/abs/2411.02293"
+        }
+      ]
+    },
+    {
+      "id": "hunyuan3d-2",
+      "date": "2025-01-21",
+      "name": "混元 3D 2.0",
+      "company": "tencent",
+      "kind": "weights",
+      "summary": "将三维形状生成与纹理合成分为两个可单独使用的模型，并公开权重与推理代码。",
+      "details": "Hunyuan3D-DiT 从参考图生成网格，Hunyuan3D-Paint 可为生成的网格或美术师制作的模型添加纹理。第三方 ComfyUI-Hunyuan3DWrapper 将两步流程接入 ComfyUI。6 月 13 日发布的 2.1 版进一步支持基于物理的渲染（PBR）材质。",
+      "dateNote": "1 月 21 日是 2.0 推理代码和预训练权重的公开日期。",
+      "tags": [
+        "3D 生成",
+        "开放权重"
+      ],
+      "searchAliases": [
+        "Hunyuan3D 2.0",
+        "Hunyuan3D-2",
+        "Hunyuan3D 2.1",
+        "Hunyuan3D-Paint",
+        "Hunyuan3D-DiT"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "腾讯 · Hunyuan3D 2.0 发布与模型清单",
+          "titleEn": "Tencent · Hunyuan3D 2.0 release and checkpoints",
+          "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+        },
+        {
+          "title": "腾讯 · Hunyuan3D 2.0 模型卡",
+          "titleEn": "Tencent · Hunyuan3D 2.0 model card",
+          "url": "https://huggingface.co/tencent/Hunyuan3D-2"
+        },
+        {
+          "title": "ComfyUI-Hunyuan3DWrapper · 第三方工作流",
+          "titleEn": "ComfyUI-Hunyuan3DWrapper · Community workflow",
+          "url": "https://github.com/kijai/ComfyUI-Hunyuan3DWrapper"
+        },
+        {
+          "title": "腾讯 · Hunyuan3D 2.1 与 PBR 材质",
+          "titleEn": "Tencent · Hunyuan3D 2.1 and PBR materials",
+          "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1"
+        }
+      ]
+    },
+    {
+      "id": "hy3d-3-6",
+      "date": "2026-11-27",
+      "name": "Hy3D 3.6",
+      "company": "tencent",
+      "kind": "release",
+      "summary": "腾讯云开放专业三维资产生成 API，支持最高 200 万面的目标网格和可选的 8K 材质贴图。",
+      "details": "TokenHub 接口可从单张参考图或多个视角生成几何模型，带纹理模式下可选 PBR 材质。腾讯创意工具 Miora、腾讯游戏资产平台 LAP 和影视制作平台 WorkRally 已接入。腾讯云按生成任务计费，按配置每次消耗 25 至 75 积分，目录价每积分 0.12 元。",
+      "dateNote": "调用文档于 11 月 26 日更新，11 月 27 日的公开报道确认正式发布并开放 API。",
+      "tags": [
+        "3D 生成"
+      ],
+      "searchAliases": [
+        "HY-3D-3.6",
+        "Hunyuan3D 3.6",
+        "混元 3D 3.6",
+        "混元生3D 3.6"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "腾讯云 · Hy3D 3.6 产品说明",
+          "titleEn": "Tencent Cloud · Hy3D 3.6 product overview",
+          "url": "https://cloud.tencent.com/act/pro/hy3d-3.6"
+        },
+        {
+          "title": "腾讯云 · Hy3D 3.6 API 文档",
+          "titleEn": "Tencent Cloud · Hy3D 3.6 API reference",
+          "url": "https://cloud.tencent.com/document/product/1823/141364"
+        },
+        {
+          "title": "腾讯云 · 3D 生成计费",
+          "titleEn": "Tencent Cloud · 3D generation pricing",
+          "url": "https://cloud.tencent.com/document/product/1823/130055"
+        },
+        {
+          "title": "中新经纬 · 发布日期与接入平台交叉核验",
+          "titleEn": "Sino-Singapore Jingwei · Launch date and integrations",
+          "url": "https://www.jwview.com/jingwei/html/11-27/698693.shtml",
+          "type": "reporting"
+        }
+      ]
+    },
+    {
       "id": "hy-mt3",
       "date": "2026-11-24",
       "name": "Hy-MT3",
@@ -2828,7 +3002,7 @@ window.MODEL_ATLAS = (() => {
       "采用 Runway 官方发布视频的 3 月 20 日日期；公开网页产品随后推出。研究页当前月份字段与该发布记录不一致。"),
     event("sora", "2024-02-15", "Sora", "openai", "preview",
       "OpenAI 首次公开 Sora 研究模型，可依据文本、图像或已有视频生成视频。", ["视频生成", "扩散 Transformer"], [{"title": "Sora 技术报告", "titleEn": "Sora technical report", "url": "https://openai.com/index/video-generation-models-as-world-simulators/"}, {"title": "Sora 停服说明", "titleEn": "Sora discontinuation", "url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation"}], true,
-      "采用时空补丁与扩散 Transformer，展示最长约一分钟的视频生成；初次公开时用于研究展示与受邀评估。后续面向用户的 Sora 产品已于 2026 年 4 月 26 日停止服务。",
+      "研究团队用扩散 Transformer 处理时空补丁，展示了最长约一分钟的生成视频。2024 年 12 月 9 日，OpenAI 向 ChatGPT Plus 和 Pro 订阅用户开放 Sora Turbo。Sora 网页与 App 于 2026 年 4 月 26 日停止服务。",
       "日期为研究模型及技术报告公开时间，不代表公众产品上线。"),
     event("veo", "2024-05-14", "Veo", "google", "preview",
       "Google DeepMind 发布首代 Veo，展示 1080p 视频生成，并向部分创作者开放 VideoFX 预览。", ["视频生成", "VideoFX"], [{"title": "Veo 首次发布", "titleEn": "Introducing Veo", "url": "https://blog.google/innovation-and-ai/products/google-generative-ai-veo-imagen-3/"}, {"title": "Veo 的 Vertex AI 预览", "titleEn": "Veo on Vertex AI", "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-veo-and-imagen-3-on-vertex-ai"}], false,
@@ -2853,7 +3027,7 @@ window.MODEL_ATLAS = (() => {
     event("sora-turbo", "2024-12-09", "Sora Turbo", "openai", "release",
       "Sora Turbo 作为更快的新版本上线 Sora.com，开始向 ChatGPT Plus 与 Pro 用户提供视频生成。", ["视频生成", "分镜"], [{"title": "Sora Turbo 发布", "titleEn": "Sora is here", "url": "https://openai.com/index/sora-is-here/"}, {"title": "Sora 停服说明", "titleEn": "Sora discontinuation", "url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation"}], false,
       "支持文本、图像与视频输入，以及分镜、重混和延展等创作操作；产品最高支持 1080p、20 秒视频，具体额度随订阅方案而异。Sora 网页与 App 已于 2026 年 4 月 26 日停止服务。",
-      "日期为 Sora Turbo 新版本及 Sora.com 产品上线；与 2 月研究模型分开收录。"),
+      "2 月 15 日为研究模型首次展示，12 月 9 日为 Sora Turbo 向订阅用户开放。"),
     event("veo-2", "2024-12-16", "Veo 2", "google", "preview",
       "Veo 2 更新运动、物理与镜头控制能力，通过 VideoFX 扩大受邀试用。", ["视频生成", "镜头控制"], [{"title": "Veo 2 发布", "titleEn": "Introducing Veo 2", "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/video-image-generation-update-december-2024/"}, {"title": "Veo 2 在 Gemini 与 Whisk 中上线", "titleEn": "Veo 2 in Gemini and Whisk", "url": "https://blog.google/products-and-platforms/products/gemini/video-generation/"}], false,
       "随后进入 Gemini 与 Whisk 的视频生成功能：Gemini 根据文本生成 8 秒 720p 视频，Whisk 可将图像转为 8 秒视频。首发演示能力与后续产品限制分别记录。",
@@ -2936,7 +3110,7 @@ window.MODEL_ATLAS = (() => {
       "日期为 Google I/O 公告与消费者产品开始推送；开发者 API 在公告中列为后续开放。"),
     event("minimax-h3", "2026-07-31", "MiniMax H3", "minimax", "release",
       "MiniMax H3 统一多模态参考与原生音画生成，并随后开放模型权重。", ["视频生成", "原生音频", "开放权重"], [{"title": "MiniMax：H3 发布", "titleEn": "MiniMax: Introducing H3", "url": "https://www.minimax.io/blog/minimax-h3"}, {"title": "MiniMax：H3 开放权重", "titleEn": "MiniMax: H3 open-weight release", "url": "https://www.minimax.io/news/minimax-h3-open-source"}, {"title": "MiniMax H3 官方模型卡", "titleEn": "MiniMax H3 official model card", "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"}, {"title": "MiniMax H3 社区许可证", "titleEn": "MiniMax H3 Community License", "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/LICENSE"}], false,
-      "33B 参数单流 Transformer 接受文字、图像、视频和音频参考。开放的基础模型生成 768p 音画片段，托管完整工作流可输出 2K。",
+      "33B 参数单流 Transformer 接受文字、图像、视频和音频参考。开放的基础模型生成 768p 音画片段，托管完整工作流可输出 2K。10 月 29 日，Pika 发布基于 H3 后训练的 Pika H3 Flex，以六步采样生成同步音画。",
       "模型于 7 月 31 日发布，8 月 3 日官方宣布开放权重；许可证标注的 8 月 2 日不作为首次发布日期。"),
     event("seedance-2-5", "2026-07-31", "Seedance 2.5", "bytedance", "release",
       "单次生成延长至 30 秒，并加强多素材参考、视频续写与定点编辑。", ["视频生成", "音视频生成"], [{"title": "Seedance 2.5 官方发布", "titleEn": "Seedance 2.5 official release", "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"}, {"title": "BytePlus · Seedance 2.5 4K 企业试用", "titleEn": "BytePlus · Seedance 2.5 4K enterprise trials", "url": "https://www.byteplus.com/en/blog/seedance%202.5"}, {"title": "火山方舟 · Seedance 2.5 型号与规格", "titleEn": "Volcengine Ark · Seedance 2.5 models and specifications", "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/seedance-2-5"}, {"title": "IT之家 · 4K 开放日期交叉核验", "titleEn": "IT Home · 4K rollout date", "url": "https://www.ithome.com/1/027/736.htm"}], false,
@@ -3085,8 +3259,8 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-11-25',
-    scope: '主流语言、多模态、图像与视频生成及世界模型，兼顾具有历史影响的架构研究与产品节点。',
+    checkedAt: '2026-11-29',
+    scope: '语言与多模态模型，涵盖语音识别、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
     references: [
@@ -3102,5 +3276,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-11-25', updatedAt: '2026-11-25', companies, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-11-29', updatedAt: '2026-11-29', companies, companyRanking, kinds, themes, releases, coverage });
 })();

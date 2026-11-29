@@ -3,6 +3,46 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "whisper": {
+      "checkedAt": "2026-11-29",
+      "category": "multimodal",
+      "tasks": [
+        "speech-recognition"
+      ],
+      "sources": [
+        "https://openai.com/index/whisper/"
+      ]
+    },
+    "hunyuan3d": {
+      "checkedAt": "2026-11-29",
+      "category": "multimodal",
+      "tasks": [
+        "3d-generation"
+      ],
+      "sources": [
+        "https://huggingface.co/tencent/Hunyuan3D-1"
+      ]
+    },
+    "hunyuan3d-2": {
+      "checkedAt": "2026-11-29",
+      "category": "multimodal",
+      "tasks": [
+        "3d-generation"
+      ],
+      "sources": [
+        "https://huggingface.co/tencent/Hunyuan3D-2"
+      ]
+    },
+    "hy3d-3-6": {
+      "checkedAt": "2026-11-29",
+      "category": "multimodal",
+      "tasks": [
+        "3d-generation"
+      ],
+      "sources": [
+        "https://cloud.tencent.com/document/product/1823/141364"
+      ]
+    },
     "hy-mt3": {
       "checkedAt": "2026-11-25",
       "category": "text",
@@ -1850,10 +1890,11 @@
       ]
     },
     "nemotron-3-5-transcribe": {
-      "checkedAt": "2026-11-04",
+      "checkedAt": "2026-11-29",
       "category": "multimodal",
       "tasks": [
-        "language"
+        "language",
+        "speech-recognition"
       ],
       "sources": [
         "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
@@ -2060,8 +2101,8 @@
     ...window.MODEL_ATLAS,
     categories: { text: '文本', multimodal: '多模态' },
     categoriesEn: { text: 'Text', multimodal: 'Multimodal' },
-    tasks: { language: '语言', 'image-generation': '图像生成', 'video-generation': '视频生成', 'world-simulation': '世界模拟', 'robot-action': '机器人动作' },
-    tasksEn: { language: 'Language', 'image-generation': 'Image generation', 'video-generation': 'Video generation', 'world-simulation': 'World simulation', 'robot-action': 'Robot actions' },
+    tasks: { language: '语言', 'speech-recognition': '语音识别', 'image-generation': '图像生成', 'video-generation': '视频生成', '3d-generation': '3D 生成', 'world-simulation': '世界模拟', 'robot-action': '机器人动作' },
+    tasksEn: { language: 'Language', 'speech-recognition': 'Speech recognition', 'image-generation': 'Image generation', 'video-generation': 'Video generation', '3d-generation': '3D generation', 'world-simulation': 'World simulation', 'robot-action': 'Robot actions' },
     releases: window.MODEL_ATLAS.releases.map(entry => ({ ...entry, category: data.entries[entry.id]?.category, tasks: data.entries[entry.id]?.tasks || ['language'] })),
   });
 })();

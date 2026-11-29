@@ -1,5 +1,27 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "whisper": {
+    "summary": "Transcribes speech in its original language or translates it into English. OpenAI released the model weights and inference code together.",
+    "details": "Whisper was trained on 680,000 hours of multilingual audio across several tasks. The five original model sizes ranged from 39 million to 1.55 billion parameters. The independent whisper.cpp project ported inference to C/C++, and WhisperX added word-level alignment for long recordings. In March 2023, OpenAI launched the hosted whisper-1 API, based on large-v2, at $0.006 per minute.",
+    "dateNote": "Dated to OpenAI’s public release of the models and inference code."
+  },
+  "hunyuan3d": {
+    "name": "Hunyuan3D",
+    "summary": "Tencent released Hunyuan3D 1.0 for generating textured 3D assets from a text description or a single reference image.",
+    "details": "The first release included standard and lightweight models. The pipeline generates multiple views of an object, then reconstructs its geometry and texture. For text prompts, Hunyuan-DiT first generates a reference image. Tencent released inference code and weights for both model sizes.",
+    "dateNote": "The paper was submitted to arXiv on November 4. The model license and project release log date the launch to November 5."
+  },
+  "hunyuan3d-2": {
+    "name": "Hunyuan3D 2.0",
+    "summary": "Separate models handle 3D shape generation and texture synthesis. Both were released with their weights and inference code.",
+    "details": "Hunyuan3D-DiT builds a mesh from a reference image. Hunyuan3D-Paint adds textures to generated meshes or assets created by artists. The community project ComfyUI-Hunyuan3DWrapper brought both stages to ComfyUI. Version 2.1 added physically based rendering (PBR) materials on June 13.",
+    "dateNote": "January 21 marks the public release of the 2.0 inference code and pretrained weights."
+  },
+  "hy3d-3-6": {
+    "summary": "Tencent Cloud opened an API for professional 3D assets with a target of up to two million faces and optional 8K texture maps.",
+    "details": "The TokenHub API generates geometry from a single image or multiple views, with optional PBR materials in textured mode. Tencent’s Miora creative tool, the Tencent Games LAP asset platform and the film production platform WorkRally integrated the model. TokenHub lists 25 to 75 credits per generation depending on the configuration, at CNY 0.12 per credit.",
+    "dateNote": "The API documentation was updated on November 26. The November 27 launch report confirms the public release and API availability."
+  },
   "hy-mt3": {
     "summary": "Tencent expanded its translation model from 38 to 102 languages and released weights in three sizes.",
     "details": "The 1.8B and 7B models are dense. The 30B-A3B mixture-of-experts model activates about 3B parameters per token. All three translate text. Tencent’s Honor of Kings team integrated Hy-MT3 into its localization toolkit to handle terminology, placeholders and multilingual game text.",
@@ -925,7 +947,7 @@ window.MODEL_ATLAS_EN = {
   "sora": {
     "name": "Sora",
     "summary": "OpenAI introduced the Sora research model for generating video from text, images or existing footage.",
-    "details": "Its diffusion transformer operates on spacetime patches and demonstrated videos up to about a minute long. The initial release was a research preview with invited evaluation. The later Sora consumer service closed on April 26, 2026.",
+    "details": "The research team demonstrated videos up to about a minute long using a diffusion transformer operating on spacetime patches. OpenAI made Sora Turbo available to ChatGPT Plus and Pro subscribers on December 9, 2024. The Sora app and website closed on April 26, 2026.",
     "dateNote": "The date marks the research announcement and technical report, not a public product launch."
   },
   "veo": {
@@ -938,7 +960,7 @@ window.MODEL_ATLAS_EN = {
     "name": "Sora Turbo",
     "summary": "The faster Sora Turbo model launched through Sora.com for ChatGPT Plus and Pro subscribers.",
     "details": "It supported text, image and video inputs with storyboard, remix and extension tools. Product limits reached 1080p and 20 seconds, depending on the plan. The Sora web and app service closed on April 26, 2026.",
-    "dateNote": "The date marks the distinct Sora Turbo model and Sora.com launch, separate from the February research preview."
+    "dateNote": "OpenAI demonstrated the research model on February 15 and opened Sora Turbo to subscribers on December 9."
   },
   "veo-2": {
     "name": "Veo 2",
@@ -1045,7 +1067,7 @@ window.MODEL_ATLAS_EN = {
   "minimax-h3": {
     "name": "MiniMax H3",
     "summary": "MiniMax H3 unified multimodal references with native audiovisual generation and subsequently released its model weights.",
-    "details": "The 33B single-stream Transformer accepts text, image, video and audio references. Open base checkpoints generate 768p audiovisual clips; the full hosted workflow supports 2K.",
+    "details": "The 33B single-stream Transformer accepts text, image, video and audio references. Open base checkpoints generate 768p audiovisual clips. The full hosted workflow supports 2K. On October 29, Pika released Pika H3 Flex, a model it post-trained on H3 to generate synchronized audio and video in six sampling steps.",
     "dateNote": "The model launched on July 31; MiniMax announced open weights on August 3. The license's August 2 date is not treated as the original release."
   },
   "reflection-beam-1": {
@@ -1453,6 +1475,7 @@ window.ATLAS_TAGS_EN = {
   "文字渲染": "Text rendering",
   "提示词遵循": "Prompt adherence",
   "语音识别": "Speech recognition",
+  "3D 生成": "3D generation",
   "音频理解": "Audio understanding",
   "网络安全": "Cybersecurity",
   "漏洞研究": "Vulnerability research",

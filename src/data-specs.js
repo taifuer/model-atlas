@@ -5,6 +5,162 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "whisper": {
+      "checkedAt": "2026-11-29",
+      "variants": [
+        {
+          "name": "Whisper tiny",
+          "basis": "weights",
+          "parameters": "39M",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://github.com/openai/whisper"
+          ]
+        },
+        {
+          "name": "Whisper base",
+          "basis": "weights",
+          "parameters": "74M",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://github.com/openai/whisper"
+          ]
+        },
+        {
+          "name": "Whisper small",
+          "basis": "weights",
+          "parameters": "244M",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://github.com/openai/whisper"
+          ]
+        },
+        {
+          "name": "Whisper medium",
+          "basis": "weights",
+          "parameters": "769M",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://github.com/openai/whisper"
+          ]
+        },
+        {
+          "name": "Whisper large-v1",
+          "basis": "weights",
+          "parameters": "1.55B",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://github.com/openai/whisper"
+          ]
+        }
+      ],
+      "note": "表中为 2022 年首批多语种权重。推理时音频按 30 秒窗口处理，长录音可逐段转写。",
+      "noteEn": "These are the original multilingual checkpoints from 2022. Inference processes 30-second audio windows and can transcribe long recordings in sequence."
+    },
+    "hunyuan3d": {
+      "checkedAt": "2026-11-29",
+      "variants": [
+        {
+          "name": "Hunyuan3D 1.0 · Standard / Lite",
+          "basis": "weights",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "3d"
+          ],
+          "note": "支持单张图像、中文或英文文字描述。",
+          "noteEn": "Accepts a single image or a text description in Chinese or English.",
+          "sources": [
+            "https://huggingface.co/tencent/Hunyuan3D-1"
+          ]
+        }
+      ]
+    },
+    "hunyuan3d-2": {
+      "checkedAt": "2026-11-29",
+      "variants": [
+        {
+          "name": "Hunyuan3D-DiT-v2-0",
+          "basis": "weights",
+          "parameters": "1.1B",
+          "input": [
+            "image"
+          ],
+          "output": [
+            "3d"
+          ],
+          "note": "根据参考图生成不带纹理的三维网格。",
+          "noteEn": "Generates an untextured 3D mesh from a reference image.",
+          "sources": [
+            "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+          ]
+        },
+        {
+          "name": "Hunyuan3D-Paint-v2-0",
+          "basis": "weights",
+          "parameters": "1.3B",
+          "input": [
+            "image",
+            "3d"
+          ],
+          "output": [
+            "3d"
+          ],
+          "note": "根据参考图为已有网格生成纹理。",
+          "noteEn": "Textures an existing mesh using a reference image.",
+          "sources": [
+            "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+          ]
+        }
+      ]
+    },
+    "hy3d-3-6": {
+      "checkedAt": "2026-11-29",
+      "variants": [
+        {
+          "name": "hy-3d-3.6 · TokenHub",
+          "basis": "api",
+          "input": [
+            "image"
+          ],
+          "output": [
+            "3d"
+          ],
+          "note": "图生 3D 接口支持单图或多视图。目标面数可设为 1,000 到 2,000,000，默认 2,000,000。带纹理模式提供 2K、4K 和 8K 贴图，默认 4K。",
+          "noteEn": "The image-to-3D API accepts a single image or multiple views. The target ranges from 1,000 to 2,000,000 faces, defaulting to 2,000,000. Textured mode offers 2K, 4K or 8K maps, with 4K as the default.",
+          "sources": [
+            "https://cloud.tencent.com/document/product/1823/141364"
+          ]
+        }
+      ]
+    },
     "hy-mt3": {
       "checkedAt": "2026-11-25",
       "variants": [

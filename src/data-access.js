@@ -662,6 +662,13 @@
   }
 });
   Object.assign(agents, {
+  "manus": {
+    "status": "closed",
+    "checkedAt": "2026-11-29",
+    "source": "https://www.bilibili.com/video/BV1zZ9RYcEpL/",
+    "note": "首发以邀请码提供托管服务。",
+    "noteEn": "The original hosted service was available by invitation."
+  },
   "manus-2": {
     "status": "closed",
     "checkedAt": "2026-10-19",
@@ -1309,6 +1316,56 @@
   }
 });
   Object.assign(models, {
+    "whisper": {
+      "checkedAt": "2026-11-29",
+      "status": "open",
+      "source": "https://github.com/openai/whisper",
+      "licenses": [
+        {
+          "object": "模型权重与代码",
+          "objectEn": "Model weights and code",
+          "name": "MIT",
+          "source": "https://github.com/openai/whisper/blob/main/LICENSE"
+        }
+      ]
+    },
+    "hunyuan3d": {
+      "checkedAt": "2026-11-29",
+      "status": "open",
+      "source": "https://huggingface.co/tencent/Hunyuan3D-1",
+      "licenses": [
+        {
+          "object": "模型权重与代码",
+          "objectEn": "Model weights and code",
+          "name": "Tencent Hunyuan Non-Commercial License Agreement",
+          "source": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/blob/main/LICENSE.txt"
+        }
+      ],
+      "note": "腾讯开放了 1.0 权重下载，随附许可授权非商业使用。",
+      "noteEn": "Tencent published the 1.0 weights under a license for non-commercial use."
+    },
+    "hunyuan3d-2": {
+      "checkedAt": "2026-11-29",
+      "status": "open",
+      "source": "https://huggingface.co/tencent/Hunyuan3D-2",
+      "licenses": [
+        {
+          "object": "模型权重与代码",
+          "objectEn": "Model weights and code",
+          "name": "Tencent Hunyuan 3D 2.0 Community License Agreement",
+          "source": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE"
+        }
+      ],
+      "note": "2.0 许可的适用地区不含欧盟、英国和韩国。版本发布前一个自然月，使用方所有产品或服务合计月活跃用户超过 100 万，须向腾讯另行申请授权。",
+      "noteEn": "The 2.0 license excludes the EU, the UK and South Korea. A licensee whose products or services together exceeded one million monthly active users in the month before release must request separate authorization from Tencent."
+    },
+    "hy3d-3-6": {
+      "checkedAt": "2026-11-29",
+      "status": "closed",
+      "source": "https://cloud.tencent.com/document/product/1823/141364",
+      "note": "3.6 通过腾讯云 TokenHub 和已接入的产品提供托管推理。腾讯公开的 1.0、2.0 权重适用各自的许可。",
+      "noteEn": "Version 3.6 is available through Tencent Cloud TokenHub and integrated products as a hosted service. The public 1.0 and 2.0 weights each have their own license."
+    },
     "hy-mt3": {
       "checkedAt": "2026-11-25",
       "status": "open",
