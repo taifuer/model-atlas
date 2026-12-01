@@ -5,6 +5,51 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "step-5": {
+      "checkedAt": "2026-12-01",
+      "variants": [
+        {
+          "name": "step-5",
+          "basis": "api",
+          "contextTokens": "1M",
+          "outputTokens": "64K",
+          "parameters": "600B",
+          "activeParameters": "27B",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+            "https://x.com/StepFun_ai/status/2127593712020799889"
+          ]
+        }
+      ]
+    },
+    "qwen-audio-3-1-live": {
+      "checkedAt": "2026-12-01",
+      "variants": [
+        {
+          "name": "qwen-audio-3.1-live",
+          "basis": "api",
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ],
+          "sources": [
+            "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live"
+          ]
+        }
+      ]
+    },
     "whisper": {
       "checkedAt": "2026-11-29",
       "variants": [

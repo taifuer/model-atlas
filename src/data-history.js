@@ -29,6 +29,7 @@
       'claude-opus-4-6': ['claude-opus-4-7', 'claude-opus-4-8'],
       'mimo-v2-pro': ['mimo-v2-5'],
       'qwen-3-8-max': ['qwen-3-7-max', 'qwen-3-8-flash', 'qwen-3-8-max-0902'],
+      'step-5': ['step-5-preview'],
       'step-3-5-flash': ['step-3-7-flash'],
       'muse-spark': ['muse-spark-1-1', 'muse-spark-1-3'],
       'grok-4': ['grok-4-5'],
@@ -53,6 +54,7 @@
     },
     AGENT_ATLAS: {
       'roo-code-3-2': ['kilo-code'],
+      'cursor-agent': ['grok-build'],
       'kiro': ['kiro-cli', 'kiro-autonomous'],
       'codex-cli': ['codex-app'],
       'replit-agent': ['replit-agent-4'],
@@ -86,6 +88,7 @@
       'kata-containers': ['cloud-hypervisor'],
       'flashattention': ['flashattention-2', 'flashattention-3', 'flashattention-4'],
       'vllm': ['vllm-v1'],
+      'deepinfer-ascend-950dt': ['deepinfer'],
       'mla': ['flashmla'],
       'pytorch': ['torchtpu', 'torchneuron'],
     },

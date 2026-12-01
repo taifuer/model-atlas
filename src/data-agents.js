@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "asOf": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "companies": [
     {
       "id": "anthropic",
@@ -526,7 +526,7 @@ window.AGENT_ATLAS = {
       "category": "coding",
       "kind": "preview",
       "summary": "Composer 加入早期 Agent，可自行获取上下文并使用终端。",
-      "details": "Cursor 0.43 在 Composer 中加入 Agent。2026 年 10 月 16 日，云端 Agent 增加可共享的交互画布，并推出用于创建和管理云端运行环境的 Environments API 测试版。",
+      "details": "Cursor 0.43 在 Composer 中加入 Agent。2026 年 10 月 16 日，云端 Agent 增加可共享的交互画布，并推出用于创建和管理云端运行环境的 Environments API 测试版。 2026 年 11 月 30 日，Cursor 宣布桌面应用更名为 Grok Build。",
       "dateNote": "记录 0.43 的 Agent 预览日期，而非 Cursor 编辑器首次上线。",
       "tags": [
         "编程",
@@ -543,13 +543,23 @@ window.AGENT_ATLAS = {
           "title": "Cursor · 云端画布与环境 API",
           "titleEn": "Cursor · Cloud canvases and Environments API",
           "url": "https://cursor.com/changelog/cloud-agent-canvases-and-environments"
+        },
+        {
+          "title": "Cursor · 桌面应用更名",
+          "titleEn": "Cursor · Desktop app rename",
+          "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
         }
       ],
       "en": {
         "summary": "Composer gains an early agent that retrieves context and uses the terminal.",
-        "details": "Cursor 0.43 introduced Agent in Composer. On October 16, 2026, cloud agents gained shareable interactive canvases and a beta Environments API for creating and managing their cloud environments.",
+        "details": "Cursor 0.43 introduced Agent in Composer. On October 16, 2026, cloud agents gained shareable interactive canvases and a beta Environments API for creating and managing their cloud environments. On November 30, 2026, Cursor announced that its desktop app was becoming Grok Build.",
         "dateNote": "Records the Agent preview in 0.43, not the editor’s original launch."
-      }
+      },
+      "searchAliases": [
+        "Grok Build",
+        "Cursor Composer",
+        "Grok Build desktop"
+      ]
     },
     {
       "id": "mcp",
@@ -1266,7 +1276,7 @@ window.AGENT_ATLAS = {
       "category": "coding",
       "kind": "preview",
       "summary": "先形成需求、设计与任务清单，再由 Agent 执行代码修改，并支持事件触发的自动化。",
-      "details": "Kiro 首次以预览版发布，围绕规格文档组织开发流程，同时提供 hooks 与 MCP 工具连接。",
+      "details": "Kiro 首次以预览版发布，围绕规格文档组织开发流程，同时提供 hooks 与 MCP 工具连接。 2026 年 11 月 30 日，Kiro Crew 0.14.0 加入团队共享功能。成员可使用同一台机器上的 Crew，共享记忆、技能和定时任务，操作记录保留各自的身份。",
       "dateNote": "",
       "tags": [
         "编程",
@@ -1277,13 +1287,28 @@ window.AGENT_ATLAS = {
         {
           "title": "官方 · Introducing Kiro",
           "url": "https://kiro.dev/blog/introducing-kiro/"
+        },
+        {
+          "title": "Kiro · Shared Kiro Crew 0.14.0",
+          "titleEn": "Kiro · Shared Kiro Crew 0.14.0",
+          "url": "https://kiro.dev/changelog/crew/"
+        },
+        {
+          "title": "Kiro · 团队共享记忆、技能与定时任务",
+          "titleEn": "Kiro · Shared memory, skills and schedules",
+          "url": "https://kiro.dev/blog/crew-for-teams/"
         }
       ],
       "en": {
         "summary": "An IDE organizes requirements, design and task lists before agents edit code, with event-triggered automation.",
-        "details": "Kiro launched in preview with specification-based development, hooks and MCP integrations.",
+        "details": "Kiro launched in preview with specification-based development, hooks and MCP integrations. On November 30, 2026, Kiro Crew 0.14.0 introduced shared crews. Team members can use the same crew on a machine they choose, share memory, skills and schedules, and see who performed each action.",
         "dateNote": ""
-      }
+      },
+      "searchAliases": [
+        "Shared Kiro Crew",
+        "Kiro Crew",
+        "团队共享"
+      ]
     },
     {
       "id": "chatgpt-agent",
@@ -2361,10 +2386,57 @@ window.AGENT_ATLAS = {
         "details": "Claude Ship launched in beta for GitHub repositories on Team and Enterprise plans. Code Review was already generally available. The two new agents launched in beta. PR Steward handles failing checks, merge conflicts and review feedback. Claude Approvals follows repository policy to approve a change or request human sign-off. Developers can start the workflow with /ship in Claude Code.",
         "dateNote": ""
       }
+    },
+    {
+      "id": "grok-build",
+      "date": "2026-11-30",
+      "name": "Grok Build 桌面版",
+      "company": "cursor",
+      "category": "coding",
+      "kind": "release",
+      "summary": "Cursor 桌面应用更名为 Grok Build，配套终端 Grok Build TUI 2.0 采用 Cursor 的智能体运行框架。",
+      "details": "原有 IDE、会话和第三方模型继续可用。新版桌面应用支持共享项目，团队成员可在同一项目中与智能体协作。终端也可以使用第三方模型。",
+      "dateNote": "按 Cursor 团队公告的美国当地日期记录，北京时间为 12 月 1 日。",
+      "tags": [
+        "编程",
+        "终端"
+      ],
+      "searchAliases": [
+        "Grok Build",
+        "Cursor",
+        "Cursor Agent",
+        "Grok Build TUI 2.0",
+        "Grok Build desktop",
+        "SpaceXSI"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Cursor · Grok Build 更名公告",
+          "titleEn": "Cursor · Grok Build announcement",
+          "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+        },
+        {
+          "title": "Grok Build · 产品日志",
+          "titleEn": "Grok Build · Product changelog",
+          "url": "https://grok.com/product/build/changelog"
+        },
+        {
+          "title": "SpaceXSI · 终端客户端开放源码",
+          "titleEn": "SpaceXSI · Terminal client source release",
+          "url": "https://grok.com/news/grok-build-open-source"
+        }
+      ],
+      "en": {
+        "summary": "Cursor became the Grok Build desktop app. Grok Build TUI 2.0 adopted Cursor’s agent harness.",
+        "details": "Existing IDE projects, sessions and third-party models carried over. Shared projects let team members work with agents in one workspace. The terminal client also gained third-party model support.",
+        "dateNote": "Dated to the Cursor team’s November 30 announcement in the US. It was December 1 in Beijing.",
+        "name": "Grok Build Desktop"
+      }
     }
   ],
   "coverage": {
-    "checkedAt": "2026-11-29",
+    "checkedAt": "2026-12-01",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

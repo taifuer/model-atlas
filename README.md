@@ -122,7 +122,7 @@ npm run check:sources -- --accept research/source-monitor/reports/<report>.json 
 
 Documents from the same report can be accepted in separate review batches. Failed observations cannot be accepted. Unrelated baseline changes require a fresh check; modifying a report after partial acceptance also prevents further acceptance from that report. Omitting `--source` accepts all successful observations in that report, so use it only after reviewing every successful document. Acceptance updates the private comparison baseline, not website data or verification dates. Subsequent runs compare with this baseline. Page changes still need factual review, especially where a live page now describes a different model revision. A normalization-version change is flagged for review rather than silently accepting a new baseline. Oversized pages remain explicit failures; `--max-bytes` can raise the default 4 MiB limit up to 16 MiB for a targeted check.
 
-For release discovery, a separate manual command reads a small registry of official news feeds, public GitHub release feeds, and AA/Arena model lists:
+For release discovery, a separate manual command reads a small registry of official news feeds, GitHub release feeds, the DeepInfer commit feed, and AA/Arena model lists:
 
 ```bash
 npm run discover:candidates -- --list

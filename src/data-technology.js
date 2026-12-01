@@ -1,8 +1,8 @@
 // Primary-source history of AI methods, computing frameworks, and deployment.
 (() => {
   const data = {
-  "asOf": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "asOf": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "accessFilter": false,
   "companies": [
     {
@@ -249,6 +249,83 @@
   "themes": {},
   "themesEn": {},
   "releases": [
+    {
+      "id": "deepinfer-ascend-950dt",
+      "date": "2026-12-01",
+      "name": "DeepInfer · 昇腾 950DT 生产推理",
+      "company": "deepseek",
+      "category": "deployment",
+      "kind": "release",
+      "summary": "DeepSeek 公开 V4.1 Flash 在华为昇腾 950DT 上运行的生产推理代码，并给出预填充与解码的性能曲线。",
+      "details": "这次更新增加了融合注意力、确定性采样和 KV 缓存分配优化。DeepSeek 用 8 颗昇腾 NPU 测试预填充、64 颗测试解码，并披露了其线上服务的运行数据。公开代码提供推理核心，完整在线服务还需单独配置缓存、调度和负载均衡。",
+      "dateNote": "仓库更新日志标注 11 月 28 日。包含昇腾实现、测试图表及部署说明的提交于北京时间 12 月 1 日公开。框架首版发布于 10 月 20 日。",
+      "tags": [],
+      "milestone": false,
+      "searchAliases": [
+        "DeepInfer",
+        "DeepSeek V4.1 Flash",
+        "Ascend 950DT",
+        "950DT-PC16 UBL128",
+        "昇腾生产推理"
+      ],
+      "sources": [
+        {
+          "title": "DeepSeek · 12 月 1 日公开提交",
+          "titleEn": "DeepSeek · December 1 public commit",
+          "url": "https://github.com/deepseek-ai/DeepInfer/commit/700814822b63fd04b73146b7deb346380cd90351"
+        },
+        {
+          "title": "DeepSeek · 昇腾测试配置与结果",
+          "titleEn": "DeepSeek · Ascend benchmark configurations and results",
+          "url": "https://github.com/deepseek-ai/DeepInfer/blob/700814822b63fd04b73146b7deb346380cd90351/README.md#performance-benchmarks"
+        },
+        {
+          "title": "DeepSeek · 线上推理部署说明",
+          "titleEn": "DeepSeek · Production inference deployment notes",
+          "url": "https://github.com/deepseek-ai/DeepInfer/blob/700814822b63fd04b73146b7deb346380cd90351/doc/inference_deployment_qa.md"
+        }
+      ],
+      "en": {
+        "name": "DeepInfer · Ascend 950DT production inference",
+        "summary": "DeepSeek published its production inference code for V4.1 Flash on Huawei Ascend 950DT, with prefill and decode performance curves.",
+        "details": "The update adds fused attention, deterministic sampling and changes to KV cache allocation. DeepSeek benchmarked prefill on eight Ascend NPUs and decode on 64, and reported operating data from its own service. The public inference core requires additional caching, scheduling and load balancing for a complete online service.",
+        "dateNote": "The repository changelog labels the update November 28. The public commit containing the Ascend implementation, benchmark plots and deployment notes landed on December 1 Beijing time. DeepInfer first shipped on October 20."
+      }
+    },
+    {
+      "id": "deepinfer",
+      "date": "2026-10-20",
+      "name": "DeepInfer",
+      "company": "deepseek",
+      "category": "deployment",
+      "kind": "release",
+      "summary": "DeepSeek 开源 V4.1 Flash 的推理引擎，支持分布式推理、推测解码和结构化输出。",
+      "details": "首版以 Apache 2.0 许可提供离线推理核心，支持 NVIDIA SM100 GPU 与华为昇腾 950 NPU。完整在线服务还需要外部 KV 缓存、分离部署和跨副本负载均衡。",
+      "dateNote": "日期取官方仓库首个公开版本和同日发布公告。",
+      "tags": [],
+      "milestone": false,
+      "searchAliases": [
+        "DeepSeek inference framework",
+        "深度求索推理框架"
+      ],
+      "sources": [
+        {
+          "title": "DeepSeek · 首版代码与说明",
+          "titleEn": "DeepSeek · Initial code and documentation",
+          "url": "https://github.com/deepseek-ai/DeepInfer/tree/d585e6542c0571176272d703f03c4807ae901284"
+        },
+        {
+          "title": "DeepSeek · 推理框架",
+          "titleEn": "DeepSeek · Inference framework",
+          "url": "https://github.com/deepseek-ai/DeepInfer"
+        }
+      ],
+      "en": {
+        "summary": "DeepSeek released the V4.1 Flash inference engine with distributed inference, speculative decoding and structured output.",
+        "details": "The Apache 2.0 release provides the offline inference core for NVIDIA SM100 GPUs and Huawei Ascend 950 NPUs. A complete online service also requires external KV caching, disaggregated deployment and load balancing across replicas.",
+        "dateNote": "The date follows the first public repository version and the same-day release announcement."
+      }
+    },
     {
       "id": "rocm-1",
       "name": "ROCm 1.0",
@@ -2417,7 +2494,7 @@
       "category": "infrastructure",
       "kind": "announcement",
       "summary": "在智能体进程之外执行文件、网络与模型访问策略，提供隔离运行环境。",
-      "details": "OpenShell 是 NVIDIA Agent Toolkit 中的开源运行时，可承载 OpenClaw、Claude Code、Codex 等智能体。沙箱、策略引擎与推理路由控制资源访问和数据流向。2026 年 10 月 21 日公布的参考架构进一步结合 Vera Rubin、Vera CPU 与运行 Sentry 的 BlueField-4 DPU，在进程之外执行监控和策略；执行边界不代表智能体行为本身已获安全保证。 11 月 10 日，NVIDIA 宣布将 OpenShell 贡献至 CNCF Sandbox，并与 Google 推进 Agent Substrate 集成。",
+      "details": "OpenShell 是 NVIDIA Agent Toolkit 中的开源运行时，可承载 OpenClaw、Claude Code、Codex 等智能体。沙箱、策略引擎与推理路由控制资源访问和数据流向。2026 年 10 月 21 日公布的参考架构进一步结合 Vera Rubin、Vera CPU 与运行 Sentry 的 BlueField-4 DPU，在进程之外执行监控和策略；执行边界不代表智能体行为本身已获安全保证。 11 月 10 日，NVIDIA 宣布将 OpenShell 贡献至 CNCF Sandbox，并与 Google 推进 Agent Substrate 集成。 12 月 1 日，CNCF 介绍了可替换的运行时扩展，以及企业将遥测接入现有安全工具的案例。",
       "dateNote": "采用 NVIDIA 于 GTC 2026 发布的技术公告日期，不与 NemoClaw 的上层集成方案或后续 OpenShell 版本混为同一事件。",
       "tags": [],
       "milestone": false,
@@ -2441,11 +2518,16 @@
           "title": "NVIDIA · CNCF 与 Agent Substrate 集成",
           "titleEn": "NVIDIA: CNCF and Agent Substrate integration",
           "url": "https://blogs.nvidia.com/blog/open-source-openshell-infrastructure/"
+        },
+        {
+          "title": "CNCF · 运行时扩展与集成案例",
+          "titleEn": "CNCF · Runtime extensions and integrations",
+          "url": "https://www.cncf.io/blog/2026/12/01/building-secure-ai-agent-infrastructure-with-openshell/"
         }
       ],
       "en": {
         "summary": "Enforces file, network, and model-access policies outside the agent process within an isolated runtime.",
-        "details": "OpenShell is an open-source runtime in NVIDIA Agent Toolkit for agents including OpenClaw, Claude Code and Codex. Its sandbox, policy engine and inference routing govern resource access and data flow. The reference architecture announced October 21, 2026 adds Vera Rubin, Vera CPUs and BlueField-4 DPUs running Sentry for external monitoring and policy enforcement. These execution boundaries do not by themselves guarantee safe agent behavior. On November 10, NVIDIA announced its contribution of OpenShell to CNCF Sandbox and collaboration with Google on Agent Substrate integration.",
+        "details": "OpenShell is an open-source runtime in NVIDIA Agent Toolkit for agents including OpenClaw, Claude Code and Codex. Its sandbox, policy engine and inference routing govern resource access and data flow. The reference architecture announced October 21, 2026 adds Vera Rubin, Vera CPUs and BlueField-4 DPUs running Sentry for external monitoring and policy enforcement. These execution boundaries do not by themselves guarantee safe agent behavior. On November 10, NVIDIA announced its contribution of OpenShell to CNCF Sandbox and collaboration with Google on Agent Substrate integration. On December 1, CNCF documented pluggable runtime extensions and how organizations route agent telemetry into existing monitoring tools.",
         "dateNote": "Uses NVIDIA’s GTC 2026 technical announcement, separately from the higher-level NemoClaw integration and later OpenShell releases."
       }
     },
@@ -2959,7 +3041,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-11-29",
+    "checkedAt": "2026-12-01",
     "scope": "算法、计算框架、推理部署与容器沙箱中具有经典性、代表性或影响力的公开节点。",
     "method": "以原始论文、项目公告与发布记录核对日期，区分预览、正式可用和后续更新；不逐条收录常规软件版本。",
     "references": []

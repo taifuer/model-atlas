@@ -29,13 +29,18 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://platform.stepfun.ai/docs/en/guides/models/step-5', 'step-5'],
+    ['https://x.com/StepFun_ai/status/2127593712020799889', 'step-5'],
+    ['https://platform.qianwenai.com/docs/changelog/models', 'qwen-audio-3-1-live'],
+    ['https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live', 'qwen-audio-3-1-live'],
+    ['https://x.com/Alibaba_Qwen/status/2127335657353969688', 'qwen-audio-3-1-live'],
     ['https://sand.ai/blog/magi-2', 'magi-2'],
     ['https://higgsfield.ai/announcing-magi-2', 'magi-2'],
     ['https://platform.sand.ai/docs/model-pricing/', 'magi-2'],
     ['https://zcode.z.ai/en/changelog', 'glm-5-4'],
     ['https://zcode.z.ai/en/docs/qa', 'glm-5-4'],
     ['https://thinkingmachines.ai/news/inkling-2-mini/', 'inkling-2-mini'],
-    ['https://arena.ai/company/leaderboard-changelog', 'inkling-2-mini'],
+    ['https://arena.ai/company/leaderboard-changelog', ['inkling-2-mini', 'seedream-5-5', 'kling-4']],
     ['https://help.aliyun.com/zh/model-studio/token-plan-product-updates', ['qwen-4-max', 'qwen-4-max-preview']],
     ['https://aistudio.google.com/docs/pricing#genie-4', 'genie-4'],
     ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/seedance-2-5', 'seedance-2-5'],
@@ -283,11 +288,14 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../src/data-agents.js'), 'utf8'), context);
   const agents = context.window.AGENT_ATLAS;
   const hosts = new Set(['zcode.z.ai', 'lkml.rescloud.iu.edu', 'cloud.google.com', 'jules.google', 'docs.replit.com', 'x.ai', 'devin.ai', 'docs.devin.ai', 'registry.npmjs.org', 'developer.cloud.tencent.com', 'docs.factory.com', 'open-vsx.org', 'blog.jetbrains.com', 'blog.kilo.ai', 'www.augmentcode.com', 'zed.dev', 'ampcode.com', 'factory.com', 'earendil.com', 'about.fb.com', 'www.microsoft.com', 'www.langchain.com', 'cognition.com', 'arxiv.org', 'replit.com', 'windsurf.com', 'cursor.com', 'www.anthropic.com', 'openai.com', 'github.blog', 'blog.google', 'antigravity.google', 'claude.com', 'support.claude.com', 'mariozechner.at', 'openclaw.ai', 'nousresearch.com', 'hermes-agent.nousresearch.com', 'www.deepseek.com', 'www.codebuddy.cn', 'cloud.tencent.com', 'qoder.com', 'qwenlm.github.io', 'kiro.dev', 'www.trae.ai', 'aider.chat', 'github.com', 'opencode.ai', 'manus.im', 'huggingface.co', 'goose-docs.ai', 'developers.googleblog.com', 'aws.amazon.com', 'blog.crewai.com', 'www.warp.dev']);
-  const reviewedLaunchVideos = new Map([
-    ['https://www.bilibili.com/video/BV1zZ9RYcEpL/', 'manus'],
-    ['https://www.youtube.com/watch?v=K27diMbCsuw', 'manus'],
+  const reviewedAgentSources = new Map([
+    ['https://forum.cursor.com/t/cursor-is-now-grok-build/179623', ['grok-build', 'cursor-agent']],
+    ['https://grok.com/product/build/changelog', ['grok-build']],
+    ['https://grok.com/news/grok-build-open-source', ['grok-build']],
+    ['https://www.bilibili.com/video/BV1zZ9RYcEpL/', ['manus']],
+    ['https://www.youtube.com/watch?v=K27diMbCsuw', ['manus']],
   ]);
-  const isPrimary = (source, id) => hosts.has(new URL(source.url).hostname) || reviewedLaunchVideos.get(source.url) === id;
+  const isPrimary = (source, id) => hosts.has(new URL(source.url).hostname) || reviewedAgentSources.get(source.url)?.includes(id);
   const supportingReports = new Map([
     ['https://www.ithome.com/1/005/046.htm', 'zcode-open-source'],
     ['https://www.wuhan.gov.cn/sy/whyw/202503/t20250307_2548285.shtml', 'manus'],

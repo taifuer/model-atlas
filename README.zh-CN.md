@@ -122,7 +122,7 @@ npm run check:sources -- --accept research/source-monitor/reports/<report>.json 
 
 同一报告可以分批接受。失败结果不能接受；其他报告改动基线后，需要重新检查。报告开始分批接受后若被修改，也不能继续接受该报告。省略 `--source` 会接受报告中全部成功结果，仅在逐项复核后使用。接受快照只更新私有比较基线，不修改网站数据或核对日期。页面变化仍需事实核查，尤其要注意实时页面是否已切换到其他模型版本。规范化版本变化会标记为待复核，不会自动接受新基线。超过大小限制的页面明确记录为失败；针对性检查可用 `--max-bytes` 将默认 4 MiB 上限提高至最多 16 MiB。
 
-另一个手动命令从少量已核实的官方新闻源、公开 GitHub 发布源及 AA / Arena 模型列表采集候选：
+另一个手动命令从少量已核实的官方新闻源、GitHub 发布记录、DeepInfer 主分支提交及 AA / Arena 模型列表采集候选：
 
 ```bash
 npm run discover:candidates -- --list

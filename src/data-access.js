@@ -1316,6 +1316,20 @@
   }
 });
   Object.assign(models, {
+    "step-5": {
+      "checkedAt": "2026-12-01",
+      "status": "closed",
+      "source": "https://x.com/StepFun_ai/status/2127593712020799889",
+      "note": "正式版通过 API 提供。团队预告将开放权重，此前已公开的是 Step 5 Preview。",
+      "noteEn": "The full release is available through the API. StepFun announced plans to publish its weights. The weights already available belong to Step 5 Preview."
+    },
+    "qwen-audio-3-1-live": {
+      "checkedAt": "2026-12-01",
+      "status": "closed",
+      "source": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live",
+      "note": "阿里云百炼提供托管实时语音服务。",
+      "noteEn": "Alibaba Cloud Model Studio provides the hosted realtime speech service."
+    },
     "whisper": {
       "checkedAt": "2026-11-29",
       "status": "open",
@@ -1423,6 +1437,13 @@
     }
   });
   Object.assign(agents, {
+    "grok-build": {
+      "checkedAt": "2026-12-01",
+      "status": "closed",
+      "source": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+      "note": "开源状态按此次更名的桌面应用记录。此前单独开放源码的是 Grok Build 终端客户端及其运行框架。",
+      "noteEn": "This classification covers the renamed desktop app. Grok previously published the source for its terminal client and agent runtime."
+    },
     "claude-ship": {
       "checkedAt": "2026-11-25",
       "status": "closed",

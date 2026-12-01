@@ -50,7 +50,7 @@ window.MODEL_ATLAS = (() => {
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-01",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
@@ -86,6 +86,11 @@ window.MODEL_ATLAS = (() => {
         "company": "qwen",
         "model": "Qwen4 Max",
         "score": 43
+      },
+      {
+        "company": "stepfun",
+        "model": "Step 5",
+        "score": 40
       },
       {
         "company": "xai",
@@ -128,11 +133,6 @@ window.MODEL_ATLAS = (() => {
         "score": 29
       },
       {
-        "company": "stepfun",
-        "model": "Step 5 Preview",
-        "score": 29
-      },
-      {
         "company": "mistral",
         "model": "Mistral Large 4 (high)",
         "score": 26
@@ -170,6 +170,81 @@ window.MODEL_ATLAS = (() => {
     return { id, date, name, company, kind, summary, tags, sources: Array.isArray(sources) ? sources : [sources], milestone, details, dateNote };
   }
   const releases = [
+    {
+      "id": "step-5",
+      "date": "2026-12-01",
+      "name": "Step 5",
+      "company": "stepfun",
+      "kind": "release",
+      "summary": "阶跃星辰推出 Step 5 正式版，面向长程编程与知识工作，支持文本、图像和视频输入。",
+      "details": "Step 5 采用混合专家架构，总参数为 6000 亿，每个 token 激活 270 亿参数。API 提供五档推理强度和 100 万 token 上下文。Artificial Analysis 综合能力指数 v5.0.2 实测为 40 分，9 月发布的预览版为 29 分。",
+      "dateNote": "12 月 1 日，团队宣布正式版 API 可用，并表示将另行公开权重。",
+      "tags": [
+        "多模态",
+        "智能体"
+      ],
+      "searchAliases": [
+        "阶跃星辰 Step 5",
+        "Step5",
+        "HungerG"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "阶跃星辰 · Step 5 模型文档",
+          "titleEn": "StepFun · Step 5 model documentation",
+          "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5"
+        },
+        {
+          "title": "阶跃星辰 · 正式版发布公告",
+          "titleEn": "StepFun · Full release announcement",
+          "url": "https://x.com/StepFun_ai/status/2127593712020799889"
+        },
+        {
+          "title": "Artificial Analysis · Step 5 综合能力指数",
+          "titleEn": "Artificial Analysis · Step 5 Intelligence Index",
+          "url": "https://artificialanalysis.ai/models/step-5"
+        }
+      ]
+    },
+    {
+      "id": "qwen-audio-3-1-live",
+      "date": "2026-11-23",
+      "name": "Qwen-Audio-3.1-Live",
+      "company": "qwen",
+      "kind": "release",
+      "summary": "实时语音对话模型能边听边说，在调用工具期间继续与用户交谈。",
+      "details": "模型可在用户打断或补充信息时调整回应，也可把任务交给后台模型或应用。阿里云百炼按会话时长计费，北京地域每秒 0.003330 元，新加坡地域每秒 0.005177 元，每次连接至少计 3 秒。后台模型调用另按其实际用量计费。",
+      "dateNote": "千问平台在 11 月 23 日的更新日志中列出该 API。团队于 11 月 30 日正式公布模型。",
+      "tags": [
+        "实时语音",
+        "工具使用"
+      ],
+      "searchAliases": [
+        "千问实时语音",
+        "Qwen Audio 3.1 Live",
+        "qwen-audio-3.1-live",
+        "全双工语音"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "千问 · 模型上架日志",
+          "titleEn": "Qwen · Model availability log",
+          "url": "https://platform.qianwenai.com/docs/changelog/models"
+        },
+        {
+          "title": "阿里云 · 实时语音 API 与计费",
+          "titleEn": "Alibaba Cloud · Realtime speech API and pricing",
+          "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live"
+        },
+        {
+          "title": "千问 · 模型公告",
+          "titleEn": "Qwen · Model announcement",
+          "url": "https://x.com/Alibaba_Qwen/status/2127335657353969688"
+        }
+      ]
+    },
     {
       "id": "whisper",
       "date": "2022-09-21",
@@ -1021,7 +1096,7 @@ window.MODEL_ATLAS = (() => {
       "company": "bytedance",
       "kind": "release",
       "summary": "加强连续图像编辑，支持直接生成带透明或半透明背景的 RGBA 图像。",
-      "details": "Seedream 5.5 改进多轮编辑时未修改区域的保留、文字排版和图像细节，并引入原生 RGBA 输出，用于生成可继续合成的独立素材。已接入 Dreamina，并进入 Artificial Analysis 图像评测；官方展示的连续编辑案例与内部对比结果不等同于独立基准成绩。",
+      "details": "Seedream 5.5 支持多轮编辑和原生 RGBA 输出，可在 Dreamina 中使用。Artificial Analysis 收录了其文生图成绩。11 月 30 日，Arena 将它列入文生图、单图编辑和多图编辑三个榜单。",
       "dateNote": "采用 ByteDance Seed 官方发布文章的 11 月 9 日。",
       "tags": [
         "图像生成",
@@ -1043,6 +1118,11 @@ window.MODEL_ATLAS = (() => {
           "title": "Artificial Analysis · 文生图评测",
           "titleEn": "Artificial Analysis: Text-to-image evaluation",
           "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
+        },
+        {
+          "title": "Arena · 图像榜单更新",
+          "titleEn": "Arena · Image leaderboard updates",
+          "url": "https://arena.ai/company/leaderboard-changelog"
         }
       ],
       "searchAliases": [
@@ -1116,7 +1196,7 @@ window.MODEL_ATLAS = (() => {
         "具身智能",
         "机器人动作"
       ],
-      "details": "NVIDIA 基于 Cosmos 构建世界动作模型（WAM），结合人类视频与机器人示范学习物理交互，并通过 WAM API 接受上层智能体的任务调度。官方披露富士康、Siemens 等团队正在试用；同系列 Turbo 面向机器人本地实时控制。项目页计划于 12 月公开代码，当前记录的是模型与研究公告。",
+      "details": "GR00T 2 基于 Cosmos，结合人类视频与机器人示范学习物理交互，通过 WAM API 接受上层智能体的任务调度。同系列 Turbo 面向机器人本地实时控制。12 月 1 日，NVIDIA 披露富士康将模型用于服务器工厂自动化，Nexuni 正测试衣物处理，西门子正在评估工业用途。公开代码仍在计划中。",
       "dateNote": "采用 NVIDIA 11 月 9 日 CoRL 公告。计划公开不等于已经公开；不将机器人实验成功率作为语言模型的综合评分。",
       "sources": [
         {
@@ -1128,6 +1208,11 @@ window.MODEL_ATLAS = (() => {
           "title": "NVIDIA Research · GR00T 2",
           "titleEn": "NVIDIA Research: GR00T 2",
           "url": "https://research.nvidia.com/labs/gear/gr00t-2/"
+        },
+        {
+          "title": "NVIDIA · 工业试用进展",
+          "titleEn": "NVIDIA · Industrial trials",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
         }
       ]
     },
@@ -3231,7 +3316,7 @@ window.MODEL_ATLAS = (() => {
       "company": "kuaishou",
       "kind": "preview",
       "summary": "可灵 4.0 将单次视频生成延长至 30 秒，加强多素材参考、关键帧控制与音画一致性。",
-      "details": "支持最多 15 项参考素材和 10 张关键帧，覆盖图像、视频与主体声音参考。10 月 15 日全面上线；现已通过 Runway 等合作平台提供 API，已核实的 Runway 接口支持 720p 与 1080p、最长 30 秒并生成声音。两分钟续写、4K 和 HDR 的公布规格不视为已全面开放。",
+      "details": "支持最多 15 项参考素材和 10 张关键帧，覆盖图像、视频与主体声音参考。10 月 15 日全面上线；现已通过 Runway 等合作平台提供 API，已核实的 Runway 接口支持 720p 与 1080p、最长 30 秒并生成声音。两分钟续写、4K 和 HDR 的公布规格不视为已全面开放。 Arena 在 11 月 30 日的日志中将 kling-4.0-20261103 列入文生视频榜。",
       "dateNote": "采用 9 月 30 日主模型的官方预览公告。Flash 于 9 月 28 日先向 Ultra 年付用户开放；10 月 15 日全面上线日期由快手公告确认，不以文章发布日期替代。",
       "tags": [
         "视频生成",
@@ -3254,12 +3339,20 @@ window.MODEL_ATLAS = (() => {
           "title": "Runway · Kling 4.0 API",
           "titleEn": "Runway · Kling 4.0 API",
           "url": "https://dev.runway.com/learn/kling-4-0-api"
+        },
+        {
+          "title": "Arena · 文生视频榜更新",
+          "titleEn": "Arena · Text-to-video leaderboard update",
+          "url": "https://arena.ai/company/leaderboard-changelog"
         }
+      ],
+      "searchAliases": [
+        "kling-4.0-20261103"
       ]
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-11-29',
+    checkedAt: '2026-12-01',
     scope: '语言与多模态模型，涵盖语音识别、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -3276,5 +3369,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-11-29', updatedAt: '2026-11-29', companies, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-01', updatedAt: '2026-12-01', companies, companyRanking, kinds, themes, releases, coverage });
 })();

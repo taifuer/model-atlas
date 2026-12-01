@@ -10,10 +10,11 @@ const destinations = {
   'benchmark-hle': 'https://www.lastexam.ai/',
   'benchmark-terminal-bench': 'https://www.tbench.ai/',
   'benchmark-osworld': 'https://osworld-v2.xlang.ai/',
+  'benchmark-aa-safety': 'https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index',
   'benchmark-arena-agent': 'https://arena.ai/leaderboard/agent',
 };
 const entryCount = Object.keys(destinations).length;
-const groups = ['model-benchmarks', 'reasoning-benchmarks', 'coding-benchmarks', 'agent-benchmarks'];
+const groups = ['model-benchmarks', 'reasoning-benchmarks', 'coding-benchmarks', 'agent-benchmarks', 'safety-benchmarks'];
 const checkTitleLinks = async page => {
   await expect(page.locator('article.benchmark-card h3 a[href]')).toHaveCount(entryCount);
   for (const [id, href] of Object.entries(destinations)) {

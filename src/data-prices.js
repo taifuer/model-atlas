@@ -7,6 +7,28 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
   "inputType": "uncached-text",
   "outputType": "text",
   "entries": {
+    "step-5": {
+      "checkedAt": "2026-12-01",
+      "variants": [
+        {
+          "name": "step-5",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 1,
+              "output": 2.7,
+              "label": "未缓存输入与输出",
+              "labelEn": "Uncached input and output"
+            }
+          ],
+          "sources": [
+            "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+          ],
+          "note": "每百万 token 的缓存命中输入为 0.10 美元。",
+          "noteEn": "Cached input costs $0.10 per million tokens."
+        }
+      ]
+    },
     "inkling-2-mini": {
       "checkedAt": "2026-11-25",
       "variants": [

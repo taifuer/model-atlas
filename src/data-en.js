@@ -1,5 +1,15 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "step-5": {
+    "summary": "StepFun releases Step 5 for long-running coding and knowledge work, with text, image and video input.",
+    "details": "The mixture-of-experts model has 600 billion parameters and activates 27 billion per token. Its API offers five reasoning levels and a one-million-token context window. Step 5 scores 40 on the Artificial Analysis Intelligence Index v5.0.2, compared with 29 for the September preview.",
+    "dateNote": "On December 1, StepFun announced API availability and said public weights would follow."
+  },
+  "qwen-audio-3-1-live": {
+    "summary": "A full-duplex speech model listens and speaks simultaneously, keeping the conversation going while tools run.",
+    "details": "The model adjusts its response when a speaker interrupts or adds information. It can hand tasks to a backend model or application. Alibaba Cloud Model Studio bills by session duration, at CNY 0.003330 per second in Beijing and CNY 0.005177 in Singapore, with a three-second minimum per connection. Backend model calls are billed separately.",
+    "dateNote": "Qwen’s platform lists the API on November 23. The team publicly announced the model on November 30."
+  },
   "whisper": {
     "summary": "Transcribes speech in its original language or translates it into English. OpenAI released the model weights and inference code together.",
     "details": "Whisper was trained on 680,000 hours of multilingual audio across several tasks. The five original model sizes ranged from 39 million to 1.55 billion parameters. The independent whisper.cpp project ported inference to C/C++, and WhisperX added word-level alignment for long recordings. In March 2023, OpenAI launched the hosted whisper-1 API, based on large-v2, at $0.006 per minute.",
@@ -1087,7 +1097,7 @@ window.MODEL_ATLAS_EN = {
   },
   "kling-4": {
     "summary": "Kling 4.0 extends single-pass video generation to 30 seconds and improves reference control, keyframes and audiovisual consistency.",
-    "details": "Supports up to 15 reference assets and 10 keyframes, including images, video and subject voice references. General availability began on October 15. Partner APIs are now available through services including Runway; the verified Runway interface offers 720p and 1080p clips up to 30 seconds with sound. Announced two-minute extensions, 4K and HDR are not treated as broadly available.",
+    "details": "Supports up to 15 reference assets and 10 keyframes, including images, video and subject voice references. General availability began on October 15. Partner APIs are now available through services including Runway; the verified Runway interface offers 720p and 1080p clips up to 30 seconds with sound. Announced two-minute extensions, 4K and HDR are not treated as broadly available. Arena’s November 30 changelog lists kling-4.0-20261103 on its text-to-video leaderboard.",
     "dateNote": "Uses the main model’s September 30 preview announcement. Flash had early access for Ultra annual subscribers on September 28. Kuaishou confirms the October 15 general launch; the article publication date is not substituted for it."
   },
   "flux-3-image-klein": {
@@ -1301,7 +1311,7 @@ window.MODEL_ATLAS_EN = {
   "groot-2": {
     "name": "GR00T 2",
     "summary": "Predicts future video and robot actions together for grippers, dexterous hands and humanoids.",
-    "details": "NVIDIA builds this world-action model (WAM) on Cosmos, learning physical interactions from human video and robot demonstrations. A WAM API lets higher-level agents sequence its skills. NVIDIA reports trials by Foxconn, Siemens and other teams; the Turbo variant targets real-time control on robots. The project schedules code availability for December, so this entry records the model and research announcement.",
+    "details": "Built on Cosmos, GR00T 2 learns physical interactions from human videos and robot demonstrations. Its WAM API accepts tasks from a higher-level agent. Its Turbo variant targets real-time control on robots. On December 1, NVIDIA reported that Foxconn was applying the model to server factory automation, Nexuni was testing laundry handling, and Siemens was evaluating industrial uses. Public code was still planned.",
     "dateNote": "Uses NVIDIA's November 9 CoRL announcement. Planned release does not establish public code or weights; robot-trial success rates are not language-model intelligence scores."
   },
   "gemini-4-hydrogen": {
@@ -1321,7 +1331,7 @@ window.MODEL_ATLAS_EN = {
   },
   "seedream-5-5": {
     "summary": "More consistent multi-turn image editing with native transparent and translucent RGBA output.",
-    "details": "Seedream 5.5 improves preservation of unedited regions, typography and image detail across successive edits. Native RGBA output creates standalone assets for further compositing. It is available in Dreamina and has entered Artificial Analysis image evaluations; the vendor's editing demonstrations and internal comparisons are distinct from independent benchmark results.",
+    "details": "Seedream 5.5 supports multi-turn editing and native RGBA output in Dreamina. Artificial Analysis reports its text-to-image results. On November 30, Arena added it to the text-to-image, single-image editing and multi-image editing leaderboards.",
     "dateNote": "Uses November 9 from the ByteDance Seed release article."
   },
   "qwen-4-max": {
@@ -1475,6 +1485,7 @@ window.ATLAS_TAGS_EN = {
   "文字渲染": "Text rendering",
   "提示词遵循": "Prompt adherence",
   "语音识别": "Speech recognition",
+  "实时语音": "Realtime speech",
   "3D 生成": "3D generation",
   "音频理解": "Audio understanding",
   "网络安全": "Cybersecurity",

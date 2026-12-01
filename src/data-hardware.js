@@ -1,7 +1,7 @@
 /* Curated hardware history. Event dates and configurations retain explicit source scope. */
 window.HARDWARE_ATLAS = {
-  "asOf": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "asOf": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "accessFilter": false,
   "companies": [
     {
@@ -2416,7 +2416,7 @@ window.HARDWARE_ATLAS = {
       "category": "gpu",
       "kind": "announcement",
       "summary": "Rubin GPU、Vera CPU 与新一代互连共同构成下一代 AI 计算平台。",
-      "details": "NVIDIA 在 CES 公布平台设计。9 月 30 日，NVIDIA 确认 CoreWeave 已提供 Vera Rubin NVL72，Cognition 已运行生产工作负载。10 月 27 日，Vera Rubin NVL72 和 Vera CPU 在 Oracle Cloud 正式供应，多吉瓦扩容和 HGX Rubin NVL8 列入后续计划。11 月 6 日，Google Cloud 宣布搭载 NVL72 的 A5X 实例正式供应。11 月 16 日，NVIDIA 在 SC26 公布面向科学计算的 Rubin HPC GPU，预计 2028 年供货。11 月 19 日，NVIDIA 确认 Vera Rubin NVL72 已在 Azure 数据中心运行，微软正在扩大相应虚拟机的预览范围。",
+      "details": "NVIDIA 在 CES 公布平台设计。9 月 30 日，NVIDIA 确认 CoreWeave 已提供 Vera Rubin NVL72，Cognition 已运行生产工作负载。10 月 27 日，Vera Rubin NVL72 和 Vera CPU 在 Oracle Cloud 正式供应，多吉瓦扩容和 HGX Rubin NVL8 列入后续计划。11 月 6 日，Google Cloud 宣布搭载 NVL72 的 A5X 实例正式供应。11 月 16 日，NVIDIA 在 SC26 公布面向科学计算的 Rubin HPC GPU，预计 2028 年供货。11 月 19 日，NVIDIA 确认 Vera Rubin NVL72 已在 Azure 数据中心运行，微软正在扩大相应虚拟机的预览范围。 12 月 1 日，NVIDIA 与 SpaceX 公布面向轨道计算的 Kyber Galaxy 设计，采用 72 颗 Rubin GPU 和 36 颗 Vera CPU。轨道部署仍在规划中。",
       "dateNote": "日期为官方公布日；后续供货安排见原始公告。",
       "tags": [
         "GPU"
@@ -2456,11 +2456,16 @@ window.HARDWARE_ATLAS = {
           "title": "NVIDIA · Azure 部署与虚拟机预览",
           "titleEn": "NVIDIA · Azure deployment and VM preview",
           "url": "https://blogs.nvidia.com/blog/microsoft-ignite-accelerated-computing-azure-windows-pcs/"
+        },
+        {
+          "title": "NVIDIA · Kyber Galaxy 轨道计算设计",
+          "titleEn": "NVIDIA · Kyber Galaxy orbital computing design",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
         }
       ],
       "en": {
         "summary": "Rubin GPUs, Vera CPUs, and new interconnects form a new AI compute platform.",
-        "details": "NVIDIA unveiled the platform at CES. On September 30 it confirmed that CoreWeave offered Vera Rubin NVL72 and Cognition was running production workloads on it. Vera Rubin NVL72 and Vera CPUs became generally available on Oracle Cloud on October 27, with multi-gigawatt expansion and HGX Rubin NVL8 planned. On November 6, Google Cloud announced general availability of its NVL72-based A5X instances. NVIDIA announced the Rubin HPC GPU for scientific computing at SC26 on November 16, with shipments expected in 2028. On November 19, NVIDIA confirmed that Vera Rubin NVL72 systems were running in Azure data centers and Microsoft was expanding access to the VM preview.",
+        "details": "NVIDIA unveiled the platform at CES. On September 30 it confirmed that CoreWeave offered Vera Rubin NVL72 and Cognition was running production workloads on it. Vera Rubin NVL72 and Vera CPUs became generally available on Oracle Cloud on October 27, with multi-gigawatt expansion and HGX Rubin NVL8 planned. On November 6, Google Cloud announced general availability of its NVL72-based A5X instances. NVIDIA announced the Rubin HPC GPU for scientific computing at SC26 on November 16, with shipments expected in 2028. On November 19, NVIDIA confirmed that Vera Rubin NVL72 systems were running in Azure data centers and Microsoft was expanding access to the VM preview. On December 1, NVIDIA and SpaceX announced Kyber Galaxy, an orbital computing design with 72 Rubin GPUs and 36 Vera CPUs. Deployment in orbit was still planned.",
         "dateNote": "Dated to the official announcement; availability is described in the original source."
       },
       "hardware": {
@@ -2512,7 +2517,9 @@ window.HARDWARE_ATLAS = {
         "noteEn": "Specifications apply to one Rubin GPU in Vera Rubin NVL72, not a rack total. The current product table lists 19.2 TB/s memory bandwidth and 3 TB/s bidirectional NVLink bandwidth, versus the earlier 22 TB/s and 3.6 TB/s. BF16 is the vendor-published dense peak; it is distinct from the 50 PFLOPS sparse NVFP4 inference figure and from measured model throughput. The NVLink page still labels its interconnect specifications preliminary."
       },
       "searchAliases": [
-        "Rubin HPC"
+        "Rubin HPC",
+        "Kyber Galaxy",
+        "SpaceX Starmind"
       ]
     },
     {
@@ -2901,7 +2908,7 @@ window.HARDWARE_ATLAS = {
       "category": "systems",
       "kind": "showcase",
       "summary": "1024 卡超节点公开展示，以统一内存编址和高速互连扩展算力。",
-      "details": "WAIC 展出的是 1024 卡系统。华为在 9 月 17 日全联接大会上表示，昇腾 950 超节点已规模商用。同系列芯片也用于跨境推理服务。11 月 13 日，汕头启用采用昇腾 950DT 的算力集群，由汕头电信提供基础设施、华为提供设备、天亿马投资运营。",
+      "details": "WAIC 展出的是 1024 卡系统。华为在 9 月 17 日全联接大会上表示，昇腾 950 超节点已规模商用。同系列芯片也用于跨境推理服务。11 月 13 日，汕头启用采用昇腾 950DT 的算力集群，由汕头电信提供基础设施、华为提供设备、天亿马投资运营。 12 月 1 日，DeepSeek 公布 V4.1 Flash 在昇腾 950DT-PC16 UBL128 上的生产推理记录。",
       "sources": [
         {
           "url": "https://www.huawei.com/cn/news/2026/7/atlas-950-superpod",
@@ -2918,6 +2925,11 @@ window.HARDWARE_ATLAS = {
           "title": "汕头日报 · 昇腾 950DT 集群启用",
           "titleEn": "Shantou Daily · Ascend 950DT cluster enters service",
           "type": "reporting"
+        },
+        {
+          "title": "DeepSeek · 昇腾 950DT 生产推理",
+          "titleEn": "DeepSeek · Production inference on Ascend 950DT",
+          "url": "https://github.com/deepseek-ai/DeepInfer/blob/700814822b63fd04b73146b7deb346380cd90351/doc/inference_deployment_qa.md"
         }
       ],
       "tags": [],
@@ -2925,7 +2937,7 @@ window.HARDWARE_ATLAS = {
       "dateNote": "采用华为公告正文的 2026-07-17 展示日期，事件性质为真机公开展示。",
       "en": {
         "summary": "A 1,024-card SuperPoD is publicly demonstrated with unified addressing and high-speed links.",
-        "details": "The system shown at WAIC had 1,024 accelerator cards. On September 17, Huawei reported commercial deployment of Ascend 950 Supernodes at scale. On November 13, a cluster using Ascend 950DT chips entered service in Shantou for cross-border model inference. China Telecom’s Shantou branch supplied the infrastructure, Huawei the hardware, and Tianyima the investment and operations.",
+        "details": "The system shown at WAIC had 1,024 accelerator cards. On September 17, Huawei reported commercial deployment of Ascend 950 Supernodes at scale. On November 13, a cluster using Ascend 950DT chips entered service in Shantou for cross-border model inference. China Telecom’s Shantou branch supplied the infrastructure, Huawei the hardware, and Tianyima the investment and operations. On December 1, DeepSeek documented production inference for V4.1 Flash on Ascend 950DT-PC16 UBL128 hardware.",
         "dateNote": "Uses the 2026-07-17 demonstration date in Huawei’s announcement; this is a public hardware demonstration."
       },
       "hardware": {
@@ -3091,7 +3103,7 @@ window.HARDWARE_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-11-29",
+    "checkedAt": "2026-12-01",
     "scope": "具有代表性的 GPU、专用加速器、算力系统及本地设备；日期优先依据一手资料，辅以署名媒体报道。区分产品公布、公开展示、供应计划与实际部署，规格保留芯片、板卡或系统范围。",
     "scopeEn": "Representative GPUs, custom accelerators, compute systems, and local devices. Dates prioritize primary sources with attributed reporting as needed. Announcements, demonstrations, availability plans, and deployments remain distinct; specifications retain chip, card, or system scope."
   }

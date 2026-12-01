@@ -281,8 +281,10 @@ for (const language of ['zh', 'en']) {
           if (file === 'about.html') {
             await expect(page.locator('#criteria')).toContainText(language === 'en' ? 'Selection criteria' : '收录标准');
           } else if (file === 'benchmarks.html') {
-            await expect(page.locator('article.benchmark-card')).toHaveCount(8);
-            await expect(page.locator('article.benchmark-card h3 a[href]')).toHaveCount(8);
+            const total = Number.parseInt(await page.locator('.benchmark-intro .intro-meta').innerText(), 10);
+            expect(total).toBeGreaterThan(0);
+            await expect(page.locator('article.benchmark-card')).toHaveCount(total);
+            await expect(page.locator('article.benchmark-card h3 a[href]')).toHaveCount(total);
           } else {
             const entrySelector = file === 'explore.html' ? '#explore-root .journey-event' : '#timeline .release-card';
             const entries = page.locator(entrySelector);

@@ -3,6 +3,26 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "step-5": {
+      "checkedAt": "2026-12-01",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://platform.stepfun.ai/docs/en/guides/models/step-5"
+      ]
+    },
+    "qwen-audio-3-1-live": {
+      "checkedAt": "2026-12-01",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live"
+      ]
+    },
     "whisper": {
       "checkedAt": "2026-11-29",
       "category": "multimodal",
