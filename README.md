@@ -31,7 +31,7 @@ Left: models in detailed view. Right: agents in compact view.
 
 | Timeline | Coverage |
 | --- | --- |
-| [Large Model Timeline](https://ai.taifua.com/en/) | Language and multimodal models, including speech recognition, image, video and 3D generation, world simulation and robot actions. Entries link to architecture papers, specifications and dated evaluation results. |
+| [Large Model Timeline](https://ai.taifua.com/en/) | Language and multimodal models, including speech recognition, audio, image, video and 3D generation, world simulation and robot actions. Entries link to architecture papers, specifications and dated evaluation results. |
 | [Agents](https://ai.taifua.com/en/agents.html) | Coding and general-purpose agents, harnesses, frameworks, and protocols. |
 | [Hardware](https://ai.taifua.com/en/hardware.html) | GPUs, dedicated accelerators, systems, and local devices, with configuration-specific specifications. |
 | [Technology](https://ai.taifua.com/en/technology.html) | Foundational methods, frameworks, inference tools, containers, and sandboxes. |

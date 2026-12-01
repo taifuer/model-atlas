@@ -9,7 +9,7 @@ const { MODEL_ATLAS: models, MODEL_ATLAS_PRICES: prices } = context.window;
 
 test('documented rates retain currency, units, exact versions, and first-party evidence', () => {
   const ids = new Set(models.releases.map(model => model.id));
-  const hosts = new Set(['platform.stepfun.ai', 'longcat.ai', 'thinkingmachines.ai', 'tinker-docs.thinkingmachines.ai', 'cloud.tencent.com', 'platform.kimi.ai', 'docs.inceptionlabs.ai', 'www.inceptionlabs.ai', 'www.minimax.io', 'www.liquid.ai', 'dev.meta.ai', 'docs.mistral.ai', 'www.anthropic.com', 'blog.google', 'aistudio.google.com', 'developers.openai.com', 'platform.claude.com', 'ai.google.dev', 'api-docs.deepseek.com', 'docs.x.ai', 'docs.z.ai', 'www.qwencloud.com', 'docs.qwencloud.com', 'platform.minimax.io', 'mimo.mi.com']);
+  const hosts = new Set(['console.volcengine.com', 'platform.stepfun.ai', 'longcat.ai', 'thinkingmachines.ai', 'tinker-docs.thinkingmachines.ai', 'cloud.tencent.com', 'platform.kimi.ai', 'docs.inceptionlabs.ai', 'www.inceptionlabs.ai', 'www.minimax.io', 'www.liquid.ai', 'dev.meta.ai', 'docs.mistral.ai', 'www.anthropic.com', 'blog.google', 'aistudio.google.com', 'developers.openai.com', 'platform.claude.com', 'ai.google.dev', 'api-docs.deepseek.com', 'docs.x.ai', 'docs.z.ai', 'www.qwencloud.com', 'docs.qwencloud.com', 'platform.minimax.io', 'mimo.mi.com']);
   assert.equal(prices.unitTokens, 1000000);
   assert.equal(prices.inputType, 'uncached-text');
   assert.equal(prices.outputType, 'text');
@@ -54,6 +54,9 @@ test('documented rates retain currency, units, exact versions, and first-party e
 
 test('pricing distinguishes context tiers, promotions, retired models, and hosted aliases', () => {
   const variants = id => prices.entries[id].variants;
+  assert.deepEqual(Array.from(variants('seed-2-1'), variant => [variant.name, variant.currency, variant.tiers[0].input, variant.tiers[0].output]), [
+    ['Doubao Seed 2.1 Lite', 'CNY', 0.8, 2.7], ['Doubao Seed 2.1 Turbo', 'CNY', 3, 15], ['Doubao Seed 2.1 Pro', 'CNY', 6, 30],
+  ]);
   assert.equal(variants('gpt-6-sol-luna')[0].name, 'gpt-6-luna');
   assert.equal(variants('gpt-6-sol-luna')[0].tiers[0].input, 0.1);
   assert.equal(variants('gpt-6-sol-luna')[0].tiers[0].output, 0.5);

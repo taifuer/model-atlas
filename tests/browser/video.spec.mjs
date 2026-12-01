@@ -1,6 +1,25 @@
 import { test, expect } from '@playwright/test';
 
 for (const language of ['zh', 'en']) {
+  test(`${language}: audio generation shows the single-pass limit for each release`, async ({ page }) => {
+    const path = language === 'en' ? '/en/' : '/';
+    await page.goto(`${path}index.html?task=audio-generation`);
+    await expect(page.locator('#task-select')).toHaveValue('audio-generation');
+    const audio = page.locator('#release-seed-audio-1-5');
+    await expect(audio).toBeVisible();
+    await expect(page.locator('#release-seedrealtime')).toHaveCount(0);
+    await expect(page.locator('#release-whisper')).toHaveCount(0);
+    await expect(audio.locator('.fact-chip')).toContainText(language === 'en' ? '6 min' : '6 分钟');
+    await audio.locator('.fact-chip').click();
+    await expect(page.locator('#detail-dialog .detail-specs').first()).toContainText(language === 'en' ? '6 min' : '6 分钟');
+    await page.keyboard.press('Escape');
+    await audio.locator('[data-detail-section="history"]').click();
+    const original = page.locator('#history-seed-audio-1-0');
+    await original.locator('summary').click();
+    await expect(original.locator('.history-date time')).toHaveAttribute('datetime', '2026-07-20');
+    await expect(original.locator('.detail-specs')).toContainText(language === 'en' ? '2 min' : '2 分钟');
+  });
+
   test(`${language}: robot actions retain their task and announcement scope`, async ({ page }) => {
     await page.goto(`${language === 'en' ? '/en/' : '/'}index.html?task=robot-action`);
     const listURL = page.url();

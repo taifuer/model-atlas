@@ -5,6 +5,132 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "seed-audio-1-5": {
+      "checkedAt": "2026-12-01",
+      "variants": [
+        {
+          "name": "Seed Audio 1.5",
+          "basis": "release",
+          "input": [
+            "text",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio"
+          ],
+          "audio": {
+            "maxDurationMinutes": 6
+          },
+          "sources": [
+            "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+            "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+          ]
+        }
+      ]
+    },
+    "seed-audio-1-0": {
+      "checkedAt": "2026-12-01",
+      "variants": [
+        {
+          "name": "Seed Audio 1.0",
+          "basis": "release",
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ],
+          "audio": {
+            "maxDurationMinutes": 2
+          },
+          "sources": [
+            "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model"
+          ]
+        }
+      ]
+    },
+    "seed-2-1": {
+      "checkedAt": "2026-12-01",
+      "variants": [
+        {
+          "name": "doubao-seed-2-1-pro-260628",
+          "basis": "api",
+          "contextTokens": "256K",
+          "inputTokens": "256K",
+          "outputTokens": "256K",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-list"
+          ]
+        },
+        {
+          "name": "doubao-seed-2-1-turbo-260628",
+          "basis": "api",
+          "contextTokens": "256K",
+          "inputTokens": "256K",
+          "outputTokens": "256K",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-list"
+          ]
+        },
+        {
+          "name": "doubao-seed-2-1-pro-260915",
+          "basis": "api",
+          "contextTokens": "1024K",
+          "inputTokens": "1024K",
+          "outputTokens": "256K",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-list"
+          ]
+        },
+        {
+          "name": "doubao-seed-2-1-lite-260915",
+          "basis": "api",
+          "contextTokens": "1024K",
+          "inputTokens": "1024K",
+          "outputTokens": "256K",
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-list"
+          ]
+        }
+      ],
+      "note": "火山方舟列出的最大回答为 256K，默认上限为 4K。六月的 Pro 与 Turbo 快照为 256K 上下文，九月的 Pro 与 Lite 快照为 1024K。",
+      "noteEn": "Ark lists a maximum response of 256K tokens and a default of 4K. The June Pro and Turbo snapshots have 256K context windows. The September Pro and Lite snapshots have 1024K."
+    },
     "step-5": {
       "checkedAt": "2026-12-01",
       "variants": [

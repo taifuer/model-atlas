@@ -3,6 +3,36 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "seed-audio-1-5": {
+      "checkedAt": "2026-12-01",
+      "category": "multimodal",
+      "tasks": [
+        "audio-generation"
+      ],
+      "sources": [
+        "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+      ]
+    },
+    "seed-audio-1-0": {
+      "checkedAt": "2026-12-01",
+      "category": "multimodal",
+      "tasks": [
+        "audio-generation"
+      ],
+      "sources": [
+        "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model"
+      ]
+    },
+    "seed-2-1": {
+      "checkedAt": "2026-12-01",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity"
+      ]
+    },
     "step-5": {
       "checkedAt": "2026-12-01",
       "category": "multimodal",
@@ -2121,8 +2151,8 @@
     ...window.MODEL_ATLAS,
     categories: { text: '文本', multimodal: '多模态' },
     categoriesEn: { text: 'Text', multimodal: 'Multimodal' },
-    tasks: { language: '语言', 'speech-recognition': '语音识别', 'image-generation': '图像生成', 'video-generation': '视频生成', '3d-generation': '3D 生成', 'world-simulation': '世界模拟', 'robot-action': '机器人动作' },
-    tasksEn: { language: 'Language', 'speech-recognition': 'Speech recognition', 'image-generation': 'Image generation', 'video-generation': 'Video generation', '3d-generation': '3D generation', 'world-simulation': 'World simulation', 'robot-action': 'Robot actions' },
+    tasks: { language: '语言', 'speech-recognition': '语音识别', 'audio-generation': '音频生成', 'image-generation': '图像生成', 'video-generation': '视频生成', '3d-generation': '3D 生成', 'world-simulation': '世界模拟', 'robot-action': '机器人动作' },
+    tasksEn: { language: 'Language', 'speech-recognition': 'Speech recognition', 'audio-generation': 'Audio generation', 'image-generation': 'Image generation', 'video-generation': 'Video generation', '3d-generation': '3D generation', 'world-simulation': 'World simulation', 'robot-action': 'Robot actions' },
     releases: window.MODEL_ATLAS.releases.map(entry => ({ ...entry, category: data.entries[entry.id]?.category, tasks: data.entries[entry.id]?.tasks || ['language'] })),
   });
 })();

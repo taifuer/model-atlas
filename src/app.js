@@ -151,16 +151,16 @@
     const chips = [];
     const chip = (section, content, description) => `<button class="fact-chip" type="button" data-detail="${release.id}" data-detail-section="${section}" aria-haspopup="dialog" aria-label="${escape(`${release.name} · ${description}`)}" title="${escape(description)}">${content}</button>`;
     if (specs) {
-      // Keep video limits scoped to one documented variant. Extension capacity
-      // and output quality from other variants must not become a combined claim.
-      const videoVariant = specs.variants.find(variant => variant.video);
-      if (videoVariant) {
-        const video = videoVariant.video;
-        const scope = scopeLabel(specs, [videoVariant]);
+      // Show single-pass limits from the same model configuration.
+      const mediaVariant = specs.variants.find(variant => variant.video || variant.audio);
+      if (mediaVariant) {
+        const { video, audio } = mediaVariant;
+        const scope = scopeLabel(specs, [mediaVariant]);
         const values = [];
-        if (video.maxDurationSeconds) values.push([L('最长', 'Up to'), `${video.maxDurationSeconds} ${L('秒', 's')}`]);
-        if (video.resolutions?.length) values.push([L('分辨率', 'Resolution'), video.resolutions.join(' / ')]);
-        for (const [label, value] of values) chips.push(chip('specs', `${variantLabel(scope)}<span class="fact-label">${label}</span><span>${escape(value)}</span>`, `${videoVariant.name} · ${label} ${value} · ${L('查看配置限制与来源', 'View conditions and source')}`));
+        if (audio?.maxDurationMinutes) values.push([L('最长', 'Up to'), `${audio.maxDurationMinutes} ${L('分钟', 'min')}`]);
+        if (video?.maxDurationSeconds) values.push([L('最长', 'Up to'), `${video.maxDurationSeconds} ${L('秒', 's')}`]);
+        if (video?.resolutions?.length) values.push([L('分辨率', 'Resolution'), video.resolutions.join(' / ')]);
+        for (const [label, value] of values) chips.push(chip('specs', `${variantLabel(scope)}<span class="fact-label">${label}</span><span>${escape(value)}</span>`, `${mediaVariant.name} · ${label} ${value} · ${L('查看配置限制与来源', 'View conditions and source')}`));
       }
       const field = ['contextTokens', 'inputTokens', 'trainingTokens'].find(key => specs.variants.some(variant => variant[key]));
       if (field) {

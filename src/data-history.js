@@ -4,6 +4,7 @@
 
   const families = {
     MODEL_ATLAS: {
+      'seed-audio-1-5': ['seed-audio-1-0'],
       'sora': ['sora-turbo'],
       'hunyuan3d': ['hunyuan3d-2', 'hy3d-3-6'],
       'imagen-4': ['imagen-3'],

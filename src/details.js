@@ -78,6 +78,7 @@
       if (variant.trainingTokens) row(L('训练序列长度', 'Training sequence'), tokens(variant.trainingTokens));
       if (variant.parameters) row(variant.activeParameters ? L('总参数量', 'Total parameters') : L('参数量', 'Parameters'), escape(variant.parameters));
       if (variant.activeParameters) row(L('激活参数量', 'Active parameters'), escape(variant.activeParameters));
+      if (variant.audio?.maxDurationMinutes) row(L('单次生成时长上限', 'Maximum generation duration'), `${variant.audio.maxDurationMinutes} ${L('分钟', 'min')}`);
       if (variant.video) {
         const video = variant.video;
         if (video.maxDurationSeconds) row(L('单次生成时长上限', 'Maximum generation duration'), `${video.maxDurationSeconds} ${L('秒', 'seconds')}`);

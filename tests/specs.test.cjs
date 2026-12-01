@@ -7,13 +7,14 @@ const context = { window: {} };
 for (const name of ['data.js', 'data-specs.js']) vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', name), 'utf8'), context);
 const { MODEL_ATLAS: models, MODEL_ATLAS_SPECS: specs } = context.window;
 const tokenFields = ['contextTokens', 'extendedContextTokens', 'inputTokens', 'outputTokens', 'trainingTokens'];
-const allowedFields = new Set(['name', 'basis', 'sources', ...tokenFields, 'parameters', 'activeParameters', 'input', 'output', 'video', 'note', 'noteEn']);
+const allowedFields = new Set(['name', 'basis', 'sources', ...tokenFields, 'parameters', 'activeParameters', 'input', 'output', 'video', 'audio', 'note', 'noteEn']);
 const types = new Set(['text', 'image', 'audio', 'video', '3d', 'pdf', 'document']);
 
 test('specifications identify existing entries, exact variants, and first-party evidence', () => {
   const hosts = new Set(['thinkingmachines.ai', 'tinker-docs.thinkingmachines.ai', 'microsoft.ai', 'ideogram.ai', 'developer.ideogram.ai', 'dev.runway.com', 'platform.kimi.ai', 'www.canva.com', 'fal.ai', 'research.nvidia.com', 'docs.inceptionlabs.ai', 'platform.minimax.io', 'stability.ai', 'docs.midjourney.com', 'imagen.research.google', 'qwenlm.github.io', 'docs.bfl.ai', 'docs.liquid.ai', 'seed.bytedance.com', 'www.alibabacloud.com', 'openai.com', 'blog.google', 'cloud.google.com', 'docs.cloud.google.com', 'deepmind.google', 'ir.kuaishou.com', 'runway.com', 'help.runwayml.com', 'www.minimax.io', 'dev.meta.ai', 'research.meta.ai', 'developer.ant-ling.com', 'docs.mistral.ai', 'artificialanalysis.ai', 'developers.openai.com', 'cdn.openai.com', 'platform.claude.com', 'ai.google.dev', 'api-docs.deepseek.com', 'huggingface.co', 'docs.x.ai', 'docs.z.ai', 'docs.qwencloud.com', 'www.qwencloud.com', 'arxiv.org', 'github.com', 'aws.amazon.com']);
   const hfOrganizations = new Set(['Pika-Labs', 'inclusionAI', 'CompVis', 'stabilityai', 'black-forest-labs', 'LiquidAI', 'EleutherAI', 'allenai', 'JetBrains', 'deepseek-ai', 'Qwen', 'zai-org', 'MiniMaxAI', 'moonshotai', 'XiaomiMiMo', 'microsoft', 'nvidia', 'stepfun-ai', 'tencent', 'mistralai', 'meta-llama', 'meta-models', 'reflection', 'google']);
   const reviewedSources = new Set([
+    'https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-list',
     'https://platform.stepfun.ai/docs/en/guides/models/step-5',
     'https://x.com/StepFun_ai/status/2127593712020799889',
     'https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live',
@@ -100,6 +101,11 @@ test('limits and parameter counts retain valid units and coherent ranges', () =>
         assert.ok(variant[field].length > 0 && new Set(variant[field]).size === variant[field].length, id);
         variant[field].forEach(type => assert.ok(types.has(type), `${id}: ${type}`));
       }
+      if (variant.audio) {
+        assert.ok(variant.output.includes('audio'), id);
+        assert.deepEqual(Object.keys(variant.audio), ['maxDurationMinutes'], id);
+        assert.ok(Number.isFinite(variant.audio.maxDurationMinutes) && variant.audio.maxDurationMinutes > 0, id);
+      }
       if (variant.video) {
         assert.ok(variant.output.includes('video'), id);
         const video = variant.video;
@@ -118,6 +124,12 @@ test('limits and parameter counts retain valid units and coherent ranges', () =>
 
 test('research configurations, API versions, family variants, and extensions stay distinct', () => {
   const variants = id => specs.entries[id].variants;
+  const doubao = variants('seed-2-1');
+  assert.deepEqual(Array.from(doubao, variant => [variant.name, variant.contextTokens]), [
+    ['doubao-seed-2-1-pro-260628', '256K'], ['doubao-seed-2-1-turbo-260628', '256K'],
+    ['doubao-seed-2-1-pro-260915', '1024K'], ['doubao-seed-2-1-lite-260915', '1024K'],
+  ]);
+  assert.deepEqual(Array.from(doubao.filter(variant => variant.input.includes('audio')), variant => variant.name), ['doubao-seed-2-1-lite-260915']);
   assert.equal(variants('gemini-4-argon')[0].contextTokens, 1048576);
   assert.equal(variants('gemini-4-argon')[0].inputTokens, undefined, 'Unified context is not a separate input allowance');
   assert.equal(variants('gemini-4-argon')[0].outputTokens, 65536, 'Do not replace the default synchronous limit with conditional long-decode capacity');

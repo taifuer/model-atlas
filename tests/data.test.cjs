@@ -29,6 +29,8 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://docs.volcengine.com/docs/doubao-voice/audio1-5marketingplan?lang=zh', 'seed-audio-1-5'],
+    ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/latest-model', 'seed-2-1'],
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5', 'step-5'],
     ['https://x.com/StepFun_ai/status/2127593712020799889', 'step-5'],
     ['https://platform.qianwenai.com/docs/changelog/models', 'qwen-audio-3-1-live'],
@@ -40,14 +42,14 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://zcode.z.ai/en/changelog', 'glm-5-4'],
     ['https://zcode.z.ai/en/docs/qa', 'glm-5-4'],
     ['https://thinkingmachines.ai/news/inkling-2-mini/', 'inkling-2-mini'],
-    ['https://arena.ai/company/leaderboard-changelog', ['inkling-2-mini', 'seedream-5-5', 'kling-4']],
+    ['https://arena.ai/company/leaderboard-changelog', ['inkling-2-mini', 'seedream-5-5', 'kling-4', 'seed-2-1']],
     ['https://help.aliyun.com/zh/model-studio/token-plan-product-updates', ['qwen-4-max', 'qwen-4-max-preview']],
     ['https://aistudio.google.com/docs/pricing#genie-4', 'genie-4'],
     ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/seedance-2-5', 'seedance-2-5'],
     ['https://blogs.windows.com/msedgedev/2026/11/19/hybrid-intelligence-on-the-web-introducing-aion-instruct-and-prompt-api-in-microsoft-edge/', 'aion-instruct'],
     ['https://aistudio.google.com/docs/models/gemini-4-neon', 'gemini-4-neon'],
     ['https://docs.volcengine.com/docs/doubao-voice/seedrealtime?lang=zh', 'seedrealtime'],
-    ['https://docs.volcengine.com/docs/doubao-voice/billing-instructions?lang=zh', 'seedrealtime'],
+    ['https://docs.volcengine.com/docs/doubao-voice/billing-instructions?lang=zh', ['seedrealtime', 'seed-audio-1-0']],
     ['https://kling.ai/document-api/updates/api', 'kling-image-4'],
     ['https://kling.ai/blog/kling-image-4-stunningly-realistic-sharp-precise?tab=all', 'kling-image-4'],
     ['https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot/', 'mai-code-2'],
@@ -157,6 +159,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ["/Tencent-Hunyuan/Hy4", "hunyuan-hy4"], ["/Tencent-Hunyuan/Hy4-flash", "hunyuan-hy4-flash"], ["/MiniMax-AI/MiniMax-H3-Image/blob/main/LICENSE", "minimax-h3-image"], ["/openai/DALL-E", "dall-e"], ["/openai/dalle-2-preview/blob/main/system-card.md", "dall-e-2"], ["/CompVis/stable-diffusion", "stable-diffusion-1"], ["/Stability-AI/generative-models", "sdxl-1"], ["/QwenLM/Qwen-Image", "qwen-image"]]);
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
+    ['https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202609/t20260917_4867742.html', 'seed-2-1'],
     ['https://www.jwview.com/jingwei/html/11-27/698693.shtml', 'hy3d-3-6'],
     ['https://www.ithome.com/1/004/705.htm', 'step-5-preview'],
     ['https://www.ithome.com/1/027/736.htm', 'seedance-2-5'],

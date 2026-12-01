@@ -50,6 +50,7 @@ test('derived releases retain their publisher, access terms and searchable ident
   window.ATLAS_FILTERS = require('../src/filters.js');
   const catalog = window.ATLAS_CATALOG;
   const cases = [
+    ['models:seed-audio-1-0', 'models:seed-audio-1-5', 'bytedance', 'closed'],
     ['models:pika-h3-flex', 'models:minimax-h3', 'pika', 'open'],
     ['models:sora-turbo', 'models:sora', 'openai', 'closed'],
     ['models:hunyuan3d-2', 'models:hunyuan3d', 'tencent', 'open'],
@@ -65,7 +66,7 @@ test('derived releases retain their publisher, access terms and searchable ident
     assert.equal(catalog.search(entry.release.name)[0].key, key);
     assert.ok(catalog.timelineUrl(entry, 'en').endsWith('#release-' + entry.release.id));
   }
-  for (const id of ['whisper', 'hunyuan3d', 'hunyuan3d-2', 'hy3d-3-6']) {
+  for (const id of ['seed-audio-1-0', 'seed-audio-1-5', 'whisper', 'hunyuan3d', 'hunyuan3d-2', 'hy3d-3-6']) {
     assert.equal(window.MODEL_ATLAS_PRICES.entries[id], undefined, 'Audio minutes and 3D jobs do not use token rates');
     assert.equal(window.MODEL_ATLAS_SCORES.entries[id], undefined, 'Text benchmark scores do not apply');
   }

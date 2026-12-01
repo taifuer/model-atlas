@@ -1316,6 +1316,21 @@
   }
 });
   Object.assign(models, {
+    "seed-audio-1-5": {
+      "status": "closed",
+      "checkedAt": "2026-12-01",
+      "source": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+    },
+    "seed-audio-1-0": {
+      "status": "closed",
+      "checkedAt": "2026-12-01",
+      "source": "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model"
+    },
+    "seed-2-1": {
+      "status": "closed",
+      "checkedAt": "2026-12-01",
+      "source": "https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity"
+    },
     "step-5": {
       "checkedAt": "2026-12-01",
       "status": "closed",

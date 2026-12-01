@@ -35,11 +35,18 @@ test('generation tasks stay separate from input modalities and language metrics'
   assert.ok(!videos.includes(get('genie-4')), 'Interactive simulation has its own task');
   assert.ok(images.includes(get('flux-3-image-klein')));
   const transcriptions = filters.select(filters.read('?task=speech-recognition'));
+  const audio = filters.select(filters.read('?task=audio-generation'));
+  for (const id of ['seed-audio-1-5', 'seed-audio-1-0']) {
+    assert.ok(audio.includes(get(id)) && !transcriptions.includes(get(id)) && !videos.includes(get(id)));
+  }
+  assert.ok(!audio.includes(get('seedrealtime')));
+  assert.equal(specs.entries['seed-audio-1-5'].variants[0].audio.maxDurationMinutes, 6);
+  assert.equal(specs.entries['seed-audio-1-0'].variants[0].audio.maxDurationMinutes, 2);
   const threeD = filters.select(filters.read('?task=3d-generation'));
   assert.ok(transcriptions.includes(get('whisper')));
   assert.ok(transcriptions.includes(get('nemotron-3-5-transcribe')) && language.includes(get('nemotron-3-5-transcribe')));
   assert.ok(threeD.includes(get('hunyuan3d')) && !images.includes(get('hunyuan3d')));
-  const covered = new Set([...videos, ...language, ...images, ...worlds, ...robots, ...transcriptions, ...threeD]);
+  const covered = new Set([...videos, ...language, ...images, ...worlds, ...robots, ...transcriptions, ...audio, ...threeD]);
   assert.deepEqual(covered, new Set(data.releases));
   for (const entry of images) {
     assert.ok(entry.tags.some(tag => ['图像生成', '图像编辑'].includes(tag)), entry.id);
@@ -57,7 +64,7 @@ test('generation tasks stay separate from input modalities and language metrics'
 });
 
 test('task filters round-trip, combine with access and input, and keep chart counts consistent', () => {
-  for (const query of ['?task=speech-recognition', '?task=3d-generation&openness=open', '?task=robot-action', '?task=robot-action&category=multimodal', '?task=robot-action&openness=closed', '?task=world-simulation', '?task=world-simulation&category=multimodal', '?task=image-generation', '?task=image-generation&openness=open', '?task=image-generation&category=text', '?task=video-generation', '?task=video-generation&openness=open', '?task=video-generation&category=text', '?task=video-generation&companies=bytedance&year=2026&month=07', '?task=language&category=multimodal']) {
+  for (const query of ['?task=speech-recognition', '?task=audio-generation&companies=bytedance&category=multimodal', '?task=3d-generation&openness=open', '?task=robot-action', '?task=robot-action&category=multimodal', '?task=robot-action&openness=closed', '?task=world-simulation', '?task=world-simulation&category=multimodal', '?task=image-generation', '?task=image-generation&openness=open', '?task=image-generation&category=text', '?task=video-generation', '?task=video-generation&openness=open', '?task=video-generation&category=text', '?task=video-generation&companies=bytedance&year=2026&month=07', '?task=language&category=multimodal']) {
     const state = filters.read(query);
     assert.deepEqual(filters.read(filters.serialize(state, 'en')), state);
     assert.ok(filters.hasFilters(state));

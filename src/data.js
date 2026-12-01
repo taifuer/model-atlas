@@ -171,6 +171,121 @@ window.MODEL_ATLAS = (() => {
   }
   const releases = [
     {
+      "id": "seed-audio-1-5",
+      "date": "2026-11-30",
+      "name": "Seed Audio 1.5",
+      "company": "bytedance",
+      "kind": "release",
+      "summary": "为视频生成与画面同步的对白、配乐和音效，可按角色或声音类别分轨输出。",
+      "details": "即梦和剪映首批接入。模型可组合文字、视频和最多 6 段参考音频，单次最长生成 6 分钟，支持 30 多种语言的视频翻配。",
+      "dateNote": "11 月 30 日为产品发布日期。火山引擎当时公布的国内 API 计划上线日为 12 月 2 日。",
+      "tags": [
+        "音频生成",
+        "视频配声"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "豆包音频创作模型 1.5",
+        "豆包音频生成模型1.5",
+        "SeedAudio 1.5",
+        "视频配音",
+        "Dreamina",
+        "剪映"
+      ],
+      "sources": [
+        {
+          "title": "字节跳动 Seed · 模型发布",
+          "titleEn": "ByteDance Seed · Model announcement",
+          "url": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+        },
+        {
+          "title": "火山引擎 · 国内 API 上线计划",
+          "titleEn": "Volcengine · Planned domestic API availability",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/audio1-5marketingplan?lang=zh"
+        }
+      ]
+    },
+    {
+      "id": "seed-audio-1-0",
+      "date": "2026-07-20",
+      "name": "Seed Audio 1.0",
+      "company": "bytedance",
+      "kind": "release",
+      "summary": "根据文字描述和参考声音，在同一段音频中生成对白、音效与环境声。",
+      "details": "创作者可以用文字或参考录音指定角色音色，再用时间戳安排对白。单次最长生成 2 分钟，生成结果可以续写。火山引擎公布的国内 API 后付费价格为每分钟 1 元，按生成音频的原始时长计费。",
+      "dateNote": "采用字节跳动 Seed 团队公布首版的日期。",
+      "tags": [
+        "音频生成"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "豆包音频生成模型1.0",
+        "SeedAudio 1.0"
+      ],
+      "sources": [
+        {
+          "title": "字节跳动 Seed · 首版公告",
+          "titleEn": "ByteDance Seed · First release",
+          "url": "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model"
+        },
+        {
+          "title": "火山引擎 · 音频生成 1.0 计费",
+          "titleEn": "Volcengine · Audio 1.0 billing",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/billing-instructions?lang=zh"
+        }
+      ]
+    },
+    {
+      "id": "seed-2-1",
+      "date": "2026-06-23",
+      "name": "豆包 Seed 2.1",
+      "company": "bytedance",
+      "kind": "release",
+      "summary": "Pro 和 Turbo 上线豆包、TRAE 与火山方舟，可结合文档和画面调用工具，完成多步办公与编程任务。",
+      "details": "6 月 21 日，Pro 预览版进入 Arena 编程榜。9 月 16 日，火山引擎宣布升级 Pro 0915，提供 1024K 上下文。按同一接口持续升级的 Seed-Evolving 在 11 月 5 日更新了多步任务规划和工具调用。",
+      "dateNote": "按 Pro、Turbo 正式发布日记录。Arena 收录的是更早的 Pro 预览配置。",
+      "tags": [
+        "多模态",
+        "智能体",
+        "编程"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Seed 2.1",
+        "Doubao Seed 2.1",
+        "豆包大模型2.1",
+        "豆包2.1",
+        "Seed2.1",
+        "doubao-seed-2.1-pro",
+        "doubao-seed-2.1-turbo",
+        "doubao-seed-2.1-lite",
+        "seed-2.1-pro-preview",
+        "Seed-Evolving"
+      ],
+      "sources": [
+        {
+          "title": "字节跳动 Seed · 2.1 系列发布",
+          "titleEn": "ByteDance Seed · Seed 2.1 launch",
+          "url": "https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity"
+        },
+        {
+          "title": "Arena · 编程榜更新",
+          "titleEn": "Arena · Code leaderboard changelog",
+          "url": "https://arena.ai/company/leaderboard-changelog"
+        },
+        {
+          "title": "北京市科委 · Pro 0915 日期交叉核验",
+          "titleEn": "Beijing Municipal Science and Technology Commission · Pro 0915 release date",
+          "url": "https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202609/t20260917_4867742.html"
+        },
+        {
+          "title": "火山方舟 · Seed-Evolving 版本记录",
+          "titleEn": "Volcengine Ark · Seed-Evolving version history",
+          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/latest-model"
+        }
+      ]
+    },
+    {
       "id": "step-5",
       "date": "2026-12-01",
       "name": "Step 5",
@@ -3353,7 +3468,7 @@ window.MODEL_ATLAS = (() => {
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
     checkedAt: '2026-12-01',
-    scope: '语言与多模态模型，涵盖语音识别、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
+    scope: '语言与多模态模型，涵盖语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
     references: [

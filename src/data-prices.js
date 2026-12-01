@@ -7,6 +7,64 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
   "inputType": "uncached-text",
   "outputType": "text",
   "entries": {
+    "seed-2-1": {
+      "checkedAt": "2026-12-01",
+      "variants": [
+        {
+          "name": "Doubao Seed 2.1 Lite",
+          "currency": "CNY",
+          "tiers": [
+            {
+              "input": 0.8,
+              "output": 2.7,
+              "label": "常规在线推理 · 文本输入 ≤ 1024K",
+              "labelEn": "Standard online inference · text input ≤ 1024K"
+            }
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+          ],
+          "note": "每百万 token 的文本缓存命中输入为 0.16 元。",
+          "noteEn": "Cached text input costs ¥0.16 per million tokens."
+        },
+        {
+          "name": "Doubao Seed 2.1 Turbo",
+          "currency": "CNY",
+          "tiers": [
+            {
+              "input": 3,
+              "output": 15,
+              "label": "常规在线推理 · 文本输入 ≤ 256K",
+              "labelEn": "Standard online inference · text input ≤ 256K"
+            }
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+          ],
+          "note": "每百万 token 的文本缓存命中输入为 0.6 元。",
+          "noteEn": "Cached text input costs ¥0.6 per million tokens."
+        },
+        {
+          "name": "Doubao Seed 2.1 Pro",
+          "currency": "CNY",
+          "tiers": [
+            {
+              "input": 6,
+              "output": 30,
+              "label": "常规在线推理 · 文本输入 ≤ 1024K",
+              "labelEn": "Standard online inference · text input ≤ 1024K"
+            }
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+          ],
+          "note": "每百万 token 的文本缓存命中输入为 1.2 元。",
+          "noteEn": "Cached text input costs ¥1.2 per million tokens."
+        }
+      ],
+      "note": "采用火山方舟中国区现行常规在线推理文本价。Lite 为九月新增型号。",
+      "noteEn": "Current standard text rates on Volcengine Ark in mainland China. Lite joined the family in September."
+    },
     "step-5": {
       "checkedAt": "2026-12-01",
       "variants": [

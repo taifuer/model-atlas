@@ -1,5 +1,21 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "seed-audio-1-5": {
+    "summary": "Generates dialogue, music and sound effects in sync with video, with separate tracks for individual speakers or types of sound.",
+    "details": "The model launched in Dreamina and Jianying. It accepts text, video and up to six audio references, generates up to six minutes in one pass, and supports video dubbing in more than 30 languages.",
+    "dateNote": "November 30 marks availability in the creative apps. At launch, Volcengine scheduled its mainland China API for December 2."
+  },
+  "seed-audio-1-0": {
+    "summary": "Creates dialogue, sound effects and ambience together from written scene descriptions and audio references.",
+    "details": "Creators can specify a voice in words or supply a recording, then use timestamps to place dialogue. A single generation lasts up to two minutes and can be extended. Volcengine lists its domestic pay-as-you-go API at ¥1 per minute of generated audio before playback speed adjustments.",
+    "dateNote": "Dated to ByteDance Seed’s announcement of the first release."
+  },
+  "seed-2-1": {
+    "name": "Doubao Seed 2.1",
+    "summary": "Pro and Turbo launched in Doubao, TRAE and Volcengine Ark for office and coding tasks that combine documents, visual input and tool calls.",
+    "details": "The Pro preview entered Code Arena on June 21. On September 16, Volcengine announced the Pro 0915 update with a 1024K context window. Seed-Evolving, a separately updated API, received a November 5 update to multi-step planning and tool use.",
+    "dateNote": "Dated to the Pro and Turbo launch. The earlier Arena entry covers the Pro preview configuration."
+  },
   "step-5": {
     "summary": "StepFun releases Step 5 for long-running coding and knowledge work, with text, image and video input.",
     "details": "The mixture-of-experts model has 600 billion parameters and activates 27 billion per token. Its API offers five reasoning levels and a one-million-token context window. Step 5 scores 40 on the Artificial Analysis Intelligence Index v5.0.2, compared with 29 for the September preview.",
@@ -1485,6 +1501,8 @@ window.ATLAS_TAGS_EN = {
   "文字渲染": "Text rendering",
   "提示词遵循": "Prompt adherence",
   "语音识别": "Speech recognition",
+  "音频生成": "Audio generation",
+  "视频配声": "Video soundtracks",
   "实时语音": "Realtime speech",
   "3D 生成": "3D generation",
   "音频理解": "Audio understanding",
