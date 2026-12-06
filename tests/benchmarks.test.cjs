@@ -68,9 +68,17 @@ for (const language of ['zh', 'en']) {
     const copy = (id, name) => textContent(field(cards.get('benchmark-' + id), 'benchmark-' + name));
     const resources = id => tags(field(cards.get('benchmark-' + id), 'benchmark-links'), 'a').map(link => link.href);
     assert.equal(copy('artificial-analysis', 'version'), 'Index v5.0.2');
+    for (const [id, href] of Object.entries({
+      'arena-text': 'https://proceedings.mlr.press/v235/chiang24b.html',
+      hle: 'https://arxiv.org/abs/2501.14249',
+      osworld: 'https://arxiv.org/abs/2606.29537',
+    })) {
+      const link = tags(cards.get('benchmark-' + id), 'a').find(link => link.class === 'paper-link');
+      assert.equal(link?.href, href, id);
+      assert.match(link['aria-label'], language === 'en' ? /^Read the paper for / : /^阅读 .+ 的论文$/);
+    }
     assert.match(copy('hle', 'summary'), /2,500.*HLE-Rolling.*HLE-Diamond.*1,000/);
     for (const url of [
-      'https://arxiv.org/abs/2501.14249',
       'https://github.com/centerforaisafety/hle/blob/main/hle-rolling-changes.txt',
       'https://www.lastexam.ai/blog/hle-diamond',
     ]) assert.ok(resources('hle').includes(url), url);

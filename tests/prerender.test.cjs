@@ -12,6 +12,34 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({ '&': '
 const modules = Promise.all(['seo.mjs', 'prerender.mjs'].map(file => import(pathToFileURL(path.join(root, 'scripts', file)).href)));
 const sharedCatalog = modules.then(([, { loadCatalog }]) => loadCatalog());
 
+function checkPaper(markup, entry, language) {
+  const links = [...markup.matchAll(/<a class="paper-link" href="([^"]+)"[^>]*>/g)];
+  assert.deepEqual(links.map(match => match[1]), entry.publication ? [escape(entry.publication.url)] : [], entry.id);
+  if (links.length) {
+    const tag = links[0][0];
+    assert.ok(tag.includes(`target="_blank" rel="noopener noreferrer"`), entry.id);
+    assert.match(tag, language === 'en' ? /aria-label="Read the (paper|technical report) for / : /aria-label="阅读 /);
+  }
+}
+
+test('publications belong to exact catalogue entries and shared events retain their original source', async () => {
+  const { ATLAS_PAPERS: papers, ATLAS_CATALOG: catalog } = await sharedCatalog;
+  for (const [section, entries] of Object.entries(papers)) {
+    for (const [id, publication] of Object.entries(entries)) {
+      const key = `${section}:${id}`;
+      assert.equal(catalog.get(key)?.release.publication, publication, key);
+      assert.ok(['paper', 'report'].includes(publication.type), key);
+      assert.equal(new URL(publication.url).protocol, 'https:', key);
+    }
+  }
+  assert.equal(catalog.get('models:transformer').release.publication, papers.technology.transformer);
+  assert.notEqual(catalog.get('models:gpt-j-6b').release.publication?.url, 'https://arxiv.org/pdf/2211.09110');
+  assert.ok(!papers.hardware['nvidia-h100'].url.includes('2407.21783'));
+  assert.notEqual(papers.technology.flashattention.url, papers.technology['flashattention-4'].url);
+  assert.notEqual(catalog.get('models:deepseek-r1-0528').release.publication?.url, papers.models['deepseek-r1'].url);
+  assert.equal(papers.models['nemotron-3-5-vl-bolt'].subject, 'Nemotron 3.5 Super VL');
+});
+
 for (const language of ['zh', 'en']) {
   test(`${language} static timelines expose every record, precise date and public source without JavaScript`, async () => {
     const [{ renderPage, PAGE_FILES }, { prerenderPage }] = await modules;
@@ -30,6 +58,7 @@ for (const language of ['zh', 'en']) {
       for (const [article, id] of articles) {
         const original = originals.get(id);
         const entry = language === 'en' ? { ...original, ...(original.en || window.MODEL_ATLAS_EN?.[id]) } : original;
+        checkPaper(article.split('<div class="card-meta">')[0], entry, language);
         assert.ok(article.includes(escape(entry.name)), `${page}/${id}: name`);
         assert.ok(article.includes(escape(entry.summary)), `${page}/${id}: readable summary`);
         assert.ok(article.includes(`datetime="${original.date}"`), `${page}/${id}: exact date precision`);
@@ -39,6 +68,7 @@ for (const language of ['zh', 'en']) {
           const item = language === 'en' ? { ...related, ...(related.en || window.MODEL_ATLAS_EN?.[related.id]) } : related;
           const row = article.match(new RegExp(`<li id="release-${item.id}">([\\s\\S]*?)</li>`))?.[1];
           assert.ok(row, `${page}/${id}: anchor for ${item.id}`);
+          checkPaper(row, item, language);
           assert.ok(row.includes(`datetime="${item.date}"`), item.id);
           assert.ok(row.includes(`>${escape(item.name)}</a>`), item.id);
           assert.ok(row.includes(`href="${escape(item.sources[0].url)}"`), item.id);
@@ -67,6 +97,7 @@ for (const language of ['zh', 'en']) {
     for (const [article, key] of articles) {
       const entry = window.ATLAS_CATALOG.get(key);
       const text = window.ATLAS_CATALOG.text(entry, language);
+      checkPaper(article, text, language);
       assert.ok(article.includes(escape(text.name)), `${key}: name`);
       assert.ok(article.includes(escape(text.summary)), `${key}: summary`);
       assert.ok(article.includes(`href="${escape(text.sources[0].url)}"`), `${key}: source`);

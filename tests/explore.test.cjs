@@ -8,7 +8,7 @@ const sourceRoot = path.join(__dirname, '..', 'src');
 const scripts = [
   'data.js', 'data-en.js', 'data-agents.js', 'data-hardware.js', 'data-technology.js',
   'data-access.js', 'data-specs.js', 'data-prices.js', 'data-scores.js', 'data-model-types.js',
-  'data-history.js', 'filters.js', 'catalog.js', 'details.js',
+  'data-history.js', 'data-papers.js', 'icons.js', 'filters.js', 'catalog.js', 'details.js',
 ];
 const escape = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const definitions = {
@@ -33,7 +33,6 @@ function loadAtlas(language = 'zh') {
     releaseText: release => english ? { ...release, ...(release.en || globals.MODEL_ATLAS_EN?.[release.id]) } : release,
     pages: Object.fromEntries(Object.entries(definitions).map(([section, [, file, title]]) => [section, { file, title }])),
   };
-  globals.ATLAS_ICONS = { release: () => '' };
   return globals;
 }
 

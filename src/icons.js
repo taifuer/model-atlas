@@ -66,7 +66,19 @@
     const marks = paperSources(entry);
     return marks.includes('arxiv') ? 'arxiv' : marks[0] || '';
   }
+  function paperLink(release, language, escape, showLabel = false) {
+    const publication = release.publication;
+    if (!publication) return '';
+    const english = language === 'en';
+    const report = publication.type === 'report';
+    const kind = english ? (report ? 'technical report' : 'paper') : (report ? '技术报告' : '论文');
+    const name = publication.subject || release.name;
+    const label = escape(english ? `Read the ${kind} for ${name}` : `阅读 ${name} 的${kind}`);
+    const caption = showLabel ? `<span>${english ? (report ? 'Technical report' : 'Paper') : kind}</span>` : '';
+    return `<a class="paper-link" href="${escape(publication.url)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${caption}</a>`;
+  }
   window.ATLAS_ICONS = Object.freeze({
+    paperLink,
     company: id => path(companies[id]),
     // Paper sources are a fallback when no product or real organization mark is available.
     release: entry => path(products[entry.id] || families.find(([pattern]) => pattern.test(entry.id))?.[1] || paperMark(entry) || companies[entry.company])

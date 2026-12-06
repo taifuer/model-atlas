@@ -39,7 +39,7 @@
     const release = catalog.text(entry, language);
     const title = catalog.title(entry, language);
     const icon = window.ATLAS_ICONS.release(entry.release);
-    return `<article class="journey-event" data-entry-key="${escape(entry.key)}" style="--event-color:var(--lane-${entry.section})"><h3><button data-open-entry="${escape(entry.key)}" aria-label="${escape(L('查看详情：', 'View details: ') + title)}">${icon ? `<img class="brand-icon" src="${escape(icon)}" width="23" height="23" alt="" loading="lazy" decoding="async">` : ''}<span>${escape(title)}</span></button></h3><div class="journey-event-meta"><span>${escape(companyName(entry.company))}</span>${entry.sections.map(section => `<span class="journey-category" data-category="${section}">${label(section)}</span>`).join('')}</div><p class="journey-summary">${escape(release.summary)}</p></article>`;
+    return `<article class="journey-event" data-entry-key="${escape(entry.key)}" style="--event-color:var(--lane-${entry.section})"><div class="entry-title-group"><h3><button data-open-entry="${escape(entry.key)}" aria-label="${escape(L('查看详情：', 'View details: ') + title)}">${icon ? `<img class="brand-icon" src="${escape(icon)}" width="23" height="23" alt="" loading="lazy" decoding="async">` : ''}<span>${escape(title)}</span></button></h3>${window.ATLAS_ICONS.paperLink(release, language, escape)}</div><div class="journey-event-meta"><span>${escape(companyName(entry.company))}</span>${entry.sections.map(section => `<span class="journey-category" data-category="${section}">${label(section)}</span>`).join('')}</div><p class="journey-summary">${escape(release.summary)}</p></article>`;
   }
   function dayHTML(day) {
     const dated = day.date.length === 10;
@@ -83,7 +83,7 @@
       card.append(group);
     }
     group.dataset.historyMatches = keys;
-    group.innerHTML = children.map(child => `<a class="source-link" data-history-match data-open-entry="${escape(child.key)}" href="${escape(catalog.timelineUrl(child, language))}">${escape(catalog.title(child, language))} · ${child.release.date.replaceAll('-', '.')}</a>`).join('');
+    group.innerHTML = children.map(child => `<span class="entry-title-group"><a class="source-link" data-history-match data-open-entry="${escape(child.key)}" href="${escape(catalog.timelineUrl(child, language))}">${escape(catalog.title(child, language))} · ${child.release.date.replaceAll('-', '.')}</a>${window.ATLAS_ICONS.paperLink(catalog.text(child, language), language, escape)}</span>`).join('');
     return true;
   }
   function nextBatchEnd() {

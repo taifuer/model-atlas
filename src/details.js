@@ -42,7 +42,7 @@
     const host = new URL(source.url).hostname.replace(/^www\./, '');
     if (source.type === 'reporting') return `Reporting · ${host}`;
     if (host === 'ithome.com') return 'IT Home · Date cross-check';
-    if (host === 'arxiv.org') return 'Original research · arXiv';
+    if (host === 'arxiv.org') return source.url === original.publication?.url ? 'Original research · arXiv' : 'arXiv';
     return `Primary source · ${host}`;
   }
   function sectionHeading(section, title, checkedAt, link, linkLabel) {
@@ -169,7 +169,8 @@ Link reliable evidence and distinguish the event date from the article date.
 For new entries, explain their historical influence or technical significance.
 新节点请说明经典性、技术代表性或可验证影响；硬件请补充该型号的实际采用证据。`);
     const meta = `<div class="dialog-meta">${metadata.join('')}</div>`;
-    const header = nested ? meta : `<header class="detail-header"><div class="dialog-title-row">${releaseIcon(release, 30)}<h2 id="dialog-title">${escape(release.name)}</h2></div>${meta}</header>`;
+    const paper = window.ATLAS_ICONS.paperLink(release, language, escape, nested);
+    const header = nested ? `<div class="history-meta">${meta}${paper}</div>` : `<header class="detail-header"><div class="dialog-title-row">${releaseIcon(release, 30)}<div class="entry-title-group"><h2 id="dialog-title">${escape(release.name)}</h2>${paper}</div></div>${meta}</header>`;
     let html = `${header}
       <div class="detail-overview"><p class="dialog-summary">${escape(release.summary)}</p>${release.details ? `<p class="detail-copy">${escape(release.details)}</p>` : ''}${release.dateNote ? `<p class="detail-note"><strong>${L('日期与范围：', 'Date and scope: ')}</strong>${escape(release.dateNote)}</p>` : ''}</div>
       ${accessHTML}${releaseHistory()}${specifications()}${pricing()}${benchmarkScores()}

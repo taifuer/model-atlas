@@ -157,6 +157,7 @@ Decisions are `represented`, `deferred`, `rejected`, or `needs_review`. Every de
 | `src/` | Website source: seven page templates, frontend JavaScript, CSS, data, and favicon. |
 | `src/data*.js` | Bilingual entries, classifications, specifications, prices, and scores. |
 | `src/data-history.js` | Groups related releases by their existing IDs. Charts count the main entry. Each related release keeps its date, sources and direct link. |
+| `src/data-papers.js` | Maps an exact release to its original paper or technical report. The document icon opens the publication. Application examples and third-party evaluations appear in Sources. |
 | `src/app.js`, `src/filters.js`, `src/site.js`, `src/icons.js`, `src/styles.css` | Rendering, filtering, navigation, language, and layout. |
 | `src/assets/` | Local font, icons, and their notices. |
 | `scripts/` | Development server, static build, manual source checks, candidate discovery and review, and optional font-subsetting tool. |

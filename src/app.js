@@ -229,12 +229,13 @@
     const historyLink = historyCount ? `<a class="tag source-link" href="${escape(catalog.timelineUrl(record, language))}" data-detail="${release.id}" data-detail-section="history" aria-haspopup="dialog">${L(`相关发布 ${historyCount}`, `${historyCount} related ${historyCount === 1 ? 'release' : 'releases'}`)}</a>` : '';
     const childLinks = matching.filter(item => item !== original).map(item => {
       const link = catalog.timelineUrl(catalog.get(`${page}:${item.id}`), language);
-      return `<a class="tag source-link" href="${escape(link)}" data-history-match data-detail="${item.id}" aria-haspopup="dialog">${escape(releaseText(item).name)} · ${formattedDate(item.date)}</a>`;
+      const child = releaseText(item);
+      return `<span class="entry-title-group"><a class="tag source-link" href="${escape(link)}" data-history-match data-detail="${item.id}" aria-haspopup="dialog">${escape(child.name)} · ${formattedDate(item.date)}</a>${window.ATLAS_ICONS.paperLink(child, language, escape)}</span>`;
     }).join('');
     return `<article id="release-${release.id}" class="release-card${release.milestone ? ' is-milestone' : ''}" data-company="${release.company}" data-date="${release.date}" data-category="${release.category || ''}" aria-labelledby="title-${release.id}">
       ${dateMarkup(release, 'card-date', true)}
       <div class="release-body">
-        <div class="card-heading"><h3 class="card-title" id="title-${release.id}"><button data-detail="${release.id}" aria-label="${escape(L('查看发布详情：', 'View release details: ') + title)}">${releaseIcon(release, 23, true)}<span>${escape(title)}</span></button></h3><div class="card-meta">${companyLabel(release.company)}${release.milestone ? `<span class="milestone-badge">${L('里程碑', 'Milestone')}</span>` : ''}</div></div>
+        <div class="card-heading"><div class="entry-title-group"><h3 class="card-title" id="title-${release.id}"><button data-detail="${release.id}" aria-label="${escape(L('查看发布详情：', 'View release details: ') + title)}">${releaseIcon(release, 23, true)}<span>${escape(title)}</span></button></h3>${window.ATLAS_ICONS.paperLink(release, language, escape)}</div><div class="card-meta">${companyLabel(release.company)}${release.milestone ? `<span class="milestone-badge">${L('里程碑', 'Milestone')}</span>` : ''}</div></div>
         <p class="card-summary">${escape(release.summary)}</p>
         ${cardFacts(release)}
         <div class="card-bottom"><div class="card-tags"><span class="tag event-kind">${kinds[release.kind]}</span>${raw.accessFilter !== false && original.openness ? `<span class="tag access-tag">${accessLabels[original.openness.status]}</span>` : ''}${categoryTag}${featureTags}${historyLink}${childLinks}</div><a class="source-link" href="${escape(release.sources[0].url)}" target="_blank" rel="noopener noreferrer">${L('资料来源', 'Source')}</a></div>

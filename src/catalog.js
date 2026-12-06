@@ -15,6 +15,8 @@
     const companies = new Map((raw.allCompanies || raw.companies).map(company => [company.id, company]));
     function register(release, parentKey) {
       const key = `${section}:${release.id}`;
+      const publication = window.ATLAS_PAPERS?.[section]?.[release.id];
+      if (publication) release.publication = publication;
       const record = { key, parentKey: parentKey || key, section, sections: [section], release, raw, company: companies.get(release.company) };
       byKey.set(key, record);
       return record;

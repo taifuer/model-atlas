@@ -105,6 +105,8 @@ for (const language of ['zh', 'en']) {
         assert.ok(summary?.includes(escape(ui.releaseText(child).name)), key);
         assert.ok(summary.includes(ui.formattedDate(child.date)), key);
         const body = expand(window, section, id);
+        const paperLinks = [...body.matchAll(/<a class="paper-link" href="([^"]+)"/g)];
+        assert.deepEqual(paperLinks.map(match => match[1]), child.publication ? [escape(child.publication.url)] : [], key);
         parts.push(body);
         assert.ok(body.includes(escape(ui.companyName(catalog.get(key).company))), key);
         for (const field of ['summary', 'details', 'dateNote']) {

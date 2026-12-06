@@ -3,6 +3,66 @@ import { test, expect } from '@playwright/test';
 const route = (language, file) => `${language === 'en' ? '/en/' : '/'}${file}`;
 
 for (const language of ['zh', 'en']) {
+  test(`${language}: paper links are independent of detail, compact view and release history`, { tag: '@papers' }, async ({ page, context, isMobile }) => {
+    const transformer = 'https://arxiv.org/abs/1706.03762';
+    const flash4 = 'https://arxiv.org/abs/2603.05451';
+    await context.route(transformer, route => route.fulfill({ contentType: 'text/plain', body: 'Paper' }));
+    if (isMobile) await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto(route(language, 'index.html') + '?year=2017');
+    const card = page.locator('#release-transformer');
+    const title = card.locator('.card-title button');
+    const paper = card.locator('.paper-link');
+    await expect(paper).toHaveAttribute('href', transformer);
+    await expect(paper).toHaveAccessibleName(language === 'en' ? 'Read the paper for Transformer' : '阅读 Transformer 的论文');
+    const headingBox = await title.boundingBox();
+    const iconBox = await paper.boundingBox();
+    const gap = iconBox.x - (headingBox.x + headingBox.width);
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThanOrEqual(6);
+    expect(iconBox.width).toBeGreaterThanOrEqual(24);
+    expect(iconBox.height).toBeGreaterThanOrEqual(24);
+    expect(iconBox.x + iconBox.width).toBeLessThanOrEqual(page.viewportSize().width);
+    await title.focus();
+    await page.keyboard.press('Tab');
+    await expect(paper).toBeFocused();
+    const popupPromise = page.waitForEvent('popup');
+    await page.keyboard.press('Enter');
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL(transformer);
+    await popup.close();
+    await expect(page.locator('#detail-dialog')).toBeHidden();
+
+    await page.locator('[data-view="compact"]').click();
+    await expect(card.locator('.paper-link')).toHaveCount(0);
+    await card.getByRole('button', { name: /Transformer/ }).click();
+    await expect(page.locator('.dialog-title-row .paper-link')).toHaveAttribute('href', transformer);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#detail-dialog')).toBeHidden();
+    await expect(page).toHaveURL(url => url.searchParams.get('year') === '2017' && !url.hash);
+    await page.goto(route(language, 'explore.html') + '?at=technology%3Aflashattention-4');
+    const family = page.locator('[data-entry-key="technology:flashattention"]');
+    await expect(family.locator('h3 + .paper-link')).toHaveAttribute('href', 'https://arxiv.org/abs/2205.14135');
+    const child = family.locator('[data-open-entry="technology:flashattention-4"]');
+    await expect(family.locator('[data-open-entry="technology:flashattention-4"] + .paper-link')).toHaveAttribute('href', flash4);
+    await child.click();
+    await expect(page.locator('#history-flashattention-4 .paper-link')).toHaveAttribute('href', flash4);
+    await expect(page.locator('#history-flashattention-4 .paper-link')).toBeVisible();
+    if (isMobile) {
+      await page.goto(route(language, 'technology.html') + '?year=2022');
+      await page.locator('[data-view="detail"]').click();
+      const group = page.locator('#release-chinchilla .entry-title-group').first();
+      const dimensions = await group.evaluate(element => {
+        const title = element.querySelector('.card-title').getBoundingClientRect();
+        const paper = element.querySelector('.paper-link').getBoundingClientRect();
+        return { gap: paper.left - title.right, paperRight: paper.right, titleHeight: title.height };
+      });
+      expect(dimensions.gap).toBeGreaterThanOrEqual(0);
+      expect(dimensions.gap).toBeLessThanOrEqual(6);
+      expect(dimensions.paperRight).toBeLessThanOrEqual(320);
+      expect(dimensions.titleHeight).toBeGreaterThan(30);
+    }
+  });
+
   test(`${language}: the 2017 model timeline lists the Transformer paper and opens its details in place`, async ({ page }) => {
     const file = route(language, 'index.html');
     await page.goto(`${file}?lang=${language}`);

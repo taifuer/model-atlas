@@ -157,6 +157,7 @@ npm run review:candidates -- --from research/candidate-discovery/reviews/<summar
 | `src/` | 站点源码：七个页面模板、前端 JavaScript、CSS、数据及 favicon。 |
 | `src/data*.js` | 双语节点、分类、规格、价格及榜单快照。 |
 | `src/data-history.js` | 按原有 ID 归并相关发布。图表只计主条目，各次发布仍保留日期、来源和直达链接。 |
+| `src/data-papers.js` | 标题旁的文档图标直达原始论文或团队技术报告。按具体发布版本登记，后续应用和第三方评测列在资料来源中。 |
 | `src/app.js`、`src/filters.js`、`src/site.js`、`src/icons.js`、`src/styles.css` | 渲染、筛选、导航、语言与排版。 |
 | `src/assets/` | 本地字体、图标及许可声明。 |
 | `scripts/` | 开发服务器、静态构建、手动来源巡检、候选采集与审核，以及可选的字体子集工具。 |

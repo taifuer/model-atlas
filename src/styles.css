@@ -728,6 +728,26 @@ body.modal-open .back-to-top { display: none; }
 .journey-event h3 > a > span { overflow-wrap: anywhere; }
 .journey-event h3 > a:hover { color: var(--accent); }
 
+.entry-title-group { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; min-width: 0; vertical-align: middle; }
+.entry-title-group > :is(h2, h3) { min-width: 0; }
+.entry-title-group .card-title button { max-width: 100%; }
+.paper-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  flex: none; min-width: 26px; min-height: 26px; padding: 0 4px; border-radius: 4px;
+  color: var(--muted); text-decoration: none; vertical-align: middle;
+}
+.paper-link::before {
+  content: ""; width: 15px; height: 15px; background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5L13.5 3Z M13 3v6h6 M8.5 12.5h7 M8.5 16h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.paper-link:hover, .paper-link:focus-visible { background: var(--surface); color: var(--accent); }
+.paper-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (forced-colors: active) {
+  .paper-link::before { forced-color-adjust: none; background-color: LinkText; }
+}
+.history-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+.history-meta .paper-link { font-size: 12px; }
+
 /* Six navigation entries collapse before tablet widths become crowded. */
 @media screen and (min-width: 761px) and (max-width: 1024px) {
   .header-inner { height: 64px; gap: 8px; }
