@@ -57,7 +57,7 @@ for (const language of ['zh', 'en']) {
     expect(await page.evaluate(() => new URL(window.copiedEntry).pathname)).toBe(route(language, 'technology.html'));
   });
 
-  test(`${language}: historical search results and saved Explore positions open the matching release`, async ({ page }) => {
+  test(`${language}: historical search results and saved Explore positions open the matching release`, { tag: '@smoke' }, async ({ page }) => {
     await page.goto(route(language, 'about.html'));
     await page.locator('#search-toggle').click();
     await page.locator('#search').fill('FlashAttention‑4');

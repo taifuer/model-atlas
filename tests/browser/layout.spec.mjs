@@ -12,14 +12,14 @@ for (const language of ['zh', 'en']) {
   test(`${language}: first-screen content and organization filters fit desktop and phone widths`, async ({ page, isMobile }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    for (const width of isMobile ? [320, 390, 430] : [1165, 1440]) {
-      const height = isMobile ? 844 : 747;
-      await page.setViewportSize({ width, height });
-      for (const file of timelines) {
-        await ready(page, `${language === 'en' ? '/en/' : '/'}${file}`);
+    const widths = isMobile ? [320, 390, 430] : [1165, 1440];
+    const height = isMobile ? 844 : 747;
+    for (const file of timelines) {
+      await page.setViewportSize({ width: widths[0], height });
+      await ready(page, `${language === 'en' ? '/en/' : '/'}${file}`);
+      for (const width of widths) {
+        if (width !== widths[0]) await page.setViewportSize({ width, height });
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-        const firstTitle = await page.locator('.card-title').first().boundingBox();
-        expect(firstTitle.y + firstTitle.height, `${width}px ${file}: first entry title is visible without scrolling`).toBeLessThanOrEqual(height);
         if (isMobile) {
           await expect.poll(() => rowCount(page), { message: `${width}px ${file}: collapsed organizations occupy at most two rows, including More` }).toBeLessThanOrEqual(2);
           await expect(page.locator('#company-disclosure')).toHaveAttribute('aria-expanded', 'false');
@@ -28,6 +28,9 @@ for (const language of ['zh', 'en']) {
           await expect(page.locator('[data-company-filter][hidden]')).toHaveCount(0);
           await expect(page.locator('#company-disclosure')).toBeHidden();
         }
+        await expect.poll(() => page.locator('.card-title').first().evaluate(title => title.getBoundingClientRect().bottom), {
+          message: `${width}px ${file}: first entry title is visible without scrolling`,
+        }).toBeLessThanOrEqual(height);
       }
     }
     if (isMobile) {

@@ -35,7 +35,7 @@ test('default builds have a static privacy notice and no analytics prompt', asyn
   expect(external).toEqual([]);
 });
 
-test('no choice means no analytics; declining survives navigation and language changes', async ({ page, context }) => {
+test('no choice means no analytics; declining survives navigation and language changes', { tag: '@smoke' }, async ({ page, context }) => {
   await enableAnalytics(context);
   await page.goto('/index.html');
   await expect(notice(page)).toBeVisible();
@@ -131,11 +131,11 @@ test('blocked browser storage still permits browsing and a choice for this page'
 for (const language of ['zh', 'en']) {
   test(`${language}: notice fits small screens and leaves the footer reachable`, async ({ page, context, isMobile }) => {
     await enableAnalytics(context);
+    await page.goto(`${language === 'en' ? '/en' : ''}/about.html#privacy`);
+    await expect(notice(page)).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     for (const width of isMobile ? [320, 390, 430] : [1165, 1440]) {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto(`${language === 'en' ? '/en' : ''}/about.html#privacy`);
-      await expect(notice(page)).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
       const bannerBox = await notice(page).boundingBox();
       expect(bannerBox.height).toBeLessThan(200);
@@ -145,9 +145,11 @@ for (const language of ['zh', 'en']) {
         expect(box.x).toBeGreaterThanOrEqual(0);
         expect(box.x + box.width).toBeLessThanOrEqual(width);
       }
-      await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
-      const footer = await page.locator('.footer-bottom').boundingBox();
-      expect(footer.y + footer.height).toBeLessThanOrEqual(bannerBox.y + 1);
+      await expect.poll(async () => {
+        await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+        const footer = await page.locator('.footer-bottom').boundingBox();
+        return footer.y + footer.height;
+      }).toBeLessThanOrEqual(bannerBox.y + 1);
       const back = await page.locator('#back-to-top').boundingBox();
       expect(back.y + back.height).toBeLessThan(bannerBox.y);
       expect(await calls(page)).toEqual(['clear']);

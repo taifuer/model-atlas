@@ -80,7 +80,7 @@ npm run build
 
 The build creates `dist/` with seven page types in Chinese and English, a sitemap, and local assets. Deploy that directory to any static host; no Node.js process or backend is needed in production. Asset URLs include content hashes for cache updates. CI runs the same checks on Node.js 22 and 24, plus a separate Chromium browser regression job.
 
-To run browser checks for the first time:
+Install Chromium once to run the browser checks locally.
 
 ```bash
 npm ci
@@ -88,7 +88,9 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The tests build and serve the site locally, covering Chinese/English desktop and mobile flows, detail history, global search, short-screen dialogs, static content, font requests and optional analytics consent. Test dependencies are not included in the published site.
+`npm run test:browser` runs the core desktop and mobile journeys with one worker. It covers filtering, detail history, search, saved Explore links and analytics consent. Both editions of the benchmark directory are checked by `npm test`.
+
+CI runs the full browser suite, including responsive layouts, keyboard navigation, font requests and browsing with JavaScript disabled. Run `npm run test:browser:full` for the same coverage locally, or append `-- tests/browser/layout.spec.mjs` to check layouts alone. Both browser commands build and serve the static site locally.
 
 Chinese pages are served from the site root, with English editions under `/en/`. Each static page includes localized titles, descriptions, keywords, canonical and hreflang links, and social metadata. The build also generates `sitemap.xml` and `robots.txt`. For another deployment domain, use `BASE_URL=https://example.com npm run build`. Existing `?lang=en` / `?lang=zh` links remain supported.
 

@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { pathToFileURL } = require('node:url');
+const { decode, tags, textContent } = require('./helpers/html.cjs');
 
 const sourceRoot = path.join(__dirname, '..', 'src');
 const seo = require(path.join(sourceRoot, 'seo.js'));
@@ -74,10 +75,6 @@ const pageFiles = {
 };
 const origin = 'https://atlas.example';
 const expectedPath = (page, language) => `${language === 'en' ? '/en/' : '/'}${page === 'models' ? '' : pageFiles[page]}`;
-const decode = value => value.replace(/&#(x[0-9a-f]+|\d+);|&(amp|quot|apos|lt|gt);/gi, (entity, number, name) => number ? String.fromCodePoint(number[0].toLowerCase() === 'x' ? parseInt(number.slice(1), 16) : Number(number)) : { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' }[name.toLowerCase()]);
-const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(([, name, double, single]) => [name.toLowerCase(), decode(double ?? single)]));
-const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map(match => attributes(match[0]));
-const textContent = html => decode(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
 const canonicalPath = pathname => pathname.replace(/\/index\.html$/, '/');
 const renderers = () => import(pathToFileURL(path.join(__dirname, '..', 'scripts', 'seo.mjs')).href);
 

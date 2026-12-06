@@ -10,11 +10,12 @@ const sourceRoot = path.join(root, 'src');
 const seo = require(path.join(sourceRoot, 'seo.js'));
 const escape = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const modules = Promise.all(['seo.mjs', 'prerender.mjs'].map(file => import(pathToFileURL(path.join(root, 'scripts', file)).href)));
+const sharedCatalog = modules.then(([, { loadCatalog }]) => loadCatalog());
 
 for (const language of ['zh', 'en']) {
   test(`${language} static timelines expose every record, precise date and public source without JavaScript`, async () => {
-    const [{ renderPage, PAGE_FILES }, { loadCatalog, prerenderPage }] = await modules;
-    const window = await loadCatalog();
+    const [{ renderPage, PAGE_FILES }, { prerenderPage }] = await modules;
+    const window = await sharedCatalog;
     for (const page of ['models', 'agents', 'hardware', 'technology']) {
       const source = fs.readFileSync(path.join(sourceRoot, PAGE_FILES[page]), 'utf8');
       const html = prerenderPage(renderPage(source, { page, language, seo }), { page, language, window });
@@ -24,9 +25,10 @@ for (const language of ['zh', 'en']) {
       assert.equal(new Set(articles.map(match => match[1])).size, raw.releases.length, `${page}: no duplicate records`);
       assert.match(html, new RegExp(`id="release-total">${raw.releases.length}<`), page);
       assert.match(html, new RegExp(`id="company-total">${raw.companies.length}<`), page);
+      const originals = new Map(raw.releases.map(entry => [entry.id, entry]));
       const dates = [];
       for (const [article, id] of articles) {
-        const original = raw.releases.find(entry => entry.id === id);
+        const original = originals.get(id);
         const entry = language === 'en' ? { ...original, ...(original.en || window.MODEL_ATLAS_EN?.[id]) } : original;
         assert.ok(article.includes(escape(entry.name)), `${page}/${id}: name`);
         assert.ok(article.includes(escape(entry.summary)), `${page}/${id}: readable summary`);
@@ -55,15 +57,15 @@ for (const language of ['zh', 'en']) {
   });
 
   test(`${language} static Explore keeps every unique event with its category and source`, async () => {
-    const [{ renderPage }, { loadCatalog, prerenderPage }] = await modules;
-    const window = await loadCatalog();
+    const [{ renderPage }, { prerenderPage }] = await modules;
+    const window = await sharedCatalog;
     const source = fs.readFileSync(path.join(sourceRoot, 'explore.html'), 'utf8');
     const html = prerenderPage(renderPage(source, { page: 'explore', language, seo }), { page: 'explore', language, window });
     const articles = [...html.matchAll(/<article\b[^>]*data-entry-key="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
     assert.equal(articles.length, window.ATLAS_CATALOG.events.length);
-    assert.equal(new Set(articles.map(match => match[1])).size, articles.length);
+    assert.deepEqual(new Set(articles.map(match => match[1])), new Set(window.ATLAS_CATALOG.events.map(entry => entry.key)));
     for (const [article, key] of articles) {
-      const entry = window.ATLAS_CATALOG.events.find(entry => entry.key === key);
+      const entry = window.ATLAS_CATALOG.get(key);
       const text = window.ATLAS_CATALOG.text(entry, language);
       assert.ok(article.includes(escape(text.name)), `${key}: name`);
       assert.ok(article.includes(escape(text.summary)), `${key}: summary`);

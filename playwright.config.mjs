@@ -6,10 +6,10 @@ const baseURL = externalBaseURL || 'http://127.0.0.1:4173';
 export default defineConfig({
   testDir: './tests/browser',
   testMatch: '**/*.spec.mjs',
-  fullyParallel: true,
+  fullyParallel: Boolean(process.env.CI),
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: 2,
+  workers: process.env.CI ? 2 : 1,
   timeout: 60_000,
   expect: { timeout: 8_000 },
   reporter: process.env.CI ? 'github' : 'list',
@@ -18,7 +18,7 @@ export default defineConfig({
     browserName: 'chromium',
     locale: 'zh-CN',
     reducedMotion: 'reduce',
-    trace: 'retain-on-failure',
+    trace: process.env.CI ? 'on-first-retry' : 'off',
     screenshot: 'only-on-failure',
   },
   projects: [

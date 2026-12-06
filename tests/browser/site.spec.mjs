@@ -31,7 +31,7 @@ const searchFor = async (page, query) => {
 
 for (const language of ['zh', 'en']) {
   test.describe(language, () => {
-    test('filters, detail history, milestones and compact view preserve the reading state', async ({ page }) => {
+    test('filters, detail history, milestones and compact view preserve the reading state', { tag: '@smoke' }, async ({ page }) => {
       await ready(page, route(language));
       const organization = page.locator('[data-company-filter="openai"]');
       if (!(await organization.isVisible())) await page.locator('#company-disclosure').click();

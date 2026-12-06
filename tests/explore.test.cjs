@@ -38,6 +38,7 @@ function loadAtlas(language = 'zh') {
 }
 
 const localized = { zh: loadAtlas('zh'), en: loadAtlas('en') };
+const renderedDetails = { zh: new Map(), en: new Map() };
 const globals = localized.zh;
 const catalog = globals.ATLAS_CATALOG;
 const datasets = Object.fromEntries(Object.entries(definitions).map(([section, [global]]) => [section, globals[global]]));
@@ -104,7 +105,7 @@ test('detail corrections prefill the existing issue template with a stable bilin
     const current = localized[language];
     for (const key of ['models:bert', 'agents:claude-code', 'hardware:nvidia-h100', 'technology:transformer', 'models:transformer']) {
       const record = current.ATLAS_CATALOG.get(key);
-      const html = detail(current, record, language);
+      const html = fixtureDetail(record, language);
       const markup = /<p class="detail-correction">([\s\S]*?)<\/p>/.exec(html)?.[1];
       assert.ok(markup, key);
       assert.ok(markup.includes(language === 'en' ? 'Report a correction' : '纠错'));
@@ -122,8 +123,13 @@ test('detail corrections prefill the existing issue template with a stable bilin
   }
 });
 
-function detail(globals, record, language) {
-  return globals.ATLAS_DETAILS.render(record.section, record.raw, record.release.id, language);
+// Several assertions inspect the same immutable bilingual release page.
+function fixtureDetail(record, language) {
+  const pages = renderedDetails[language];
+  if (!pages.has(record.key)) {
+    pages.set(record.key, localized[language].ATLAS_DETAILS.render(record.section, record.raw, record.release.id, language));
+  }
+  return pages.get(record.key);
 }
 
 function section(html, className) {
@@ -244,7 +250,7 @@ for (const language of ['zh', 'en']) {
     const current = localized[language];
     for (const record of current.ATLAS_CATALOG.entries) {
       const expected = language === 'en' ? { ...record.release, ...(record.release.en || current.MODEL_ATLAS_EN?.[record.release.id]) } : record.release;
-      const html = detail(current, record, language);
+      const html = fixtureDetail(record, language);
       assert.doesNotMatch(html, /\bundefined\b|\bNaN\b|\[object Object\]/, record.key);
       assert.ok(html.includes(`<h2 id="dialog-title">${escape(expected.name)}</h2>`), `${record.key}: title`);
       assert.ok(html.includes(`<p class="dialog-summary">${escape(expected.summary)}</p>`), `${record.key}: summary`);
@@ -272,7 +278,7 @@ for (const language of ['zh', 'en']) {
   test(`model details retain documented specifications, price tiers and benchmark configurations in ${language}`, () => {
     const current = localized[language];
     for (const record of current.ATLAS_CATALOG.entries.filter(record => record.section === 'models')) {
-      const html = detail(current, record, language);
+      const html = fixtureDetail(record, language);
       const id = record.release.id;
       const specs = current.MODEL_ATLAS_SPECS.entries[id];
       const prices = current.MODEL_ATLAS_PRICES.entries[id];
@@ -319,7 +325,7 @@ for (const language of ['zh', 'en']) {
   test(`licensing stays near the overview with its own evidence date in ${language}`, () => {
     const current = localized[language];
     for (const record of current.ATLAS_CATALOG.entries) {
-      const html = detail(current, record, language);
+      const html = fixtureDetail(record, language);
       const access = record.raw.accessFilter !== false && record.release.openness;
       const accessHtml = section(html, 'detail-access-summary');
       const substantive = access && (access.licenses?.length || access.note || access.noteEn);
@@ -345,7 +351,7 @@ for (const language of ['zh', 'en']) {
     const access = record.release.openness;
     assert.ok(access.source && !access.note && !access.licenses);
     assert.ok(!record.release.sources.some(source => source.url === access.source), 'Fixture has a separate code repository as access evidence');
-    const html = detail(current, record, language);
+    const html = fixtureDetail(record, language);
     assert.equal(section(html, 'detail-access-summary'), '');
     const references = section(html, 'detail-references');
     assert.ok(references.includes(`href="${escape(access.source)}"`));
@@ -356,7 +362,7 @@ for (const language of ['zh', 'en']) {
   test(`verification dates and leaderboard dates remain distinct in ${language}`, () => {
     const current = localized[language];
     for (const record of current.ATLAS_CATALOG.entries) {
-      const html = detail(current, record, language);
+      const html = fixtureDetail(record, language);
       for (const [className, data] of [['detail-specs', current.MODEL_ATLAS_SPECS], ['detail-pricing', current.MODEL_ATLAS_PRICES]]) {
         const content = section(html, className);
         if (!content) continue;
@@ -387,7 +393,7 @@ for (const language of ['zh', 'en']) {
   test(`hardware and other timelines retain their own detail fields in ${language}`, () => {
     const current = localized[language];
     for (const record of current.ATLAS_CATALOG.entries.filter(record => record.section !== 'models')) {
-      const html = detail(current, record, language);
+      const html = fixtureDetail(record, language);
       assert.equal(section(html, 'detail-pricing'), '', `${record.key}: no model pricing`);
       assert.equal(section(html, 'detail-scores'), '', `${record.key}: no model scores`);
       const specs = section(html, 'detail-specs');
@@ -422,7 +428,7 @@ test('benchmark check dates prefer the individual record, then its source, then 
         benchmarks: { ...original.benchmarks, aa: { ...original.benchmarks.aa, checkedAt: sourceDate }, arena: { ...original.benchmarks.arena, checkedAt: '2026-10-11' } },
         entries: { ...original.entries, [key]: { aa: { ...entry.aa, checkedAt: recordDate }, arena: { ...entry.arena, checkedAt: undefined } } },
       };
-      const html = section(detail(current, current.ATLAS_CATALOG.get(`models:${key}`), language), 'detail-scores');
+      const html = section(current.ATLAS_DETAILS.render('models', current.MODEL_ATLAS, key, language), 'detail-scores');
       const records = Array.from(html.matchAll(/<div class="benchmark-record">[\s\S]*?<\/a><\/div>/g), match => match[0]);
       assert.ok(records[0].includes(`datetime="${expected}"`));
       assert.ok(records[1].includes('datetime="2026-10-11"'));
@@ -444,7 +450,7 @@ test('a hardware ID collision cannot import model specifications, prices or scor
       : Object.fromEntries(Object.entries(modelEntry).map(([metric, score]) => [metric, { ...score, model: 'MODEL-ONLY-COLLISION' }]));
     current[key] = { ...data, entries: { ...data.entries, [hardware.release.id]: replacement } };
   }
-  const html = detail(current, hardware, 'en');
+  const html = current.ATLAS_DETAILS.render('hardware', hardware.raw, hardware.release.id, 'en');
   assert.doesNotMatch(html, /MODEL-ONLY-COLLISION/);
   assert.equal(section(html, 'detail-pricing'), '');
   assert.equal(section(html, 'detail-scores'), '');

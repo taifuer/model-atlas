@@ -80,7 +80,7 @@ npm run build
 
 构建结果位于 `dist/`，包含七类页面的中英文版本、站点地图及本地资源，可部署到任何静态托管服务。默认节点、日期、摘要、来源和统计在构建时写入 HTML，关闭 JavaScript 也能阅读；浏览器脚本提供筛选、搜索和详情交互。线上无需 Node.js 进程或后端。资源链接附带内容哈希，便于更新缓存。GitHub Actions 在 Node.js 22 和 24 上运行相同检查，并独立运行 Chromium 浏览器回归测试。
 
-首次运行浏览器检查时：
+首次运行浏览器检查时，先安装 Chromium。
 
 ```bash
 npm ci
@@ -88,7 +88,9 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-测试自动构建并启动本地静态服务器，覆盖中英文、桌面与移动端的详情历史、全站搜索、短屏弹窗、静态正文、字体请求和可选的统计同意流程。测试依赖不会进入站点构建或线上运行环境。
+`npm run test:browser` 使用一个工作进程，在桌面和手机视口检查筛选、详情历史、搜索、探索页收藏链接和统计同意流程。中英文评测页的榜单链接、版本和方法由 `npm test` 核对。
+
+CI 运行完整浏览器回归，覆盖响应式布局、键盘导航、字体加载和关闭 JavaScript 后的浏览。可运行 `npm run test:browser:full` 在本地复查，或在命令后加 `-- tests/browser/layout.spec.mjs` 只查布局。两个浏览器命令都会构建站点并启动本地静态服务器。
 
 中文页面位于站点根目录，英文页面位于 `/en/`。构建时写入每页的双语标题、描述、关键词、canonical、hreflang 与社交分享元信息，并生成 `sitemap.xml` 和 `robots.txt`。部署到其他域名时使用 `BASE_URL=https://example.com npm run build`。既有 `?lang=en` / `?lang=zh` 链接继续兼容。
 
