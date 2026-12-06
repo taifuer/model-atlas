@@ -48,7 +48,7 @@ test('promotions remain visible without a fixed expiry and preserve context-tier
   assert.equal(facts.pricingQualifier(entry, 'en'), 'Promo · from');
   assert.equal(facts.pricingQualifier(prices.entries['gemini-3-8-flash'], 'en'), 'Promo');
   assert.equal(facts.pricingQualifier(prices.entries['gpt-4-5'], 'en'), 'Archived');
-  assert.equal(facts.pricingQualifier(prices.entries['gemini-4-argon'], 'en'), 'Promo');
+  assert.equal(facts.pricingQualifier(prices.entries['gemini-4-argon'], 'en'), '');
   assert.equal(facts.pricingQualifier(prices.entries['gpt-6-sol-luna'], 'en'), 'from');
   assert.equal(facts.pricingQualifier({ variants: [{ tiers: [{ validUntil: '2027-01-01' }] }] }), '', 'An expiry alone does not establish a discount');
 });

@@ -1,7 +1,7 @@
 /* Curated hardware history. Event dates and configurations retain explicit source scope. */
 window.HARDWARE_ATLAS = {
-  "asOf": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "asOf": "2026-12-06",
+  "updatedAt": "2026-12-06",
   "accessFilter": false,
   "companies": [
     {
@@ -1971,7 +1971,7 @@ window.HARDWARE_ATLAS = {
       "company": "amazon",
       "category": "accelerator",
       "kind": "availability",
-      "summary": "Trainium2 通过 Trn2 正式供应，扩展训练与推理的专用算力。",
+      "summary": "AWS Trainium2 · Trn2 正式供应，通过搭载 16 颗芯片的 EC2 实例提供训练与推理算力。",
       "details": "96 GiB 内存为单芯片规格。Trn2 实例包含 16 颗芯片；同日介绍的 UltraServer 当时仍处于预览。",
       "dateNote": "日期为该产品或云服务的正式供应公告日。",
       "tags": [
@@ -1985,7 +1985,7 @@ window.HARDWARE_ATLAS = {
         }
       ],
       "en": {
-        "summary": "Trainium2 becomes available through Trn2, expanding custom compute for training and inference.",
+        "summary": "AWS Trainium2 · Trn2 entered general availability in EC2 instances with 16 chips for training and inference.",
         "details": "The 96 GiB figure is per chip. A Trn2 instance contains 16 chips; UltraServers introduced in the same article were still in preview.",
         "dateNote": "Dated to the official availability announcement for this product or cloud service."
       },
@@ -2023,7 +2023,9 @@ window.HARDWARE_ATLAS = {
         ],
         "note": "按单芯片记录，非 Trn2 实例或 UltraServer 的总算力。 算力为所列配置的理论峰值，非模型训练或推理的实测吞吐。稠密与稀疏算力分别标注，显存带宽不等同于芯片互联带宽；功耗为上限或板卡规格。",
         "noteEn": "Per chip, not the total of a Trn2 instance or UltraServer. Compute is the theoretical peak for the named configuration, not measured model throughput. Dense and sparse values are labeled separately. Memory bandwidth is distinct from chip interconnect bandwidth; power is the stated maximum or board rating."
-      }
+      },
+      "familyName": "AWS Trainium",
+      "familyNameEn": "AWS Trainium"
     },
     {
       "id": "rtx-5090",
@@ -3100,10 +3102,54 @@ window.HARDWARE_ATLAS = {
         "note": "512 GB 为公布的最高统一内存配置，计划 2026 年 10 月下旬供应；截至 10 月 8 日不记作该配置已交付。",
         "noteEn": "512 GB is the announced maximum unified-memory configuration, scheduled for late October 2026; it is not recorded as delivered as of October 8."
       }
+    },
+    {
+      "id": "aws-trainium3sr",
+      "date": "2026-12-01",
+      "name": "AWS Trainium3SR",
+      "company": "amazon",
+      "category": "accelerator",
+      "kind": "announcement",
+      "summary": "AWS 开放 Trainium3SR 有限预览。Trainium3 处理输入提示词，配套的片上 SRAM 加速器负责逐 token 解码。",
+      "details": "两种芯片共用网络和推理软件栈。AWS 报告，Amazon Ergo 在这套组合系统上最高达到每秒 2,200 个输出 token。同期披露的 Trainium4 计划于 2027 年下半年供应。",
+      "dateNote": "12 月 1 日为 AWS 宣布有限预览的日期。",
+      "tags": [
+        "AI 加速器"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "AWS · Trainium3SR 推理系统",
+          "titleEn": "AWS · Trainium3SR inference system",
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+        }
+      ],
+      "en": {
+        "summary": "AWS opened a limited preview of Trainium3SR. Trainium3 processes the prompt and a companion SRAM accelerator decodes each output token.",
+        "details": "The chips share a network and inference software stack. AWS reports up to 2,200 output tokens per second for Amazon Ergo on the combined system. AWS scheduled Trainium4 availability for the second half of 2027.",
+        "dateNote": "December 1 marks the AWS limited-preview announcement."
+      },
+      "hardware": {
+        "variant": "Trainium3 + Trainium3SR · Amazon Ergo",
+        "checkedAt": "2026-12-06",
+        "facts": [
+          {
+            "label": "Ergo 输出速度（最高）",
+            "labelEn": "Peak Ergo output rate",
+            "value": "2,200 tokens/s",
+            "chip": true
+          }
+        ],
+        "sources": [
+          "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+        ],
+        "note": "AWS 在搭载两种芯片的系统上运行 Amazon Ergo 所得的最高输出速度。",
+        "noteEn": "Peak output speed reported by AWS for Amazon Ergo running on the combined system."
+      }
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-01",
+    "checkedAt": "2026-12-06",
     "scope": "具有代表性的 GPU、专用加速器、算力系统及本地设备；日期优先依据一手资料，辅以署名媒体报道。区分产品公布、公开展示、供应计划与实际部署，规格保留芯片、板卡或系统范围。",
     "scopeEn": "Representative GPUs, custom accelerators, compute systems, and local devices. Dates prioritize primary sources with attributed reporting as needed. Announcements, demonstrations, availability plans, and deployments remain distinct; specifications retain chip, card, or system scope."
   }

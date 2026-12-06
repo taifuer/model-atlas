@@ -33,15 +33,16 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.benchmarks.aa.version, '5.0.2');
   assert.equal(scores.entries['step-5'].aa.score, 40);
   assert.equal(scores.entries['step-5-preview'].aa.score, 29);
-  assert.equal(models.companyRanking.entries[6].model, 'Step 5');
+  assert.deepEqual(Array.from(models.companyRanking.entries.slice(4, 10), row => row.company), ['minimax', 'moonshot', 'qwen', 'zhipu', 'stepfun', 'amazon']);
+  assert.deepEqual([scores.entries['qwen-4-35b-a3b'].aa.score, scores.entries['glm-5-4'].aa.score, scores.entries['hunyuan-hy4-flash'].aa.score], [25, 42, 24]);
   assert.equal(scores.entries['qwen-4-max'].aa.score, 43);
   assert.equal(scores.entries['qwen-4-max-preview'], undefined, 'Formal-release scores must not be assigned to the preview');
   for (const id of ['qwen-3-8-max-0902', 'claude-fable-5-1', 'muse-spark-1-3', 'gpt-6-astra', 'gpt-6-1-sol', 'gemini-3-8-flash']) {
     assert.equal(scores.entries[id].aa.checkedAt, scores.benchmarks.aa.checkedAt, `AA's model page confirms the current score for ${id}`);
     assert.equal(scores.entries[id].aa.note, undefined, 'A newly verified current result must not be labeled historical');
   }
-  assert.equal(scores.benchmarks.aa.checkedAt, '2026-12-01');
-  assert.equal(scores.checkedAt, '2026-12-01');
+  assert.equal(scores.benchmarks.aa.checkedAt, '2026-12-06');
+  assert.equal(scores.checkedAt, '2026-12-06');
   assert.equal(models.companyRanking.checkedAt, scores.benchmarks.aa.checkedAt);
   assert.equal(scores.entries['gemini-4-neon'].aa.model, 'Gemini 4 Neon (xhigh)');
   assert.equal(scores.entries['gemini-4-neon'].aa.score, 62);
@@ -62,7 +63,7 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['claude-fable-5-2'].arena.model, 'Claude Fable 5.2 (Max)');
   assert.equal(scores.entries['lfm-3'].aa.model, 'LFM3-1.7B');
   assert.equal(scores.cardScopes['lfm-3'], 'variant');
-  assert.equal(scores.benchmarks.arena.checkedAt, '2026-12-01');
+  assert.equal(scores.benchmarks.arena.checkedAt, '2026-12-06');
   assert.equal(scores.benchmarks.arena.publishedAt, '2026-11-22', 'Dataset retrieval date is not the leaderboard publication date');
   assert.equal(scores.entries['muse-wonder'].aa.model, 'Muse Wonder Full (max)');
   assert.equal(scores.cardScopes['muse-wonder'], 'variant');
@@ -93,7 +94,7 @@ test('new releases retain availability and independently dated specifications', 
   const prices = context.window.MODEL_ATLAS_PRICES;
   assert.equal(gemini.date, '2026-09-30', 'General availability must not rewrite the first announcement');
   assert.equal(prices.entries['gemini-4-argon'].variants[0].announced, undefined);
-  assert.equal(prices.entries['gemini-4-argon'].variants[0].tiers[0].validUntil, '2026-11-30');
+  assert.equal(prices.entries['gemini-4-argon'].variants[0].tiers[0].validUntil, undefined);
   assert.equal(prices.entries['gpt-6-1-sol'].variants[0].tiers[1].output, 15);
   for (const entry of Object.values(prices.entries)) {
     const reviewed = entry.checkedAt || prices.checkedAt;
@@ -131,7 +132,7 @@ test('later weight releases and serving variants preserve their own licenses and
   assert.equal(scores.entries['gpt-6-1-terra'].arena.model, 'GPT-6.1 Terra (Max)', 'Only the exact Terra configuration supplies its Arena score');
   assert.deepEqual(Array.from(specifications['gpt-6-1-terra'].variants[0].output), ['text']);
   assert.equal(context.window.MODEL_ATLAS_PRICES.entries['ideogram-vector-1'], undefined, 'Per-file SVG pricing is not per-token language pricing');
-  assert.equal(models.companyRanking.entries.find(entry => entry.company === 'inclusionai').model, 'Ling 3.1 Flash 1019');
+  assert.equal(models.companyRanking.entries.find(entry => entry.company === 'inclusionai').model, 'Ling 3.2 Flash');
   assert.equal(access('kimi-k3-1-pro').status, 'open', 'Public official weights update access without moving the launch date');
   assert.ok(access('kimi-k3-1-pro').licenses.some(license => license.name === 'Kimi K3.1-Pro License'));
   assert.equal(releases.find(entry => entry.id === 'kimi-k3-1-pro').date, '2026-10-23');

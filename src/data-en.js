@@ -1,9 +1,54 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "qwen-4-35b-a3b": {
+    "summary": "The first public weights in the Qwen4 family support local text, image and video processing with a native 1,048,576-token context.",
+    "details": "The language model has 35B parameters with 3B active per token. The model card separately lists 20B parameters for n-gram embeddings and 2B for multi-token prediction. Transformers, llama.cpp, vLLM and SGLang supported it at launch.",
+    "dateNote": "The Qwen team announced the model and released its weights under Apache 2.0 on December 4."
+  },
+  "minimax-m4": {
+    "summary": "MiniMax released M4, a natively multimodal reasoning model for document analysis, coding and multi-step tool use.",
+    "details": "Its mixture-of-experts architecture has 2.74T parameters with 66B active per token and a one-million-token context. The team later documented the reinforcement learning system used to train M4 in its Forge V2.0 report.",
+    "dateNote": "The API opened on December 3. As of December 6, the official repository still listed the weights as forthcoming."
+  },
+  "medgemma-2": {
+    "summary": "Google released two models for health AI research that can process medical images and long clinical records locally and call external tools.",
+    "details": "E4B accepts raw audio and targets edge devices. The 26B-A4B mixture-of-experts model targets on-premises servers. Google validated both checkpoints at 128K tokens and lists an architectural limit of 256K for the larger model.",
+    "dateNote": "Dated to the Google Research announcement and release of the model weights."
+  },
+  "mai-transcribe-2-5": {
+    "summary": "Microsoft opened a speech recognition model for 65 languages with speaker diarization, word timestamps and vocabulary hints for specialized terms.",
+    "details": "Each request can include up to 10,000 keywords. On December 6, Artificial Analysis reported a 1.95% word error rate on its non-streaming transcription evaluation, tied with Scribe v3.",
+    "dateNote": "The public preview on Microsoft Foundry began on December 3."
+  },
+  "gemini-4-live": {
+    "summary": "Google launched a pair of models for live conversation in Gemini and speech translation across languages.",
+    "details": "Live can use speech, text and visual input during a conversation. Live Translate handles spoken translation across more than 70 languages. Both accept up to 128K input tokens.",
+    "dateNote": "The two models share Google’s December 2 launch announcement."
+  },
+  "seed-tts-3-0": {
+    "summary": "ByteDance introduced controllable speech synthesis for over 100 languages and dialects, with deployments in Jianying and Dreamina.",
+    "details": "Creators can supply a voice reference and use written instructions to adjust delivery. On December 6, Artificial Analysis reported 1216 Elo on its Controlled Voice preference test, with a rank interval of 1–3.",
+    "dateNote": "The December 1 launch is documented by contemporary reporting and Volcengine’s product documentation."
+  },
+  "amazon-ergo": {
+    "summary": "Amazon released the weights of its reasoning model for coding and long-running tasks alongside a hosted API on Bedrock.",
+    "details": "Ergo has 1.1T parameters with 55B active per token. Bedrock offers a one-million-token context and up to 131,072 output tokens per request. The public weights use the Amazon Ergo Open-Weights License.",
+    "dateNote": "AWS lists December 1 as the initial release date."
+  },
+  "flux-3-1-image": {
+    "summary": "Black Forest Labs released Quality and Fast configurations for image generation and editing with multiple image references.",
+    "details": "On December 6, Artificial Analysis placed Quality seventh and Fast eighth for text-to-image preference. Both had a rank interval of 6–10. BFL offers a hosted API and commercial on-premises licensing.",
+    "dateNote": "Dated to the BFL announcement of FLUX 3.1 Image."
+  },
+  "ling-3-2-flash": {
+    "summary": "Ant’s Ling team released a multimodal Flash API that can process text, images and video within a one-million-token context.",
+    "details": "Flash is a metered API. Ling-3.2-air followed on November 23 with its own weights, context limit and evaluation results.",
+    "dateNote": "The Ling team dates the Flash release to November 5."
+  },
   "seed-audio-1-5": {
     "summary": "Generates dialogue, music and sound effects in sync with video, with separate tracks for individual speakers or types of sound.",
-    "details": "The model launched in Dreamina and Jianying. It accepts text, video and up to six audio references, generates up to six minutes in one pass, and supports video dubbing in more than 30 languages.",
-    "dateNote": "November 30 marks availability in the creative apps. At launch, Volcengine scheduled its mainland China API for December 2."
+    "details": "The model launched in Dreamina and Jianying. It accepts text, video and up to six audio references, generates up to six minutes in one pass, and supports video dubbing in more than 30 languages. The mainland China API, doubao-seed-audio-1-5-261128, can produce full mixes, dubbed video audio or separate tracks.",
+    "dateNote": "The model launched in Dreamina and Jianying on November 30. The mainland China API was available by December 6."
   },
   "seed-audio-1-0": {
     "summary": "Creates dialogue, sound effects and ambience together from written scene descriptions and audio references.",
@@ -60,7 +105,7 @@ window.MODEL_ATLAS_EN = {
   },
   "glm-5-4": {
     "summary": "Z.ai introduced its first flagship Loop Transformer, running a shared block of middle layers twice for long-running coding tasks and visual understanding.",
-    "details": "GLM-5.4 reuses 28 middle layers of the GLM-5 architecture. It launched through the GLM Coding Plan, ZCode and Z.ai Chat. ZCode documents a one-million-token window on the Coding Plan. Z.ai announced plans for a pay-as-you-go API and for a weight release after further safety work.",
+    "details": "GLM-5.4 reuses 28 middle layers of the GLM-5 architecture. It launched through the GLM Coding Plan, ZCode and Z.ai Chat. The metered API opened on December 2 with a 1M context window and up to 128K output tokens.",
     "dateNote": "Z.ai announced the model on November 23. ZCode 4.0.0 added it for Coding Plan users the same day."
   },
   "ling-3-2-air": {
@@ -1173,7 +1218,7 @@ window.MODEL_ATLAS_EN = {
     "dateNote": "Dated to the SDXL 1.0 weight release on July 26, 2023, not the earlier 0.9 research release or the July 4 technical report."
   },
   "flux-1-open": {
-    "summary": "Releases 12B text-to-image weights in quality-oriented dev and few-step schnell variants.",
+    "summary": "FLUX.1 dev / schnell brought two 12B text-to-image checkpoints to local workflows. Dev targets image quality and schnell generates images in a few steps.",
     "details": "Uses a rectified-flow transformer: dev applies guidance distillation, while schnell generates images in 1–4 steps, with ComfyUI and Diffusers support. Dev weights use a non-commercial license; schnell uses Apache 2.0. The API-only pro variant launched on the same day is outside this open-weight entry.",
     "dateNote": "Dated to Black Forest Labs' August 1, 2024 announcement; the simultaneous dev and schnell weight releases are grouped together."
   },

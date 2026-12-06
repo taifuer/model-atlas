@@ -4,6 +4,7 @@
 
   const families = {
     MODEL_ATLAS: {
+      'flux-1-open': ['flux-3-1-image'],
       'seed-audio-1-5': ['seed-audio-1-0'],
       'sora': ['sora-turbo'],
       'hunyuan3d': ['hunyuan3d-2', 'hy3d-3-6'],
@@ -50,7 +51,7 @@
       'muse-wonder': ['muse-ember'],
       'qwen-4-max': ['qwen-4-max-preview'],
       'gpt-6-2-astra': ['gpt-6-2-sol'],
-      'ling-3-1-flash': ['ling-3-2-air'],
+      'ling-3-1-flash': ['ling-3-2-flash', 'ling-3-2-air'],
       'inkling-2-small': ['inkling-2-mini'],
     },
     AGENT_ATLAS: {
@@ -72,7 +73,7 @@
       'cerebras-wse1': ['cerebras-wse2'],
       'graphcore-gc200': ['graphcore-bow'],
       'habana-gaudi': ['intel-gaudi2', 'intel-gaudi3'],
-      'aws-trainium2': ['aws-trainium', 'aws-trainium3'],
+      'aws-trainium2': ['aws-trainium', 'aws-trainium3', 'aws-trainium3sr'],
       'nvidia-t4': ['nvidia-l4'],
       'aws-inferentia': ['aws-inferentia2'],
       'tpu-v5p': ['tpu-v5e', 'tpu-trillium'],

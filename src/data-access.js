@@ -1316,10 +1316,83 @@
   }
 });
   Object.assign(models, {
+    "qwen-4-35b-a3b": {
+      "status": "open",
+      "checkedAt": "2026-12-06",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "Apache 2.0",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ]
+    },
+    "minimax-m4": {
+      "status": "closed",
+      "checkedAt": "2026-12-06",
+      "source": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "note": "API 已开放，团队在官方仓库预告后续发布权重。",
+      "noteEn": "The API is live. The team lists weight publication as forthcoming in its repository."
+    },
+    "medgemma-2": {
+      "status": "open",
+      "checkedAt": "2026-12-06",
+      "source": "https://huggingface.co/google/medgemma-2-E4B-it",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "Health AI Developer Foundations Terms of Use",
+          "source": "https://developers.google.com/health-ai-developer-foundations/terms"
+        }
+      ]
+    },
+    "mai-transcribe-2-5": {
+      "status": "closed",
+      "checkedAt": "2026-12-06",
+      "source": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
+    },
+    "gemini-4-live": {
+      "status": "closed",
+      "checkedAt": "2026-12-06",
+      "source": "https://deepmind.google/models/model-cards/gemini-4-audio/"
+    },
+    "seed-tts-3-0": {
+      "status": "closed",
+      "checkedAt": "2026-12-06",
+      "source": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro?lang=zh"
+    },
+    "amazon-ergo": {
+      "status": "open",
+      "checkedAt": "2026-12-06",
+      "source": "https://huggingface.co/Amazon-FMR/Ergo",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "Amazon Ergo Open-Weights License",
+          "source": "https://huggingface.co/Amazon-FMR/Ergo"
+        }
+      ]
+    },
+    "flux-3-1-image": {
+      "status": "closed",
+      "checkedAt": "2026-12-06",
+      "source": "https://bfl.ai/blog/flux-3-1",
+      "note": "提供托管 API。企业可单独取得商业许可，在本地部署权重。",
+      "noteEn": "The hosted API is public. Enterprises can license weights separately for on-premises deployments."
+    },
+    "ling-3-2-flash": {
+      "status": "closed",
+      "checkedAt": "2026-12-06",
+      "source": "https://developer.ant-ling.com/en/docs/models/ling"
+    },
     "seed-audio-1-5": {
       "status": "closed",
-      "checkedAt": "2026-12-01",
-      "source": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+      "checkedAt": "2026-12-06",
+      "source": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/seed-audio-1-5"
     },
     "seed-audio-1-0": {
       "status": "closed",
@@ -1418,11 +1491,11 @@
       "noteEn": "Higgsfield offers the full model. The public weights belong to the August MAGI-2 Preview. Sand.ai plans a separate weight release for the full model."
     },
     "glm-5-4": {
-      "checkedAt": "2026-11-25",
+      "checkedAt": "2026-12-06",
       "status": "closed",
-      "source": "https://z.ai/blog/glm-5.4",
-      "note": "已接入 GLM Coding Plan、ZCode 和 Z.ai Chat。智谱公告将按量 API 与开放权重列为后续计划。",
-      "noteEn": "Available through GLM Coding Plan, ZCode and Z.ai Chat. Z.ai lists a pay-as-you-go API and public weights as planned releases."
+      "source": "https://docs.z.ai/guides/llm/glm-5.4",
+      "note": "开放按量 API，首发渠道为 GLM Coding Plan、ZCode 和 Z.ai Chat。团队仍计划在完成安全加固后开放权重。",
+      "noteEn": "The metered API is available alongside the original GLM Coding Plan, ZCode and Z.ai Chat services. Z.ai plans to release the weights after further safety work."
     },
     "ling-3-2-air": {
       "checkedAt": "2026-11-25",
@@ -1452,6 +1525,11 @@
     }
   });
   Object.assign(agents, {
+    "doubao-work": {
+      "status": "closed",
+      "checkedAt": "2026-12-06",
+      "source": "https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh"
+    },
     "grok-build": {
       "checkedAt": "2026-12-01",
       "status": "closed",

@@ -5,8 +5,254 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "qwen-4-35b-a3b": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "Qwen4-35B-A3B",
+          "basis": "weights",
+          "contextTokens": 1048576,
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+          ]
+        },
+        {
+          "name": "qwen4-35b-a3b · QwenCloud",
+          "basis": "api",
+          "contextTokens": 1000000,
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://docs.qwencloud.com/models/qwen4-35b-a3b"
+          ]
+        }
+      ]
+    },
+    "minimax-m4": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "MiniMax-M4",
+          "basis": "api",
+          "contextTokens": 1000000,
+          "parameters": "2.74T",
+          "activeParameters": "66B",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://www.minimax.io/blog/m4",
+            "https://platform.minimax.io/docs/api-reference/text-anthropic-api"
+          ]
+        }
+      ]
+    },
+    "medgemma-2": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "MedGemma 2 E4B",
+          "basis": "weights",
+          "contextTokens": "128K",
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://huggingface.co/google/medgemma-2-E4B-it"
+          ]
+        },
+        {
+          "name": "MedGemma 2 26B-A4B",
+          "basis": "weights",
+          "contextTokens": "256K",
+          "parameters": "26B",
+          "activeParameters": "≈4B",
+          "note": "架构支持 256K，Google 对公开权重的验证长度为 128K。",
+          "noteEn": "The architecture supports 256K. Google validated the released checkpoint at 128K.",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+          ]
+        }
+      ]
+    },
+    "mai-transcribe-2-5": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "MAI-Transcribe-2.5",
+          "basis": "api",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://microsoft.ai/news/mai-transcribe-2-5/"
+          ]
+        }
+      ]
+    },
+    "gemini-4-live": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "Gemini 4 Live",
+          "basis": "release",
+          "inputTokens": "128K",
+          "outputTokens": "64K",
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ],
+          "sources": [
+            "https://deepmind.google/models/model-cards/gemini-4-audio/"
+          ]
+        },
+        {
+          "name": "Gemini 4 Live Translate",
+          "basis": "release",
+          "inputTokens": "128K",
+          "outputTokens": "64K",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ],
+          "sources": [
+            "https://deepmind.google/models/model-cards/gemini-4-audio/"
+          ]
+        }
+      ]
+    },
+    "seed-tts-3-0": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "Seed TTS 3.0",
+          "basis": "api",
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ],
+          "sources": [
+            "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro?lang=zh",
+            "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh"
+          ]
+        }
+      ]
+    },
+    "amazon-ergo": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "Amazon Ergo 1.0",
+          "basis": "api",
+          "contextTokens": "1M",
+          "outputTokens": 131072,
+          "parameters": "1.1T",
+          "activeParameters": "55B",
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+            "https://huggingface.co/Amazon-FMR/Ergo"
+          ]
+        }
+      ]
+    },
+    "flux-3-1-image": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "FLUX 3.1 Image",
+          "basis": "api",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ],
+          "sources": [
+            "https://bfl.ai/blog/flux-3-1"
+          ]
+        }
+      ]
+    },
+    "ling-3-2-flash": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "Ling-3.2-flash",
+          "basis": "api",
+          "contextTokens": "1M",
+          "parameters": "560B",
+          "activeParameters": "25B",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://developer.ant-ling.com/en/docs/models/ling"
+          ]
+        }
+      ]
+    },
     "seed-audio-1-5": {
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-06",
       "variants": [
         {
           "name": "Seed Audio 1.5",
@@ -24,7 +270,8 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
           },
           "sources": [
             "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
-            "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+            "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/seed-audio-1-5"
           ]
         }
       ]
@@ -423,9 +670,27 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
       ]
     },
     "glm-5-4": {
-      "checkedAt": "2026-11-25",
+      "checkedAt": "2026-12-06",
       "cardScope": "configuration",
       "variants": [
+        {
+          "name": "glm-5.4",
+          "basis": "api",
+          "contextTokens": 1000000,
+          "outputTokens": "128K",
+          "input": [
+            "text",
+            "image",
+            "video",
+            "document"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://docs.z.ai/guides/llm/glm-5.4"
+          ]
+        },
         {
           "name": "GLM-5.4 · ZCode / Coding Plan",
           "basis": "service",

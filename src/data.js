@@ -50,7 +50,7 @@ window.MODEL_ATLAS = (() => {
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-12-01",
+    "checkedAt": "2026-12-06",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
@@ -78,6 +78,11 @@ window.MODEL_ATLAS = (() => {
         "score": 50
       },
       {
+        "company": "minimax",
+        "model": "MiniMax-M4",
+        "score": 47
+      },
+      {
         "company": "moonshot",
         "model": "Kimi K3.1 Pro",
         "score": 47
@@ -88,9 +93,19 @@ window.MODEL_ATLAS = (() => {
         "score": 43
       },
       {
+        "company": "zhipu",
+        "model": "GLM-5.4 (max)",
+        "score": 42
+      },
+      {
         "company": "stepfun",
         "model": "Step 5",
         "score": 40
+      },
+      {
+        "company": "amazon",
+        "model": "Amazon Ergo",
+        "score": 38
       },
       {
         "company": "xai",
@@ -103,13 +118,13 @@ window.MODEL_ATLAS = (() => {
         "score": 35
       },
       {
-        "company": "deepseek",
-        "model": "DeepSeek V4.1 Flash 1017 (max)",
-        "score": 32
+        "company": "inclusionai",
+        "model": "Ling 3.2 Flash",
+        "score": 33
       },
       {
-        "company": "zhipu",
-        "model": "GLM-5.3 (max)",
+        "company": "deepseek",
+        "model": "DeepSeek V4.1 Flash 1017 (max)",
         "score": 32
       },
       {
@@ -121,16 +136,6 @@ window.MODEL_ATLAS = (() => {
         "company": "xiaomi",
         "model": "MiMo-V2.6-Pro",
         "score": 30
-      },
-      {
-        "company": "inclusionai",
-        "model": "Ling 3.1 Flash 1019",
-        "score": 30
-      },
-      {
-        "company": "minimax",
-        "model": "MiniMax-M3.1-Flash",
-        "score": 29
       },
       {
         "company": "mistral",
@@ -171,14 +176,337 @@ window.MODEL_ATLAS = (() => {
   }
   const releases = [
     {
+      "id": "qwen-4-35b-a3b",
+      "date": "2026-12-04",
+      "name": "Qwen4-35B-A3B",
+      "company": "qwen",
+      "kind": "weights",
+      "summary": "Qwen4 系列首次开放权重。模型可在本地处理文本、图像和视频，原生上下文为 1,048,576 个 token。",
+      "details": "语言模型主体为 350 亿参数，每个 token 激活约 30 亿参数。模型卡另列出 200 亿参数的 n-gram 嵌入和 20 亿参数的多 token 预测模块。发布时已支持 Transformers、llama.cpp、vLLM 和 SGLang。",
+      "dateNote": "12 月 4 日，千问团队公布模型并以 Apache 2.0 许可发布权重。",
+      "tags": [
+        "多模态",
+        "混合专家"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Qwen 4 35B A3B",
+        "千问4",
+        "Qwen4 35B"
+      ],
+      "sources": [
+        {
+          "title": "千问 · 发布记录",
+          "titleEn": "Qwen · Release history",
+          "url": "https://github.com/QwenLM/Qwen4"
+        },
+        {
+          "title": "千问 · 模型卡及权重",
+          "titleEn": "Qwen · Model card and weights",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "title": "千问云 · API 规格与价格",
+          "titleEn": "QwenCloud · API specifications and rates",
+          "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "id": "minimax-m4",
+      "date": "2026-12-03",
+      "name": "MiniMax M4",
+      "company": "minimax",
+      "kind": "release",
+      "summary": "MiniMax 发布原生多模态推理模型 M4，用于跨文档分析、编程和需要多步工具调用的任务。",
+      "details": "M4 采用混合专家架构，共 2.74 万亿参数，每个 token 激活 660 亿参数，上下文为 100 万 token。训练团队随后发表 Forge V2.0 的技术说明，介绍用于 M4 的大规模强化学习系统。",
+      "dateNote": "12 月 3 日开放 API。截至 12 月 6 日，官方仓库仍将权重开放列为后续计划。",
+      "tags": [
+        "多模态",
+        "推理",
+        "编程"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "MiniMax-M4",
+        "稀宇 M4"
+      ],
+      "sources": [
+        {
+          "title": "MiniMax · 发布公告",
+          "titleEn": "MiniMax · Launch",
+          "url": "https://www.minimax.io/blog/m4"
+        },
+        {
+          "title": "MiniMax · 官方仓库与权重计划",
+          "titleEn": "MiniMax · Repository and weight availability",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+        },
+        {
+          "title": "MiniMax · Forge V2.0 训练系统",
+          "titleEn": "MiniMax · Forge V2.0 training system",
+          "url": "https://www.minimax.io/blog/forge-v2"
+        }
+      ]
+    },
+    {
+      "id": "medgemma-2",
+      "date": "2026-12-03",
+      "name": "MedGemma 2",
+      "company": "google",
+      "kind": "weights",
+      "summary": "Google 开放两款面向医疗研发的多模态模型，可在本地分析医学图像和长病历，并调用外部工具。",
+      "details": "E4B 可直接处理语音，适用于端侧部署。26B-A4B 采用混合专家架构，面向本地服务器。Google 在两个型号上均验证了 128K 上下文，26B 的架构上限为 256K。",
+      "dateNote": "采用 Google Research 公布 MedGemma 2 并提供模型权重的日期。",
+      "tags": [
+        "多模态",
+        "工具使用"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "MedGemma 2 E4B",
+        "MedGemma 2 26B-A4B",
+        "医疗模型"
+      ],
+      "sources": [
+        {
+          "title": "Google Research · MedGemma 2 发布",
+          "titleEn": "Google Research · MedGemma 2 launch",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+        },
+        {
+          "title": "Google · E4B 模型卡",
+          "titleEn": "Google · E4B model card",
+          "url": "https://huggingface.co/google/medgemma-2-E4B-it"
+        },
+        {
+          "title": "Google · 26B-A4B 模型卡",
+          "titleEn": "Google · 26B-A4B model card",
+          "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+        }
+      ]
+    },
+    {
+      "id": "mai-transcribe-2-5",
+      "date": "2026-12-03",
+      "name": "MAI-Transcribe-2.5",
+      "company": "microsoft",
+      "kind": "preview",
+      "summary": "微软开放 65 种语言的语音转写模型，可区分说话人、标记逐词时间，并按用户提供的词表识别专有名词。",
+      "details": "单次请求可指定最多 1 万个关键词。截至 12 月 6 日，Artificial Analysis 非流式转写榜记录的词错误率为 1.95%，与同表的 Scribe v3 相同。",
+      "dateNote": "12 月 3 日进入 Microsoft Foundry 公共预览。",
+      "tags": [
+        "语音识别",
+        "多语言"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "MAI Transcribe 2.5",
+        "Microsoft ASR",
+        "微软语音转写"
+      ],
+      "sources": [
+        {
+          "title": "Microsoft AI · 模型发布",
+          "titleEn": "Microsoft AI · Model launch",
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+        },
+        {
+          "title": "Microsoft Foundry · 公共预览与定价",
+          "titleEn": "Microsoft Foundry · Public preview and pricing",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
+        },
+        {
+          "title": "Artificial Analysis · 非流式语音转写",
+          "titleEn": "Artificial Analysis · Non-streaming speech recognition",
+          "url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-live",
+      "date": "2026-12-02",
+      "name": "Gemini 4 Live / Live Translate",
+      "company": "google",
+      "kind": "release",
+      "summary": "Google 同日推出实时语音对话和语音翻译两款模型，分别面向 Gemini Live 对话和跨语言交流。",
+      "details": "Live 可同时理解语音、文字与画面，Live Translate 面向 70 多种语言的口语翻译。两款模型均支持 128K 输入，Google 分别公布了其能力与输入方式。",
+      "dateNote": "按 Google 同时发布两个型号的日期合并记录。",
+      "tags": [
+        "实时语音",
+        "多语言"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Gemini 4 Live Translate",
+        "Google Translate",
+        "Gemini Live"
+      ],
+      "sources": [
+        {
+          "title": "Google · 发布与产品接入",
+          "titleEn": "Google · Launch and product rollout",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        },
+        {
+          "title": "Google DeepMind · 模型卡",
+          "titleEn": "Google DeepMind · Model cards",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-audio/"
+        }
+      ]
+    },
+    {
+      "id": "seed-tts-3-0",
+      "date": "2026-12-01",
+      "name": "Seed TTS 3.0",
+      "company": "bytedance",
+      "kind": "release",
+      "summary": "字节跳动推出可控制音色和语气的语音合成模型，支持 100 多种语言和方言，已接入剪映与即梦。",
+      "details": "创作者可用参考录音复现音色，并通过文字指令调整表达。12 月 6 日，Artificial Analysis 在指定音色的听感盲评中给出 1216 Elo，名次区间为第 1 至第 3。",
+      "dateNote": "采用 12 月 1 日对外发布的日期，由当日报道和火山引擎产品资料交叉核验。",
+      "tags": [
+        "音频生成",
+        "多语言"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "豆包语音合成3.0",
+        "Seed-TTS 3.0",
+        "豆包语音3.0"
+      ],
+      "sources": [
+        {
+          "title": "火山引擎 · 语音合成产品说明",
+          "titleEn": "Volcengine · Speech synthesis",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh"
+        },
+        {
+          "title": "火山引擎 · Seed TTS 3.0",
+          "titleEn": "Volcengine · Seed TTS 3.0",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro?lang=zh"
+        },
+        {
+          "title": "IT之家 · 发布日期交叉核验",
+          "titleEn": "IT Home · Launch date corroboration",
+          "url": "https://www.ithome.com/1/034/953.htm"
+        },
+        {
+          "title": "Artificial Analysis · 指定音色语音合成榜",
+          "titleEn": "Artificial Analysis · Controlled Voice leaderboard",
+          "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice"
+        }
+      ]
+    },
+    {
+      "id": "amazon-ergo",
+      "date": "2026-12-01",
+      "name": "Amazon Ergo",
+      "company": "amazon",
+      "kind": "weights",
+      "summary": "亚马逊发布面向编程和长程任务的推理模型，同时在 Bedrock 提供 API 并开放权重。",
+      "details": "Ergo 采用混合专家架构，共 1.1 万亿参数，每个 token 激活 550 亿参数。Bedrock 提供 100 万 token 的上下文，单次最多输出 131,072 个 token。下载的权重适用 Amazon Ergo 专用许可。",
+      "dateNote": "日期采用 AWS 模型卡所列的 12 月 1 日首发日。",
+      "tags": [
+        "混合专家",
+        "推理",
+        "编程"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Ergo 1.0",
+        "Amazon Frontier Model Research",
+        "amazon.ergo-1.0"
+      ],
+      "sources": [
+        {
+          "title": "Amazon · Ergo 发布",
+          "titleEn": "Amazon · Ergo launch",
+          "url": "https://www.aboutamazon.com/amazon-ergo"
+        },
+        {
+          "title": "AWS · Bedrock 模型卡",
+          "titleEn": "AWS · Bedrock model card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+        },
+        {
+          "title": "Amazon FMR · 权重及许可",
+          "titleEn": "Amazon FMR · Weights and license",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        }
+      ]
+    },
+    {
+      "id": "flux-3-1-image",
+      "date": "2026-12-03",
+      "name": "FLUX 3.1 Image",
+      "company": "bfl",
+      "kind": "release",
+      "summary": "Black Forest Labs 推出 Quality 和 Fast 两档图像生成与编辑模型，支持同时引用多张图片。",
+      "details": "12 月 6 日，Artificial Analysis 文生图盲评将 Quality 与 Fast 分别列为第 7、8，两者的名次区间均为第 6 至第 10。BFL 提供托管 API 和商业本地部署许可。",
+      "dateNote": "采用 BFL 公布 FLUX 3.1 Image 的日期。",
+      "tags": [
+        "图像生成",
+        "图像编辑"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "FLUX.3.1",
+        "FLUX 3.1 Image Fast",
+        "FLUX 3.1 Image Quality"
+      ],
+      "sources": [
+        {
+          "title": "Black Forest Labs · FLUX 3.1 Image",
+          "titleEn": "Black Forest Labs · FLUX 3.1 Image",
+          "url": "https://bfl.ai/blog/flux-3-1"
+        },
+        {
+          "title": "Artificial Analysis · 文生图偏好榜",
+          "titleEn": "Artificial Analysis · Text-to-image preferences",
+          "url": "https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image"
+        }
+      ]
+    },
+    {
+      "id": "ling-3-2-flash",
+      "date": "2026-11-05",
+      "name": "Ling-3.2-flash",
+      "company": "inclusionai",
+      "kind": "release",
+      "summary": "蚂蚁百灵通过 API 推出原生多模态 Flash 型号，可在百万 token 上下文内分析文字、图像与视频。",
+      "details": "Flash 提供按量计费的长上下文服务。11 月 23 日发布的 Ling-3.2-air 则有独立的权重、上下文规格和评测成绩。",
+      "dateNote": "百灵官方发布记录将 Flash 的发布日期列为 11 月 5 日。",
+      "tags": [
+        "多模态",
+        "推理"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Ling 3.2 Flash",
+        "百灵 3.2 Flash"
+      ],
+      "sources": [
+        {
+          "title": "蚂蚁百灵 · 发布记录",
+          "titleEn": "Ant Ling · Release history",
+          "url": "https://www.ant-ling.com/zh/blog"
+        },
+        {
+          "title": "百灵开放平台 · 型号与规格",
+          "titleEn": "Ant Ling platform · Models and specifications",
+          "url": "https://developer.ant-ling.com/en/docs/models/ling"
+        }
+      ]
+    },
+    {
       "id": "seed-audio-1-5",
       "date": "2026-11-30",
       "name": "Seed Audio 1.5",
       "company": "bytedance",
       "kind": "release",
       "summary": "为视频生成与画面同步的对白、配乐和音效，可按角色或声音类别分轨输出。",
-      "details": "即梦和剪映首批接入。模型可组合文字、视频和最多 6 段参考音频，单次最长生成 6 分钟，支持 30 多种语言的视频翻配。",
-      "dateNote": "11 月 30 日为产品发布日期。火山引擎当时公布的国内 API 计划上线日为 12 月 2 日。",
+      "details": "即梦和剪映首批接入。模型可组合文字、视频和最多 6 段参考音频，单次最长生成 6 分钟，支持 30 多种语言的视频翻配。 国内 API 型号为 doubao-seed-audio-1-5-261128，可生成完整音频、视频配音或独立音轨。",
+      "dateNote": "11 月 30 日在即梦与剪映发布。截至 12 月 6 日，国内 API 已开放。",
       "tags": [
         "音频生成",
         "视频配声"
@@ -190,7 +518,8 @@ window.MODEL_ATLAS = (() => {
         "SeedAudio 1.5",
         "视频配音",
         "Dreamina",
-        "剪映"
+        "剪映",
+        "doubao-seed-audio-1-5-261128"
       ],
       "sources": [
         {
@@ -202,6 +531,16 @@ window.MODEL_ATLAS = (() => {
           "title": "火山引擎 · 国内 API 上线计划",
           "titleEn": "Volcengine · Planned domestic API availability",
           "url": "https://docs.volcengine.com/docs/doubao-voice/audio1-5marketingplan?lang=zh"
+        },
+        {
+          "title": "火山方舟 · API 使用说明",
+          "titleEn": "Volcengine Ark · API guide",
+          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/seed-audio-1-5"
+        },
+        {
+          "title": "火山方舟 · 中国区价格",
+          "titleEn": "Volcengine Ark · Mainland China rates",
+          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
         }
       ]
     },
@@ -624,7 +963,7 @@ window.MODEL_ATLAS = (() => {
       "company": "zhipu",
       "kind": "release",
       "summary": "智谱首次在旗舰模型中采用循环 Transformer，让共享参数的中间层执行两次，用于长程编程任务与视觉理解。",
-      "details": "GLM-5.4 在 GLM-5 系列的基础上复用 28 个中间层。首发入口包括 GLM Coding Plan、ZCode 和 Z.ai Chat。ZCode 文档列出的 Coding Plan 上下文窗口为 100 万 token。智谱另行预告了按量 API，并计划在完成安全加固后开放权重。",
+      "details": "GLM-5.4 在 GLM-5 系列的基础上复用 28 个中间层。首发入口包括 GLM Coding Plan、ZCode 和 Z.ai Chat。12 月 2 日开放按量 API，提供 1M 上下文和最多 128K 输出。",
       "dateNote": "11 月 23 日，智谱发布模型，ZCode 4.0.0 同日向 Coding Plan 用户提供 GLM-5.4。",
       "tags": [
         "编程",
@@ -647,6 +986,16 @@ window.MODEL_ATLAS = (() => {
           "title": "ZCode · Coding Plan 与上下文窗口",
           "titleEn": "ZCode · Coding Plan and context window",
           "url": "https://zcode.z.ai/en/docs/qa"
+        },
+        {
+          "title": "智谱 · 按量 API 上线记录",
+          "titleEn": "Z.ai · Metered API rollout",
+          "url": "https://docs.bigmodel.cn/cn/update/new-releases"
+        },
+        {
+          "title": "Z.ai · API 型号与规格",
+          "titleEn": "Z.ai · API specifications",
+          "url": "https://docs.z.ai/guides/llm/glm-5.4"
         }
       ],
       "searchAliases": [
@@ -2295,7 +2644,7 @@ window.MODEL_ATLAS = (() => {
       "name": "FLUX.1 dev / schnell",
       "company": "bfl",
       "kind": "weights",
-      "summary": "开放 120 亿参数的文生图模型，提供面向质量的 dev 和少步生成的 schnell 两种权重。",
+      "summary": "FLUX.1 dev / schnell 同日开放文生图权重。两款模型均有 120 亿参数，dev 面向高质量生成，schnell 可少步生成。",
       "details": "采用整流流 Transformer 架构：dev 使用引导蒸馏，schnell 可在 1–4 步生成图像，并接入 ComfyUI 与 Diffusers。dev 权重采用非商业许可，schnell 采用 Apache 2.0；同日推出的 pro 通过 API 提供，不属于本节点的开放权重范围。",
       "dateNote": "采用 Black Forest Labs 于 2024 年 8 月 1 日发布 FLUX.1 的官方公告；同日开放的 dev 与 schnell 合并记录。",
       "tags": [
@@ -2320,7 +2669,9 @@ window.MODEL_ATLAS = (() => {
           "titleEn": "FLUX.1 schnell: Model card and weights",
           "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
         }
-      ]
+      ],
+      "familyName": "FLUX 图像模型",
+      "familyNameEn": "FLUX image models"
     },
     {
       "id": "gpt-4o-image",
@@ -3467,7 +3818,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-01',
+    checkedAt: '2026-12-06',
     scope: '语言与多模态模型，涵盖语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -3484,5 +3835,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-01', updatedAt: '2026-12-01', companies, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-06', updatedAt: '2026-12-06', companies, companyRanking, kinds, themes, releases, coverage });
 })();

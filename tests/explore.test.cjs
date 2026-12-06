@@ -281,7 +281,7 @@ for (const language of ['zh', 'en']) {
       const priceHtml = section(html, 'detail-pricing');
       const scoreHtml = section(html, 'detail-scores');
       assert.equal(Boolean(specHtml), Boolean(specs), `${id}: specifications presence`);
-      assert.equal(Boolean(priceHtml), Boolean(prices), `${id}: pricing presence`);
+      assert.equal(Boolean(priceHtml), Boolean(prices || current.MODEL_ATLAS_PRICES.usageRates[id]), `${id}: pricing presence`);
       assert.equal(Boolean(scoreHtml), Boolean(scores), `${id}: scores presence`);
       for (const variant of specs?.variants || []) {
         assert.ok(specHtml.includes(`<h4>${escape(variant.name)}</h4>`), `${id}: specification variant`);
@@ -360,7 +360,8 @@ for (const language of ['zh', 'en']) {
       for (const [className, data] of [['detail-specs', current.MODEL_ATLAS_SPECS], ['detail-pricing', current.MODEL_ATLAS_PRICES]]) {
         const content = section(html, className);
         if (!content) continue;
-        const expected = record.section === 'hardware' ? record.release.hardware.checkedAt : data.entries[record.release.id].checkedAt || data.checkedAt;
+        const entry = record.section === 'hardware' ? record.release.hardware : data.entries[record.release.id] || data.usageRates?.[record.release.id];
+        const expected = entry.checkedAt || data.checkedAt;
         const heading = /<div class="detail-section-title">[\s\S]*?<\/div>/.exec(content)?.[0];
         assert.ok(heading?.includes(`datetime="${expected}"`), `${record.key}: ${className} check date next to heading`);
         assert.ok(heading.includes(language === 'en' ? 'Checked' : '核对日期'), `${record.key}: a check date is not called a snapshot date`);

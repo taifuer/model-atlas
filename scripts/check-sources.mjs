@@ -66,6 +66,7 @@ export function collectSources(window, sections = SECTIONS) {
   if (sections.includes('models')) {
     for (const [name, data] of Object.entries({ specifications: window.MODEL_ATLAS_SPECS, prices: window.MODEL_ATLAS_PRICES, scores: window.MODEL_ATLAS_SCORES, types: window.MODEL_ATLAS_TYPES })) {
       for (const [entryId, entry] of Object.entries(data?.entries || {})) visit(entry, { section: 'models', entryId }, name);
+      for (const [entryId, entry] of Object.entries(data?.usageRates || {})) visit(entry, { section: 'models', entryId }, 'prices.usageRates');
       if (data?.benchmarks) visit(data.benchmarks, { section: 'models', entryId: null }, `${name}.benchmarks`);
     }
   }

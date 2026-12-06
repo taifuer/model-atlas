@@ -9,7 +9,7 @@ const { MODEL_ATLAS: models, MODEL_ATLAS_PRICES: prices } = context.window;
 
 test('documented rates retain currency, units, exact versions, and first-party evidence', () => {
   const ids = new Set(models.releases.map(model => model.id));
-  const hosts = new Set(['console.volcengine.com', 'platform.stepfun.ai', 'longcat.ai', 'thinkingmachines.ai', 'tinker-docs.thinkingmachines.ai', 'cloud.tencent.com', 'platform.kimi.ai', 'docs.inceptionlabs.ai', 'www.inceptionlabs.ai', 'www.minimax.io', 'www.liquid.ai', 'dev.meta.ai', 'docs.mistral.ai', 'www.anthropic.com', 'blog.google', 'aistudio.google.com', 'developers.openai.com', 'platform.claude.com', 'ai.google.dev', 'api-docs.deepseek.com', 'docs.x.ai', 'docs.z.ai', 'www.qwencloud.com', 'docs.qwencloud.com', 'platform.minimax.io', 'mimo.mi.com']);
+  const hosts = new Set(['docs.aws.amazon.com', 'developer.ant-ling.com', 'console.volcengine.com', 'platform.stepfun.ai', 'longcat.ai', 'thinkingmachines.ai', 'tinker-docs.thinkingmachines.ai', 'cloud.tencent.com', 'platform.kimi.ai', 'docs.inceptionlabs.ai', 'www.inceptionlabs.ai', 'www.minimax.io', 'www.liquid.ai', 'dev.meta.ai', 'docs.mistral.ai', 'www.anthropic.com', 'blog.google', 'aistudio.google.com', 'developers.openai.com', 'platform.claude.com', 'ai.google.dev', 'api-docs.deepseek.com', 'docs.x.ai', 'docs.z.ai', 'www.qwencloud.com', 'docs.qwencloud.com', 'platform.minimax.io', 'mimo.mi.com']);
   assert.equal(prices.unitTokens, 1000000);
   assert.equal(prices.inputType, 'uncached-text');
   assert.equal(prices.outputType, 'text');
@@ -84,13 +84,13 @@ test('new availability and API replacements preserve variant and historical pric
   assert.equal(wonder.variants[0].tiers[0].input, 4);
   assert.equal(wonder.variants[0].tiers[0].output, 20);
   const argon = prices.entries['gemini-4-argon'].variants[0];
-  assert.equal(argon.tiers.length, 1, 'Future December pricing belongs in the dated note, not current price tiers');
-  assert.equal(argon.announced, undefined);
-  assert.equal(argon.tiers[0].validUntil, '2026-11-30');
-  assert.match(argon.noteEn, /December 1/);
-  const carbon = prices.entries['gemini-4-carbon'].variants[0];
-  assert.deepEqual(Array.from(carbon.tiers, tier => [tier.input, tier.output, tier.validUntil]), [[2, 10, '2026-11-30']]);
-  assert.match(carbon.noteEn, /December 1/);
+  for (const variant of [argon, prices.entries['gemini-4-carbon'].variants[0]]) {
+    assert.deepEqual(Array.from(variant.tiers, tier => [tier.input, tier.output]), [[4, 20]]);
+    assert.equal(variant.tiers[0].validUntil, undefined);
+    assert.equal(variant.promotional, undefined);
+    assert.match(variant.noteEn, /December 1/);
+  }
+  assert.match(argon.noteEn, /December 15/);
   for (const id of ['gemini-3-5-flash', 'gemini-3-7-flash', 'mimo-v2-5']) {
     for (const variant of prices.entries[id].variants) {
       assert.equal(variant.archived, true, id);
@@ -100,4 +100,22 @@ test('new availability and API replacements preserve variant and historical pric
   }
   assert.equal(prices.entries['gemini-3-5-flash'].variants[0].tiers[0].input, 1.5, 'Retain historical price, not replacement-model price');
   assert.match(prices.entries['mimo-v2-5'].variants[0].noteEn, /October 14.*18:00.*October 21.*10:00/);
+});
+
+test('media rates preserve their billing units and source in both languages', () => {
+  const modelIds = new Set(models.releases.map(release => release.id));
+  for (const [id, entry] of Object.entries(prices.usageRates)) {
+    assert.ok(modelIds.has(id) && !prices.entries[id], id);
+    assert.ok(entry.unit && entry.unitEn && entry.name && entry.note && entry.noteEn, id);
+    assert.ok(entry.rates.length && entry.sources.length, id);
+    assert.ok(entry.checkedAt <= models.updatedAt, id);
+    for (const rate of entry.rates) {
+      assert.ok(Number.isFinite(rate.amount) && rate.amount > 0 && rate.label && rate.labelEn, id);
+    }
+  }
+  const audio = prices.usageRates['seed-audio-1-5'];
+  assert.equal(audio.unitEn, 'output min');
+  assert.deepEqual(Array.from(audio.rates, rate => rate.amount), [1, 6, 4, 0.35]);
+  assert.equal(prices.usageRates['mai-transcribe-2-5'].unitEn, 'audio hour');
+  assert.equal(prices.usageRates['flux-3-1-image'].unitEn, 'image (1 MP)');
 });

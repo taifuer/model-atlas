@@ -120,8 +120,9 @@ for (const language of ['zh', 'en']) {
         const model = section === 'models';
         const specs = model ? window.MODEL_ATLAS_SPECS.entries[id] : child.hardware;
         const prices = model && window.MODEL_ATLAS_PRICES.entries[id];
+        const usage = model && window.MODEL_ATLAS_PRICES.usageRates[id];
         const scores = model && window.MODEL_ATLAS_SCORES.entries[id];
-        for (const [name, data] of Object.entries({ specs, pricing: prices, scores })) {
+        for (const [name, data] of Object.entries({ specs, pricing: prices || usage, scores })) {
           assert.equal(body.includes(`id="history-${id}-${name}-title"`), Boolean(data), `${key} ${name}`);
         }
         for (const variant of [...(specs?.variants || []), ...(prices?.variants || [])]) {
@@ -141,6 +142,11 @@ for (const language of ['zh', 'en']) {
               assert.ok(body.includes(`<dd>${symbol}${rate.toLocaleString('en-US', { maximumFractionDigits: 6 })}</dd>`), key);
             }
           }
+        }
+        if (usage) {
+          assert.ok(body.includes(escape(ui.L(usage.unit, usage.unitEn))), key);
+          for (const rate of usage.rates) assert.ok(body.includes(escape(ui.L(rate.label, rate.labelEn))), key);
+          for (const url of usage.sources) assert.ok(body.includes(escape(url)), key);
         }
         for (const fact of child.hardware?.facts || []) {
           assert.ok(body.includes(`<dt>${escape(ui.L(fact.label, fact.labelEn))}</dt><dd>${escape(ui.L(fact.value, fact.valueEn || fact.value))}</dd>`), key);

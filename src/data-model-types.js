@@ -3,6 +3,96 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "qwen-4-35b-a3b": {
+      "checkedAt": "2026-12-06",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      ]
+    },
+    "minimax-m4": {
+      "checkedAt": "2026-12-06",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://www.minimax.io/blog/m4"
+      ]
+    },
+    "medgemma-2": {
+      "checkedAt": "2026-12-06",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://huggingface.co/google/medgemma-2-E4B-it"
+      ]
+    },
+    "mai-transcribe-2-5": {
+      "checkedAt": "2026-12-06",
+      "category": "multimodal",
+      "tasks": [
+        "speech-recognition"
+      ],
+      "sources": [
+        "https://microsoft.ai/news/mai-transcribe-2-5/"
+      ]
+    },
+    "gemini-4-live": {
+      "checkedAt": "2026-12-06",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://deepmind.google/models/model-cards/gemini-4-audio/"
+      ]
+    },
+    "seed-tts-3-0": {
+      "checkedAt": "2026-12-06",
+      "category": "multimodal",
+      "tasks": [
+        "audio-generation"
+      ],
+      "sources": [
+        "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro?lang=zh"
+      ]
+    },
+    "amazon-ergo": {
+      "checkedAt": "2026-12-06",
+      "category": "text",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+      ]
+    },
+    "flux-3-1-image": {
+      "checkedAt": "2026-12-06",
+      "category": "multimodal",
+      "tasks": [
+        "image-generation"
+      ],
+      "sources": [
+        "https://bfl.ai/blog/flux-3-1"
+      ]
+    },
+    "ling-3-2-flash": {
+      "checkedAt": "2026-12-06",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://developer.ant-ling.com/en/docs/models/ling"
+      ]
+    },
     "seed-audio-1-5": {
       "checkedAt": "2026-12-01",
       "category": "multimodal",

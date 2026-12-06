@@ -1,7 +1,7 @@
 // Primary-source history of AI methods, computing frameworks, and deployment.
 (() => {
   const data = {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-06",
   "updatedAt": "2026-12-01",
   "accessFilter": false,
   "companies": [
@@ -3041,7 +3041,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-01",
+    "checkedAt": "2026-12-06",
     "scope": "算法、计算框架、推理部署与容器沙箱中具有经典性、代表性或影响力的公开节点。",
     "method": "以原始论文、项目公告与发布记录核对日期，区分预览、正式可用和后续更新；不逐条收录常规软件版本。",
     "references": []

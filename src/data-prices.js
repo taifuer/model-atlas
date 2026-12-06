@@ -6,7 +6,202 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
   "unitTokens": 1000000,
   "inputType": "uncached-text",
   "outputType": "text",
+  "usageRates": {
+    "seed-audio-1-5": {
+      "name": "Seed Audio 1.5",
+      "checkedAt": "2026-12-06",
+      "currency": "CNY",
+      "unit": "输出分钟",
+      "unitEn": "output min",
+      "rates": [
+        {
+          "label": "文生音频 / 无视频参考",
+          "labelEn": "Text or non-video reference",
+          "amount": 1
+        },
+        {
+          "label": "有视频参考",
+          "labelEn": "With video reference",
+          "amount": 6
+        },
+        {
+          "label": "视频翻配",
+          "labelEn": "Video dubbing",
+          "amount": 4
+        },
+        {
+          "label": "音频分轨（每轨）",
+          "labelEn": "Stem separation (per track)",
+          "amount": 0.35
+        }
+      ],
+      "sources": [
+        "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+      ],
+      "note": "中国区火山方舟按输出时长计费，分轨按每条输出轨的时长分别计费。",
+      "noteEn": "Volcengine Ark in mainland China bills by output duration. Each separated track is metered individually."
+    },
+    "mai-transcribe-2-5": {
+      "name": "MAI-Transcribe-2.5",
+      "checkedAt": "2026-12-06",
+      "currency": "USD",
+      "unit": "音频小时",
+      "unitEn": "audio hour",
+      "rates": [
+        {
+          "label": "公共预览",
+          "labelEn": "Public preview",
+          "amount": 0.1
+        }
+      ],
+      "sources": [
+        "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
+      ],
+      "note": "Microsoft Foundry 按待转写录音的时长计费。",
+      "noteEn": "Microsoft Foundry charges for the duration of the recording submitted for transcription."
+    },
+    "flux-3-1-image": {
+      "name": "FLUX 3.1 Image",
+      "checkedAt": "2026-12-06",
+      "currency": "USD",
+      "unit": "张（1 MP）",
+      "unitEn": "image (1 MP)",
+      "rates": [
+        {
+          "label": "Fast",
+          "labelEn": "Fast",
+          "amount": 0.015
+        },
+        {
+          "label": "Quality",
+          "labelEn": "Quality",
+          "amount": 0.03
+        }
+      ],
+      "sources": [
+        "https://bfl.ai/blog/flux-3-1"
+      ],
+      "note": "两档价格均已包含参考图像，适用于 1 MP 输出。",
+      "noteEn": "Both prices include reference images and apply to 1 MP output."
+    }
+  },
   "entries": {
+    "qwen-4-35b-a3b": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "qwen4-35b-a3b",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 0.06,
+              "output": 0.36,
+              "label": "新加坡 · 国际部署",
+              "labelEn": "Singapore · international deployment"
+            }
+          ],
+          "sources": [
+            "https://docs.qwencloud.com/models/qwen4-35b-a3b"
+          ],
+          "note": "缓存命中输入为每百万 token 0.003 美元。",
+          "noteEn": "Cached input costs $0.003 per million tokens."
+        }
+      ]
+    },
+    "minimax-m4": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "MiniMax-M4",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 0.8,
+              "output": 3.1,
+              "label": "国际站 · 标准 API",
+              "labelEn": "International platform · standard API"
+            }
+          ],
+          "sources": [
+            "https://platform.minimax.io/docs/pricing/overview"
+          ],
+          "note": "缓存读取为每百万 token 0.05 美元。",
+          "noteEn": "Cache reads cost $0.05 per million tokens."
+        }
+      ]
+    },
+    "amazon-ergo": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "amazon.ergo-1.0",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 1,
+              "output": 3,
+              "label": "Bedrock Standard · 全球跨区域推理",
+              "labelEn": "Bedrock Standard · global cross-region inference"
+            },
+            {
+              "input": 1.1,
+              "output": 3.3,
+              "label": "Bedrock Standard · 美国跨区域推理",
+              "labelEn": "Bedrock Standard · US cross-region inference"
+            }
+          ],
+          "sources": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+          ],
+          "note": "全球跨区域推理的缓存读取为每百万 token 0.03 美元。",
+          "noteEn": "Cache reads on the global profile cost $0.03 per million tokens."
+        }
+      ]
+    },
+    "ling-3-2-flash": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "Ling-3.2-flash",
+          "currency": "CNY",
+          "tiers": [
+            {
+              "input": 2,
+              "output": 6,
+              "label": "百灵开放平台 · 国内 API",
+              "labelEn": "Ant Ling platform · mainland China API"
+            }
+          ],
+          "sources": [
+            "https://developer.ant-ling.com/zh-CN/docs/models/price"
+          ],
+          "note": "缓存命中输入为每百万 token 0.40 元。",
+          "noteEn": "Cached input costs ¥0.40 per million tokens."
+        }
+      ]
+    },
+    "glm-5-4": {
+      "checkedAt": "2026-12-06",
+      "variants": [
+        {
+          "name": "glm-5.4",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 1.4,
+              "output": 4.4,
+              "label": "Z.ai 国际站 · 标准 API",
+              "labelEn": "Z.ai international platform · standard API"
+            }
+          ],
+          "sources": [
+            "https://docs.z.ai/guides/overview/pricing"
+          ],
+          "note": "缓存命中输入为每百万 token 0.26 美元。",
+          "noteEn": "Cached input costs $0.26 per million tokens."
+        }
+      ]
+    },
     "seed-2-1": {
       "checkedAt": "2026-12-01",
       "variants": [
@@ -1740,55 +1935,50 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       ]
     },
     "gemini-4-carbon": {
-      "checkedAt": "2026-11-20",
+      "checkedAt": "2026-12-06",
       "variants": [
         {
           "name": "gemini-4-carbon",
           "currency": "USD",
-          "promotional": true,
           "tiers": [
             {
-              "input": 2,
-              "output": 10,
-              "label": "首发优惠 · 至 2026.11.30",
-              "labelEn": "Introductory rate · through Nov 30, 2026",
-              "validUntil": "2026-11-30"
+              "input": 4,
+              "output": 20,
+              "label": "付费 Standard 档",
+              "labelEn": "Paid Standard tier"
             }
           ],
           "sources": [
             "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
             "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
           ],
-          "note": "输出价格包含思考 tokens。Google 公布的 12 月 1 日起标准费率为每百万 tokens 输入 4 美元、输出 20 美元。",
-          "noteEn": "Output includes thinking tokens. Google lists rates of $4 per million input tokens and $20 per million output tokens from December 1."
+          "note": "12 月 1 日起执行标准价，输出包含思考 token。",
+          "noteEn": "Standard rates apply from December 1. Output includes thinking tokens."
         }
       ]
     },
     "gemini-4-argon": {
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-12-06",
       "variants": [
         {
           "name": "gemini-4-argon",
           "currency": "USD",
-          "promotional": true,
           "tiers": [
             {
-              "input": 2,
-              "output": 10,
-              "label": "首发优惠 · 至 2026.11.30",
-              "labelEn": "Introductory rate · through Nov 30, 2026",
-              "validUntil": "2026-11-30"
+              "input": 4,
+              "output": 20,
+              "label": "付费 Standard 档",
+              "labelEn": "Paid Standard tier"
             }
           ],
           "sources": [
-            "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon"
+            "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
+            "https://aistudio.google.com/docs/pricing#gemini-4-argon"
           ],
-          "note": "2026 年 10 月 13 日 API 正式开放；官方计划自 12 月 1 日起调整为输入 $4、输出 $20 / 百万 tokens。",
-          "noteEn": "The API became generally available on October 13, 2026. Published rates rise to $4 input and $20 output per million tokens on December 1."
+          "note": "12 月 1 日起执行标准价，输出包含思考 token。 Google 计划从 12 月 15 日起将 Argon 请求路由至 Carbon。",
+          "noteEn": "Standard rates apply from December 1. Output includes thinking tokens. Google plans to route Argon requests to Carbon starting December 15."
         }
-      ],
-      "note": "采用 Gemini Developer API 付费 Standard 档；输出包含思考 tokens。",
-      "noteEn": "Paid Standard rates for the Gemini Developer API. Output includes thinking tokens."
+      ]
     },
     "muse-wonder": {
       "checkedAt": "2026-10-15",

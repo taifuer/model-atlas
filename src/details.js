@@ -95,16 +95,24 @@
     return `<section class="detail-specs" aria-labelledby="${headingId('specs')}">${sectionHeading('specs', L('基本信息', 'Specifications'), checkedAt, `about.html?lang=${language}#specifications`, L('字段说明', 'Field guide'))}${variants}${note ? `<p class="spec-note">${escape(note)}</p>` : ''}</section>`;
   }
   function pricing() {
+    if (page !== 'models') return '';
     const data = window.MODEL_ATLAS_PRICES;
-    const entry = page === 'models' ? data?.entries[id] : null;
-    if (!entry) return '';
+    const entry = data?.entries[id];
+    const usage = data?.usageRates?.[id];
+    if (!usage && !entry) return '';
+    const heading = sectionHeading('pricing', L('API 价格', 'API pricing'), (usage || entry).checkedAt || data.checkedAt, `about.html?lang=${language}#pricing`, L('计价说明', 'Pricing guide'));
+    const sources = urls => urls.map((url, i) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${L('官方价格', 'Official pricing')}${urls.length > 1 ? ` ${i + 1}` : ''}</a>`).join(' · ');
+    if (usage) {
+      const unit = escape(L(usage.unit, usage.unitEn));
+      const rows = usage.rates.map(rate => `<div><dt>${escape(L(rate.label, rate.labelEn))}</dt><dd>${money(rate.amount, usage.currency)} / ${unit}</dd></div>`).join('');
+      return `<section class="detail-pricing" aria-labelledby="${headingId('pricing')}">${heading}<div class="spec-variant"><div class="spec-version"><${variantTag}>${escape(usage.name)}</${variantTag}></div><dl class="spec-grid">${rows}</dl><p class="spec-note">${escape(L(usage.note, usage.noteEn))}</p><p class="spec-sources">${sources(usage.sources)}</p></div></section>`;
+    }
     const variants = entry.variants.map(variant => {
       const note = english ? variant.noteEn : variant.note;
-      return `<div class="spec-variant"><div class="spec-version"><${variantTag}>${escape(variant.name)}</${variantTag}><span>${variant.currency} / ${L('百万 tokens', 'million tokens')}${variant.archived ? ` · ${L('历史文档价', 'Archived rate')}` : ''}</span></div>${variant.tiers.map(rate => `<div class="price-tier"><p class="price-condition">${escape(english ? rate.labelEn : rate.label)}</p><dl class="spec-grid"><div><dt>${L('输入 · 未缓存', 'Input · uncached')}</dt><dd>${money(rate.input, variant.currency)}</dd></div><div><dt>${L('输出', 'Output')}</dt><dd>${money(rate.output, variant.currency)}</dd></div></dl></div>`).join('')}${note ? `<p class="spec-note">${escape(note)}</p>` : ''}<p class="spec-sources">${variant.sources.map((url, i) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${L('官方价格', 'Official pricing')}${variant.sources.length > 1 ? ` ${i + 1}` : ''}</a>`).join(' · ')}</p></div>`;
+      return `<div class="spec-variant"><div class="spec-version"><${variantTag}>${escape(variant.name)}</${variantTag}><span>${variant.currency} / ${L('百万 tokens', 'million tokens')}${variant.archived ? ` · ${L('历史文档价', 'Archived rate')}` : ''}</span></div>${variant.tiers.map(rate => `<div class="price-tier"><p class="price-condition">${escape(english ? rate.labelEn : rate.label)}</p><dl class="spec-grid"><div><dt>${L('输入 · 未缓存', 'Input · uncached')}</dt><dd>${money(rate.input, variant.currency)}</dd></div><div><dt>${L('输出', 'Output')}</dt><dd>${money(rate.output, variant.currency)}</dd></div></dl></div>`).join('')}${note ? `<p class="spec-note">${escape(note)}</p>` : ''}<p class="spec-sources">${sources(variant.sources)}</p></div>`;
     }).join('');
     const note = english ? entry.noteEn : entry.note;
-    const checkedAt = entry.checkedAt || data.checkedAt;
-    return `<section class="detail-pricing" aria-labelledby="${headingId('pricing')}">${sectionHeading('pricing', L('API 价格', 'API pricing'), checkedAt, `about.html?lang=${language}#pricing`, L('计价说明', 'Pricing guide'))}<p class="price-intro">${L('官方文本 API 按量计费，单位为每百万 tokens。缓存、批量、工具及多模态费用另计。', 'Official pay-as-you-go text API rates per million tokens. Cache, Batch, tools, and other modalities are priced separately.')}</p>${variants}${note ? `<p class="spec-note">${escape(note)}</p>` : ''}<p class="spec-note">${L('文档价格，不代表首发价格或当前可用性。', 'Documented rates, not launch prices or a guarantee of availability.')}</p></section>`;
+    return `<section class="detail-pricing" aria-labelledby="${headingId('pricing')}">${heading}<p class="price-intro">${L('官方文本 API 按量计费，单位为每百万 tokens。缓存、批量、工具及多模态费用另计。', 'Official pay-as-you-go text API rates per million tokens. Cache, Batch, tools, and other modalities are priced separately.')}</p>${variants}${note ? `<p class="spec-note">${escape(note)}</p>` : ''}<p class="spec-note">${L('文档价格，不代表首发价格或当前可用性。', 'Documented rates, not launch prices or a guarantee of availability.')}</p></section>`;
   }
   function benchmarkScores() {
     const data = window.MODEL_ATLAS_SCORES;

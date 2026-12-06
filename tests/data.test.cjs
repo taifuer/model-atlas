@@ -29,6 +29,15 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://www.aboutamazon.com/amazon-ergo', 'amazon-ergo'],
+    ['https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html', 'amazon-ergo'],
+    ['https://docs.bigmodel.cn/cn/update/new-releases', 'glm-5-4'],
+    ['https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh', 'seed-tts-3-0'],
+    ['https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro?lang=zh', 'seed-tts-3-0'],
+    ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/seed-audio-1-5', 'seed-audio-1-5'],
+    ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing', 'seed-audio-1-5'],
+    ['https://www.ant-ling.com/zh/blog', 'ling-3-2-flash'],
+    ['https://developer.ant-ling.com/en/docs/models/ling', 'ling-3-2-flash'],
     ['https://docs.volcengine.com/docs/doubao-voice/audio1-5marketingplan?lang=zh', 'seed-audio-1-5'],
     ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/latest-model', 'seed-2-1'],
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5', 'step-5'],
@@ -100,6 +109,10 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5-preview', 'step-5-preview'],
   ]);
   const reviewedHuggingFacePaths = new Map([
+    ['/Qwen/Qwen4-35B-A3B', 'qwen-4-35b-a3b'],
+    ['/google/medgemma-2-E4B-it', 'medgemma-2'],
+    ['/google/medgemma-2-26B-A4B-it', 'medgemma-2'],
+    ['/Amazon-FMR/Ergo', 'amazon-ergo'],
     ['/tencent/Hunyuan3D-1', 'hunyuan3d'],
     ['/tencent/Hunyuan3D-2', 'hunyuan3d-2'],
     ['/thinkingmachines/Inkling-2-Mini', 'inkling-2-mini'],
@@ -148,6 +161,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['/stepfun-ai/Step-3.5-Flash', 'step-3-5-flash'],
   ]);
   const reviewedRepositories = new Map([
+    ['/MiniMax-AI/MiniMax-M4', 'minimax-m4'],
     ['/openai/whisper', 'whisper'],
     ['/ggml-org/whisper.cpp', 'whisper'],
     ['/Tencent-Hunyuan/Hunyuan3D-1', 'hunyuan3d'],
@@ -159,6 +173,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ["/Tencent-Hunyuan/Hy4", "hunyuan-hy4"], ["/Tencent-Hunyuan/Hy4-flash", "hunyuan-hy4-flash"], ["/MiniMax-AI/MiniMax-H3-Image/blob/main/LICENSE", "minimax-h3-image"], ["/openai/DALL-E", "dall-e"], ["/openai/dalle-2-preview/blob/main/system-card.md", "dall-e-2"], ["/CompVis/stable-diffusion", "stable-diffusion-1"], ["/Stability-AI/generative-models", "sdxl-1"], ["/QwenLM/Qwen-Image", "qwen-image"]]);
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
+    ['https://www.ithome.com/1/034/953.htm', 'seed-tts-3-0'],
     ['https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202609/t20260917_4867742.html', 'seed-2-1'],
     ['https://www.jwview.com/jingwei/html/11-27/698693.shtml', 'hy3d-3-6'],
     ['https://www.ithome.com/1/004/705.htm', 'step-5-preview'],
@@ -266,7 +281,9 @@ test('organization ranking records a dated, comparable AA snapshot without score
   assert.equal(find('anthropic').model, 'Claude Fable 5.2 (max with fallback)');
   assert.equal(ranking.entries[0].company, 'anthropic');
   assert.equal(find('tencent').model, 'Tencent Hy4');
-  for (const company of ['amazon', 'bytedance', 'microsoft']) assert.equal(find(company), undefined, 'Earlier-version scores cannot fill missing v5 results');
+  assert.equal(find('amazon').model, 'Amazon Ergo');
+  assert.equal(find('amazon').score, 38);
+  for (const company of ['bytedance', 'microsoft']) assert.equal(find(company), undefined, 'Earlier-version scores cannot fill missing v5 results');
   assert.equal(find('google').model, 'Gemini 4 Neon (xhigh)');
   assert.equal(find('google').score, 62);
   assert.equal(find('moonshot').score, 47);
@@ -292,6 +309,8 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   const agents = context.window.AGENT_ATLAS;
   const hosts = new Set(['zcode.z.ai', 'lkml.rescloud.iu.edu', 'cloud.google.com', 'jules.google', 'docs.replit.com', 'x.ai', 'devin.ai', 'docs.devin.ai', 'registry.npmjs.org', 'developer.cloud.tencent.com', 'docs.factory.com', 'open-vsx.org', 'blog.jetbrains.com', 'blog.kilo.ai', 'www.augmentcode.com', 'zed.dev', 'ampcode.com', 'factory.com', 'earendil.com', 'about.fb.com', 'www.microsoft.com', 'www.langchain.com', 'cognition.com', 'arxiv.org', 'replit.com', 'windsurf.com', 'cursor.com', 'www.anthropic.com', 'openai.com', 'github.blog', 'blog.google', 'antigravity.google', 'claude.com', 'support.claude.com', 'mariozechner.at', 'openclaw.ai', 'nousresearch.com', 'hermes-agent.nousresearch.com', 'www.deepseek.com', 'www.codebuddy.cn', 'cloud.tencent.com', 'qoder.com', 'qwenlm.github.io', 'kiro.dev', 'www.trae.ai', 'aider.chat', 'github.com', 'opencode.ai', 'manus.im', 'huggingface.co', 'goose-docs.ai', 'developers.googleblog.com', 'aws.amazon.com', 'blog.crewai.com', 'www.warp.dev']);
   const reviewedAgentSources = new Map([
+    ['https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh', ['doubao-work']],
+    ['https://aily.feishu.cn/hc/1u7kleqg_3d5z9ttt?_lang=zh', ['doubao-work']],
     ['https://forum.cursor.com/t/cursor-is-now-grok-build/179623', ['grok-build', 'cursor-agent']],
     ['https://grok.com/product/build/changelog', ['grok-build']],
     ['https://grok.com/news/grok-build-open-source', ['grok-build']],
@@ -300,6 +319,8 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   ]);
   const isPrimary = (source, id) => hosts.has(new URL(source.url).hostname) || reviewedAgentSources.get(source.url)?.includes(id);
   const supportingReports = new Map([
+    ['https://www.xinhuanet.com/tech/20260915/5aa852a293b049778a4d08609e4f2710/c.html', 'doubao-work'],
+    ['https://www.ithome.com/1/036/224.htm', 'doubao-work'],
     ['https://www.ithome.com/1/005/046.htm', 'zcode-open-source'],
     ['https://www.wuhan.gov.cn/sy/whyw/202503/t20250307_2548285.shtml', 'manus'],
   ]);

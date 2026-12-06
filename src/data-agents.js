@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "asOf": "2026-12-06",
+  "updatedAt": "2026-12-06",
   "companies": [
     {
       "id": "anthropic",
@@ -193,6 +193,12 @@ window.AGENT_ATLAS = {
       "id": "factory",
       "name": "Factory",
       "aliases": "Droid Droids"
+    },
+    {
+      "id": "bytedance",
+      "name": "字节跳动",
+      "nameEn": "ByteDance",
+      "aliases": "Doubao Work 豆包工作 飞书 Feishu"
     }
   ],
   "kinds": {
@@ -2022,7 +2028,7 @@ window.AGENT_ATLAS = {
       "category": "harness",
       "kind": "preview",
       "summary": "用插件组合模型、工具、会话、沙箱与执行循环，并记录完整任务轨迹。",
-      "details": "基于 Cordis 的开源运行环境，组件可替换，支持标准、代码与极简模式。2026 年 11 月 11 日的 0.2.2-rc.2 支持具名、多层子智能体协作，并完善 Git Worktree 与 GitHub 评审流程；11 月 13 日的 rc.3 增加实验性 DeepSeek App 和网页版历史会话导入。另有 MIT 研究扩展 dsh-superagent-prototype，用于授权的 GitHub、飞书仓库任务，仍属研究原型。",
+      "details": "基于 Cordis 的开源运行环境，组件可替换，支持标准、代码与极简模式。2026 年 11 月 11 日的 0.2.2-rc.2 支持具名、多层子智能体协作，并完善 Git Worktree 与 GitHub 评审流程；11 月 13 日的 rc.3 增加实验性 DeepSeek App 和网页版历史会话导入。另有 MIT 研究扩展 dsh-superagent-prototype，用于授权的 GitHub、飞书仓库任务，仍属研究原型。 12 月 5 日，0.2.3-alpha.4 加入实验性远端沙箱环境，支持在已有会话上继续运行。",
       "dateNote": "采用 0.1.0 预览系列与 npm 包公开发布的日期；不把更早的内部标签日期当作公开上线日。",
       "tags": [
         "执行环境",
@@ -2069,12 +2075,69 @@ window.AGENT_ATLAS = {
           "title": "DeepSeek · 0.2.2-rc.3 发布记录",
           "titleEn": "DeepSeek: 0.2.2-rc.3 release notes",
           "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3"
+        },
+        {
+          "title": "DeepSeek · 0.2.3-alpha.4 发布记录",
+          "titleEn": "DeepSeek · 0.2.3-alpha.4 release notes",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4"
         }
       ],
       "en": {
         "summary": "Plugins compose models, tools, sessions, sandboxes and execution loops, with a recorded task trajectory.",
-        "details": "An open-source runtime built on Cordis, with replaceable components and standard, code and minimal modes. Release candidate 0.2.2-rc.2 on November 11, 2026 supports named, nested subagents and improves Git Worktree and GitHub review workflows. The November 13 rc.3 adds experimental history import from the DeepSeek app and website. The separate MIT-licensed dsh-superagent-prototype handles authorized GitHub and Feishu repository tasks and remains a research prototype.",
+        "details": "An open-source runtime built on Cordis, with replaceable components and standard, code and minimal modes. Release candidate 0.2.2-rc.2 on November 11, 2026 supports named, nested subagents and improves Git Worktree and GitHub review workflows. The November 13 rc.3 adds experimental history import from the DeepSeek app and website. The separate MIT-licensed dsh-superagent-prototype handles authorized GitHub and Feishu repository tasks and remains a research prototype. On December 5, version 0.2.3-alpha.4 added an experimental remote sandbox environment and support for continuing an existing session.",
         "dateNote": "Uses the public 0.1.0 preview-series and npm publication date, rather than earlier internal tag dates."
+      }
+    },
+    {
+      "id": "doubao-work",
+      "date": "2026-08-25",
+      "name": "豆包工作",
+      "company": "bytedance",
+      "category": "general",
+      "kind": "product",
+      "summary": "接入飞书的办公智能体，可使用团队授权的文档与会话资料制作表格、演示文稿和工作报告。",
+      "details": "9 月 15 日，字节跳动介绍了与企业共创的「豆包工作伙伴」。12 月 3 日，「AI 同事」向企业客户开放，团队可在飞书中给它分配独立身份和访问权限，在群聊、会议或文档中交办任务。",
+      "dateNote": "8 月 25 日为豆包工作首发日。9 月的企业共创和 12 月的开放分别记入产品沿革。",
+      "tags": [
+        "工具使用",
+        "任务规划"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Doubao Work",
+        "豆包工作伙伴",
+        "AI 同事",
+        "豆包工作 AI 同事",
+        "Feishu",
+        "飞书智能体"
+      ],
+      "sources": [
+        {
+          "title": "字节跳动 · 豆包工作首发",
+          "titleEn": "ByteDance · Doubao Work launch",
+          "url": "https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh"
+        },
+        {
+          "title": "飞书 · AI 同事产品说明",
+          "titleEn": "Feishu · AI coworker documentation",
+          "url": "https://aily.feishu.cn/hc/1u7kleqg_3d5z9ttt?_lang=zh"
+        },
+        {
+          "title": "新华网 · 9 月共创阶段",
+          "titleEn": "Xinhua · September enterprise collaboration",
+          "url": "https://www.xinhuanet.com/tech/20260915/5aa852a293b049778a4d08609e4f2710/c.html"
+        },
+        {
+          "title": "IT之家 · 企业开放日期交叉核验",
+          "titleEn": "IT Home · Enterprise rollout date",
+          "url": "https://www.ithome.com/1/036/224.htm"
+        }
+      ],
+      "en": {
+        "name": "Doubao Work",
+        "summary": "A workplace agent that draws on authorized Feishu documents and conversations to prepare spreadsheets, presentations and reports.",
+        "details": "On September 15, ByteDance described an AI work partner it was developing with enterprises. On December 3, it opened the AI coworker feature to enterprise customers. Teams can assign the agent its own Feishu identity and permissions and delegate tasks in chats, meetings and documents.",
+        "dateNote": "August 25 marks the original Doubao Work launch. The September collaboration and December enterprise rollout are later developments."
       }
     },
     {
@@ -2254,7 +2317,7 @@ window.AGENT_ATLAS = {
       "category": "general",
       "kind": "product",
       "summary": "通过独立云端计算机、浏览器和授权应用，在后台持续处理多项任务。",
-      "details": "OpenAI 将通用任务执行与持续工作上下文结合，用户可在 ChatGPT、Slack 或 Teams 中与 dots 协作，并查看和调整其工作。首批向符合条件市场的 Pro、Business Premium 用户开放；Enterprise 测试版需管理员启用。",
+      "details": "OpenAI 将通用任务执行与持续工作上下文结合，用户可在 ChatGPT、Slack 或 Teams 中与 dots 协作，并查看和调整其工作。首批向符合条件市场的 Pro、Business Premium 用户开放；Enterprise 测试版需管理员启用。 12 月 2 日，dots 扩展至全球 Plus、Pro、Business Standard 和 Business Premium 用户，Enterprise 工作区默认启用。",
       "dateNote": "采用官方公告及分批上线日期；同日公布的 specialist dots 属于企业试点，不作为全面开放记录。",
       "tags": [
         "任务规划",
@@ -2266,11 +2329,16 @@ window.AGENT_ATLAS = {
           "title": "OpenAI · dots 发布公告",
           "titleEn": "OpenAI · dots announcement",
           "url": "https://openai.com/index/introducing-dots/"
+        },
+        {
+          "title": "OpenAI · 12 月开放范围",
+          "titleEn": "OpenAI · December rollout",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
         }
       ],
       "en": {
         "summary": "Dedicated cloud computers, browsers, and connected apps let dots work on multiple tasks in the background.",
-        "details": "OpenAI combines general task execution with persistent work context. Users can collaborate through ChatGPT, Slack, or Teams and inspect or redirect the work. The initial rollout covers Pro and Business Premium users in eligible markets; Enterprise beta access requires an administrator to enable it.",
+        "details": "OpenAI combines general task execution with persistent work context. Users can collaborate through ChatGPT, Slack, or Teams and inspect or redirect the work. The initial rollout covers Pro and Business Premium users in eligible markets; Enterprise beta access requires an administrator to enable it. On December 2, dots expanded worldwide to Plus, Pro, Business Standard and Business Premium and became enabled by default in Enterprise workspaces.",
         "dateNote": "Uses the announcement and staged rollout date. Specialist dots announced the same day were enterprise pilots, not a general release."
       }
     },
@@ -2436,7 +2504,7 @@ window.AGENT_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-01",
+    "checkedAt": "2026-12-06",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

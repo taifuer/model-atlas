@@ -140,10 +140,13 @@
     root.style.setProperty('--journey-controls', `${controls.getBoundingClientRect().height}px`);
     offsets = periodNodes.map(node => node.getBoundingClientRect().top + scrollY);
   }
-  function follow(index, key = null) {
+  function scrollTarget(index, key) {
     const record = catalog.get(key);
     const card = cards.get(record?.parentKey);
-    const node = card && record.key !== record.parentKey ? card.querySelector(`[data-open-entry="${CSS.escape(key)}"]`) : card || periodNodes[index];
+    return card && record.key !== record.parentKey ? card.querySelector(`[data-open-entry="${CSS.escape(key)}"]`) : card || periodNodes[index];
+  }
+  function follow(index, key = null) {
+    const node = scrollTarget(index, key);
     if (!node) return;
     const destination = index === 0 && !key ? 0 : Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, scrollY + node.getBoundingClientRect().top - readingTop()));
     navigatingUntil = performance.now() + 100;
@@ -250,11 +253,16 @@
     if (scrollFrame || document.querySelector('dialog[open]')) return;
     scrollFrame = requestAnimationFrame(() => {
       scrollFrame = 0;
-      if (performance.now() < navigatingUntil) return;
+      if ((!interacted && initial.positioned) || performance.now() < navigatingUntil) return;
       const marker = scrollY + readingTop() + 2;
       let low = 0, high = offsets.length - 1;
       while (low < high) { const mid = Math.ceil((low + high) / 2); if (offsets[mid] <= marker) low = mid; else high = mid - 1; }
-      if (low !== currentIndex) goTo(low, false);
+      if (low === currentIndex) return;
+      // Near the end of the revealed months a selected link can sit below the reading line.
+      // Keep the link available until it actually scrolls out of the reading area.
+      const selected = selectedKey && scrollTarget(currentIndex, selectedKey)?.getBoundingClientRect();
+      if (selected && selected.bottom > marker - scrollY && selected.top < innerHeight) return;
+      goTo(low, false);
     });
   }, { passive: true });
   window.addEventListener('resize', measure);
@@ -262,6 +270,7 @@
   window.addEventListener('popstate', () => { const state = locationState(); appendThrough(state.revealIndex); applyQuery(state.query, false); goTo(state.index, true, state.key); });
   update();
   applyQuery(query, false);
+  if (initial.positioned) follow(initial.index, initial.key);
   window.ATLAS_EXPLORER = Object.freeze({ snapshot: () => ({ index: currentIndex, period: periods[currentIndex].key, visibleCount, visiblePeriods: periodNodes.length }), goTo, goToEntry, count: entries.length, periodCount: periods.length, get visibleCount() { return visibleCount; } });
   Promise.resolve(document.fonts?.ready).then(() => {
     measure();

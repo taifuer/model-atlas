@@ -185,6 +185,15 @@
       const description = `${variant.name} · ${rate[english ? 'labelEn' : 'label']} · ${L('输入', 'Input')} ${input} · ${L('输出', 'Output')} ${output} · ${variant.currency} / 1M tokens · ${L('查看计价条件与来源', 'View conditions and source')}`;
       chips.push(chip('pricing', `${variantLabel(scopeLabel(prices, [variant]))}<span class="fact-label">${L('输入', 'In')}</span><span>${input}</span><span class="fact-separator" aria-hidden="true">·</span><span class="fact-label">${L('输出', 'Out')}</span><span>${output}</span><span class="fact-unit">${variant.currency} / 1M tokens${qualifier ? ` · ${qualifier}` : ''}</span>`, description));
     }
+    const usage = window.MODEL_ATLAS_PRICES?.usageRates?.[release.id];
+    if (usage) {
+      const rate = usage.rates[0];
+      const label = L(rate.label, rate.labelEn);
+      const unit = L(usage.unit, usage.unitEn);
+      const amount = money(rate.amount, usage.currency);
+      const description = `${usage.name} · ${label} · ${amount} / ${unit} · ${L('查看计价条件与来源', 'View conditions and source')}`;
+      chips.push(chip('pricing', `${variantLabel(familyTitle ? usage.name : '')}<span class="fact-label">${escape(label)}</span><span>${amount}</span><span class="fact-unit">/ ${escape(unit)}</span>`, description));
+    }
     const scores = window.MODEL_ATLAS_SCORES?.entries[release.id];
     for (const key of ['aa', 'arena']) {
       const score = scores?.[key];
