@@ -65,12 +65,12 @@
     benchmarks: {
       zh: {
         title: '大模型与智能体评测 · Model Atlas',
-        description: '查阅综合能力、推理、编程、智能体和安全性五个领域的 9 项公开评测，包括 Arena、HLE、Terminal-Bench、OSWorld 与 Artificial Analysis Safety Index。',
+        description: '查阅综合能力、推理、编程、智能体和安全性五个领域的 10 项公开评测，包括 Arena、HLE、Terminal-Bench、OSWorld 与 Artificial Analysis Safety Index。',
         keywords: ['大模型评测', '智能体评测', 'Artificial Analysis', 'Arena', 'LiveBench', 'Terminal-Bench', 'OSWorld', '模型安全评测'],
       },
       en: {
         title: 'AI Model & Agent Benchmarks · Model Atlas',
-        description: 'Explore nine public evaluations across general capabilities, reasoning, coding, agent tasks and safety, including Arena, HLE, Terminal-Bench, OSWorld and the Artificial Analysis Safety Index.',
+        description: 'Explore ten public evaluations across general capabilities, reasoning, coding, agent tasks and safety, including Arena, HLE, Terminal-Bench, OSWorld and the Artificial Analysis Safety Index.',
         keywords: ['AI model benchmarks', 'agent evaluations', 'Artificial Analysis', 'Arena', 'LiveBench', 'Terminal-Bench', 'OSWorld', 'model safety benchmarks'],
       },
     },

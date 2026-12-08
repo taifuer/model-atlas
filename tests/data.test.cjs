@@ -109,6 +109,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5-preview', 'step-5-preview'],
   ]);
   const reviewedHuggingFacePaths = new Map([
+    ['/inclusionAI/Ling-3.2-flash', 'ling-3-2-flash'],
     ['/Qwen/Qwen4-35B-A3B', 'qwen-4-35b-a3b'],
     ['/google/medgemma-2-E4B-it', 'medgemma-2'],
     ['/google/medgemma-2-26B-A4B-it', 'medgemma-2'],
@@ -161,6 +162,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['/stepfun-ai/Step-3.5-Flash', 'step-3-5-flash'],
   ]);
   const reviewedRepositories = new Map([
+    ['/AlibabaCloud-Official/HappyWan', 'happywan'],
     ['/MiniMax-AI/MiniMax-M4', 'minimax-m4'],
     ['/openai/whisper', 'whisper'],
     ['/ggml-org/whisper.cpp', 'whisper'],
@@ -309,6 +311,8 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   const agents = context.window.AGENT_ATLAS;
   const hosts = new Set(['zcode.z.ai', 'lkml.rescloud.iu.edu', 'cloud.google.com', 'jules.google', 'docs.replit.com', 'x.ai', 'devin.ai', 'docs.devin.ai', 'registry.npmjs.org', 'developer.cloud.tencent.com', 'docs.factory.com', 'open-vsx.org', 'blog.jetbrains.com', 'blog.kilo.ai', 'www.augmentcode.com', 'zed.dev', 'ampcode.com', 'factory.com', 'earendil.com', 'about.fb.com', 'www.microsoft.com', 'www.langchain.com', 'cognition.com', 'arxiv.org', 'replit.com', 'windsurf.com', 'cursor.com', 'www.anthropic.com', 'openai.com', 'github.blog', 'blog.google', 'antigravity.google', 'claude.com', 'support.claude.com', 'mariozechner.at', 'openclaw.ai', 'nousresearch.com', 'hermes-agent.nousresearch.com', 'www.deepseek.com', 'www.codebuddy.cn', 'cloud.tencent.com', 'qoder.com', 'qwenlm.github.io', 'kiro.dev', 'www.trae.ai', 'aider.chat', 'github.com', 'opencode.ai', 'manus.im', 'huggingface.co', 'goose-docs.ai', 'developers.googleblog.com', 'aws.amazon.com', 'blog.crewai.com', 'www.warp.dev']);
   const reviewedAgentSources = new Map([
+    ['https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/', ['copilot-coding-agent']],
+    ['https://artificialanalysis.ai/agents/coding-agents', ['copilot-coding-agent']],
     ['https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh', ['doubao-work']],
     ['https://aily.feishu.cn/hc/1u7kleqg_3d5z9ttt?_lang=zh', ['doubao-work']],
     ['https://forum.cursor.com/t/cursor-is-now-grok-build/179623', ['grok-build', 'cursor-agent']],

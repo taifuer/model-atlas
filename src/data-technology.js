@@ -1,10 +1,16 @@
 // Primary-source history of AI methods, computing frameworks, and deployment.
 (() => {
   const data = {
-  "asOf": "2026-12-06",
-  "updatedAt": "2026-12-01",
+  "asOf": "2026-12-08",
+  "updatedAt": "2026-12-08",
   "accessFilter": false,
   "companies": [
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "nameEn": "MiniMax",
+      "aliases": "稀宇科技 MFlashKV"
+    },
     {
       "id": "nvidia",
       "name": "NVIDIA",
@@ -249,6 +255,46 @@
   "themes": {},
   "themesEn": {},
   "releases": [
+    {
+      "id": "mflashkv",
+      "date": "2026-12-07",
+      "name": "MFlashKV",
+      "company": "minimax",
+      "category": "deployment",
+      "kind": "release",
+      "summary": "MiniMax 开源 M4 使用的 KV 缓存组件，让加速器按需从远端 NVMe SSD 读取稀疏注意力所需的缓存块。",
+      "details": "长对话和多轮工具调用会积累大量历史键值。MFlashKV 将低频使用的块存入 SSD，在显存中保留索引，并将缓存读取与推理计算重叠。公开实现支持 CUDA 和昇腾。",
+      "dateNote": "论文于 12 月 6 日提交至 arXiv。节点采用 MiniMax 宣布开源代码的 12 月 7 日。",
+      "tags": [],
+      "milestone": false,
+      "searchAliases": [
+        "MiniMax MFlashKV",
+        "KV cache offloading",
+        "KV 缓存卸载"
+      ],
+      "sources": [
+        {
+          "title": "MiniMax · 开源公告",
+          "titleEn": "MiniMax · Open-source announcement",
+          "url": "https://www.minimax.io/blog/mflashkv-open"
+        },
+        {
+          "title": "MiniMax · 项目仓库",
+          "titleEn": "MiniMax · Source repository",
+          "url": "https://github.com/MiniMax-AI/MFlashKV"
+        },
+        {
+          "title": "作者论文 · arXiv",
+          "titleEn": "Authors’ paper · arXiv",
+          "url": "https://arxiv.org/abs/2612.09588"
+        }
+      ],
+      "en": {
+        "summary": "MiniMax released the KV cache component used in M4. It lets accelerators fetch the blocks needed for sparse attention from remote NVMe SSDs.",
+        "details": "Long conversations and repeated tool calls build up a large key-value history. MFlashKV stores cold blocks on SSDs, retains the index in accelerator memory and overlaps reads with inference. The public implementation supports CUDA and Ascend.",
+        "dateNote": "The authors submitted the paper to arXiv on December 6. The timeline uses December 7, when MiniMax announced the code release."
+      }
+    },
     {
       "id": "deepinfer-ascend-950dt",
       "date": "2026-12-01",
@@ -3041,7 +3087,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-06",
+    "checkedAt": "2026-12-08",
     "scope": "算法、计算框架、推理部署与容器沙箱中具有经典性、代表性或影响力的公开节点。",
     "method": "以原始论文、项目公告与发布记录核对日期，区分预览、正式可用和后续更新；不逐条收录常规软件版本。",
     "references": []

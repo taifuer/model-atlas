@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-06",
-  "updatedAt": "2026-12-06",
+  "asOf": "2026-12-08",
+  "updatedAt": "2026-12-08",
   "companies": [
     {
       "id": "anthropic",
@@ -1109,7 +1109,7 @@ window.AGENT_ATLAS = {
       "category": "coding",
       "kind": "preview",
       "summary": "接收 GitHub Issue，在后台修改代码、运行检查并提交 Pull Request。",
-      "details": "最初在 GitHub Actions 环境中执行编码任务。2026 年 10 月 15 日，Agentic autofix 向符合条件的企业安全产品客户正式开放。10 月 28 日，付费 Copilot 用户获得可跨客户端继续的云会话与可恢复沙箱；Fusion 正式提供模型路由和多模型编排。同期 Copilot App 的 Projects 与 macOS、Windows 计算机操作进入公开预览，后者需用户授权。",
+      "details": "最初在 GitHub Actions 环境中执行编码任务。2026 年 10 月 15 日，Agentic autofix 向符合条件的企业安全产品客户正式开放。10 月 28 日，付费 Copilot 用户获得可跨客户端继续的云会话与可恢复沙箱。Fusion 正式提供模型路由和多模型编排。同期 Copilot App 的 Projects 与 macOS、Windows 计算机操作进入公开预览，后者需用户授权。 12 月 7 日，GitHub 介绍 Fusion 的编排机制，并引用 AA 编程智能体指数 v2.1 的 12 月 4 日结果。Copilot 搭配 Fusion Max 得 60.1 分，每项评测任务平均花费 4.13 美元。",
       "dateNote": "节点日期为 coding agent 的 2025 年公开预览；2026 年的云会话、Fusion 与 App 能力属于后续产品更新，各自保留正式可用或预览的状态。",
       "tags": [
         "编程",
@@ -1146,13 +1146,27 @@ window.AGENT_ATLAS = {
           "title": "GitHub · Copilot App 的 Projects 与计算机操作预览",
           "titleEn": "GitHub · Copilot App Projects and computer-use previews",
           "url": "https://github.blog/changelog/2026-10-28-github-copilot-app-universe-releases/"
+        },
+        {
+          "title": "GitHub · Fusion 编排与评测结果",
+          "titleEn": "GitHub · Fusion orchestration and evaluation results",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        },
+        {
+          "title": "Artificial Analysis · 编程智能体指数",
+          "titleEn": "Artificial Analysis · Coding Agent Index",
+          "url": "https://artificialanalysis.ai/agents/coding-agents"
         }
       ],
       "en": {
         "summary": "Assigned issues become background coding tasks and reviewable pull requests.",
-        "details": "Originally executed coding tasks in GitHub Actions environments. Agentic autofix became generally available to eligible enterprise security customers on October 15, 2026. On October 28, paid Copilot plans gained connected cloud sessions and resumable sandboxes, while Fusion introduced generally available model routing and orchestration. Copilot App Projects and computer use on macOS and Windows entered public preview; computer use requires user approval.",
+        "details": "Originally executed coding tasks in GitHub Actions environments. Agentic autofix became generally available to eligible enterprise security customers on October 15, 2026. On October 28, paid Copilot plans gained connected cloud sessions and resumable sandboxes, while Fusion introduced generally available model routing and orchestration. Copilot App Projects and computer use on macOS and Windows entered public preview. Computer use requires user approval. On December 7, GitHub described the orchestration system and cited December 4 results from the AA Coding Agent Index v2.1. Copilot with Fusion Max scored 60.1 at an average cost of $4.13 per benchmark task.",
         "dateNote": "The node dates the coding agent public preview in 2025. The 2026 cloud, Fusion and App features are subsequent product updates, with general availability and preview status distinguished."
-      }
+      },
+      "searchAliases": [
+        "Copilot Fusion",
+        "Copilot Fusion Max"
+      ]
     },
     {
       "id": "jules",
@@ -2504,7 +2518,7 @@ window.AGENT_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-06",
+    "checkedAt": "2026-12-08",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

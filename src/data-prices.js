@@ -7,6 +7,66 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
   "inputType": "uncached-text",
   "outputType": "text",
   "usageRates": {
+    "happywan": {
+      "name": "HappyWan / HappyWan Prime",
+      "checkedAt": "2026-12-08",
+      "currency": "USD",
+      "unit": "视频秒",
+      "unitEn": "video second",
+      "rates": [
+        {
+          "label": "标准版 480p 输入或输出",
+          "labelEn": "Standard 480p input or output",
+          "amount": 0.05
+        },
+        {
+          "label": "Prime 480p 输出",
+          "labelEn": "Prime 480p output",
+          "amount": 0.068
+        },
+        {
+          "label": "Prime 480p 输入",
+          "labelEn": "Prime 480p input",
+          "amount": 0.0408
+        },
+        {
+          "label": "标准版 720p 输入或输出",
+          "labelEn": "Standard 720p input or output",
+          "amount": 0.1
+        },
+        {
+          "label": "Prime 720p 输出",
+          "labelEn": "Prime 720p output",
+          "amount": 0.14
+        },
+        {
+          "label": "Prime 720p 输入",
+          "labelEn": "Prime 720p input",
+          "amount": 0.084
+        },
+        {
+          "label": "标准版 1080p 输入或输出",
+          "labelEn": "Standard 1080p input or output",
+          "amount": 0.2
+        },
+        {
+          "label": "Prime 1080p 输出",
+          "labelEn": "Prime 1080p output",
+          "amount": 0.28
+        },
+        {
+          "label": "Prime 1080p 输入",
+          "labelEn": "Prime 1080p input",
+          "amount": 0.168
+        }
+      ],
+      "sources": [
+        "https://docs.qwencloud.com/models/happywan",
+        "https://docs.qwencloud.com/models/happywan-prime"
+      ],
+      "note": "新加坡区域国际部署的标准价。输入视频和生成视频按各自时长计费，两项单价均取决于输出分辨率。",
+      "noteEn": "International deployment in Singapore. Input and generated video are billed separately by duration. Output resolution determines both rates."
+    },
     "seed-audio-1-5": {
       "name": "Seed Audio 1.5",
       "checkedAt": "2026-12-06",

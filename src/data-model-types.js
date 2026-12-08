@@ -3,6 +3,17 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "happywan": {
+      "checkedAt": "2026-12-08",
+      "category": "multimodal",
+      "tasks": [
+        "video-generation"
+      ],
+      "sources": [
+        "https://docs.qwencloud.com/models/happywan",
+        "https://docs.qwencloud.com/models/happywan-prime"
+      ]
+    },
     "qwen-4-35b-a3b": {
       "checkedAt": "2026-12-06",
       "category": "multimodal",

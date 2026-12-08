@@ -1,5 +1,10 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "happywan": {
+    "summary": "Alibaba released HappyWan, a video model that generates up to 45 seconds in one pass and accepts up to 70 image, video and audio references.",
+    "details": "Both the standard model and the faster Prime support text-to-video, first and last frame control, targeted editing and video extension. They can generate dialogue and music with video at up to 1080p.",
+    "dateNote": "Alibaba Cloud lists the API launch of both the standard model and Prime on December 7 in its international release log."
+  },
   "qwen-4-35b-a3b": {
     "summary": "The first public weights in the Qwen4 family support local text, image and video processing with a native 1,048,576-token context.",
     "details": "The language model has 35B parameters with 3B active per token. The model card separately lists 20B parameters for n-gram embeddings and 2B for multi-token prediction. Transformers, llama.cpp, vLLM and SGLang supported it at launch.",
@@ -8,7 +13,7 @@ window.MODEL_ATLAS_EN = {
   "minimax-m4": {
     "summary": "MiniMax released M4, a natively multimodal reasoning model for document analysis, coding and multi-step tool use.",
     "details": "Its mixture-of-experts architecture has 2.74T parameters with 66B active per token and a one-million-token context. The team later documented the reinforcement learning system used to train M4 in its Forge V2.0 report.",
-    "dateNote": "The API opened on December 3. As of December 6, the official repository still listed the weights as forthcoming."
+    "dateNote": "The API opened on December 3. As of December 8, the official repository still listed the weights as forthcoming."
   },
   "medgemma-2": {
     "summary": "Google released two models for health AI research that can process medical images and long clinical records locally and call external tools.",
@@ -42,8 +47,8 @@ window.MODEL_ATLAS_EN = {
   },
   "ling-3-2-flash": {
     "summary": "Ant’s Ling team released a multimodal Flash API that can process text, images and video within a one-million-token context.",
-    "details": "Flash is a metered API. Ling-3.2-air followed on November 23 with its own weights, context limit and evaluation results.",
-    "dateNote": "The Ling team dates the Flash release to November 5."
+    "details": "Flash has 560B parameters, with 25B active per token. On December 7, InclusionAI published the weights under the MIT license. Ling-3.2-air has its own weights, context limits and evaluation results.",
+    "dateNote": "The Flash API launched on November 5. The official model repository first published the complete weights on December 7."
   },
   "seed-audio-1-5": {
     "summary": "Generates dialogue, music and sound effects in sync with video, with separate tracks for individual speakers or types of sound.",

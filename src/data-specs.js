@@ -5,6 +5,39 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "happywan": {
+      "checkedAt": "2026-12-08",
+      "variants": [
+        {
+          "name": "HappyWan / HappyWan Prime",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ],
+          "video": {
+            "maxDurationSeconds": 45,
+            "resolutions": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "audio": "native"
+          },
+          "sources": [
+            "https://docs.qwencloud.com/models/happywan",
+            "https://docs.qwencloud.com/models/happywan-prime",
+            "https://github.com/AlibabaCloud-Official/HappyWan"
+          ]
+        }
+      ]
+    },
     "qwen-4-35b-a3b": {
       "checkedAt": "2026-12-06",
       "variants": [
@@ -229,7 +262,7 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
       ]
     },
     "ling-3-2-flash": {
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-08",
       "variants": [
         {
           "name": "Ling-3.2-flash",
@@ -246,7 +279,8 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
             "text"
           ],
           "sources": [
-            "https://developer.ant-ling.com/en/docs/models/ling"
+            "https://developer.ant-ling.com/en/docs/models/ling",
+            "https://huggingface.co/inclusionAI/Ling-3.2-flash"
           ]
         }
       ]

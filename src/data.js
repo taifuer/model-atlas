@@ -50,7 +50,7 @@ window.MODEL_ATLAS = (() => {
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-12-06",
+    "checkedAt": "2026-12-08",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
@@ -79,7 +79,7 @@ window.MODEL_ATLAS = (() => {
       },
       {
         "company": "minimax",
-        "model": "MiniMax-M4",
+        "model": "MiniMax-M4 (Max)",
         "score": 47
       },
       {
@@ -176,6 +176,48 @@ window.MODEL_ATLAS = (() => {
   }
   const releases = [
     {
+      "id": "happywan",
+      "date": "2026-12-07",
+      "name": "HappyWan",
+      "company": "qwen",
+      "kind": "release",
+      "summary": "阿里巴巴推出视频生成模型 HappyWan，一次可生成最长 45 秒的视频，最多可参考 70 份图像、视频和音频素材。",
+      "details": "标准版和速度更快的 Prime 均支持文生视频、首尾帧控制、局部编辑和视频续写。输出分辨率最高为 1080p，可生成对白和配乐。",
+      "dateNote": "采用阿里云国际站记录的 12 月 7 日 API 发布日期。标准版与 Prime 同日上线。",
+      "tags": [
+        "视频生成",
+        "多模态"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "HappyWan Prime",
+        "Happy Wan",
+        "阿里万相"
+      ],
+      "sources": [
+        {
+          "title": "阿里云 · 模型发布记录",
+          "titleEn": "Alibaba Cloud · Model releases",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+        },
+        {
+          "title": "阿里巴巴 · HappyWan 项目",
+          "titleEn": "Alibaba · HappyWan project",
+          "url": "https://github.com/AlibabaCloud-Official/HappyWan"
+        },
+        {
+          "title": "千问云 · 标准版",
+          "titleEn": "QwenCloud · Standard model",
+          "url": "https://docs.qwencloud.com/models/happywan"
+        },
+        {
+          "title": "千问云 · Prime",
+          "titleEn": "QwenCloud · Prime model",
+          "url": "https://docs.qwencloud.com/models/happywan-prime"
+        }
+      ]
+    },
+    {
       "id": "qwen-4-35b-a3b",
       "date": "2026-12-04",
       "name": "Qwen4-35B-A3B",
@@ -220,7 +262,7 @@ window.MODEL_ATLAS = (() => {
       "kind": "release",
       "summary": "MiniMax 发布原生多模态推理模型 M4，用于跨文档分析、编程和需要多步工具调用的任务。",
       "details": "M4 采用混合专家架构，共 2.74 万亿参数，每个 token 激活 660 亿参数，上下文为 100 万 token。训练团队随后发表 Forge V2.0 的技术说明，介绍用于 M4 的大规模强化学习系统。",
-      "dateNote": "12 月 3 日开放 API。截至 12 月 6 日，官方仓库仍将权重开放列为后续计划。",
+      "dateNote": "12 月 3 日开放 API。截至 12 月 8 日，官方仓库仍将权重开放列为后续计划。",
       "tags": [
         "多模态",
         "推理",
@@ -246,6 +288,11 @@ window.MODEL_ATLAS = (() => {
           "title": "MiniMax · Forge V2.0 训练系统",
           "titleEn": "MiniMax · Forge V2.0 training system",
           "url": "https://www.minimax.io/blog/forge-v2"
+        },
+        {
+          "title": "MiniMax · M4 技术报告",
+          "titleEn": "MiniMax · M4 technical report",
+          "url": "https://arxiv.org/abs/2612.11484"
         }
       ]
     },
@@ -474,8 +521,8 @@ window.MODEL_ATLAS = (() => {
       "company": "inclusionai",
       "kind": "release",
       "summary": "蚂蚁百灵通过 API 推出原生多模态 Flash 型号，可在百万 token 上下文内分析文字、图像与视频。",
-      "details": "Flash 提供按量计费的长上下文服务。11 月 23 日发布的 Ling-3.2-air 则有独立的权重、上下文规格和评测成绩。",
-      "dateNote": "百灵官方发布记录将 Flash 的发布日期列为 11 月 5 日。",
+      "details": "Flash 共 5600 亿参数，每个 token 激活 250 亿参数。12 月 7 日，百灵以 MIT 许可公开权重。Ling-3.2-air 是同系列的另一型号，有独立的权重、上下文规格与评测成绩。",
+      "dateNote": "11 月 5 日为 Flash 的 API 发布日。官方模型库在 12 月 7 日首次提供完整权重。",
       "tags": [
         "多模态",
         "推理"
@@ -495,6 +542,11 @@ window.MODEL_ATLAS = (() => {
           "title": "百灵开放平台 · 型号与规格",
           "titleEn": "Ant Ling platform · Models and specifications",
           "url": "https://developer.ant-ling.com/en/docs/models/ling"
+        },
+        {
+          "title": "百灵 · 模型权重与 MIT 许可",
+          "titleEn": "InclusionAI · Model weights and MIT license",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
         }
       ]
     },
@@ -3818,7 +3870,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-06',
+    checkedAt: '2026-12-08',
     scope: '语言与多模态模型，涵盖语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -3835,5 +3887,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-06', updatedAt: '2026-12-06', companies, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-08', updatedAt: '2026-12-08', companies, companyRanking, kinds, themes, releases, coverage });
 })();

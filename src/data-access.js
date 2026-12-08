@@ -1316,6 +1316,11 @@
   }
 });
   Object.assign(models, {
+    "happywan": {
+      "status": "closed",
+      "checkedAt": "2026-12-08",
+      "source": "https://docs.qwencloud.com/models/happywan"
+    },
     "qwen-4-35b-a3b": {
       "status": "open",
       "checkedAt": "2026-12-06",
@@ -1331,7 +1336,7 @@
     },
     "minimax-m4": {
       "status": "closed",
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-08",
       "source": "https://github.com/MiniMax-AI/MiniMax-M4",
       "note": "API 已开放，团队在官方仓库预告后续发布权重。",
       "noteEn": "The API is live. The team lists weight publication as forthcoming in its repository."
@@ -1385,9 +1390,17 @@
       "noteEn": "The hosted API is public. Enterprises can license weights separately for on-premises deployments."
     },
     "ling-3-2-flash": {
-      "status": "closed",
-      "checkedAt": "2026-12-06",
-      "source": "https://developer.ant-ling.com/en/docs/models/ling"
+      "status": "open",
+      "checkedAt": "2026-12-08",
+      "source": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "MIT",
+          "source": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+        }
+      ]
     },
     "seed-audio-1-5": {
       "status": "closed",

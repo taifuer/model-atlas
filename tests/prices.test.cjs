@@ -118,4 +118,8 @@ test('media rates preserve their billing units and source in both languages', ()
   assert.deepEqual(Array.from(audio.rates, rate => rate.amount), [1, 6, 4, 0.35]);
   assert.equal(prices.usageRates['mai-transcribe-2-5'].unitEn, 'audio hour');
   assert.equal(prices.usageRates['flux-3-1-image'].unitEn, 'image (1 MP)');
+  const happywan = prices.usageRates.happywan;
+  assert.equal(happywan.unitEn, 'video second');
+  assert.equal(happywan.rates.find(rate => rate.labelEn === 'Prime 1080p input').amount, 0.168);
+  assert.equal(happywan.rates.find(rate => rate.labelEn === 'Prime 1080p output').amount, 0.28);
 });

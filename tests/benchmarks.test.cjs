@@ -12,6 +12,7 @@ const destinations = {
   'benchmark-livebench': 'https://livebench.ai/',
   'benchmark-epoch-ai': 'https://epoch.ai/benchmarks',
   'benchmark-hle': 'https://www.lastexam.ai/',
+  'benchmark-aa-coding-agents': 'https://artificialanalysis.ai/agents/coding-agents',
   'benchmark-terminal-bench': 'https://www.tbench.ai/',
   'benchmark-osworld': 'https://osworld-v2.xlang.ai/',
   'benchmark-aa-safety': 'https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index',
@@ -68,6 +69,8 @@ for (const language of ['zh', 'en']) {
     const copy = (id, name) => textContent(field(cards.get('benchmark-' + id), 'benchmark-' + name));
     const resources = id => tags(field(cards.get('benchmark-' + id), 'benchmark-links'), 'a').map(link => link.href);
     assert.equal(copy('artificial-analysis', 'version'), 'Index v5.0.2');
+    assert.equal(copy('aa-coding-agents', 'version'), 'v2.1');
+    assert.ok(resources('aa-coding-agents').includes('https://artificialanalysis.ai/methodology/coding-agents-benchmarking'));
     for (const [id, href] of Object.entries({
       'arena-text': 'https://proceedings.mlr.press/v235/chiang24b.html',
       hle: 'https://arxiv.org/abs/2501.14249',

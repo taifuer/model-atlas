@@ -88,7 +88,7 @@ window.ATLAS_PAPERS = (() => {
       'nemotron-3-5-transcribe': report('https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf'),
       'groot-2': report('https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf'),
       'hy-mt3': paper('https://arxiv.org/abs/2611.27673'),
-      'minimax-m4': report('https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf'),
+      'minimax-m4': report('https://arxiv.org/abs/2612.11484'),
     },
     agents: {
       'autogen': paper('https://arxiv.org/abs/2308.08155'),
@@ -116,6 +116,7 @@ window.ATLAS_PAPERS = (() => {
       'ascend-910c-cloudmatrix384': paper('https://arxiv.org/abs/2506.12708', 'CloudMatrix384'),
     },
     technology: {
+      'mflashkv': paper('https://arxiv.org/abs/2612.09588'),
       'cuda-sdk': paper('https://research.nvidia.com/publication/2008-03_scalable-parallel-programming-cuda'),
       'alexnet': paper('https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks'),
       'word2vec': paper('https://arxiv.org/abs/1301.3781'),

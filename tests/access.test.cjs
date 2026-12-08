@@ -68,6 +68,11 @@ test('public base models and later weight releases preserve version scope and ev
   }
   assert.equal(model('qwen-3-8-max-0902').openness.status, 'closed');
   assert.equal(model('grok-1').date, '2023-11-03');
+  const ling = model('ling-3-2-flash');
+  assert.equal(ling.date, '2026-11-05');
+  assert.equal(ling.openness.status, 'open');
+  assert.equal(ling.openness.licenses.find(item => item.objectEn === 'Model weights').name, 'MIT');
+  assert.match(ling.dateNote, /12 月 7 日/);
   const inkling = model('inkling-2-small');
   assert.equal(inkling.date, '2026-11-05');
   assert.equal(inkling.openness.status, 'open');
