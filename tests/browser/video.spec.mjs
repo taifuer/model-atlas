@@ -87,9 +87,21 @@ for (const language of ['zh', 'en']) {
 
   test(`${language}: video chips keep variant limits and distinguish enhanced output`, async ({ page }) => {
     await page.goto(`${language === 'en' ? '/en/' : '/'}index.html?task=video-generation`);
+    const happywan = page.locator('#release-happywan');
+    const unit = language === 'en' ? 'video second' : '视频秒';
+    const price = happywan.locator('[data-detail-section="pricing"]');
+    await expect(price).toContainText('$0.05');
+    await expect(happywan.locator('[data-detail-section="scores"]')).toHaveCount(0);
+    await price.click();
+    const rates = page.locator('#detail-dialog .detail-pricing .spec-grid > div');
+    const primeInput = language === 'en' ? 'Prime 1080p input' : 'Prime 1080p 输入';
+    const primeOutput = language === 'en' ? 'Prime 1080p output' : 'Prime 1080p 输出';
+    await expect(rates.filter({ hasText: primeInput }).locator('dd')).toHaveText(`$0.168 / ${unit}`);
+    await expect(rates.filter({ hasText: primeOutput }).locator('dd')).toHaveText(`$0.28 / ${unit}`);
+    await page.keyboard.press('Escape');
     const seedance = page.locator('#release-seedance-2-5');
     await expect(seedance.locator('.fact-chip')).toContainText(['30']);
-    await expect(page.locator('[data-detail-section="pricing"], [data-detail-section="scores"]')).toHaveCount(0);
+    await expect(seedance.locator('[data-detail-section="pricing"], [data-detail-section="scores"]')).toHaveCount(0);
     await seedance.locator('.fact-chip').first().click();
     await expect(page.locator('#specs-title')).toBeFocused();
     await expect(page.locator('.detail-specs')).toContainText(language === 'en' ? 'Maximum generation duration' : '单次生成时长上限');
