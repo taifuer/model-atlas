@@ -7,7 +7,7 @@
   const entryNoun = count => count === 1 ? 'entry' : 'entries';
   const { releases, themes, asOf, companyRanking } = raw;
   const rankingByCompany = new Map((companyRanking?.entries || []).map((entry, index) => [entry.company, { ...entry, order: index }]));
-  const companies = [...raw.companies];
+  const companies = [...(raw.allCompanies || raw.companies)];
   if (companyRanking) companies.sort((a, b) => {
     const left = rankingByCompany.get(a.id);
     const right = rankingByCompany.get(b.id);
@@ -28,7 +28,6 @@
     return `<time${classes} datetime="${release.date}"${short ? ` title="${formattedDate(release.date)}"` : ''}>${label}</time>`;
   }
   const companyById = new Map((raw.allCompanies || companies).map(company => [company.id, company]));
-  const primaryCompanies = new Set(companies.map(company => company.id));
   const categoryName = id => english ? raw.categoriesEn?.[id] : raw.categories?.[id];
   const taskName = id => english ? raw.tasksEn?.[id] : raw.tasks?.[id];
   const searchIndex = catalog.searchIndex(page);
@@ -42,11 +41,17 @@
   let activeYear = '';
   const mobileFilters = matchMedia('(max-width: 760px)');
   let companiesExpanded = false;
+  const filterToggle = $('#filter-toggle');
+  filterToggle.addEventListener('click', () => {
+    const expanded = filterToggle.getAttribute('aria-expanded') !== 'true';
+    filterToggle.setAttribute('aria-expanded', String(expanded));
+    filterToggle.querySelector('span').textContent = expanded ? L('收起筛选', 'Hide filters') : L('筛选', 'Filters');
+    renderCompanyDisclosure();
+  });
   const batchSize = 30;
   const savedLimit = () => Number.isInteger(history.state?.atlasTimelineLimit) && history.state.atlasTimelineLimit >= batchSize ? Math.min(history.state.atlasTimelineLimit, releases.length) : batchSize;
   let visibleLimit = savedLimit();
   let orderedEntries = [], visibleCount = 0;
-  let searchRanks = new Map();
 
   function batchEnd(entries, limit) {
     let end = Math.min(limit, entries.length);
@@ -58,30 +63,32 @@
   function renderCompanyDisclosure() {
     const buttons = [...document.querySelectorAll('[data-company-filter]')];
     const focused = document.activeElement;
-    // Hide organizations without matching milestones or tasks before measuring mobile rows.
-    // Selected conditions remain removable in the active-filter row, even with no results.
-    const available = buttons.filter(button => (!state.milestones && state.task === 'all') || button.dataset.companyFilter === 'all' || !button.classList.contains('is-empty'));
+    // Keep selected organizations removable even when another facet excludes them.
+    const available = buttons.filter(button => !button.disabled);
     const toggle = $('#company-disclosure');
-    for (const button of buttons) button.hidden = !available.includes(button);
+    for (const button of buttons) button.hidden = button.disabled;
     toggle.hidden = true;
+    // Measure using the same count visibility as the final layout.
+    toggle.setAttribute('aria-expanded', String(companiesExpanded));
     let secondary = [];
     if (mobileFilters.matches) {
       const container = $('#company-filters');
       const width = container.getBoundingClientRect().width;
       const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
       const widths = new Map(available.map(button => [button, button.getBoundingClientRect().width]));
-      const fitsTwoRows = items => {
+      const rowLimit = filterToggle.getAttribute('aria-expanded') === 'true' ? 2 : 1;
+      const fits = items => {
         let rows = 1, used = 0;
         for (const item of items) {
           const itemWidth = widths.get(item);
           if (used && used + gap + itemWidth > width) { rows++; used = 0; }
           used += (used ? gap : 0) + itemWidth;
         }
-        return rows <= 2;
+        return rows <= rowLimit;
       };
-      if (!fitsTwoRows(available)) {
+      if (!fits(available)) {
         // Reserve space for More, and keep every selected organization visible.
-        // Selecting many organizations may deliberately occupy more than two rows.
+        // Selecting many organizations may deliberately occupy more rows.
         const visible = new Set(available.filter(button => button.dataset.companyFilter === 'all' || button.getAttribute('aria-pressed') === 'true'));
         toggle.textContent = L(`更多（${available.length - visible.size}）`, `More (${available.length - visible.size})`);
         toggle.hidden = false;
@@ -89,7 +96,7 @@
         for (const button of available) {
           if (visible.has(button)) continue;
           const candidate = available.filter(item => visible.has(item) || item === button);
-          if (!fitsTwoRows([...candidate, toggle])) break;
+          if (!fits([...candidate, toggle])) break;
           visible.add(button);
         }
         secondary = available.filter(button => !visible.has(button));
@@ -97,7 +104,6 @@
       }
     }
     toggle.hidden = !mobileFilters.matches || !secondary.length;
-    toggle.setAttribute('aria-expanded', String(companiesExpanded));
     toggle.textContent = companiesExpanded ? L('收起', 'Show fewer') : L(`更多（${secondary.length}）`, `More (${secondary.length})`);
     if (buttons.includes(focused) || focused === toggle) {
       const target = focused.hidden ? (toggle.hidden ? buttons[0] : toggle) : focused;
@@ -212,33 +218,25 @@
   function card(original) {
     const release = releaseText(original);
     const record = catalog.get(`${page}:${release.id}`);
-    const title = catalog.title(record, language);
+    const filtered = filters.hasFilters(state);
+    const title = filtered ? release.name : catalog.title(record, language);
     const historyCount = original.history?.length || 0;
-    const savedCompany = original.history?.some(child => !primaryCompanies.has(child.company) && state.companies.has(child.company));
-    const matching = historyCount && (state.query || savedCompany) ? filters.matchingReleases(original, state)
-      .filter(item => state.query || state.companies.has(item.company))
-      .sort((a, b) => (searchRanks.get(a.id) ?? searchRanks.size) - (searchRanks.get(b.id) ?? searchRanks.size)) : [];
     const category = categoryName(release.category);
     const categoryTag = category ? `<span class="tag">${escape(category)}</span>` : '';
     const featureTags = !release.category || page === 'models' ? original.tags.filter(value => !['开放权重', '文本', '多模态', '原生多模态'].includes(value)).map(value => `<span class="tag">${escape(tag(value))}</span>`).join('') : '';
     if (state.view === 'compact') {
-      const target = matching[0] || original;
-      const targetTitle = target === original ? title : releaseText(target).name;
-      return `<article id="release-${release.id}" class="release-card compact-card" data-company="${release.company}" data-date="${release.date}" aria-labelledby="title-${release.id}">${dateMarkup(release, 'entry-date', true)}<div class="compact-identity"><h3 id="title-${release.id}"><button data-detail="${target.id}" title="${escape(targetTitle)}" aria-label="${escape(L('查看发布详情：', 'View release details: ') + targetTitle)}">${releaseIcon(release, 20, true)}<span>${escape(title)}</span></button></h3>${companyLabel(release.company)}</div></article>`;
+      return `<article id="release-${release.id}" class="release-card compact-card" data-company="${release.company}" data-date="${release.date}" aria-labelledby="title-${release.id}">${dateMarkup(release, 'entry-date', true)}<div class="compact-identity"><h3 id="title-${release.id}"><button data-detail="${release.id}" title="${escape(title)}" aria-label="${escape(L('查看发布详情：', 'View release details: ') + title)}">${releaseIcon(release, 20, true)}<span>${escape(title)}</span></button></h3>${companyLabel(release.company)}</div></article>`;
     }
     const historyLink = historyCount ? `<a class="tag source-link" href="${escape(catalog.timelineUrl(record, language))}" data-detail="${release.id}" data-detail-section="history" aria-haspopup="dialog">${L(`相关发布 ${historyCount}`, `${historyCount} related ${historyCount === 1 ? 'release' : 'releases'}`)}</a>` : '';
-    const childLinks = matching.filter(item => item !== original).map(item => {
-      const link = catalog.timelineUrl(catalog.get(`${page}:${item.id}`), language);
-      const child = releaseText(item);
-      return `<span class="entry-title-group"><a class="tag source-link" href="${escape(link)}" data-history-match data-detail="${item.id}" aria-haspopup="dialog">${escape(child.name)} · ${formattedDate(item.date)}</a>${window.ATLAS_ICONS.paperLink(child, language, escape)}</span>`;
-    }).join('');
+    const parent = record.parentKey !== record.key ? catalog.get(record.parentKey) : null;
+    const parentLink = parent ? `<a class="tag source-link" href="${escape(catalog.timelineUrl(parent, language))}" data-open-entry="${escape(parent.key)}" aria-haspopup="dialog">${L('关联', 'Related')} · ${escape(catalog.title(parent, language))}</a>` : '';
     return `<article id="release-${release.id}" class="release-card${release.milestone ? ' is-milestone' : ''}" data-company="${release.company}" data-date="${release.date}" data-category="${release.category || ''}" aria-labelledby="title-${release.id}">
       ${dateMarkup(release, 'card-date', true)}
       <div class="release-body">
         <div class="card-heading"><div class="entry-title-group"><h3 class="card-title" id="title-${release.id}"><button data-detail="${release.id}" aria-label="${escape(L('查看发布详情：', 'View release details: ') + title)}">${releaseIcon(release, 23, true)}<span>${escape(title)}</span></button></h3>${window.ATLAS_ICONS.paperLink(release, language, escape)}</div><div class="card-meta">${companyLabel(release.company)}${release.milestone ? `<span class="milestone-badge">${L('里程碑', 'Milestone')}</span>` : ''}</div></div>
         <p class="card-summary">${escape(release.summary)}</p>
         ${cardFacts(release)}
-        <div class="card-bottom"><div class="card-tags"><span class="tag event-kind">${kinds[release.kind]}</span>${raw.accessFilter !== false && original.openness ? `<span class="tag access-tag">${accessLabels[original.openness.status]}</span>` : ''}${categoryTag}${featureTags}${historyLink}${childLinks}</div><a class="source-link" href="${escape(release.sources[0].url)}" target="_blank" rel="noopener noreferrer">${L('资料来源', 'Source')}</a></div>
+        <div class="card-bottom"><div class="card-tags"><span class="tag event-kind">${kinds[release.kind]}</span>${raw.accessFilter !== false && original.openness ? `<span class="tag access-tag">${accessLabels[original.openness.status]}</span>` : ''}${categoryTag}${featureTags}${historyLink}${parentLink}</div><a class="source-link" href="${escape(release.sources[0].url)}" target="_blank" rel="noopener noreferrer">${L('资料来源', 'Source')}</a></div>
       </div></article>`;
   }
   function renderChart() {
@@ -258,7 +256,7 @@
       return `<button class="annual-bar${future ? ' is-future' : ''}" data-chart-${monthly ? 'month' : 'year'}="${value}" data-count="${count}"${future ? ' disabled' : ''} aria-pressed="${monthly && state.month === month}" aria-label="${escape(accessible)}" title="${escape(accessible)}" style="--bar-height:${count / ceiling * 100}%"><span class="bar-track"><span class="bar-count">${future ? '—' : count}</span><span class="bar-fill${date === (monthly ? asOf.slice(0, 7) : asOf.slice(0, 4)) ? ' current-year' : ''}"></span></span><span class="bar-year">${label}</span></button>`;
     }).join('') || `<p class="chart-empty">${L('当前筛选无收录记录', 'No entries match these filters')}</p>`;
     $('#chart-note').textContent = '';
-    const notes = [monthly ? L('* 仅统计本站收录节点。', '* Counts cover curated entries.') : L('* 仅统计本站收录节点，无记录的年份已省略。', '* Counts cover curated entries; years without entries are omitted.')];
+    const notes = [filters.hasFilters(state) ? L('* 含关联发布，按各自发布日期统计。', '* Includes related releases on their own dates.') : monthly ? L('* 仅统计本站收录节点。', '* Counts cover curated entries.') : L('* 仅统计本站收录节点，无记录的年份已省略。', '* Counts cover curated entries; years without entries are omitted.')];
     if (monthly) {
       const yearOnly = filters.select(state, ['month']).filter(release => release.date.length === 4).length;
       if (yearOnly) notes.push(L(`${yearOnly} 个节点仅记录年份，未计入月份。`, `${yearOnly} ${entryNoun(yearOnly)} dated to the year only; excluded from monthly counts.`));
@@ -295,10 +293,11 @@
     $('#active-filter-row').hidden = !chips.length;
   }
   function render() {
-    searchRanks = new Map(catalog.search(state.query).filter(entry => entry.sections.includes(page)).map((entry, index) => [entry.release.id, index]));
     const filtered = filters.select(state).sort((a, b) => (state.sort === 'desc' ? -1 : 1) * a.date.localeCompare(b.date));
     orderedEntries = filtered;
-    const availableYears = filters.annualCounts(state).filter(({ count }) => count > 0).map(({ year }) => year);
+    const availableYears = filters.hasFilters(state)
+      ? filters.annualCounts(state).filter(({ count }) => count > 0).map(({ year }) => year)
+      : [...new Set(releases.flatMap(release => [release, ...(release.history || [])]).map(item => item.date.slice(0, 4)))];
     // A year from a shared URL stays selectable even if other filters remove its entries.
     if (state.year !== 'all' && !availableYears.includes(state.year)) availableYears.push(state.year);
     availableYears.sort((a, b) => b.localeCompare(a));
@@ -330,7 +329,7 @@
     renderActiveFilters();
     const hasFilter = filters.hasFilters(state);
     $('#reset-filters').hidden = !hasFilter;
-    $('#results-count').innerHTML = hasFilter ? L(`找到 <strong>${filtered.length}</strong> / ${releases.length} 个节点`, `<strong>${filtered.length}</strong> of ${releases.length} entries`) : `${L('共 ', '')}<strong>${releases.length}</strong> ${totalNoun}`;
+    $('#results-count').innerHTML = hasFilter ? L(`找到 <strong>${filtered.length}</strong> 条发布记录`, `<strong>${filtered.length}</strong> matching releases`) : `${L('共 ', '')}<strong>${releases.length}</strong> ${totalNoun}`;
     const navigationYears = filters.annualCounts(state).filter(({ count }) => count > 0);
     if (state.sort === 'desc') navigationYears.reverse();
     $('#year-nav').innerHTML = navigationYears.map(({ year, count }) => `<button type="button" class="year-jump" data-chart-year="${year}" data-jump="${year}" aria-pressed="${state.year === year}" aria-label="${escape(L(`${year} 年，${count} 个节点，查看该年节点`, `${year}: ${count} ${entryNoun(count)}. View entries from this year.`))}">${year}<span>${count}</span></button>`).join('');
@@ -398,7 +397,7 @@
   }
   function reset() { state = { ...filters.read(''), multiSelect: state.multiSelect, sort: state.sort, view: state.view }; changeState(); }
   $('#release-total').textContent = releases.length;
-  $('#company-total').textContent = companies.length;
+  $('#company-total').textContent = raw.companies.length;
   if ($('#category-select')) {
     $('#category-select').insertAdjacentHTML('beforeend', Object.keys(raw.categories).map(id => `<option value="${id}">${escape(categoryName(id))}</option>`).join(''));
     $('#category-select').addEventListener('change', event => { state.category = event.target.value; changeState(); });

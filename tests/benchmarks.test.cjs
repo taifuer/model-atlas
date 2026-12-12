@@ -7,6 +7,9 @@ const { attributes, tags, textContent } = require('./helpers/html.cjs');
 
 const source = fs.readFileSync(path.join(__dirname, '../src/benchmarks.html'), 'utf8');
 const destinations = {
+  'benchmark-aa-image': 'https://artificialanalysis.ai/image/leaderboard/text-to-image',
+  'benchmark-aa-video': 'https://artificialanalysis.ai/video/leaderboard/image-to-video',
+  'benchmark-mlperf': 'https://mlcommons.org/benchmarks/inference-datacenter/',
   'benchmark-artificial-analysis': 'https://artificialanalysis.ai/leaderboards/models',
   'benchmark-arena-text': 'https://arena.ai/leaderboard/chat/text',
   'benchmark-livebench': 'https://livebench.ai/',
@@ -18,7 +21,7 @@ const destinations = {
   'benchmark-aa-safety': 'https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index',
   'benchmark-arena-agent': 'https://arena.ai/leaderboard/agent',
 };
-const groups = ['model-benchmarks', 'reasoning-benchmarks', 'coding-benchmarks', 'agent-benchmarks', 'safety-benchmarks'];
+const groups = ['model-benchmarks', 'reasoning-benchmarks', 'coding-benchmarks', 'agent-benchmarks', 'media-benchmarks', 'hardware-benchmarks', 'safety-benchmarks'];
 
 function field(markup, className) {
   const pattern = new RegExp('<([a-z0-9]+)\\b[^>]*\\bclass="' + className + '"[^>]*>([\\s\\S]*?)</\\1>');
@@ -97,7 +100,7 @@ for (const language of ['zh', 'en']) {
     const arena = cards.get('benchmark-arena-agent');
     assert.equal(textContent(/<h3\b[^>]*>([\s\S]*?)<\/h3>/.exec(arena)[1]), 'Agent Arena Index');
     assert.match(copy('arena-agent', 'facts'), language === 'en' ? /anchored/ : /锚点/);
-    assert.match(copy('arena-agent', 'scope'), language === 'en' ? /index points.*Six subindices/ : /指数点.*六个分项/);
-    assert.deepEqual(resources('arena-agent'), ['https://arena.ai/blog/introducing-the-agent-arena-index']);
+    assert.match(copy('arena-agent', 'scope'), language === 'en' ? /index points.*Multimodal Index.*Work Index/ : /指数点.*多模态榜.*工作榜/);
+    assert.deepEqual(resources('arena-agent'), ['https://arena.ai/blog/introducing-the-agent-arena-index', 'https://arena.ai/company/leaderboard-changelog']);
   });
 }

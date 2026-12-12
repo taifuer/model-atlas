@@ -155,7 +155,7 @@
   function revealHorizontal(nav, item) {
     if (!item) return;
     const box = item.getBoundingClientRect(), bounds = nav.getBoundingClientRect();
-    if (box.left < bounds.left || box.right > bounds.right) nav.scrollLeft += box.left + box.width / 2 - bounds.left - bounds.width / 2;
+    if (box.left < bounds.left + 1 || box.right > bounds.right - 1) nav.scrollLeft += box.left + box.width / 2 - bounds.left - bounds.width / 2;
   }
   function update() {
     const period = periods[currentIndex]; if (!period) return;
@@ -265,10 +265,19 @@
       goTo(low, false);
     });
   }, { passive: true });
-  window.addEventListener('resize', measure);
+  function resizeNavigation() {
+    // Fit whole year and month labels on narrow screens, including after rotation.
+    for (const nav of [yearNav, monthsNav]) {
+      nav.style.setProperty('--slots', Math.max(1, Math.floor(nav.clientWidth / 46)));
+      revealHorizontal(nav, nav.querySelector('[aria-current]'));
+    }
+    measure();
+  }
+  window.addEventListener('resize', resizeNavigation);
   window.addEventListener('beforeprint', () => appendThrough(periods.length - 1));
   window.addEventListener('popstate', () => { const state = locationState(); appendThrough(state.revealIndex); applyQuery(state.query, false); goTo(state.index, true, state.key); });
   update();
+  resizeNavigation();
   applyQuery(query, false);
   if (initial.positioned) follow(initial.index, initial.key);
   window.ATLAS_EXPLORER = Object.freeze({ snapshot: () => ({ index: currentIndex, period: periods[currentIndex].key, visibleCount, visiblePeriods: periodNodes.length }), goTo, goToEntry, count: entries.length, periodCount: periods.length, get visibleCount() { return visibleCount; } });

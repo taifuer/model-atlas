@@ -105,7 +105,10 @@
         ...(release.tasks || []).flatMap(task => [raw.tasks?.[task], raw.tasksEn?.[task]]),
         ...(release.tags || []), ...(release.tags || []).map(tag => raw.tagsEn?.[tag] || window.ATLAS_TAGS_EN?.[tag]),
       ]);
-      return { entry, titles, names, identity: [...titles, ...names].join('\0'), organization: organization.join('\0'), haystack: [...titles, ...names, ...organization, ...body].join('\0') };
+      const words = normalizedFields([release.name, en.name, ...aliases].filter(Boolean)
+        .flatMap(name => name.split(/[^\p{L}\p{N}]+/u)));
+      const shortNames = [...words, ...titles, ...names, ...organization].filter(name => /^[a-z]{1,2}$/.test(name));
+      return { entry, titles, names, words, shortNames, identity: [...titles, ...names].join('\0'), organization: organization.join('\0'), haystack: [...titles, ...names, ...organization, ...body].join('\0') };
     });
     return searchRecords;
   }
@@ -119,22 +122,58 @@
     function relevance(record) {
       if (record.titles.includes(phrase)) return 6;
       if (record.names.includes(phrase)) return 5;
+      if (record.words.includes(phrase)) return 4.5;
       if (all(record.titles.join('\0'))) return 4;
       if (all(record.identity)) return 3;
       if (all(record.identity + '\0' + record.organization)) return 2;
       return 1;
     }
     return records()
-      .filter(record => all(record.haystack))
+      .filter(record => window.ATLAS_FILTERS.matchesText(record, terms))
       .sort((a, b) => relevance(b) - relevance(a) || b.entry.release.date.localeCompare(a.entry.release.date) || a.entry.key.localeCompare(b.entry.key))
       .map(({ entry }) => entry);
   }
+  // Project lineage and integrations are separate from release history.
+  const relations = {
+    'agents:roo-code-3-2': [['agents:kilo-code', '衍生项目', 'Derived project']],
+    'agents:kilo-code': [['agents:roo-code-3-2', '上游项目', 'Upstream project']],
+    'technology:kata-containers': [['technology:cloud-hypervisor', '虚拟机监控器', 'Hypervisor']],
+    'technology:cloud-hypervisor': [['technology:kata-containers', '容器运行时', 'Container runtime']],
+    'technology:torchneuron': [['technology:pytorch', '适配框架', 'Framework']],
+    'technology:torchtpu': [['technology:pytorch', '适配框架', 'Framework']],
+    'models:pika-h3-flex': [['models:minimax-h3', '基础模型', 'Base model']],
+  };
+  const benchmarks = [
+    ['artificial-analysis', 'Artificial Analysis', 'AA', 'Intelligence Index', '综合能力'],
+    ['arena-text', 'Arena · Text', 'Arena', 'LMArena', 'Chatbot Arena', '文本偏好'],
+    ['livebench', 'LiveBench 2.0', 'LiveBench'],
+    ['epoch-ai', 'Epoch AI', 'Epoch'],
+    ['hle', "Humanity's Last Exam", 'HLE', '人类最后的考试'],
+    ['terminal-bench', 'Terminal-Bench', 'TBench', '终端评测'],
+    ['aa-coding-agents', 'Artificial Analysis Coding Agent Index', 'AA Coding', '编程智能体'],
+    ['osworld', 'OSWorld', 'Computer use', '电脑操作'],
+    ['arena-agent', 'Agent Arena Index', 'Arena Agent', '智能体评测'],
+    ['aa-image', 'AA Image', '文生图', 'Artificial Analysis Image'],
+    ['aa-video', 'AA Video', '图生视频', 'Artificial Analysis Video'],
+    ['mlperf', 'MLPerf Inference', '算力评测', 'MLCommons'],
+    ['aa-safety', 'Artificial Analysis Safety Index', 'AA Safety', '安全评测'],
+  ];
+  function searchBenchmarks(query) {
+    const key = normalize(query.trim());
+    if (!key) return [];
+    return benchmarks.flatMap(([id, name, ...aliases]) => {
+      const terms = normalizedFields([name, ...aliases]);
+      const exact = terms.includes(key);
+      return exact || (key.length > 2 && terms.some(term => term.includes(key)))
+        ? [{ id: 'benchmark-' + id, name, exact }] : [];
+    }).sort((a, b) => Number(b.exact) - Number(a.exact));
+  }
   function searchIndex(section) {
-    return new Map(records().filter(({ entry }) => entry.sections.includes(section)).map(({ entry, haystack }) => [entry.release.id, haystack]));
+    return new Map(records().filter(({ entry }) => entry.sections.includes(section)).map(record => [record.entry.release.id, record]));
   }
   window.ATLAS_CATALOG = Object.freeze({
-    entries, events: entries, sections, get,
-    text, title, search, searchIndex,
+    entries, events: entries, sections, relations, get,
+    text, title, search, searchIndex, searchBenchmarks,
     timelineUrl: (entry, lang) => `${language(lang) === 'en' ? 'en/' : ''}${sections[entry.section].file}?lang=${language(lang)}#release-${entry.release.id}`,
   });
 })();

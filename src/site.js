@@ -14,15 +14,17 @@
   const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   const formattedDate = date => date.replaceAll('-', '.');
   const page = document.body.dataset.page;
-  const timelines = window.ATLAS_CATALOG.sections;
+  // About and Benchmarks render from static HTML. Their timeline data is optional.
+  const timelines = window.ATLAS_CATALOG?.sections;
+  const timeline = id => timelines?.[id]?.data || {};
   const pages = {
-    models: { file: 'index.html', zh: '大模型', en: 'Models', title: ['大模型时间线', 'Large Model Timeline'], data: timelines.models.data },
-    agents: { file: 'agents.html', zh: '智能体', en: 'Agent', title: ['智能体工具时间线', 'Agent tool timeline'], data: timelines.agents.data },
-    hardware: { file: 'hardware.html', zh: '算力', en: 'Hardware', title: ['算力硬件时间线', 'AI hardware timeline'], data: timelines.hardware.data },
-    technology: { file: 'technology.html', zh: '技术', en: 'Technology', title: ['AI 技术演进', 'AI technology timeline'], data: timelines.technology.data },
-    explore: { file: 'explore.html', zh: '探索', en: 'Explore', title: ['探索', 'Explore'], data: timelines.models.data },
-    benchmarks: { file: 'benchmarks.html', zh: '评测', en: 'Benchmarks', title: ['评测', 'Benchmarks'], data: timelines.models.data },
-    about: { file: 'about.html', zh: '关于', en: 'About', title: ['关于', 'About'], data: timelines.models.data },
+    models: { file: 'index.html', zh: '大模型', en: 'Models', title: ['大模型时间线', 'Large Model Timeline'], data: timeline('models') },
+    agents: { file: 'agents.html', zh: '智能体', en: 'Agent', title: ['智能体工具时间线', 'Agent tool timeline'], data: timeline('agents') },
+    hardware: { file: 'hardware.html', zh: '算力', en: 'Hardware', title: ['算力硬件时间线', 'AI hardware timeline'], data: timeline('hardware') },
+    technology: { file: 'technology.html', zh: '技术', en: 'Technology', title: ['AI 技术演进', 'AI technology timeline'], data: timeline('technology') },
+    explore: { file: 'explore.html', zh: '探索', en: 'Explore', title: ['探索', 'Explore'], data: timeline('models') },
+    benchmarks: { file: 'benchmarks.html', zh: '评测', en: 'Benchmarks', title: ['评测', 'Benchmarks'], data: timeline('models') },
+    about: { file: 'about.html', zh: '关于', en: 'About', title: ['关于', 'About'], data: timeline('models') },
   };
   const raw = pages[page].data;
   const siteRoot = new URL('./', document.baseURI);
@@ -80,11 +82,13 @@
   const updatedAt = ['models', 'agents', 'hardware', 'technology'].map(key => pages[key].data.updatedAt || pages[key].data.asOf).sort().at(-1);
   document.querySelectorAll('[data-updated], [data-cutoff]').forEach(time => {
     const date = time.hasAttribute('data-cutoff') ? raw.asOf : updatedAt;
+    if (!date) return;
     time.dateTime = date;
     time.textContent = formattedDate(date);
   });
   document.querySelectorAll('[data-ranking-date]').forEach(time => {
-    const date = window.MODEL_ATLAS.companyRanking.checkedAt;
+    const date = window.MODEL_ATLAS?.companyRanking.checkedAt;
+    if (!date) return;
     time.dateTime = date;
     time.textContent = formattedDate(date);
   });
@@ -161,7 +165,33 @@
   const searchFile = new URL(form.getAttribute('action'), document.baseURI).pathname.split('/').pop();
   form.action = localPage(searchFile).href;
   const searchDialog = document.querySelector('#search-dialog');
+  const resources = document.querySelector('#search-resources');
+  let loading;
+  function loadSearch() {
+    if (!resources || window.ATLAS_WORKSPACE || loading) return;
+    const help = document.querySelector('#search-help');
+    help.textContent = L('正在加载搜索…', 'Loading search…');
+    // Classic scripts fetch together and execute in document order.
+    loading = Promise.all([...resources.content.querySelectorAll('script')].map(source => new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = source.getAttribute('src');
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    }))).then(() => {
+      if (!window.ATLAS_WORKSPACE) throw new Error('Search unavailable');
+    }).catch(() => {
+      help.textContent = L('无法加载搜索，请重新加载页面或按回车前往探索。', 'Search unavailable. Reload or press Enter to search in Explore.');
+    });
+  }
+  const openSharedEntry = () => { if (/^#(?:entry=|release-)/.test(location.hash)) loadSearch(); };
+  if (resources) {
+    window.addEventListener('hashchange', openSharedEntry);
+    openSharedEntry();
+  }
   function openSearch() {
+    loadSearch();
     setMenuOpen(false);
     setLanguageOpen(false);
     if (!searchDialog.open) searchDialog.showModal();
@@ -169,6 +199,10 @@
     document.querySelector('#search').focus();
   }
   document.querySelector('#search-toggle').addEventListener('click', openSearch);
+  const smallScreen = matchMedia('(max-width: 760px)');
+  const dismissLabel = () => { document.querySelector('#search-dismiss').textContent = smallScreen.matches ? L('关闭', 'Close') : 'Esc'; };
+  smallScreen.addEventListener('change', dismissLabel);
+  dismissLabel();
   document.querySelector('#search-dismiss').addEventListener('click', () => searchDialog.close());
   searchDialog.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
@@ -210,6 +244,35 @@
     if (shortcut && !document.querySelector('dialog[open]') && !event.target.closest('input, textarea, select, [contenteditable="true"]')) {
       event.preventDefault(); openSearch();
     }
+  });
+  const aboutNav = document.querySelector('.about-nav');
+  if (aboutNav) {
+    const jump = document.createElement('select');
+    jump.className = 'about-jump';
+    jump.setAttribute('aria-label', aboutNav.getAttribute('aria-label'));
+    jump.add(new Option(aboutNav.getAttribute('aria-label'), ''));
+    for (const link of aboutNav.querySelectorAll('a[href^="#"]')) jump.add(new Option(link.textContent.trim(), link.hash));
+    jump.addEventListener('change', () => {
+      const target = jump.value;
+      if (target) { location.hash = target; document.querySelector(target)?.scrollIntoView(); }
+      jump.value = '';
+    });
+    document.querySelector('.about-content').prepend(jump);
+  }
+  document.querySelectorAll('.benchmark-card').forEach(card => {
+    const facts = card.querySelector('.benchmark-facts');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'benchmark-toggle';
+    facts.id = card.id + '-facts';
+    toggle.setAttribute('aria-controls', facts.id);
+    const expand = open => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? L('收起说明', 'Hide details') : L('评测对象与方法', 'What and how it measures');
+    };
+    expand(false);
+    toggle.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') !== 'true'));
+    facts.before(toggle);
   });
   window.ATLAS_UI = { raw, page, pages, language, english, L, escape, formattedDate, companyName, releaseText, kinds, tag, toast, localPage };
 })();

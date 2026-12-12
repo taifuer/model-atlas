@@ -29,6 +29,11 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://aistudio.google.com/docs/models/gemini-nano-banana-3', 'nano-banana-3'],
+    ['https://aistudio.google.com/docs/models/gemini-2.5-flash-image', 'nano-banana'],
+    ['https://deploymentsafety.openai.com/gpt-live', 'gpt-live-1'],
+    ['https://deploymentsafety.openai.com/gpt-6-3-astra', 'gpt-6-3-astra'],
+    ['https://artificialanalysis.ai/models/muse-ember-1-1', 'muse-ember-1-1'],
     ['https://www.aboutamazon.com/amazon-ergo', 'amazon-ergo'],
     ['https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html', 'amazon-ergo'],
     ['https://docs.bigmodel.cn/cn/update/new-releases', 'glm-5-4'],
@@ -51,7 +56,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://zcode.z.ai/en/changelog', 'glm-5-4'],
     ['https://zcode.z.ai/en/docs/qa', 'glm-5-4'],
     ['https://thinkingmachines.ai/news/inkling-2-mini/', 'inkling-2-mini'],
-    ['https://arena.ai/company/leaderboard-changelog', ['inkling-2-mini', 'seedream-5-5', 'kling-4', 'seed-2-1']],
+    ['https://arena.ai/company/leaderboard-changelog', ['inkling-2-mini', 'seedream-5-5', 'kling-4', 'seed-2-1', 'nano-banana-3']],
     ['https://help.aliyun.com/zh/model-studio/token-plan-product-updates', ['qwen-4-max', 'qwen-4-max-preview']],
     ['https://aistudio.google.com/docs/pricing#genie-4', 'genie-4'],
     ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/seedance-2-5', 'seedance-2-5'],
@@ -277,8 +282,10 @@ test('organization ranking records a dated, comparable AA snapshot without score
     previousScore = entry.score;
   }
   const find = company => ranking.entries.find(entry => entry.company === company);
-  assert.equal(find('openai').model, 'GPT-6.2 Astra (max)');
-  assert.equal(find('openai').score, 62);
+  assert.equal(find('openai').model, 'GPT-6.3 Astra (max)');
+  assert.equal(find('openai').score, 64);
+  assert.equal(find('reflection').model, 'Beam 2.0 (Pre-RL Checkpoint)');
+  assert.equal(find('reflection').score, 31);
   assert.equal(find('liquid').model, 'LFM3-1.7B');
   assert.equal(find('anthropic').model, 'Claude Fable 5.2 (max with fallback)');
   assert.equal(ranking.entries[0].company, 'anthropic');
@@ -311,6 +318,8 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   const agents = context.window.AGENT_ATLAS;
   const hosts = new Set(['zcode.z.ai', 'lkml.rescloud.iu.edu', 'cloud.google.com', 'jules.google', 'docs.replit.com', 'x.ai', 'devin.ai', 'docs.devin.ai', 'registry.npmjs.org', 'developer.cloud.tencent.com', 'docs.factory.com', 'open-vsx.org', 'blog.jetbrains.com', 'blog.kilo.ai', 'www.augmentcode.com', 'zed.dev', 'ampcode.com', 'factory.com', 'earendil.com', 'about.fb.com', 'www.microsoft.com', 'www.langchain.com', 'cognition.com', 'arxiv.org', 'replit.com', 'windsurf.com', 'cursor.com', 'www.anthropic.com', 'openai.com', 'github.blog', 'blog.google', 'antigravity.google', 'claude.com', 'support.claude.com', 'mariozechner.at', 'openclaw.ai', 'nousresearch.com', 'hermes-agent.nousresearch.com', 'www.deepseek.com', 'www.codebuddy.cn', 'cloud.tencent.com', 'qoder.com', 'qwenlm.github.io', 'kiro.dev', 'www.trae.ai', 'aider.chat', 'github.com', 'opencode.ai', 'manus.im', 'huggingface.co', 'goose-docs.ai', 'developers.googleblog.com', 'aws.amazon.com', 'blog.crewai.com', 'www.warp.dev']);
   const reviewedAgentSources = new Map([
+    ['https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026', ['gemini-agent']],
+    ['https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent', ['gemini-agent']],
     ['https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/', ['copilot-coding-agent']],
     ['https://artificialanalysis.ai/agents/coding-agents', ['copilot-coding-agent']],
     ['https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh', ['doubao-work']],

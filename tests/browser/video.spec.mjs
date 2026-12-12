@@ -45,6 +45,7 @@ for (const language of ['zh', 'en']) {
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL(listURL);
     await expect(page.locator('#detail-dialog')).not.toBeVisible();
+    if (!(await page.locator('#openness-select').isVisible())) await page.locator('#filter-toggle').click();
     await page.locator('#openness-select').selectOption('open');
     await expect(release).toHaveCount(0);
     await page.locator('#openness-select').selectOption('closed');
@@ -66,7 +67,9 @@ for (const language of ['zh', 'en']) {
     const videoCount = await page.locator('.release-card').count();
     const chartTotal = await page.locator('.annual-bar').evaluateAll(bars => bars.reduce((sum, bar) => sum + Number(bar.dataset.count), 0));
     expect(chartTotal).toBe(videoCount);
+    if (!(await page.locator('#category-select').isVisible())) await page.locator('#filter-toggle').click();
     await page.locator('#category-select').selectOption('text');
+    if (!(await page.locator('#openness-select').isVisible())) await page.locator('#filter-toggle').click();
     await page.locator('#openness-select').selectOption('open');
     await expect(page.locator('#release-hunyuan-video')).toBeAttached();
     await expect(page.locator('#release-seedance-2-5')).toHaveCount(0);

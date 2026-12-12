@@ -23,9 +23,12 @@ for (const language of ['zh', 'en']) {
         if (isMobile) {
           await expect.poll(() => rowCount(page), { message: `${width}px ${file}: collapsed organizations occupy at most two rows, including More` }).toBeLessThanOrEqual(2);
           await expect(page.locator('#company-disclosure')).toHaveAttribute('aria-expanded', 'false');
-          expect(await page.locator('.filter-options select').evaluateAll(elements => elements.every(element => element.getBoundingClientRect().height >= 44))).toBe(true);
+          expect(await page.locator('.filter-options select:visible').evaluateAll(elements => elements.every(element => element.getBoundingClientRect().height >= 44))).toBe(true);
         } else {
-          await expect(page.locator('[data-company-filter][hidden]')).toHaveCount(0);
+          await expect(page.locator('[data-company-filter][hidden]:not(:disabled.is-empty)')).toHaveCount(0);
+          await expect(page.locator('[data-company-filter]:disabled:not([hidden])')).toHaveCount(0);
+          const total = Number(await page.locator('#company-total').textContent());
+          await expect(page.locator('[data-company-filter]:not([hidden])')).toHaveCount(total + 1);
           await expect(page.locator('#company-disclosure')).toBeHidden();
         }
         await expect.poll(() => page.locator('.card-title').first().evaluate(title => title.getBoundingClientRect().bottom), {

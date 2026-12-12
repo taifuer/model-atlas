@@ -5,6 +5,113 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "gpt-6-3-astra": {
+      "checkedAt": "2026-12-12",
+      "variants": [
+        {
+          "name": "gpt-6.3-astra",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "contextTokens": 1050000,
+          "outputTokens": 128000,
+          "sources": [
+            "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+          ]
+        }
+      ]
+    },
+    "nano-banana-3": {
+      "checkedAt": "2026-12-12",
+      "variants": [
+        {
+          "name": "gemini-nano-banana-3",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "image",
+            "text"
+          ],
+          "inputTokens": 131072,
+          "outputTokens": 65536,
+          "sources": [
+            "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+          ]
+        }
+      ]
+    },
+    "muse-ember-1-1": {
+      "checkedAt": "2026-12-12",
+      "variants": [
+        {
+          "name": "Muse Ember 1.1",
+          "basis": "release",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "contextTokens": "1M",
+          "sources": [
+            "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+            "https://artificialanalysis.ai/models/muse-ember-1-1"
+          ]
+        }
+      ]
+    },
+    "gpt-live-1": {
+      "checkedAt": "2026-12-12",
+      "variants": [
+        {
+          "name": "GPT-Live-1 / GPT-Live-1 mini",
+          "basis": "release",
+          "input": [
+            "audio",
+            "text"
+          ],
+          "output": [
+            "audio"
+          ],
+          "sources": [
+            "https://deploymentsafety.openai.com/gpt-live"
+          ]
+        }
+      ]
+    },
+    "nano-banana": {
+      "checkedAt": "2026-12-12",
+      "variants": [
+        {
+          "name": "gemini-2.5-flash-image",
+          "basis": "api",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image",
+            "text"
+          ],
+          "inputTokens": 65536,
+          "outputTokens": 32768,
+          "sources": [
+            "https://aistudio.google.com/docs/models/gemini-2.5-flash-image"
+          ]
+        }
+      ]
+    },
     "happywan": {
       "checkedAt": "2026-12-08",
       "variants": [

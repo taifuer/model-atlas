@@ -1,5 +1,31 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "gpt-6-3-astra": {
+    "summary": "GPT-6.3 Astra accepts audio directly and can inspect recordings with a video tool while working across documents and code.",
+    "details": "The Responses API supports persistent reasoning across tool calls. The 1,050,000-token context allows up to 922,000 input and 128,000 output tokens. Video is inspected through a tool.",
+    "dateNote": "Dated to the OpenAI announcement and system card."
+  },
+  "nano-banana-3": {
+    "summary": "Google introduced object-level editing, layer separation and transparent backgrounds while preserving the rest of a scene across edits.",
+    "details": "Users can isolate an object and adjust individual layers. The model launched in Gemini and Google AI Studio. Its API accepts text, images and video and returns images and text.",
+    "dateNote": "Dated to the announcement of the third generation."
+  },
+  "muse-ember-1-1": {
+    "summary": "Meta updated its compact multimodal model for coding, long documents and successive tool calls.",
+    "details": "The model uses sparse attention for long inputs. Standard token prices fell 30% from version 1.0, with no long-context premium. Meta offers it through the Meta Model API and Muse Code.",
+    "dateNote": "Dated to the developer announcement. The free promotion began on December 8."
+  },
+  "gpt-live-1": {
+    "summary": "OpenAI introduced two conversational voice models for ChatGPT, with different defaults for paid and free users.",
+    "details": "GPT-Live-1 serves paid users and GPT-Live-1 mini serves free users. The models process speech directly and support natural turn-taking.",
+    "dateNote": "The system card dates the introduction of these models in ChatGPT Voice."
+  },
+  "nano-banana": {
+    "summary": "Google brought Nano Banana to Gemini for blending reference images and preserving the appearance of people and objects across edits.",
+    "details": "Users can change backgrounds, restyle subjects and combine scenes in conversation. Google later reported more than five billion images generated in Gemini and expanded editing to Search and Photos.",
+    "dateNote": "Dated to the initial image editing release in the Gemini app.",
+    "name": "Gemini 2.5 Flash Image (Nano Banana)"
+  },
   "happywan": {
     "summary": "Alibaba released HappyWan, a video model that generates up to 45 seconds in one pass and accepts up to 70 image, video and audio references.",
     "details": "Both the standard model and the faster Prime support text-to-video, first and last frame control, targeted editing and video extension. They can generate dialogue and music with video at up to 1080p.",

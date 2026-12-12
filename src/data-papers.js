@@ -5,6 +5,8 @@ window.ATLAS_PAPERS = (() => {
   const report = (url, subject) => ({ type: 'report', url, subject });
   return {
     models: {
+      'gpt-6-3-astra': report('https://deploymentsafety.openai.com/gpt-6-3-astra'),
+      'gpt-live-1': report('https://deploymentsafety.openai.com/gpt-live'),
       'gpt-1': paper('https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf'),
       'bert': paper('https://arxiv.org/abs/1810.04805'),
       'gpt-2': paper('https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf'),
@@ -116,6 +118,7 @@ window.ATLAS_PAPERS = (() => {
       'ascend-910c-cloudmatrix384': paper('https://arxiv.org/abs/2506.12708', 'CloudMatrix384'),
     },
     technology: {
+      'dit': paper('https://arxiv.org/abs/2212.09748'),
       'mflashkv': paper('https://arxiv.org/abs/2612.09588'),
       'cuda-sdk': paper('https://research.nvidia.com/publication/2008-03_scalable-parallel-programming-cuda'),
       'alexnet': paper('https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks'),

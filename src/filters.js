@@ -2,12 +2,19 @@
 (() => {
   'use strict';
   const normalize = value => String(value).normalize('NFKC').toLowerCase().replace(/[\s\-‐‑–—_.·/]+/g, '');
+  function matchesText(record, terms) {
+    if (!record || !terms.length) return false;
+    const phrase = terms.join('');
+    if (record.shortNames && /^[a-z]{1,2}$/.test(phrase)) return record.shortNames.includes(phrase);
+    const text = record.haystack ?? record;
+    return terms.every(term => text.includes(term));
+  }
   function create(raw, searchIndex, getEntry) {
     const releases = raw.releases;
-    const firstYear = Math.min(...releases.map(release => Number(release.date.slice(0, 4))));
+    const versions = releases.flatMap(release => [release, ...(release.history || [])]);
+    const firstYear = Math.min(...versions.map(release => Number(release.date.slice(0, 4))));
     const lastYear = Number(raw.asOf.slice(0, 4));
     const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => String(lastYear - index));
-    const companyIds = new Set(raw.companies.map(company => company.id));
     const knownCompanyIds = new Set((raw.allCompanies || raw.companies).map(company => company.id));
     const accessTypes = new Set(['all', 'open', 'closed']);
     function read(search, savedView = 'detail') {
@@ -32,7 +39,7 @@
     function chooseCompany(state, id) {
       const companies = new Set(state.companies);
       if (id === 'all') companies.clear();
-      else if (companyIds.has(id)) {
+      else if (knownCompanyIds.has(id)) {
         if (!state.multiSelect) {
           companies.clear();
           companies.add(id);
@@ -51,32 +58,29 @@
       }
       return { ...state, companies, multiSelect };
     }
-    function matchingReleases(release, state, omitted = []) {
-      const ownCompany = omitted.includes('companies') || !state.companies.size || state.companies.has(release.company);
-      const query = omitted.includes('query') ? '' : state.query.trim();
-      const terms = query.split(/\s+/).map(normalize).filter(Boolean);
-      const exact = query.includes(':') && getEntry?.(query.toLowerCase());
-      return [release, ...(release.history || [])].filter(item => {
-        // A saved filter can name an organization whose only releases now live in history.
-        if (!ownCompany && (companyIds.has(item.company) || !state.companies.has(item.company))) return false;
-        if (exact) return item === exact.release;
-        const haystack = searchIndex.get(item.id) || '';
-        return !query || (terms.length > 0 && terms.every(term => haystack.includes(term)));
-      });
-    }
+    // The overview counts families. Once filtered, each release must meet
+    // every condition itself, even when a facet omits its own selection.
     function matches(release, state, omitted = []) {
       const ignore = key => omitted.includes(key);
-      const openness = release.openness?.status;
-      return (ignore('year') || state.year === 'all' || release.date.startsWith(state.year)) &&
-        (ignore('month') || state.month === 'all' || release.date.slice(5, 7) === state.month) &&
-        (ignore('category') || state.category === 'all' || release.category === state.category) &&
-        (ignore('task') || !state.task || state.task === 'all' || release.tasks?.includes(state.task)) &&
-        (ignore('openness') || state.openness === 'all' || state.openness === openness) &&
-        (ignore('milestones') || !state.milestones || release.milestone) &&
-        (((ignore('companies') || !state.companies.size) && (ignore('query') || !state.query)) || matchingReleases(release, state, omitted).length > 0);
+      if (!ignore('companies') && state.companies.size && !state.companies.has(release.company)) return false;
+      if (!ignore('year') && state.year !== 'all' && !release.date.startsWith(state.year)) return false;
+      if (!ignore('month') && state.month !== 'all' && release.date.slice(5, 7) !== state.month) return false;
+      if (!ignore('category') && state.category !== 'all' && release.category !== state.category) return false;
+      if (!ignore('task') && state.task && state.task !== 'all' && !release.tasks?.includes(state.task)) return false;
+      if (!ignore('openness') && state.openness !== 'all' && state.openness !== release.openness?.status) return false;
+      if (!ignore('milestones') && state.milestones && !release.milestone) return false;
+      const query = ignore('query') ? '' : state.query.trim();
+      if (!query) return true;
+      const exact = query.includes(':') && getEntry?.(query.toLowerCase());
+      if (exact) return release === exact.release;
+      const terms = query.split(/\s+/).map(normalize).filter(Boolean);
+      return matchesText(searchIndex.get(release.id), terms);
+    }
+    function matchingReleases(release, state, omitted) {
+      return [release, ...(release.history || [])].filter(item => matches(item, state, omitted));
     }
     function select(state, omitted = []) {
-      return releases.filter(release => matches(release, state, omitted));
+      return (hasFilters(state) ? versions : releases).filter(release => matches(release, state, omitted));
     }
     function annualCounts(state) {
       const counts = Object.fromEntries([...years].reverse().map(year => [year, 0]));
@@ -94,7 +98,7 @@
       });
     }
     function companyCounts(state) {
-      const counts = Object.fromEntries([...companyIds].map(id => [id, 0]));
+      const counts = Object.fromEntries([...knownCompanyIds].map(id => [id, 0]));
       select(state, ['companies']).forEach(release => counts[release.company]++);
       return counts;
     }
@@ -118,7 +122,7 @@
     }
     return { years, read, chooseCompany, setMultiSelect, select, matches, matchingReleases, annualCounts, monthlyCounts, companyCounts, serialize, hasFilters };
   }
-  const api = { create, normalize };
+  const api = { create, normalize, matchesText };
   if (typeof window !== 'undefined') window.ATLAS_FILTERS = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

@@ -7,6 +7,17 @@ const context = { window: {} };
 for (const file of ['data.js', 'data-prices.js']) vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8'), context);
 const { MODEL_ATLAS: models, MODEL_ATLAS_PRICES: prices } = context.window;
 
+// A date is inclusive. For an exact local cutoff, require the UTC offset and
+// review the offer before publishing a snapshot that covers its expiry day.
+function activeThrough(expiry, day) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(expiry)) {
+    assert.equal(new Date(expiry + 'T00:00:00Z').toISOString().slice(0, 10), expiry);
+    return expiry >= day;
+  }
+  assert.match(expiry, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/);
+  return Date.parse(expiry) > Date.parse(day + 'T23:59:59+08:00');
+}
+
 test('documented rates retain currency, units, exact versions, and first-party evidence', () => {
   const ids = new Set(models.releases.map(model => model.id));
   const hosts = new Set(['docs.aws.amazon.com', 'developer.ant-ling.com', 'console.volcengine.com', 'platform.stepfun.ai', 'longcat.ai', 'thinkingmachines.ai', 'tinker-docs.thinkingmachines.ai', 'cloud.tencent.com', 'platform.kimi.ai', 'docs.inceptionlabs.ai', 'www.inceptionlabs.ai', 'www.minimax.io', 'www.liquid.ai', 'dev.meta.ai', 'docs.mistral.ai', 'www.anthropic.com', 'blog.google', 'aistudio.google.com', 'developers.openai.com', 'platform.claude.com', 'ai.google.dev', 'api-docs.deepseek.com', 'docs.x.ai', 'docs.z.ai', 'www.qwencloud.com', 'docs.qwencloud.com', 'platform.minimax.io', 'mimo.mi.com']);
@@ -38,8 +49,7 @@ test('documented rates retain currency, units, exact versions, and first-party e
           assert.match(entry.note, /免费 API/);
         }
         if (tier.validUntil) {
-          assert.equal(new Date(tier.validUntil + 'T00:00:00Z').toISOString().slice(0, 10), tier.validUntil);
-          assert.ok(tier.validUntil >= prices.checkedAt && variant.note && variant.noteEn, id);
+          assert.ok(activeThrough(tier.validUntil, models.asOf) && variant.note && variant.noteEn, id);
         }
       }
     }
@@ -122,4 +132,13 @@ test('media rates preserve their billing units and source in both languages', ()
   assert.equal(happywan.unitEn, 'video second');
   assert.equal(happywan.rates.find(rate => rate.labelEn === 'Prime 1080p input').amount, 0.168);
   assert.equal(happywan.rates.find(rate => rate.labelEn === 'Prime 1080p output').amount, 0.28);
+});
+
+test('Hy4 flash has reverted to standard billing independently of Hy4', () => {
+  assert.ok(activeThrough('2026-11-30T12:00:00+08:00', '2026-11-29'));
+  assert.ok(!activeThrough('2026-11-30T12:00:00+08:00', '2026-11-30'));
+  const flash = prices.entries['hunyuan-hy4-flash'].variants[0];
+  assert.deepEqual([flash.currency, flash.tiers[0].input, flash.tiers[0].output], ['CNY', 0.5, 2]);
+  assert.ok(!flash.promotional);
+  assert.equal(prices.entries['hunyuan-hy4'].variants[0].tiers[0].validUntil, '2026-12-31');
 });

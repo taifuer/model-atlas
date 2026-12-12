@@ -99,26 +99,51 @@
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
 
+  const help = document.querySelector('#search-help');
+  const seeAll = document.createElement('button');
+  seeAll.type = 'button';
+  seeAll.addEventListener('click', () => showResults(true));
+  seeAll.className = 'search-all';
+  seeAll.textContent = L('查看全部时间线结果', 'View all timeline matches');
+  const benchmarkUrl = board => localPage('benchmarks.html').href + '#' + board.id;
   let results = [];
   function renderSearch() {
     const query = search.value.trim().slice(0, 300);
     results = catalog.search(query, language);
-    document.querySelector('#search-results').innerHTML = results.slice(0, 8).map(entry => {
+    const boards = catalog.searchBenchmarks(query);
+    const boardLinks = boards.map(board => `<a class="search-result search-board" href="${escape(benchmarkUrl(board))}"><strong>${escape(board.name)}</strong><span>${L('评测', 'Benchmarks')}</span></a>`).join('');
+    const entries = results.slice(0, 8).map(entry => {
       const src = window.ATLAS_ICONS.release(entry.release);
       const labels = [companyName(entry.company), english ? catalog.sections[entry.section].en : catalog.sections[entry.section].zh];
       if (entry.parentKey !== entry.key) labels.push(catalog.title(catalog.get(entry.parentKey), language));
       return `<button class="search-result" type="button" data-open-entry="${escape(entry.key)}"><div class="search-result-identity">${src ? `<img class="brand-icon" src="${escape(src)}" width="22" height="22" alt="">` : ''}<div><strong>${escape(catalog.title(entry, language))}</strong><span>${escape(labels.join(' · '))}</span></div></div><span class="search-result-date">${entry.release.date.replaceAll('-', '.')}</span></button>`;
     }).join('');
-    document.querySelector('#search-help').textContent = query
-      ? L(`${results.length} 个匹配结果 · Enter 查看全部结果`, `${results.length} ${results.length === 1 ? 'match' : 'matches'} · Enter to view all results`)
-      : L('搜索全部时间线中的名称、机构或关键词。', 'Search names, organizations, or keywords across all timelines.');
+    document.querySelector('#search-results').innerHTML = boards[0]?.exact ? boardLinks + entries : entries + boardLinks;
+    help.textContent = query
+      ? L(`${results.length} 条时间线记录`, `${results.length} timeline ${results.length === 1 ? 'match' : 'matches'}`) +
+        (boards.length ? L(` · ${boards.length} 项评测`, ` · ${boards.length} ${boards.length === 1 ? 'benchmark' : 'benchmarks'}`) : '')
+      : L('搜索名称、机构、评测或关键词。', 'Search names, organizations, benchmarks or keywords.');
+    if (results.length) help.append(seeAll);
   }
+  document.querySelector('#search-results').addEventListener('click', event => {
+    if (event.target.closest('.search-board')) searchDialog.close();
+  });
   search.addEventListener('input', event => { if (!event.isComposing) renderSearch(); });
   search.addEventListener('compositionend', renderSearch);
   document.querySelector('#search-form').addEventListener('submit', event => {
-    event.preventDefault(); renderSearch();
+    event.preventDefault();
+    showResults(false);
+  });
+  function showResults(timelineOnly) {
+    renderSearch();
     const query = search.value.trim().slice(0, 300);
     if (!query) return;
+    const board = catalog.searchBenchmarks(query)[0];
+    if (!timelineOnly && board && (board.exact || !results.length)) {
+      searchDialog.close();
+      location.assign(benchmarkUrl(board));
+      return;
+    }
     if (page === 'explore') {
       document.dispatchEvent(new CustomEvent('atlas:query', { detail: query }));
       searchDialog.close();
@@ -126,7 +151,7 @@
       const url = localPage('explore.html'); url.searchParams.set('lang', language); url.searchParams.set('q', query);
       location.assign(url.href);
     }
-  });
+  }
   document.addEventListener('click', async event => {
     const trigger = event.target.closest('[data-open-entry], [data-detail]');
     if (trigger) {

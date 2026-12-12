@@ -42,3 +42,20 @@
   .benchmarks-page { padding-top: 0; }
   .benchmark-card { break-inside: avoid; }
 }
+
+.benchmark-toggle { display: none; }
+.benchmark-card { scroll-margin-top: 104px; }
+.benchmark-card:target { border-color: #96b5a2; }
+@media screen and (max-width: 760px) {
+  .benchmark-card { padding: 16px 16px 8px; }
+  .benchmark-summary { margin: 8px 0 4px; line-height: 1.7; }
+  .benchmark-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 4px 0; background: none; color: var(--accent); font-size: 13px; border: 0; }
+  .benchmark-toggle::after { content: '+'; font-size: 17px; }
+  .benchmark-toggle[aria-expanded="true"]::after { content: '−'; }
+  .benchmark-toggle[aria-expanded="false"] + .benchmark-facts { display: none; }
+  .benchmark-scope { margin-top: 6px; padding-top: 8px; }
+  .benchmark-scope h4 { display: inline; margin-right: 5px; }
+  .benchmark-scope p { display: inline; line-height: 1.65; }
+  .benchmark-scope { line-height: 1.45; }
+  .benchmark-links { padding-top: 2px; gap: 2px 12px; }
+}

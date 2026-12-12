@@ -45,6 +45,25 @@
     if (host === 'arxiv.org') return source.url === original.publication?.url ? 'Original research · arXiv' : 'arXiv';
     return `Primary source · ${host}`;
   }
+  function evidenceLinks(urls, fallback) {
+    return urls.map(url => {
+      const match = original.sources.find(source => source.url === url);
+      const address = new URL(url);
+      const host = address.hostname.replace(/^www\./, '');
+      const name = match && sourceTitle(match);
+      const label = name || (urls.length === 1 ? fallback : `${fallback} · ${host}`);
+      return `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
+    }).join(' · ');
+  }
+  function relatedProjects() {
+    const catalog = window.ATLAS_CATALOG;
+    const links = catalog?.relations?.[`${page}:${id}`] || [];
+    if (!links.length) return '';
+    return `<div class="detail-relations">${links.map(([key, zh, en]) => {
+      const entry = catalog.get(key);
+      return `<a class="source-link" href="${escape(catalog.timelineUrl(entry, language))}" data-open-entry="${escape(key)}">${escape(L(zh, en))} · ${escape(catalog.title(entry, language))}</a>`;
+    }).join('')}</div>`;
+  }
   function sectionHeading(section, title, checkedAt, link, linkLabel) {
     return `<div class="specs-heading"><div class="detail-section-title"><${headingTag} id="${headingId(section)}" tabindex="-1">${title}</${headingTag}>${checkedAt ? `<p class="spec-checked">${L('核对日期', 'Checked')} <time datetime="${escape(checkedAt)}">${formattedDate(checkedAt)}</time></p>` : ''}</div>${link ? `<a href="${escape(link)}">${linkLabel}</a>` : ''}</div>`;
   }
@@ -59,7 +78,7 @@
       const specs = original.hardware;
       if (!specs) return '';
       const rows = specs.facts.map(fact => `<div><dt>${escape(L(fact.label, fact.labelEn))}</dt><dd>${escape(L(fact.value, fact.valueEn || fact.value))}</dd></div>`).join('');
-      return `<section class="detail-specs" aria-labelledby="${headingId('specs')}">${sectionHeading('specs', L('硬件规格', 'Hardware specifications'), specs.checkedAt, `about.html?lang=${language}#hardware`, L('字段说明', 'Field guide'))}<div class="spec-variant"><div class="spec-version"><${variantTag}>${escape(L(specs.variant, specs.variantEn || specs.variant))}</${variantTag}></div><dl class="spec-grid">${rows}</dl><p class="spec-sources">${specs.sources.map((url, i) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${L('规格来源', 'Specification source')}${specs.sources.length > 1 ? ` ${i + 1}` : ''}</a>`).join(' · ')}</p></div><p class="spec-note">${escape(L(specs.note, specs.noteEn))}</p></section>`;
+      return `<section class="detail-specs" aria-labelledby="${headingId('specs')}">${sectionHeading('specs', L('硬件规格', 'Hardware specifications'), specs.checkedAt, `about.html?lang=${language}#hardware`, L('字段说明', 'Field guide'))}<div class="spec-variant"><div class="spec-version"><${variantTag}>${escape(L(specs.variant, specs.variantEn || specs.variant))}</${variantTag}></div><dl class="spec-grid">${rows}</dl><p class="spec-sources">${evidenceLinks(specs.sources, L('规格来源', 'Specification source'))}</p></div><p class="spec-note">${escape(L(specs.note, specs.noteEn))}</p></section>`;
     }
     const data = window.MODEL_ATLAS_SPECS;
     const entry = page === 'models' ? data?.entries[id] : null;
@@ -88,7 +107,7 @@
         if (video.audio) row(L('声音生成', 'Audio generation'), video.audio === 'native' ? L('原生音视频', 'Native audiovisual output') : L('无声视频', 'Silent video'));
       }
       for (const field of ['input', 'output']) if (variant[field]) row(field === 'input' ? L('输入类型', 'Input types') : L('输出类型', 'Output types'), variant[field].map(type => escape(modalities[type])).join(' · '));
-      return `<div class="spec-variant"><div class="spec-version"><${variantTag}>${escape(variant.name)}</${variantTag}><span>${basis[variant.basis]}</span></div><dl class="spec-grid">${rows.join('')}</dl>${variant.note ? `<p class="spec-note">${escape(L(variant.note, variant.noteEn))}</p>` : ''}<p class="spec-sources">${variant.sources.map((url, i) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${sourceLabel[variant.basis]}${variant.sources.length > 1 ? ` ${i + 1}` : ''}</a>`).join(' · ')}</p></div>`;
+      return `<div class="spec-variant"><div class="spec-version"><${variantTag}>${escape(variant.name)}</${variantTag}><span>${basis[variant.basis]}</span></div><dl class="spec-grid">${rows.join('')}</dl>${variant.note ? `<p class="spec-note">${escape(L(variant.note, variant.noteEn))}</p>` : ''}<p class="spec-sources">${evidenceLinks(variant.sources, sourceLabel[variant.basis])}</p></div>`;
     }).join('');
     const note = english ? entry.noteEn : entry.note;
     const checkedAt = entry.checkedAt || data.checkedAt;
@@ -101,7 +120,7 @@
     const usage = data?.usageRates?.[id];
     if (!usage && !entry) return '';
     const heading = sectionHeading('pricing', L('API 价格', 'API pricing'), (usage || entry).checkedAt || data.checkedAt, `about.html?lang=${language}#pricing`, L('计价说明', 'Pricing guide'));
-    const sources = urls => urls.map((url, i) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${L('官方价格', 'Official pricing')}${urls.length > 1 ? ` ${i + 1}` : ''}</a>`).join(' · ');
+    const sources = urls => evidenceLinks(urls, L('官方价格', 'Official pricing'));
     if (usage) {
       const unit = escape(L(usage.unit, usage.unitEn));
       const rows = usage.rates.map(rate => `<div><dt>${escape(L(rate.label, rate.labelEn))}</dt><dd>${money(rate.amount, usage.currency)} / ${unit}</dd></div>`).join('');
@@ -173,7 +192,7 @@ For new entries, explain their historical influence or technical significance.
     const header = nested ? `<div class="history-meta">${meta}${paper}</div>` : `<header class="detail-header"><div class="dialog-title-row">${releaseIcon(release, 30)}<div class="entry-title-group"><h2 id="dialog-title">${escape(release.name)}</h2>${paper}</div></div>${meta}</header>`;
     let html = `${header}
       <div class="detail-overview"><p class="dialog-summary">${escape(release.summary)}</p>${release.details ? `<p class="detail-copy">${escape(release.details)}</p>` : ''}${release.dateNote ? `<p class="detail-note"><strong>${L('日期与范围：', 'Date and scope: ')}</strong>${escape(release.dateNote)}</p>` : ''}</div>
-      ${accessHTML}${releaseHistory()}${specifications()}${pricing()}${benchmarkScores()}
+      ${relatedProjects()}${accessHTML}${specifications()}${pricing()}${benchmarkScores()}${releaseHistory()}
       ${classification.length ? `<section class="detail-classification" aria-labelledby="${headingId('classification')}"><${headingTag} id="${headingId('classification')}">${L('分类依据', 'Classification')}</${headingTag}>${classification.join('')}</section>` : ''}
       <section class="detail-references" aria-labelledby="${headingId('sources')}"><${headingTag} class="dialog-source-title" id="${headingId('sources')}">${L('资料来源', 'Sources')}</${headingTag}><ul class="detail-sources">${release.sources.map(source => `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(sourceTitle(source))}</a></li>`).join('')}${accessEvidence}</ul></section>
       <div class="dialog-actions"><a class="solid-button" href="${escape(release.sources[0].url)}" target="_blank" rel="noopener noreferrer">${L('查看资料', 'Read source')}</a><button class="outline-button" data-copy="${escape(id)}">${L('复制节点链接', 'Copy link')}</button></div>

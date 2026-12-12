@@ -41,7 +41,7 @@ test('the benchmark directory is reachable at phone, tablet and desktop widths a
     }
     await page.locator('#page-title').focus();
     const visited = new Set();
-    for (let step = 0; step < ids.length * 4 && visited.size < ids.length; step += 1) {
+    for (let step = 0; step < ids.length * 6 && visited.size < ids.length; step += 1) {
       await page.keyboard.press('Tab');
       const id = await page.evaluate(() => document.activeElement.matches('article.benchmark-card h3 a') ? document.activeElement.closest('article').id : null);
       if (id) visited.add(id);
@@ -86,4 +86,23 @@ test.describe('without JavaScript', () => {
       }
     }
   });
+});
+
+test('the lightweight directory loads timelines only on demand and finds benchmark aliases', async ({ page, isMobile }) => {
+  await ready(page, '/benchmarks.html');
+  expect(await page.evaluate(() => performance.getEntriesByType('resource').filter(item => /\/data[-.]/.test(item.name)))).toEqual([]);
+  const board = page.locator('#benchmark-aa-image');
+  const facts = board.locator('.benchmark-facts');
+  if (isMobile) {
+    await expect(facts).toBeHidden();
+    await board.locator('.benchmark-toggle').click();
+    await expect(facts).toBeVisible();
+  } else await expect(facts).toBeVisible();
+  await page.locator('#search-toggle').click();
+  await page.locator('#search').fill('AA');
+  await expect(page.locator('.search-result').first()).toHaveText(/Artificial Analysis/);
+  await page.locator('#search').fill('Terminal-Bench');
+  await page.locator('.search-board').first().click();
+  await expect(page).toHaveURL(/#benchmark-terminal-bench$/);
+  await expect(page.locator('#benchmark-terminal-bench')).toBeInViewport();
 });

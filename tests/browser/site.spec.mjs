@@ -65,6 +65,7 @@ for (const language of ['zh', 'en']) {
       await expect(page.locator('#year-select')).toHaveValue('2024');
       await expect(page).toHaveURL(filteredURL);
 
+      if (await page.locator('#filter-toggle').isVisible()) await page.locator('#filter-toggle').click();
       await page.locator('#milestone-only').check();
       await expect(page.locator('.release-card:not(.is-milestone)')).toHaveCount(0);
       await page.locator('[data-view="compact"]').click();
@@ -180,8 +181,10 @@ for (const language of ['zh', 'en']) {
     test('every header searches all timelines and understands typographic hyphens', async ({ page }) => {
       for (const file of pages) {
         await ready(page, route(language, file));
-        const latestUpdate = await page.evaluate(() => [window.MODEL_ATLAS, window.AGENT_ATLAS, window.HARDWARE_ATLAS, window.TECHNOLOGY_ATLAS].map(data => data.updatedAt || data.asOf).sort().at(-1));
-        await expect(page.locator('[data-updated]')).toHaveAttribute('datetime', latestUpdate);
+        const beforeDate = await page.locator('[data-updated]').getAttribute('datetime');
+        if (['about.html', 'benchmarks.html'].includes(file)) {
+          expect(await page.evaluate(() => Boolean(window.MODEL_ATLAS))).toBe(false);
+        }
         await noOverflow(page);
         const hit = await page.locator('.explore-launch').boundingBox();
         expect(hit.width, `${file}: Explore hit target width`).toBeGreaterThanOrEqual(44);
@@ -190,6 +193,9 @@ for (const language of ['zh', 'en']) {
         await searchFor(page, 'FlashAttention‑4');
         const result = page.locator('#search-results .search-result').filter({ hasText: 'FlashAttention-4' });
         await expect(result).toHaveCount(1);
+        const latestUpdate = await page.evaluate(() => [window.MODEL_ATLAS, window.AGENT_ATLAS, window.HARDWARE_ATLAS, window.TECHNOLOGY_ATLAS].map(data => data.updatedAt || data.asOf).sort().at(-1));
+        await expect(page.locator('[data-updated]')).toHaveAttribute('datetime', latestUpdate);
+        expect(beforeDate).toBe(latestUpdate);
         expect(page.url(), 'Typing in global search must not filter the current timeline').toBe(beforeSearch);
         await result.click();
         await expect(page.locator('#dialog-title')).toHaveText('FlashAttention');

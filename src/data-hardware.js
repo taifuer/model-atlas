@@ -1,7 +1,7 @@
 /* Curated hardware history. Event dates and configurations retain explicit source scope. */
 window.HARDWARE_ATLAS = {
-  "asOf": "2026-12-06",
-  "updatedAt": "2026-12-06",
+  "asOf": "2026-12-12",
+  "updatedAt": "2026-12-12",
   "accessFilter": false,
   "companies": [
     {
@@ -616,12 +616,17 @@ window.HARDWARE_ATLAS = {
       "category": "accelerator",
       "kind": "announcement",
       "summary": "第二代 IPU 以分布式片上存储与并行执行支持机器学习。",
-      "details": "GC200 是计算芯片；IPU-M2000 是集成四颗 GC200 的系统。本节点体现 GPU 之外的专用计算路线。",
+      "details": "GC200 是计算芯片；IPU-M2000 是集成四颗 GC200 的系统。英国 ExCALIBUR 项目使用 IPU-M2000 测试高性能计算与科学计算应用。",
       "sources": [
         {
           "url": "https://www.graphcore.ai/posts/introducing-second-generation-ipu-systems-for-ai-at-scale",
           "title": "官方发布资料",
           "titleEn": "Official announcement"
+        },
+        {
+          "title": "ExCALIBUR · IPU-M2000 测试平台",
+          "titleEn": "ExCALIBUR · IPU-M2000 testbed",
+          "url": "https://excalibur.ac.uk/wp-content/uploads/2023/12/ExCALIBUR-HES-brochure.pdf#page=9"
         }
       ],
       "tags": [],
@@ -629,7 +634,7 @@ window.HARDWARE_ATLAS = {
       "dateNote": "日期为所列资料中的产品公布日，后续供应安排见详情。",
       "en": {
         "summary": "Second-generation IPUs use distributed on-chip memory and parallel execution for machine learning.",
-        "details": "GC200 is the processor; IPU-M2000 integrates four GC200 chips. This entry represents a specialized architecture beyond GPUs.",
+        "details": "Each IPU-M2000 system contains four GC200 chips. The UK ExCALIBUR programme evaluated the system for high-performance and scientific computing.",
         "dateNote": "Dated to the product announcement in the cited source; availability is described separately."
       }
     },
@@ -2759,6 +2764,66 @@ window.HARDWARE_ATLAS = {
         ],
         "note": "规格对应所注明的芯片、板卡或系统配置；来源为发布资料或有明确出处的报道。",
         "noteEn": "Specifications apply to the named chip, card, or system configuration and are drawn from the linked announcement or attributed reporting."
+      }
+    },
+    {
+      "id": "tpu-8",
+      "date": "2026-04-22",
+      "name": "Google TPU 8t / 8i",
+      "company": "google",
+      "category": "accelerator",
+      "kind": "announcement",
+      "summary": "Google 将第八代 TPU 分为面向大规模训练的 8t 和面向低延迟推理与强化学习的 8i。",
+      "details": "8t 侧重训练集群的互连与扩展。8i 增加片上缓存和高带宽内存，减少推理时的数据搬运。11 月 9 日，Google 进一步公布 TPU 8tx 和 TPU 8i Max。",
+      "dateNote": "日期为 Google Cloud Next 公布架构的时间，供货与部署进度另计。",
+      "tags": [
+        "AI 加速器"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Google Cloud · 第八代 TPU",
+          "titleEn": "Google Cloud · Eighth-generation TPUs",
+          "url": "https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26"
+        },
+        {
+          "title": "Google Cloud · TPU 8tx 与 8i Max",
+          "titleEn": "Google Cloud · TPU 8tx and 8i Max",
+          "url": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max"
+        }
+      ],
+      "en": {
+        "summary": "Google split its eighth-generation TPU into 8t for large-scale training and 8i for low-latency inference and reinforcement learning.",
+        "details": "The 8t design focuses on training interconnects and cluster scaling. The 8i increases on-chip and high-bandwidth memory to reduce data movement during inference. Google announced TPU 8tx and TPU 8i Max on November 9.",
+        "dateNote": "Dated to the architecture announcement at Google Cloud Next. Supply and deployment dates vary."
+      },
+      "searchAliases": [
+        "TPU 8t",
+        "TPU 8i",
+        "TPU 8tx",
+        "TPU 8i Max"
+      ],
+      "hardware": {
+        "variant": "TPU 8i",
+        "checkedAt": "2026-12-12",
+        "facts": [
+          {
+            "label": "HBM 容量",
+            "labelEn": "HBM capacity",
+            "value": "288 GB",
+            "chip": true
+          },
+          {
+            "label": "片上 SRAM",
+            "labelEn": "On-chip SRAM",
+            "value": "384 MB"
+          }
+        ],
+        "sources": [
+          "https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26"
+        ],
+        "note": "容量对应 TPU 8i 单芯片。",
+        "noteEn": "Capacities are per TPU 8i chip."
       }
     },
     {

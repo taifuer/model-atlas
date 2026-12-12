@@ -43,8 +43,8 @@ test('published scores exactly match dated public source snapshots and known rel
     assert.equal(scores.entries[id].aa.checkedAt, scores.benchmarks.aa.checkedAt, `AA's model page confirms the current score for ${id}`);
     assert.equal(scores.entries[id].aa.note, undefined, 'A newly verified current result must not be labeled historical');
   }
-  assert.equal(scores.benchmarks.aa.checkedAt, '2026-12-08');
-  assert.equal(scores.checkedAt, '2026-12-08');
+  assert.equal(scores.benchmarks.aa.checkedAt, '2026-12-12');
+  assert.equal(scores.checkedAt, '2026-12-12');
   assert.equal(models.companyRanking.checkedAt, scores.benchmarks.aa.checkedAt);
   assert.equal(scores.entries['gemini-4-neon'].aa.model, 'Gemini 4 Neon (xhigh)');
   assert.equal(scores.entries['gemini-4-neon'].aa.score, 62);
@@ -65,7 +65,7 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['claude-fable-5-2'].arena.model, 'Claude Fable 5.2 (Max)');
   assert.equal(scores.entries['lfm-3'].aa.model, 'LFM3-1.7B');
   assert.equal(scores.cardScopes['lfm-3'], 'variant');
-  assert.equal(scores.benchmarks.arena.checkedAt, '2026-12-08');
+  assert.equal(scores.benchmarks.arena.checkedAt, '2026-12-12');
   assert.equal(scores.benchmarks.arena.publishedAt, '2026-11-22', 'Dataset retrieval date is not the leaderboard publication date');
   assert.equal(scores.entries['muse-wonder'].aa.model, 'Muse Wonder Full (max)');
   assert.equal(scores.cardScopes['muse-wonder'], 'variant');

@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-08",
-  "updatedAt": "2026-12-08",
+  "asOf": "2026-12-12",
+  "updatedAt": "2026-12-12",
   "companies": [
     {
       "id": "anthropic",
@@ -634,11 +634,11 @@ window.AGENT_ATLAS = {
     {
       "id": "roo-code-3-2",
       "date": "2025-01-21",
-      "name": "Roo Code 3.2",
+      "name": "Roo Code",
       "company": "roo",
       "category": "coding",
       "kind": "release",
-      "summary": "从 Roo Cline 更名为 Roo Code，并加入可配置提示词和工具权限的自定义模式。",
+      "summary": "3.2 版从 Roo Cline 更名为 Roo Code，加入可配置提示词和工具权限的自定义模式。",
       "details": "源自 Cline 的开源编程 Agent，允许为架构设计、编码和问答配置不同角色与工具。该分支随后成为 Kilo Code 等项目的基础；原项目于 2026 年 5 月 15 日停止服务并归档，保留为历史节点。",
       "dateNote": "采用 Open VSX 的 3.2.0 公开发布时间；记录改名与自定义模式版本，不是 Cline 或 Roo Cline 首发。",
       "tags": [
@@ -664,10 +664,15 @@ window.AGENT_ATLAS = {
         }
       ],
       "en": {
-        "summary": "Roo Cline becomes Roo Code and adds custom modes with configurable prompts and tool access.",
+        "summary": "Version 3.2 renamed Roo Cline to Roo Code and introduced custom modes with configurable prompts and tool permissions.",
         "details": "An open-source coding agent derived from Cline, with separate roles and tools for planning, coding and questions. It later served as a foundation for projects including Kilo Code. The original project shut down and was archived on May 15, 2026; this entry records its historical release.",
-        "dateNote": "Uses the Open VSX publication date for 3.2.0, recording the rebrand and custom modes rather than the first Cline or Roo Cline release."
-      }
+        "dateNote": "Uses the Open VSX publication date for 3.2.0, recording the rebrand and custom modes rather than the first Cline or Roo Cline release.",
+        "name": "Roo Code"
+      },
+      "searchAliases": [
+        "Roo Code 3.2",
+        "Roo Cline"
+      ]
     },
     {
       "id": "junie",
@@ -2388,6 +2393,49 @@ window.AGENT_ATLAS = {
         "details": "Earendil and the Pi community released the terminal agent as version 1.0 under the MIT license, retaining an extensible runtime. Pi Durable, announced the same day, remained an experimental framework rather than part of the stable-release claim.",
         "dateNote": "Mario Zechner publicly described the existing Pi project on November 30, 2025. The version 1.0 announcement and GitHub release are both dated October 1, 2026."
       }
+    },
+    {
+      "id": "gemini-agent",
+      "date": "2026-10-09",
+      "name": "Gemini agent for business",
+      "company": "google",
+      "category": "general",
+      "kind": "product",
+      "summary": "Google 推出企业智能体，能跨 Workspace、数据仓库和第三方应用查询资料、编写报告和处理业务流程。",
+      "details": "12 月 9 日，Google 将服务扩展至全球网页和移动端。团队可以创建专门处理某类工作的子智能体。AirAsia Next 用它连接 BigQuery 与 Workspace，分析运营数据并整理报告。",
+      "dateNote": "日期取自 Google Cloud 的 Gemini at Work 发布公告。12 月的全球推广记作同一产品的后续进展。",
+      "tags": [
+        "智能体",
+        "工具使用"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Google Cloud · 首次公布",
+          "titleEn": "Google Cloud · Announcement",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+        },
+        {
+          "title": "Google · 全球开放",
+          "titleEn": "Google · Global rollout",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+        },
+        {
+          "title": "Google Cloud · 客户案例",
+          "titleEn": "Google Cloud · Customer use cases",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+        }
+      ],
+      "en": {
+        "summary": "Google introduced an enterprise agent that queries data, prepares reports and runs workflows across Workspace, data warehouses and third-party apps.",
+        "details": "Google expanded access globally on web and mobile on December 9. Teams can create specialized agents called minis. AirAsia Next uses BigQuery and Workspace integrations to turn operational data into reports.",
+        "dateNote": "Dated to the Gemini at Work announcement on Google Cloud. The December rollout expanded access to the same product."
+      },
+      "searchAliases": [
+        "Gemini agent",
+        "Gemini 企业智能体",
+        "Gemini at Work"
+      ]
     },
     {
       "id": "cursor-agent-sdk",

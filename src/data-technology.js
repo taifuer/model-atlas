@@ -1,8 +1,8 @@
 // Primary-source history of AI methods, computing frameworks, and deployment.
 (() => {
   const data = {
-  "asOf": "2026-12-08",
-  "updatedAt": "2026-12-08",
+  "asOf": "2026-12-12",
+  "updatedAt": "2026-12-12",
   "accessFilter": false,
   "companies": [
     {
@@ -255,6 +255,83 @@
   "themes": {},
   "themesEn": {},
   "releases": [
+    {
+      "id": "dit",
+      "date": "2022-12-19",
+      "name": "Diffusion Transformer · DiT",
+      "company": "berkeley",
+      "category": "methods",
+      "kind": "paper",
+      "summary": "DiT 用 Transformer 替代扩散模型中常用的 U-Net，将潜空间中的图像分块，逐步预测并去除噪声。",
+      "details": "加州大学伯克利分校的 William Peebles 和纽约大学的谢赛宁比较了不同网络规模与分块大小对图像生成质量的影响。Sora 后来将扩散 Transformer 用于时空图块。",
+      "dateNote": "采用《Scalable Diffusion Models with Transformers》首次提交 arXiv 的日期。",
+      "tags": [],
+      "milestone": true,
+      "sources": [
+        {
+          "title": "作者 · 原始论文",
+          "titleEn": "Authors · Paper",
+          "url": "https://arxiv.org/abs/2212.09748"
+        },
+        {
+          "title": "作者 · PyTorch 实现",
+          "titleEn": "Authors · PyTorch implementation",
+          "url": "https://github.com/facebookresearch/DiT"
+        },
+        {
+          "title": "OpenAI · Sora 技术报告",
+          "titleEn": "OpenAI · Sora technical report",
+          "url": "https://openai.com/index/video-generation-models-as-world-simulators/"
+        }
+      ],
+      "en": {
+        "summary": "DiT replaces the usual U-Net in a diffusion model with a transformer that predicts noise over patches in latent space.",
+        "details": "William Peebles at UC Berkeley and Saining Xie at NYU studied how model scale and patch size affect image quality. Sora later applied a diffusion transformer to spacetime patches.",
+        "dateNote": "Dated to the first arXiv submission of Scalable Diffusion Models with Transformers."
+      },
+      "searchAliases": [
+        "DiT",
+        "扩散 Transformer",
+        "Scalable Diffusion Models with Transformers",
+        "NYU",
+        "纽约大学"
+      ]
+    },
+    {
+      "id": "nccl",
+      "date": "2016-04-07",
+      "name": "NCCL",
+      "company": "nvidia",
+      "category": "frameworks",
+      "kind": "release",
+      "summary": "NVIDIA 介绍面向多 GPU 的集合通信库 NCCL，根据设备的互连方式安排数据传输。",
+      "details": "多张 GPU 在训练中需要汇总梯度、广播参数。NCCL 提供集合通信操作，使训练框架可以复用针对硬件拓扑优化的实现。早期公开说明聚焦单机多卡。",
+      "dateNote": "采用 NVIDIA 公开介绍通信原理与使用方式的文章日期，首版代码时间未计入。",
+      "tags": [],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "NVIDIA · 集合通信技术说明",
+          "titleEn": "NVIDIA · Technical introduction",
+          "url": "https://developer.nvidia.com/blog/fast-multi-gpu-collectives-nccl/"
+        },
+        {
+          "title": "NVIDIA · NCCL 文档",
+          "titleEn": "NVIDIA · NCCL documentation",
+          "url": "https://developer.nvidia.com/NCCL"
+        }
+      ],
+      "en": {
+        "summary": "NVIDIA described NCCL, a library that schedules collective communication around the topology of GPU interconnects.",
+        "details": "Training on multiple GPUs requires gradient reductions and parameter broadcasts. NCCL supplies topology-aware collective operations that frameworks can reuse. The early description covered GPUs within one machine.",
+        "dateNote": "Dated to the NVIDIA technical article describing the library, without assigning a first code release date."
+      },
+      "searchAliases": [
+        "NVIDIA Collective Communications Library",
+        "集合通信",
+        "多卡通信"
+      ]
+    },
     {
       "id": "mflashkv",
       "date": "2026-12-07",

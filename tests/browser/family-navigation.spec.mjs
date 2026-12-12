@@ -151,18 +151,16 @@ for (const language of ['zh', 'en']) {
   test(`${language}: a saved organization filter and its search alias lead to the original entry`, async ({ page }) => {
     const file = route(language, 'agents.html');
     await page.goto(`${file}?companies=kilo`);
-    await expect(page.locator('[data-company-filter="kilo"]')).toHaveCount(0);
+    await expect(page.locator('[data-company-filter="kilo"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-remove-filter="company:kilo"]')).toContainText('Kilo');
     await expect(page.locator('.release-card')).toHaveCount(1);
-    const link = page.locator('#release-roo-code-3-2 [data-history-match]');
-    await expect(link).toContainText('Kilo Code');
-    expect(new URL(await link.evaluate(node => node.href)).pathname).toBe(file);
-    await link.click();
-    await expect(page.locator('#history-kilo-code summary')).toBeFocused();
+    await page.locator('#release-kilo-code .card-title button').click();
+    await expect(page.locator('#dialog-title')).toHaveText('Kilo Code');
+    await expect(page.locator('.detail-relations a')).toContainText('Roo Code');
     await page.keyboard.press('Escape');
     await page.locator('#search-toggle').click();
     await page.locator('#search').fill('Anaconda');
     await page.locator('#search-results [data-open-entry="agents:kilo-code"]').click();
-    await expect(page.locator('#history-kilo-code .detail-overview')).toBeVisible();
+    await expect(page.locator('#detail-dialog .detail-overview')).toBeVisible();
   });
 }

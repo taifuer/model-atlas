@@ -3,6 +3,57 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "gpt-6-3-astra": {
+      "checkedAt": "2026-12-12",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+      ]
+    },
+    "nano-banana-3": {
+      "checkedAt": "2026-12-12",
+      "category": "multimodal",
+      "tasks": [
+        "image-generation"
+      ],
+      "sources": [
+        "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+      ]
+    },
+    "muse-ember-1-1": {
+      "checkedAt": "2026-12-12",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+        "https://artificialanalysis.ai/models/muse-ember-1-1"
+      ]
+    },
+    "gpt-live-1": {
+      "checkedAt": "2026-12-12",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://deploymentsafety.openai.com/gpt-live"
+      ]
+    },
+    "nano-banana": {
+      "checkedAt": "2026-12-12",
+      "category": "multimodal",
+      "tasks": [
+        "image-generation"
+      ],
+      "sources": [
+        "https://aistudio.google.com/docs/models/gemini-2.5-flash-image"
+      ]
+    },
     "happywan": {
       "checkedAt": "2026-12-08",
       "category": "multimodal",

@@ -91,7 +91,7 @@ test('organization names remain bilingual across sections and filters use the sa
       const filters = globals.ATLAS_FILTERS.create(raw, catalog.searchIndex(section), catalog.get);
       const state = filters.read(new URLSearchParams({ q: query }).toString());
       const selected = Array.from(filters.select(state), entry => entry.id).sort();
-      const expected = [...new Set(results.filter(entry => entry.sections.includes(section)).map(entry => catalog.get(entry.parentKey).release.id))].sort();
+      const expected = [...new Set(results.filter(entry => entry.sections.includes(section)).map(entry => entry.release.id))].sort();
       assert.deepEqual(selected, expected, `${section}: ${query}`);
     }
   }
@@ -203,12 +203,14 @@ test('family titles and old organization filters keep exact models addressable',
     ['technology', 'cloud-hypervisor', 'cloud-hypervisor', 'kata-containers'],
   ]) {
     const child = catalog.get(`${section}:${childId}`), raw = datasets[section];
-    assert.ok(!raw.companies.includes(child.company));
+    assert.ok(raw.companies.includes(child.company));
+    assert.equal(child.key, child.parentKey);
+    assert.notEqual(child.release.id, parentId);
     for (const name of [child.company.name, child.company.nameEn].filter(Boolean)) assert.ok(catalog.search(name).includes(child));
     const filters = globals.ATLAS_FILTERS.create(raw, catalog.searchIndex(section));
     const state = filters.read(`?companies=${company}`);
     assert.ok(state.companies.has(company));
-    assert.deepEqual(Array.from(filters.select(state), release => release.id), [parentId]);
+    assert.deepEqual(Array.from(filters.select(state), release => release.id), [childId]);
     assert.deepEqual(Array.from(filters.matchingReleases(catalog.get(child.parentKey).release, state), release => release.id), [childId]);
     assert.equal(filters.annualCounts(state).reduce((sum, row) => sum + row.count, 0), 1);
   }
@@ -454,4 +456,56 @@ test('a hardware ID collision cannot import model specifications, prices or scor
   assert.equal(section(html, 'detail-pricing'), '');
   assert.equal(section(html, 'detail-scores'), '');
   assert.match(section(html, 'detail-specs'), /Hardware specifications/);
+});
+
+test('each related release matches its own attributes and contributes exactly once to filtered counts', () => {
+  for (const [section, { data }] of Object.entries(catalog.sections)) {
+    const filters = globals.ATLAS_FILTERS.create(data, catalog.searchIndex(section), catalog.get);
+    assert.equal(filters.select(filters.read('')).length, data.releases.length);
+    const versions = data.releases.flatMap(row => [row, ...(row.history || [])]);
+    for (const item of versions) {
+      const params = new URLSearchParams({ year: item.date.slice(0, 4), companies: item.company, q: section + ':' + item.id });
+      if (item.date.length >= 7) params.set('month', item.date.slice(5, 7));
+      if (item.openness) params.set('openness', item.openness.status);
+      if (item.category) params.set('category', item.category);
+      if (item.milestone) params.set('milestones', '1');
+      const s = filters.read(params.toString());
+      assert.deepEqual(Array.from(filters.select(s), row => row.id), [item.id], item.id);
+    }
+    for (const year of filters.years) {
+      const state = filters.read('?year=' + year);
+      const rows = filters.select(state);
+      assert.equal(rows.length, versions.filter(item => item.date.startsWith(year)).length);
+      assert.equal(rows.length, filters.annualCounts(state).find(t => t.year === year).count);
+      assert.equal(rows.filter(row => row.date.length >= 7).length, filters.monthlyCounts(state).reduce((n, t) => n + t.count, 0));
+      assert.equal(rows.length, Object.values(filters.companyCounts(state)).reduce((a, b) => a + b, 0));
+    }
+  }
+});
+
+test('family members cannot borrow dates, milestones or access status from siblings', () => {
+  function ids(section, query) {
+    const filters = globals.ATLAS_FILTERS.create(catalog.sections[section].data, catalog.searchIndex(section), catalog.get);
+    return Array.from(filters.select(filters.read(query)), row => row.id);
+  }
+  assert.deepEqual(ids('hardware', '?q=RTX+5090&year=2025&milestones=1'), ['rtx-5090']);
+  assert.deepEqual(ids('hardware', '?q=RTX+5090&year=2022'), []);
+  assert.deepEqual(ids('models', '?q=FLUX+3.1&openness=closed&year=2026&month=12'), ['flux-3-1-image']);
+  assert.deepEqual(ids('models', '?q=FLUX+3.1&openness=open'), []);
+  assert.deepEqual(ids('models', '?q=Ling-3.2-flash&category=multimodal'), ['ling-3-2-flash']);
+  assert.deepEqual(ids('technology', '?q=FlashAttention-4&year=2026'), ['flashattention-4']);
+  assert.deepEqual(ids('technology', '?q=AA'), []);
+  for (const [key, links] of Object.entries(catalog.relations)) {
+    assert.ok(catalog.get(key), key);
+    for (const [target] of links) assert.ok(catalog.get(target), target);
+  }
+});
+
+test('benchmarks have navigable anchors and whole aliases outrank incidental substrings', () => {
+  const markup = fs.readFileSync(path.join(sourceRoot, 'benchmarks.html'), 'utf8');
+  const ids = Array.from(markup.matchAll(/<article class="benchmark-card" id="([^"]+)"/g), match => match[1]);
+  const terms = ['AA','Arena','LiveBench','Epoch','HLE','Terminal-Bench','AA Coding','OSWorld','Agent Arena Index','AA Image','AA Video','MLPerf','AA Safety'];
+  assert.deepEqual(terms.map(term => catalog.searchBenchmarks(term)[0].id).sort(), ids.sort());
+  assert.equal(catalog.search('Fusion')[0].key, 'agents:copilot-coding-agent');
+  assert.equal(catalog.search('AA').length, 0);
 });

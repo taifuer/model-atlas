@@ -50,7 +50,7 @@ window.MODEL_ATLAS = (() => {
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-12-08",
+    "checkedAt": "2026-12-12",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
@@ -64,8 +64,8 @@ window.MODEL_ATLAS = (() => {
       },
       {
         "company": "openai",
-        "model": "GPT-6.2 Astra (max)",
-        "score": 62
+        "model": "GPT-6.3 Astra (max)",
+        "score": 64
       },
       {
         "company": "google",
@@ -128,6 +128,11 @@ window.MODEL_ATLAS = (() => {
         "score": 32
       },
       {
+        "company": "reflection",
+        "model": "Beam 2.0 (Pre-RL Checkpoint)",
+        "score": 31
+      },
+      {
         "company": "thinking-machines",
         "model": "Inkling 2 Small",
         "score": 31
@@ -141,11 +146,6 @@ window.MODEL_ATLAS = (() => {
         "company": "mistral",
         "model": "Mistral Large 4 (high)",
         "score": 26
-      },
-      {
-        "company": "reflection",
-        "model": "Beam 1.0",
-        "score": 18
       },
       {
         "company": "nvidia",
@@ -175,6 +175,173 @@ window.MODEL_ATLAS = (() => {
     return { id, date, name, company, kind, summary, tags, sources: Array.isArray(sources) ? sources : [sources], milestone, details, dateNote };
   }
   const releases = [
+    {
+      "id": "gpt-6-3-astra",
+      "date": "2026-12-11",
+      "name": "GPT-6.3 Astra",
+      "company": "openai",
+      "kind": "release",
+      "summary": "GPT-6.3 Astra 可直接接收音频，也能调用视频理解工具，结合录屏、文档和代码完成多步任务。",
+      "details": "在 Responses API 中，模型可以在多次工具调用之间延续推理。上下文共 1,050,000 token，单次输入最多 922,000 token，输出最多 128,000 token。视频通过工具读取。",
+      "dateNote": "采用 OpenAI 发布公告与系统卡的日期。",
+      "tags": [
+        "多模态",
+        "推理"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "GPT 6.3",
+        "gpt-6.3-astra"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · 发布公告",
+          "titleEn": "OpenAI · Announcement",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "title": "OpenAI · 系统卡",
+          "titleEn": "OpenAI · System card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        },
+        {
+          "title": "接口规格与定价",
+          "titleEn": "API specifications and pricing",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        }
+      ]
+    },
+    {
+      "id": "nano-banana-3",
+      "date": "2026-12-08",
+      "name": "Nano Banana 3",
+      "company": "google",
+      "kind": "release",
+      "summary": "Google 推出支持对象级编辑的图像模型，可拆分图层、生成透明背景，并在多轮修改中保留画面其他部分。",
+      "details": "用户可以指定需要修改的物体，逐层调整画面。模型上线 Gemini 和 Google AI Studio，API 支持文字、图像和视频输入，输出图像与文本。",
+      "dateNote": "采用 Google 首次公布第三代模型的日期。",
+      "tags": [
+        "图像生成",
+        "图像编辑"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Gemini Nano Banana 3",
+        "gemini-nano-banana-3",
+        "纳米香蕉 3"
+      ],
+      "sources": [
+        {
+          "title": "Google · 发布公告",
+          "titleEn": "Google · Announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        },
+        {
+          "title": "接口规格与定价",
+          "titleEn": "API specifications and pricing",
+          "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+        },
+        {
+          "title": "Arena · 图像评测更新",
+          "titleEn": "Arena · Image evaluation updates",
+          "url": "https://arena.ai/company/leaderboard-changelog"
+        }
+      ]
+    },
+    {
+      "id": "muse-ember-1-1",
+      "date": "2026-12-07",
+      "name": "Muse Ember 1.1",
+      "company": "meta",
+      "kind": "release",
+      "summary": "Meta 更新轻量多模态模型，用于编程、长文档处理和连续调用工具的任务。",
+      "details": "模型通过稀疏注意力处理长输入，常规价格较 1.0 下调 30%，长上下文沿用同一费率。Meta Model API 与 Muse Code 提供该版本。",
+      "dateNote": "采用 Meta 开发者公告日期，12 月 8 日开始的免费试用另计。",
+      "tags": [
+        "多模态",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "muse-ember-1.1"
+      ],
+      "sources": [
+        {
+          "title": "Meta · 发布与定价",
+          "titleEn": "Meta · Release and pricing",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1"
+        },
+        {
+          "title": "Artificial Analysis · 型号与评测",
+          "titleEn": "Artificial Analysis · Model evaluation",
+          "url": "https://artificialanalysis.ai/models/muse-ember-1-1"
+        }
+      ]
+    },
+    {
+      "id": "gpt-live-1",
+      "date": "2026-07-08",
+      "name": "GPT-Live-1 / mini",
+      "company": "openai",
+      "kind": "release",
+      "summary": "OpenAI 推出面向 ChatGPT 实时对话的语音模型，分别为付费和免费用户提供默认语音体验。",
+      "details": "GPT-Live-1 面向付费用户，GPT-Live-1 mini 面向免费用户。模型在对话中直接处理语音输入与输出，支持自然的轮流发言。",
+      "dateNote": "记录 ChatGPT 语音模型的发布，日期取自系统卡。",
+      "tags": [
+        "多模态",
+        "实时语音"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "GPT-Live-1 mini",
+        "ChatGPT Voice",
+        "ChatGPT 语音"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · 系统卡",
+          "titleEn": "OpenAI · System card",
+          "url": "https://deploymentsafety.openai.com/gpt-live"
+        }
+      ]
+    },
+    {
+      "id": "nano-banana",
+      "date": "2025-08-26",
+      "name": "Gemini 2.5 Flash Image（Nano Banana）",
+      "company": "google",
+      "kind": "release",
+      "summary": "Google 在 Gemini 中推出 Nano Banana，能融合多张参考图，并在连续编辑中保留人物和物体的外观。",
+      "details": "用户可以通过对话替换背景、调整造型或组合场景。Google 后来披露，用户在 Gemini 中用该模型生成了超过 50 亿张图像，并将编辑能力扩展至搜索与相册等产品。",
+      "dateNote": "以 Gemini 应用首次发布该图像编辑模型的日期为准。",
+      "tags": [
+        "图像生成",
+        "图像编辑"
+      ],
+      "milestone": true,
+      "searchAliases": [
+        "Nano Banana",
+        "gemini-2.5-flash-image",
+        "纳米香蕉"
+      ],
+      "sources": [
+        {
+          "title": "Google · 发布公告",
+          "titleEn": "Google · Announcement",
+          "url": "https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/"
+        },
+        {
+          "title": "Google · 产品接入与使用量",
+          "titleEn": "Google · Adoption and integrations",
+          "url": "https://blog.google/innovation-and-ai/products/nano-banana-google-products/"
+        },
+        {
+          "title": "接口规格与定价",
+          "titleEn": "API specifications and pricing",
+          "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-image"
+        }
+      ]
+    },
     {
       "id": "happywan",
       "date": "2026-12-07",
@@ -3870,7 +4037,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-08',
+    checkedAt: '2026-12-12',
     scope: '语言与多模态模型，涵盖语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -3887,5 +4054,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-08', updatedAt: '2026-12-08', companies, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-12', updatedAt: '2026-12-12', companies, companyRanking, kinds, themes, releases, coverage });
 })();

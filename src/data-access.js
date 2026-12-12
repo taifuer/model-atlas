@@ -1316,6 +1316,31 @@
   }
 });
   Object.assign(models, {
+    "gpt-6-3-astra": {
+      "status": "closed",
+      "checkedAt": "2026-12-12",
+      "source": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    "nano-banana-3": {
+      "status": "closed",
+      "checkedAt": "2026-12-12",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    },
+    "muse-ember-1-1": {
+      "status": "closed",
+      "checkedAt": "2026-12-12",
+      "source": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1"
+    },
+    "gpt-live-1": {
+      "status": "closed",
+      "checkedAt": "2026-12-12",
+      "source": "https://deploymentsafety.openai.com/gpt-live"
+    },
+    "nano-banana": {
+      "status": "closed",
+      "checkedAt": "2026-12-12",
+      "source": "https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/"
+    },
     "happywan": {
       "status": "closed",
       "checkedAt": "2026-12-08",
@@ -1538,6 +1563,11 @@
     }
   });
   Object.assign(agents, {
+    "gemini-agent": {
+      "status": "closed",
+      "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026",
+      "checkedAt": "2026-12-12"
+    },
     "doubao-work": {
       "status": "closed",
       "checkedAt": "2026-12-06",

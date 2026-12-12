@@ -7,6 +7,59 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
   "inputType": "uncached-text",
   "outputType": "text",
   "usageRates": {
+    "nano-banana-3": {
+      "name": "Nano Banana 3",
+      "checkedAt": "2026-12-12",
+      "currency": "USD",
+      "unit": "张",
+      "unitEn": "image",
+      "rates": [
+        {
+          "label": "1K",
+          "labelEn": "1K",
+          "amount": 0.0336
+        },
+        {
+          "label": "2K",
+          "labelEn": "2K",
+          "amount": 0.0504
+        },
+        {
+          "label": "4K",
+          "labelEn": "4K",
+          "amount": 0.113
+        },
+        {
+          "label": "8K",
+          "labelEn": "8K",
+          "amount": 0.3402
+        }
+      ],
+      "sources": [
+        "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+      ],
+      "note": "标准档单张图像输出价格，输入、文本与思考另计。",
+      "noteEn": "Standard image output prices. Inputs, text and thinking are billed separately."
+    },
+    "nano-banana": {
+      "name": "Gemini 2.5 Flash Image",
+      "checkedAt": "2026-12-12",
+      "currency": "USD",
+      "unit": "张",
+      "unitEn": "image",
+      "rates": [
+        {
+          "label": "1024 × 1024",
+          "labelEn": "1024 × 1024",
+          "amount": 0.039
+        }
+      ],
+      "sources": [
+        "https://aistudio.google.com/docs/models/gemini-2.5-flash-image"
+      ],
+      "note": "每张不超过 1024 × 1024 的图像输出价格，输入和文本输出另计。",
+      "noteEn": "Output per image up to 1024 × 1024. Inputs and text output are billed separately."
+    },
     "happywan": {
       "name": "HappyWan / HappyWan Prime",
       "checkedAt": "2026-12-08",
@@ -146,6 +199,56 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
     }
   },
   "entries": {
+    "gpt-6-3-astra": {
+      "checkedAt": "2026-12-12",
+      "variants": [
+        {
+          "name": "gpt-6.3-astra",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 8,
+              "output": 40,
+              "label": "输入 ≤ 272K tokens",
+              "labelEn": "Input ≤ 272K tokens"
+            },
+            {
+              "input": 16,
+              "output": 60,
+              "label": "输入 > 272K tokens",
+              "labelEn": "Input > 272K tokens"
+            }
+          ],
+          "sources": [
+            "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+          ],
+          "note": "标准文本计费。超出阈值后整次请求适用长上下文费率。两档缓存命中每百万 token 分别为 $0.40 和 $0.80。",
+          "noteEn": "Standard text pricing. Long-context rates apply to the entire request above the threshold. Cached input costs $0.40 or $0.80 per million tokens."
+        }
+      ]
+    },
+    "muse-ember-1-1": {
+      "checkedAt": "2026-12-12",
+      "variants": [
+        {
+          "name": "muse-ember-1.1",
+          "currency": "USD",
+          "tiers": [
+            {
+              "label": "标准价",
+              "labelEn": "Standard",
+              "input": 0.07,
+              "output": 0.35
+            }
+          ],
+          "sources": [
+            "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1"
+          ],
+          "note": "常规目录价，缓存命中每百万 token 为 $0.002。部分平台 12 月 8 至 14 日提供限时免费试用。",
+          "noteEn": "Standard rates. Cached input costs $0.002 per million tokens. Selected providers offered a free promotion on December 8–14."
+        }
+      ]
+    },
     "qwen-4-35b-a3b": {
       "checkedAt": "2026-12-06",
       "variants": [
@@ -2392,26 +2495,24 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       ]
     },
     "hunyuan-hy4-flash": {
-      "checkedAt": "2026-11-18",
+      "checkedAt": "2026-12-12",
       "variants": [
         {
           "name": "hy4-flash · TokenHub",
           "currency": "CNY",
-          "promotional": true,
           "tiers": [
             {
-              "input": 0.25,
-              "output": 1,
-              "label": "五折 · 至 11 月 30 日 12:00（北京时间）",
-              "labelEn": "50% discount · until Nov 30 at 12:00 Beijing time",
-              "validUntil": "2026-11-30"
+              "label": "标准价",
+              "labelEn": "Standard",
+              "input": 0.5,
+              "output": 2
             }
           ],
           "sources": [
             "https://cloud.tencent.com/document/product/1823/130055"
           ],
-          "note": "腾讯云目录价为每百万 token 输入 ¥0.50、输出 ¥2、缓存命中 ¥0.02。2026 年 11 月 30 日 12:00（北京时间）前按五折结算，之后恢复目录价。",
-          "noteEn": "List prices per million tokens are ¥0.50 for input, ¥2 for output and ¥0.02 for cached input. The 50% discount ends at 12:00 Beijing time on November 30, 2026."
+          "note": "缓存命中每百万 token 为 ¥0.02。五折优惠已于 2026 年 11 月 30 日 12:00（北京时间）结束。",
+          "noteEn": "Cached input costs ¥0.02 per million tokens. The 50% discount ended at noon Beijing time on November 30, 2026."
         }
       ]
     }
