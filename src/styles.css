@@ -370,14 +370,14 @@ select:focus-visible { border-color: var(--accent); }
 .dialog-title-row .brand-icon { width: 26px; height: 26px; margin-top: 4px; }
 .dialog-title-row h2 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 .site-footer { margin-top: 52px; background: #fafbf9; border-top: 1px solid var(--line); }
-.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding-block: 13px; color: var(--muted); font-size: 12px; }
-.footer-bottom p { display: flex; align-items: center; margin: 0; white-space: nowrap; }
+.footer-bottom { display: flex; justify-content: center; padding-block: 13px; color: var(--muted); font-size: 12px; }
+.footer-identity { display: flex; align-items: center; margin: 0; }
 .footer-home { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--body); }
 .footer-home:hover, .footer-home:focus-visible { color: var(--accent); }
-.footer-github { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
+/* Center the visible mark while keeping its full touch target. */
+.footer-github { margin-inline-end: -13px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
 .footer-github img { opacity: .62; }
 .footer-github:hover img, .footer-github:focus-visible img { opacity: .9; }
-.footer-updated { gap: 6px; font-variant-numeric: tabular-nums; }
 .back-to-top { position: fixed; z-index: 4; right: 24px; bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--footer-offset, 0px)); width: 44px; height: 44px; padding: 0; border: 1px solid #dfe6e1; border-radius: 50%; color: var(--body); background: #fffffff7; box-shadow: 0 3px 16px #293e300b; }
 .back-to-top:hover { color: var(--accent); border-color: #aebfb3; background: var(--surface); }
 body.modal-open .back-to-top { display: none; }
@@ -415,7 +415,11 @@ body.modal-open .back-to-top { display: none; }
 .reference-list a:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .reference-list strong { font-size: 14px; font-weight: 500; }
 .reference-list span { color: var(--body); font-size: 13px; line-height: 1.8; }
-.data-cutoff { font-size: 12px !important; color: var(--muted) !important; }
+.timeline-updates { display: grid; gap: 8px; margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+.timeline-updates > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
+.timeline-updates dt { color: var(--body); font-weight: 500; }
+.timeline-updates dd { margin: 0; white-space: nowrap; }
+.timeline-updates time { margin-inline-start: 4px; font-variant-numeric: tabular-nums; }
 .search-dialog { --search-top: min(112px, 12vh); width: min(580px, calc(100% - 32px)); max-height: calc(100vh - var(--search-top) - 16px); padding: 0; margin: var(--search-top) auto auto; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 20px 70px #17221b24; overflow: hidden; }
 @supports (height: 100dvh) {
   .search-dialog { --search-top: min(112px, 12dvh); max-height: calc(100dvh - var(--search-top) - 16px); }
@@ -477,7 +481,7 @@ body.modal-open .back-to-top { display: none; }
   .filter-panel { padding-block: 10px; }
   .filter-options { gap: 10px; }
   .filter-heading { min-height: 24px; }
-  .footer-bottom { column-gap: 6px; padding-block: 9px max(9px, env(safe-area-inset-bottom)); }
+  .footer-bottom { padding-block: 9px max(9px, env(safe-area-inset-bottom)); }
   .about-page { padding-top: 32px; }
   .about-intro h1 { font-size: 29px; }
   .about-intro { padding-bottom: 28px; }
@@ -703,7 +707,6 @@ body.modal-open .back-to-top { display: none; }
   .explorer:has(#active-filter-row[hidden]) .results-meta { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
 @media (max-width: 360px) {
-  .footer-updated { gap: 4px; font-size: 11px; }
   .page-intro { gap: 8px; padding-block: 14px 6px; }
   .results-actions { width: 100%; }
 }

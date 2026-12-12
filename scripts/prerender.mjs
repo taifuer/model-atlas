@@ -107,19 +107,35 @@ function fallbackNavigation(page, language) {
   return `<noscript><nav class="static-navigation" aria-label="${language === 'en' ? 'Site navigation' : '站点导航'}" style="display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:24px;font-size:13px">${links.join('')}</nav></noscript>`;
 }
 
+function timelineUpdates(sections, language) {
+  const label = (zh, en) => `<span data-zh="${escape(zh)}" data-en="${escape(en)}">${escape(language === 'en' ? en : zh)}</span>`;
+  // Share a row only when the update and coverage dates both agree.
+  const groups = new Map();
+  for (const section of Object.values(sections)) {
+    const { updatedAt, asOf } = section.data;
+    const key = `${updatedAt}/${asOf}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(section);
+  }
+  return [...groups.values()].map(group => {
+    const { updatedAt, asOf } = group[0].data;
+    const names = label(group.map(s => s.zh).join('、'), group.map(s => s.en).join(', '));
+    const update = updatedAt ? `<dd>${label('数据更新', 'Updated')} ${dateHTML(updatedAt)}</dd>` : '';
+    const coverage = asOf && asOf !== updatedAt ? `<dd>${label('资料截至', 'Coverage through')} ${dateHTML(asOf)}</dd>` : '';
+    return `<div><dt>${names}</dt>${update}${coverage}</div>`;
+  }).join('');
+}
+
 export function prerenderPage(html, { page, language, window }) {
   if (!PAGE_FILES[page]) throw new Error(`Unknown page: ${page}`);
   if (!['en', 'zh'].includes(language)) throw new Error(`Unknown language: ${language}`);
   const sections = window.ATLAS_CATALOG.sections;
-  const dates = {
-    'data-updated': window.ATLAS_CATALOG.updatedAt(page),
-    'data-cutoff': (sections[page]?.data || window.MODEL_ATLAS).asOf,
-    'data-ranking-date': window.MODEL_ATLAS.companyRanking.checkedAt,
-  };
-  html = html.replace(/<time\b([^>]*\b(data-updated|data-cutoff|data-ranking-date)\b[^>]*)>[^<]*<\/time>/g, (_, attributes, field) => {
-    const date = dates[field];
-    return `<time${attributes.replace(/\sdatetime="[^"]*"/, '')} datetime="${date}">${date.replaceAll('-', '.')}</time>`;
-  });
+  if (page === 'about') {
+    html = replaceContainer(html, 'timeline-updates', timelineUpdates(sections, language));
+    const date = window.MODEL_ATLAS.companyRanking.checkedAt;
+    html = html.replace(/<time data-ranking-date[^>]*>[^<]*<\/time>/,
+      `<time data-ranking-date datetime="${date}">${date.replaceAll('-', '.')}</time>`);
+  }
   if (page === 'explore' || Object.hasOwn(sections, page)) {
     if (page === 'explore') html = replaceContainer(html, 'explore-root', exploreHTML(window, language));
     else {

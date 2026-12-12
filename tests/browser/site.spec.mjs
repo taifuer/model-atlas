@@ -187,7 +187,15 @@ for (const language of ['zh', 'en']) {
         await expect(github).toHaveAccessibleName(language === 'en' ? 'Model Atlas on GitHub' : 'Model Atlas 的 GitHub 仓库');
         await expect(github).toHaveAttribute('href', 'https://github.com/taifuer/model-atlas');
         expect(await github.locator('img').evaluate(icon => icon.naturalWidth)).toBeGreaterThan(0);
-        const beforeDate = await footer.locator('[data-updated]').evaluateAll(times => times.map(time => time.dateTime));
+        await expect(footer.locator('time')).toHaveCount(0);
+        const centerError = await footer.evaluate(el => {
+          const text = el.querySelector('.footer-identity span').getBoundingClientRect();
+          const mark = el.querySelector('.footer-github img').getBoundingClientRect();
+          const bounds = el.getBoundingClientRect();
+          return Math.abs((text.left + mark.right) / 2 - (bounds.left + bounds.width / 2));
+        });
+        expect(centerError).toBeLessThanOrEqual(1);
+        if (file === 'about.html') await expect(page.locator('#updates .timeline-updates time').first()).toBeVisible();
         if (['about.html', 'benchmarks.html'].includes(file)) {
           expect(await page.evaluate(() => Boolean(window.MODEL_ATLAS))).toBe(false);
         }
@@ -199,15 +207,6 @@ for (const language of ['zh', 'en']) {
         await searchFor(page, 'FlashAttention‑4');
         const result = page.locator('#search-results .search-result').filter({ hasText: 'FlashAttention-4' });
         await expect(result).toHaveCount(1);
-        const expectedDates = await page.evaluate(() => {
-          const current = document.body.dataset.page;
-          const sections = window.ATLAS_CATALOG.sections;
-          const dates = Object.values(sections).filter(section => current === 'explore' || section.id === current)
-            .map(({ data }) => data.updatedAt || data.asOf);
-          return dates.sort().slice(-1);
-        });
-        expect(beforeDate).toEqual(expectedDates);
-        expect(await footer.locator('[data-updated]').evaluateAll(times => times.map(time => time.dateTime))).toEqual(expectedDates);
         expect(page.url(), 'Typing in global search must not filter the current timeline').toBe(beforeSearch);
         await result.click();
         await expect(page.locator('#dialog-title')).toHaveText('FlashAttention');

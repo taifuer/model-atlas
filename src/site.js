@@ -79,19 +79,6 @@
     url.searchParams.set('lang', language);
     link.href = url.href;
   });
-  const updatedAt = window.ATLAS_CATALOG?.updatedAt(page);
-  document.querySelectorAll('[data-updated], [data-cutoff]').forEach(time => {
-    const date = time.hasAttribute('data-cutoff') ? raw.asOf : updatedAt;
-    if (!date) return;
-    time.dateTime = date;
-    time.textContent = formattedDate(date);
-  });
-  document.querySelectorAll('[data-ranking-date]').forEach(time => {
-    const date = window.MODEL_ATLAS?.companyRanking.checkedAt;
-    if (!date) return;
-    time.dateTime = date;
-    time.textContent = formattedDate(date);
-  });
   const header = document.querySelector('.site-header');
   const menuToggle = document.querySelector('#menu-toggle');
   const mobileHeader = matchMedia('(max-width: 1024px)');

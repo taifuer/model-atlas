@@ -109,20 +109,25 @@ for (const language of ['zh', 'en']) {
   });
 }
 
-test('footer dates follow the current timeline and Explore takes the most recent update', async () => {
-  const [, { loadCatalog }] = await modules;
-  const { ATLAS_CATALOG: catalog } = await loadCatalog();
-  const { models, agents, hardware, technology } = catalog.sections;
-  models.data = { updatedAt: '2026-01-02', asOf: '2025-12-31' };
-  agents.data = { updatedAt: '2026-01-03' };
-  hardware.data = { updatedAt: '2026-01-04' };
+test('About groups matching dates, distinguishes coverage and renders both languages without scripts', async () => {
+  const [{ renderPage }, { loadCatalog, prerenderPage }] = await modules;
+  const window = await loadCatalog();
+  const { models, agents, hardware, technology } = window.ATLAS_CATALOG.sections;
+  models.data = agents.data = { updatedAt: '2026-01-02', asOf: '2026-01-02' };
+  hardware.data = { updatedAt: '2026-01-02', asOf: '2025-12-31' };
   technology.data = { asOf: '2026-01-01' };
-  assert.equal(catalog.updatedAt('models'), '2026-01-02');
-  assert.equal(catalog.updatedAt('agents'), '2026-01-03');
-  assert.equal(catalog.updatedAt('technology'), '2026-01-01');
-  assert.equal(catalog.updatedAt('explore'), '2026-01-04');
-  assert.equal(catalog.updatedAt('about'), undefined);
-  assert.equal(catalog.updatedAt('benchmarks'), undefined);
+  const source = fs.readFileSync(path.join(sourceRoot, 'about.html'), 'utf8');
+  for (const language of ['zh', 'en']) {
+    const options = { page: 'about', language, seo, window };
+    const html = prerenderPage(renderPage(source, options), options);
+    const updates = html.match(/<dl [^>]*id="timeline-updates">([\s\S]*?)<\/dl>/)[1];
+    assert.equal(updates.match(/<dt>/g).length, 3);
+    assert.equal(updates.match(/<time /g).length, 4);
+    assert.ok(updates.includes(language === 'zh' ? '>大模型、智能体<' : '>Models, Agent<'));
+    assert.ok(updates.includes(language === 'zh' ? '>资料截至<' : '>Coverage through<'));
+    assert.ok(updates.includes('datetime="2025-12-31">2025.12.31</time>'));
+    assert.ok(updates.includes('datetime="2026-01-01">2026.01.01</time>'));
+  }
 });
 
 test('static About pages get their ranking date from the independently dated leaderboard', async () => {
