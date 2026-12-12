@@ -35,6 +35,11 @@
     sections.models.data = { ...models, releases: [transformer.release, ...models.releases] };
   }
   const get = key => key === 'models:transformer' ? transformer : byKey.get(key);
+  function updatedAt(page) {
+    const date = ({ data }) => data.updatedAt || data.asOf;
+    if (page === 'explore') return Object.values(sections).map(date).sort().at(-1);
+    return sections[page] && date(sections[page]);
+  }
   const language = value => value === 'en' ? 'en' : 'zh';
   const text = (entry, lang) => lang === 'en' ? { ...entry.release, ...(entry.release.en || window.MODEL_ATLAS_EN?.[entry.release.id]) } : entry.release;
   function title(entry, lang) {
@@ -172,7 +177,7 @@
     return new Map(records().filter(({ entry }) => entry.sections.includes(section)).map(record => [record.entry.release.id, record]));
   }
   window.ATLAS_CATALOG = Object.freeze({
-    entries, events: entries, sections, relations, get,
+    entries, events: entries, sections, relations, get, updatedAt,
     text, title, search, searchIndex, searchBenchmarks,
     timelineUrl: (entry, lang) => `${language(lang) === 'en' ? 'en/' : ''}${sections[entry.section].file}?lang=${language(lang)}#release-${entry.release.id}`,
   });

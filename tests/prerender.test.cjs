@@ -109,6 +109,22 @@ for (const language of ['zh', 'en']) {
   });
 }
 
+test('footer dates follow the current timeline and Explore takes the most recent update', async () => {
+  const [, { loadCatalog }] = await modules;
+  const { ATLAS_CATALOG: catalog } = await loadCatalog();
+  const { models, agents, hardware, technology } = catalog.sections;
+  models.data = { updatedAt: '2026-01-02', asOf: '2025-12-31' };
+  agents.data = { updatedAt: '2026-01-03' };
+  hardware.data = { updatedAt: '2026-01-04' };
+  technology.data = { asOf: '2026-01-01' };
+  assert.equal(catalog.updatedAt('models'), '2026-01-02');
+  assert.equal(catalog.updatedAt('agents'), '2026-01-03');
+  assert.equal(catalog.updatedAt('technology'), '2026-01-01');
+  assert.equal(catalog.updatedAt('explore'), '2026-01-04');
+  assert.equal(catalog.updatedAt('about'), undefined);
+  assert.equal(catalog.updatedAt('benchmarks'), undefined);
+});
+
 test('static About pages get their ranking date from the independently dated leaderboard', async () => {
   const [{ renderPage }, { loadCatalog, prerenderPage }] = await modules;
   const window = await loadCatalog();

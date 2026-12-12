@@ -112,7 +112,7 @@ export function prerenderPage(html, { page, language, window }) {
   if (!['en', 'zh'].includes(language)) throw new Error(`Unknown language: ${language}`);
   const sections = window.ATLAS_CATALOG.sections;
   const dates = {
-    'data-updated': Object.values(sections).map(({ data }) => data.updatedAt || data.asOf).sort().at(-1),
+    'data-updated': window.ATLAS_CATALOG.updatedAt(page),
     'data-cutoff': (sections[page]?.data || window.MODEL_ATLAS).asOf,
     'data-ranking-date': window.MODEL_ATLAS.companyRanking.checkedAt,
   };
