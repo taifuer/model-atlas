@@ -4,6 +4,7 @@
 
   const families = {
     MODEL_ATLAS: {
+      'deepseek-v4-1-flash': ['deepseek-v4-1-flash-1214'],
       'flux-1-open': ['flux-3-1-image'],
       'seed-audio-1-5': ['seed-audio-1-0'],
       'sora': ['sora-turbo'],

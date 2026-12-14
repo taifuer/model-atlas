@@ -1,7 +1,7 @@
 /* Curated hardware history. Event dates and configurations retain explicit source scope. */
 window.HARDWARE_ATLAS = {
-  "asOf": "2026-12-12",
-  "updatedAt": "2026-12-12",
+  "asOf": "2026-12-14",
+  "updatedAt": "2026-12-14",
   "accessFilter": false,
   "companies": [
     {
@@ -2975,7 +2975,7 @@ window.HARDWARE_ATLAS = {
       "category": "systems",
       "kind": "showcase",
       "summary": "1024 卡超节点公开展示，以统一内存编址和高速互连扩展算力。",
-      "details": "WAIC 展出的是 1024 卡系统。华为在 9 月 17 日全联接大会上表示，昇腾 950 超节点已规模商用。同系列芯片也用于跨境推理服务。11 月 13 日，汕头启用采用昇腾 950DT 的算力集群，由汕头电信提供基础设施、华为提供设备、天亿马投资运营。 12 月 1 日，DeepSeek 公布 V4.1 Flash 在昇腾 950DT-PC16 UBL128 上的生产推理记录。",
+      "details": "WAIC 展出的是 1024 卡系统。华为在 9 月 17 日全联接大会上表示，昇腾 950 超节点已规模商用。同系列芯片也用于跨境推理服务。11 月 13 日，汕头启用采用昇腾 950DT 的算力集群，由汕头电信提供基础设施、华为提供设备、天亿马投资运营。12 月 1 日，DeepSeek 公布 V4.1 Flash 在昇腾 950DT-PC16 UBL128 上的生产推理记录。12 月 14 日，DeepSeek 披露使用昇腾 950DT 和 NVIDIA GPU 联合训练 V4.1-Flash-1214，未说明训练集群的具体配置。",
       "sources": [
         {
           "url": "https://www.huawei.com/cn/news/2026/7/atlas-950-superpod",
@@ -2997,6 +2997,11 @@ window.HARDWARE_ATLAS = {
           "title": "DeepSeek · 昇腾 950DT 生产推理",
           "titleEn": "DeepSeek · Production inference on Ascend 950DT",
           "url": "https://github.com/deepseek-ai/DeepInfer/blob/700814822b63fd04b73146b7deb346380cd90351/doc/inference_deployment_qa.md"
+        },
+        {
+          "title": "DeepSeek · 昇腾 950DT 联合训练",
+          "titleEn": "DeepSeek · Joint training on Ascend 950DT and NVIDIA GPUs",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
         }
       ],
       "tags": [],
@@ -3004,7 +3009,7 @@ window.HARDWARE_ATLAS = {
       "dateNote": "采用华为公告正文的 2026-07-17 展示日期，事件性质为真机公开展示。",
       "en": {
         "summary": "A 1,024-card SuperPoD is publicly demonstrated with unified addressing and high-speed links.",
-        "details": "The system shown at WAIC had 1,024 accelerator cards. On September 17, Huawei reported commercial deployment of Ascend 950 Supernodes at scale. On November 13, a cluster using Ascend 950DT chips entered service in Shantou for cross-border model inference. China Telecom’s Shantou branch supplied the infrastructure, Huawei the hardware, and Tianyima the investment and operations. On December 1, DeepSeek documented production inference for V4.1 Flash on Ascend 950DT-PC16 UBL128 hardware.",
+        "details": "The system shown at WAIC had 1,024 accelerator cards. On September 17, Huawei reported commercial deployment of Ascend 950 Supernodes at scale. On November 13, a cluster using Ascend 950DT chips entered service in Shantou for cross-border model inference. China Telecom’s Shantou branch supplied the infrastructure, Huawei the hardware, and Tianyima the investment and operations. On December 1, DeepSeek documented production inference for V4.1 Flash on Ascend 950DT-PC16 UBL128 hardware. On December 14, DeepSeek reported training V4.1-Flash-1214 on Ascend 950DT chips alongside NVIDIA GPUs. It did not specify the training cluster configuration.",
         "dateNote": "Uses the 2026-07-17 demonstration date in Huawei’s announcement; this is a public hardware demonstration."
       },
       "hardware": {

@@ -5,6 +5,30 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "deepseek-v4-1-flash-1214": {
+      "variants": [
+        {
+          "name": "DeepSeek-V4.1-Flash-1214 (deepseek-flash)",
+          "basis": "api",
+          "contextTokens": "1M",
+          "outputTokens": "384K",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://api-docs.deepseek.com/quick_start/pricing/"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-14",
+      "cardScope": "snapshot",
+      "note": "12 月 14 日起，deepseek-flash 接口使用 1214 版。",
+      "noteEn": "The deepseek-flash endpoint switched to the 1214 checkpoint on December 14."
+    },
     "gpt-6-3-astra": {
       "checkedAt": "2026-12-12",
       "variants": [

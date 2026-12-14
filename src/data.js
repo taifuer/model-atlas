@@ -176,6 +176,71 @@ window.MODEL_ATLAS = (() => {
   }
   const releases = [
     {
+      "id": "deepseek-v4-1-flash-1214",
+      "date": "2026-12-14",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "company": "deepseek",
+      "kind": "release",
+      "summary": "1214 版支持并行调用工具，缩短多步任务中的等待时间，也能在授权后持续操作电脑。",
+      "details": "DeepSeek 在 NVIDIA GPU 和昇腾 950DT 上联合训练了这一版本。按 DeepSeek 公布的测试结果，模型在 OSWorld v2.1 上的得分为 83.3。网页、App 和 deepseek-flash API 同步切换到 1214 版，API 价格不变。",
+      "dateNote": "采用 DeepSeek 公布 1214 版权重和更新服务的日期。V4.1 Flash 首次发布于 9 月 10 日。",
+      "tags": [
+        "智能体",
+        "编程"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "DeepSeek V4.1 Flash 1214",
+        "deepseek-flash"
+      ],
+      "sources": [
+        {
+          "title": "DeepSeek · 1214 版更新与测试结果",
+          "titleEn": "DeepSeek · 1214 release and evaluations",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "title": "DeepSeek · 模型卡与权重",
+          "titleEn": "DeepSeek · Model card and weights",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        }
+      ]
+    },
+    {
+      "id": "seed-2-2-preview",
+      "date": "2026-12-14",
+      "name": "豆包 Seed 2.2 Preview",
+      "company": "bytedance",
+      "kind": "preview",
+      "summary": "豆包工作上线 Seed 2.2 预览版，新增音频输入，支持结合多种素材完成编程和多步任务。",
+      "details": "用户可在豆包工作的模型菜单中选择「豆包 2.2 Preview」。本次更新涉及游戏开发、用代码制作视频和 3D 建模。",
+      "dateNote": "按豆包工作上线预览版的日期记录。",
+      "tags": [
+        "多模态",
+        "智能体",
+        "编程"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Doubao Seed 2.2 Preview",
+        "豆包 2.2 Preview",
+        "豆包2.2",
+        "Seed2.2"
+      ],
+      "sources": [
+        {
+          "title": "豆包工作 · 预览版公告（IT之家转载）",
+          "titleEn": "Doubao Work · Preview announcement via IT Home",
+          "url": "https://www.ithome.com/1/041/678.htm"
+        },
+        {
+          "title": "DoNews · 上线日期交叉核验",
+          "titleEn": "DoNews · Release date cross-check",
+          "url": "https://www.donews.com/news/detail/8/6799788.html"
+        }
+      ]
+    },
+    {
       "id": "gpt-6-3-astra",
       "date": "2026-12-11",
       "name": "GPT-6.3 Astra",
@@ -4037,7 +4102,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-12',
+    checkedAt: '2026-12-14',
     scope: '语言与多模态模型，涵盖语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -4054,5 +4119,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-12', updatedAt: '2026-12-12', companies, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-14', updatedAt: '2026-12-14', companies, companyRanking, kinds, themes, releases, coverage });
 })();

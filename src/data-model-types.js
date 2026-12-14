@@ -3,6 +3,27 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "deepseek-v4-1-flash-1214": {
+      "checkedAt": "2026-12-14",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      ]
+    },
+    "seed-2-2-preview": {
+      "checkedAt": "2026-12-14",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://www.ithome.com/1/041/678.htm",
+        "https://www.donews.com/news/detail/8/6799788.html"
+      ]
+    },
     "gpt-6-3-astra": {
       "checkedAt": "2026-12-12",
       "category": "multimodal",

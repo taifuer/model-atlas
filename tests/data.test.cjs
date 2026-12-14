@@ -29,6 +29,8 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    // IT Home reproduces the original Doubao Work announcement and model selector.
+    ['https://www.ithome.com/1/041/678.htm', 'seed-2-2-preview'],
     ['https://aistudio.google.com/docs/models/gemini-nano-banana-3', 'nano-banana-3'],
     ['https://aistudio.google.com/docs/models/gemini-2.5-flash-image', 'nano-banana'],
     ['https://deploymentsafety.openai.com/gpt-live', 'gpt-live-1'],
@@ -146,6 +148,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['/black-forest-labs/flux-3-image-klein', 'flux-3-image-klein'],
     ['/LiquidAI/LFM2.5-24B-A2B', 'lfm-2-5-24b-a2b'],
     ['/deepseek-ai/DeepSeek-V4.1-Flash-1017', 'deepseek-v4-1-flash'],
+    ['/deepseek-ai/DeepSeek-V4.1-Flash-1214', 'deepseek-v4-1-flash-1214'],
     ['/stepfun-ai/Step-5-Preview-NVFP4', 'step-5-preview'],
     ['/stepfun-ai/Step-5-Preview/blob/main/LICENSE.txt', 'step-5-preview'],
     ['/reflection/Beam-1.0-501B-A23B', 'reflection-beam-1'],
@@ -181,6 +184,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
     ['https://www.ithome.com/1/034/953.htm', 'seed-tts-3-0'],
+    ['https://www.donews.com/news/detail/8/6799788.html', 'seed-2-2-preview'],
     ['https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202609/t20260917_4867742.html', 'seed-2-1'],
     ['https://www.jwview.com/jingwei/html/11-27/698693.shtml', 'hy3d-3-6'],
     ['https://www.ithome.com/1/004/705.htm', 'step-5-preview'],
@@ -334,6 +338,7 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   const supportingReports = new Map([
     ['https://www.xinhuanet.com/tech/20260915/5aa852a293b049778a4d08609e4f2710/c.html', 'doubao-work'],
     ['https://www.ithome.com/1/036/224.htm', 'doubao-work'],
+    ['https://www.ithome.com/1/041/678.htm', 'doubao-work'],
     ['https://www.ithome.com/1/005/046.htm', 'zcode-open-source'],
     ['https://www.wuhan.gov.cn/sy/whyw/202503/t20250307_2548285.shtml', 'manus'],
   ]);

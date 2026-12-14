@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-12",
-  "updatedAt": "2026-12-12",
+  "asOf": "2026-12-14",
+  "updatedAt": "2026-12-14",
   "companies": [
     {
       "id": "anthropic",
@@ -2047,7 +2047,7 @@ window.AGENT_ATLAS = {
       "category": "harness",
       "kind": "preview",
       "summary": "用插件组合模型、工具、会话、沙箱与执行循环，并记录完整任务轨迹。",
-      "details": "基于 Cordis 的开源运行环境，组件可替换，支持标准、代码与极简模式。2026 年 11 月 11 日的 0.2.2-rc.2 支持具名、多层子智能体协作，并完善 Git Worktree 与 GitHub 评审流程；11 月 13 日的 rc.3 增加实验性 DeepSeek App 和网页版历史会话导入。另有 MIT 研究扩展 dsh-superagent-prototype，用于授权的 GitHub、飞书仓库任务，仍属研究原型。 12 月 5 日，0.2.3-alpha.4 加入实验性远端沙箱环境，支持在已有会话上继续运行。",
+      "details": "基于 Cordis 的开源运行环境，组件可替换，支持标准、代码与极简模式。2026 年 11 月 11 日的 0.2.2-rc.2 支持具名、多层子智能体协作，并完善 Git Worktree 与 GitHub 评审流程；11 月 13 日的 rc.3 增加实验性 DeepSeek App 和网页版历史会话导入。另有 MIT 研究扩展 dsh-superagent-prototype，用于授权的 GitHub、飞书仓库任务，仍属研究原型。12 月 5 日，0.2.3-alpha.4 加入实验性远端沙箱环境，支持在已有会话上继续运行。12 月 14 日的候选版 0.3.0-rc.2 可在内置插件设置中启用电脑操作（Computer Use），也可通过官方 cua-mcp 模板启动。",
       "dateNote": "采用 0.1.0 预览系列与 npm 包公开发布的日期；不把更早的内部标签日期当作公开上线日。",
       "tags": [
         "执行环境",
@@ -2099,11 +2099,16 @@ window.AGENT_ATLAS = {
           "title": "DeepSeek · 0.2.3-alpha.4 发布记录",
           "titleEn": "DeepSeek · 0.2.3-alpha.4 release notes",
           "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4"
+        },
+        {
+          "title": "DeepSeek · 0.3.0-rc.2 候选版",
+          "titleEn": "DeepSeek · 0.3.0-rc.2 release candidate",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2"
         }
       ],
       "en": {
         "summary": "Plugins compose models, tools, sessions, sandboxes and execution loops, with a recorded task trajectory.",
-        "details": "An open-source runtime built on Cordis, with replaceable components and standard, code and minimal modes. Release candidate 0.2.2-rc.2 on November 11, 2026 supports named, nested subagents and improves Git Worktree and GitHub review workflows. The November 13 rc.3 adds experimental history import from the DeepSeek app and website. The separate MIT-licensed dsh-superagent-prototype handles authorized GitHub and Feishu repository tasks and remains a research prototype. On December 5, version 0.2.3-alpha.4 added an experimental remote sandbox environment and support for continuing an existing session.",
+        "details": "An open-source runtime built on Cordis, with replaceable components and standard, code and minimal modes. Release candidate 0.2.2-rc.2 on November 11, 2026 supports named, nested subagents and improves Git Worktree and GitHub review workflows. The November 13 rc.3 adds experimental history import from the DeepSeek app and website. The separate MIT-licensed dsh-superagent-prototype handles authorized GitHub and Feishu repository tasks and remains a research prototype. On December 5, version 0.2.3-alpha.4 added an experimental remote sandbox environment and support for continuing an existing session. The December 14 release candidate, 0.3.0-rc.2, lets users enable Computer Use in the built-in plugin settings or start it with the official cua-mcp profile.",
         "dateNote": "Uses the public 0.1.0 preview-series and npm publication date, rather than earlier internal tag dates."
       }
     },
@@ -2115,7 +2120,7 @@ window.AGENT_ATLAS = {
       "category": "general",
       "kind": "product",
       "summary": "接入飞书的办公智能体，可使用团队授权的文档与会话资料制作表格、演示文稿和工作报告。",
-      "details": "9 月 15 日，字节跳动介绍了与企业共创的「豆包工作伙伴」。12 月 3 日，「AI 同事」向企业客户开放，团队可在飞书中给它分配独立身份和访问权限，在群聊、会议或文档中交办任务。",
+      "details": "9 月 15 日，字节跳动介绍了与企业共创的「豆包工作伙伴」。12 月 3 日，「AI 同事」向企业客户开放，团队可在飞书中给它分配独立身份和访问权限，在群聊、会议或文档中交办任务。12 月 14 日，豆包工作新增支持音频输入的 Seed 2.2 Preview，用户可在输入框下方切换模型。",
       "dateNote": "8 月 25 日为豆包工作首发日。9 月的企业共创和 12 月的开放分别记入产品沿革。",
       "tags": [
         "工具使用",
@@ -2150,12 +2155,17 @@ window.AGENT_ATLAS = {
           "title": "IT之家 · 企业开放日期交叉核验",
           "titleEn": "IT Home · Enterprise rollout date",
           "url": "https://www.ithome.com/1/036/224.htm"
+        },
+        {
+          "title": "IT之家 · Seed 2.2 预览版上线",
+          "titleEn": "IT Home · Seed 2.2 preview rollout",
+          "url": "https://www.ithome.com/1/041/678.htm"
         }
       ],
       "en": {
         "name": "Doubao Work",
         "summary": "A workplace agent that draws on authorized Feishu documents and conversations to prepare spreadsheets, presentations and reports.",
-        "details": "On September 15, ByteDance described an AI work partner it was developing with enterprises. On December 3, it opened the AI coworker feature to enterprise customers. Teams can assign the agent its own Feishu identity and permissions and delegate tasks in chats, meetings and documents.",
+        "details": "On September 15, ByteDance described an AI work partner it was developing with enterprises. On December 3, it opened the AI coworker feature to enterprise customers. Teams can assign the agent its own Feishu identity and permissions and delegate tasks in chats, meetings and documents. On December 14, Doubao Work added Seed 2.2 Preview with audio input to the model selector below the prompt box.",
         "dateNote": "August 25 marks the original Doubao Work launch. The September collaboration and December enterprise rollout are later developments."
       }
     },
@@ -2482,6 +2492,44 @@ window.AGENT_ATLAS = {
         "summary": "Define, evaluate and deploy agents as code, with source-control, Slack and scheduled triggers.",
         "details": "Instructions, TypeScript tools, skills and evals live in one project, with event replay, persistent sessions and subagents. Agents can run on Cursor or on self-hosted infrastructure; Cursor documents its use in Bugbot, Security Review and Rollouts. The SDK has a proprietary Cursor license.",
         "dateNote": "Uses October 20 as printed on the official product announcement. The SDK changelog labels 0.3.0 GA October 23; npm published that package October 25 at 20:04 UTC. These dates describe different records."
+      }
+    },
+    {
+      "id": "claude-duet",
+      "date": "2026-10-21",
+      "name": "Claude Duet",
+      "company": "anthropic",
+      "category": "general",
+      "kind": "preview",
+      "milestone": false,
+      "summary": "Claude Duet 经授权连接邮箱、日历和文档，主动整理待办事项，跟进会议和邮件中的任务。",
+      "details": "Duet 在独立的云端计算机上跨应用执行任务，用户可以查看工作进度。12 月 10 日，Anthropic 结束研究预览，支持地区的 Pro、Max、Ultra 和 Team 用户无需候补即可使用。",
+      "dateNote": "采用 10 月 21 日首次公开研究预览的日期。",
+      "tags": [
+        "任务规划",
+        "工具使用"
+      ],
+      "sources": [
+        {
+          "title": "Anthropic · Claude Duet 研究预览",
+          "titleEn": "Anthropic · Claude Duet research preview",
+          "url": "https://claude.com/resources/articles/claude-duet"
+        },
+        {
+          "title": "Anthropic · 正式开放与适用套餐",
+          "titleEn": "Anthropic · Availability and supported plans",
+          "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+        },
+        {
+          "title": "Anthropic · 用户案例",
+          "titleEn": "Anthropic · Customer examples",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        }
+      ],
+      "en": {
+        "summary": "With permission, Claude Duet connects to email, calendars and documents to track action items and follow up on meetings and messages.",
+        "details": "Duet works across apps on a dedicated cloud computer where users can review its progress. On December 10, Anthropic ended the research preview and removed the waitlist for Pro, Max, Ultra and Team users in supported regions.",
+        "dateNote": "Dated to the first public research preview on October 21."
       }
     },
     {

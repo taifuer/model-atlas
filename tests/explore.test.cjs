@@ -458,6 +458,23 @@ test('a hardware ID collision cannot import model specifications, prices or scor
   assert.match(section(html, 'detail-specs'), /Hardware specifications/);
 });
 
+test('DeepSeek checkpoint searches keep the specification, price and score on their own versions', () => {
+  const filters = globals.ATLAS_FILTERS.create(datasets.models, catalog.searchIndex('models'), catalog.get);
+  const rows = filters.select(filters.read('?year=2026&month=12&q=DeepSeek+1214'));
+  const id = 'deepseek-v4-1-flash-1214';
+  assert.deepEqual(Array.from(rows, row => row.id), [id]);
+  const parent = catalog.get('models:deepseek-v4-1-flash');
+  assert.equal(catalog.get('models:' + id).parentKey, parent.key);
+  assert.equal(parent.release.date, '2026-09-10');
+  assert.equal(rows[0].date, '2026-12-14');
+  for (const data of [globals.MODEL_ATLAS_SPECS, globals.MODEL_ATLAS_PRICES]) {
+    assert.match(data.entries[parent.release.id].variants[0].name, /1017/);
+    assert.match(data.entries[id].variants[0].name, /1214/);
+  }
+  const scores = globals.MODEL_ATLAS_SCORES.entries;
+  if (scores[id]?.aa) assert.doesNotMatch(scores[id].aa.model, /1017/);
+});
+
 test('each related release matches its own attributes and contributes exactly once to filtered counts', () => {
   for (const [section, { data }] of Object.entries(catalog.sections)) {
     const filters = globals.ATLAS_FILTERS.create(data, catalog.searchIndex(section), catalog.get);

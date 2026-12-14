@@ -1316,6 +1316,28 @@
   }
 });
   Object.assign(models, {
+    "deepseek-v4-1-flash-1214": {
+      "status": "open",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "checkedAt": "2026-12-14",
+      "note": "1214 版权重采用 MIT 许可。",
+      "noteEn": "The 1214 weights are licensed under MIT.",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "MIT",
+          "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/LICENSE"
+        }
+      ]
+    },
+    "seed-2-2-preview": {
+      "status": "closed",
+      "checkedAt": "2026-12-14",
+      "source": "https://www.ithome.com/1/041/678.htm",
+      "note": "预览版通过豆包工作提供。",
+      "noteEn": "The preview is available through Doubao Work."
+    },
     "gpt-6-3-astra": {
       "status": "closed",
       "checkedAt": "2026-12-12",
@@ -1563,6 +1585,11 @@
     }
   });
   Object.assign(agents, {
+    "claude-duet": {
+      "status": "closed",
+      "source": "https://claude.com/resources/articles/claude-duet",
+      "checkedAt": "2026-12-14"
+    },
     "gemini-agent": {
       "status": "closed",
       "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026",

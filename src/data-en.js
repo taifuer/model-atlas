@@ -1,5 +1,16 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "deepseek-v4-1-flash-1214": {
+    "summary": "The 1214 update can run tools in parallel to cut waiting time and operate a computer over longer tasks with permission.",
+    "details": "DeepSeek trained the model using both NVIDIA GPUs and Ascend 950DT chips. It reports a score of 83.3 on OSWorld v2.1. The web app, mobile app and deepseek-flash API switched to the new version with no change to API prices.",
+    "dateNote": "Dated to the release of the 1214 weights and service update. V4.1 Flash first shipped on September 10."
+  },
+  "seed-2-2-preview": {
+    "name": "Doubao Seed 2.2 Preview",
+    "summary": "Seed 2.2 Preview adds audio input to Doubao Work for coding and multi-step tasks that combine different kinds of media.",
+    "details": "Users can select Doubao 2.2 Preview in the Doubao Work model menu. The announcement highlights game development, video creation with code and 3D modelling.",
+    "dateNote": "Dated to the preview rollout in Doubao Work."
+  },
   "gpt-6-3-astra": {
     "summary": "GPT-6.3 Astra accepts audio directly and can inspect recordings with a video tool while working across documents and code.",
     "details": "The Responses API supports persistent reasoning across tool calls. The 1,050,000-token context allows up to 922,000 input and 128,000 output tokens. Video is inspected through a tool.",

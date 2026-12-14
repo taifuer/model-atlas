@@ -135,6 +135,8 @@
   }
   // Project lineage and integrations are separate from release history.
   const relations = {
+    'models:seed-2-2-preview': [['agents:doubao-work', '使用入口', 'Available in']],
+    'agents:doubao-work': [['models:seed-2-2-preview', '可选模型', 'Available model']],
     'agents:roo-code-3-2': [['agents:kilo-code', '衍生项目', 'Derived project']],
     'agents:kilo-code': [['agents:roo-code-3-2', '上游项目', 'Upstream project']],
     'technology:kata-containers': [['technology:cloud-hypervisor', '虚拟机监控器', 'Hypervisor']],

@@ -199,6 +199,36 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
     }
   },
   "entries": {
+    "deepseek-v4-1-flash-1214": {
+      "variants": [
+        {
+          "name": "DeepSeek-V4.1-Flash-1214 (deepseek-flash)",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 0.15,
+              "output": 0.6,
+              "label": "低峰时段",
+              "labelEn": "Off-peak"
+            },
+            {
+              "input": 0.3,
+              "output": 1.2,
+              "label": "高峰时段",
+              "labelEn": "Peak"
+            }
+          ],
+          "sources": [
+            "https://api-docs.deepseek.com/quick_start/pricing/",
+            "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+          ]
+        }
+      ],
+      "note": "输入价格按未命中缓存计算。高峰为周一至周五北京时间 09:00–12:00、14:00–18:00，中国法定节假日除外。其余时段按低峰计费。",
+      "noteEn": "Input rates apply to cache misses. Peak hours are Monday to Friday, 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. Other hours are off-peak.",
+      "checkedAt": "2026-12-14",
+      "cardScope": "snapshot"
+    },
     "gpt-6-3-astra": {
       "checkedAt": "2026-12-12",
       "variants": [
