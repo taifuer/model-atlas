@@ -58,11 +58,16 @@
   function relatedProjects() {
     const catalog = window.ATLAS_CATALOG;
     const links = catalog?.relations?.[`${page}:${id}`] || [];
-    if (!links.length) return '';
-    return `<div class="detail-relations">${links.map(([key, zh, en]) => {
-      const entry = catalog.get(key);
-      return `<a class="source-link" href="${escape(catalog.timelineUrl(entry, language))}" data-open-entry="${escape(key)}">${escape(L(zh, en))} · ${escape(catalog.title(entry, language))}</a>`;
-    }).join('')}</div>`;
+    const related = original.relatedIds || [];
+    if (!links.length && !related.length) return '';
+    const link = (entry, label) =>
+      `<a class="source-link" href="${escape(catalog.timelineUrl(entry, language))}" data-open-entry="${escape(entry.key)}">${label} · ${escape(catalog.title(entry, language))}</a>`;
+    const projects = links.map(([key, zh, en]) => link(catalog.get(key), escape(L(zh, en))));
+    const releases = related.map(otherId => {
+      const entry = catalog.get(`${page}:${otherId}`);
+      return link(entry, dateMarkup(entry.release));
+    });
+    return `<div class="detail-relations">${projects.concat(releases).join('')}</div>`;
   }
   function sectionHeading(section, title, checkedAt, link, linkLabel) {
     return `<div class="specs-heading"><div class="detail-section-title"><${headingTag} id="${headingId(section)}" tabindex="-1">${title}</${headingTag}>${checkedAt ? `<p class="spec-checked">${L('核对日期', 'Checked')} <time datetime="${escape(checkedAt)}">${formattedDate(checkedAt)}</time></p>` : ''}</div>${link ? `<a href="${escape(link)}">${linkLabel}</a>` : ''}</div>`;

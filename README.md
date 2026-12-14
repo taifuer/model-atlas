@@ -36,7 +36,7 @@ Left: models in detailed view. Right: agents in compact view.
 | [Hardware](https://ai.taifua.com/en/hardware.html) | GPUs, dedicated accelerators, systems, and local devices, with configuration-specific specifications. |
 | [Technology](https://ai.taifua.com/en/technology.html) | Foundational methods, frameworks, inference tools, containers, and sandboxes. |
 
-Entries are selected for historical influence, a specific technical contribution, independent evaluation results or documented use. Each entry links to the evidence for its date and significance. Related stages of a release share one timeline entry, with dates, specifications, prices, licenses and scores kept with the variant they describe.
+Entries are selected for historical influence, a specific technical contribution, independent evaluation results or documented use. Each entry links to the evidence for its date and significance. Substantial updates appear on their own release dates. Links in the details connect related versions, each with its own specifications, prices, licenses and scores.
 
 ## Browse
 
@@ -156,7 +156,7 @@ Decisions are `represented`, `deferred`, `rejected`, or `needs_review`. Every de
 | --- | --- |
 | `src/` | Website source: seven page templates, frontend JavaScript, CSS, data, and favicon. |
 | `src/data*.js` | Bilingual entries, classifications, specifications, prices, and scores. |
-| `src/data-history.js` | Groups related releases by their existing IDs. Charts count the main entry. Each related release keeps its date, sources and direct link. |
+| `src/data-history.js` | Links releases in a series without changing their dates or chart counts. Only configurations from one launch and product integrations share an entry. |
 | `src/data-papers.js` | Maps an exact release to its original paper or technical report. The document icon opens the publication. Application examples and third-party evaluations appear in Sources. |
 | `src/app.js`, `src/filters.js`, `src/site.js`, `src/icons.js`, `src/styles.css` | Rendering, filtering, navigation, language, and layout. |
 | `src/assets/` | Local font, icons, and their notices. |

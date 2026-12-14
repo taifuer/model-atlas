@@ -218,8 +218,7 @@
   function card(original) {
     const release = releaseText(original);
     const record = catalog.get(`${page}:${release.id}`);
-    const filtered = filters.hasFilters(state);
-    const title = filtered ? release.name : catalog.title(record, language);
+    const title = state.query.trim() ? release.name : catalog.title(record, language);
     const historyCount = original.history?.length || 0;
     const category = categoryName(release.category);
     const categoryTag = category ? `<span class="tag">${escape(category)}</span>` : '';
@@ -256,7 +255,7 @@
       return `<button class="annual-bar${future ? ' is-future' : ''}" data-chart-${monthly ? 'month' : 'year'}="${value}" data-count="${count}"${future ? ' disabled' : ''} aria-pressed="${monthly && state.month === month}" aria-label="${escape(accessible)}" title="${escape(accessible)}" style="--bar-height:${count / ceiling * 100}%"><span class="bar-track"><span class="bar-count">${future ? '—' : count}</span><span class="bar-fill${date === (monthly ? asOf.slice(0, 7) : asOf.slice(0, 4)) ? ' current-year' : ''}"></span></span><span class="bar-year">${label}</span></button>`;
     }).join('') || `<p class="chart-empty">${L('当前筛选无收录记录', 'No entries match these filters')}</p>`;
     $('#chart-note').textContent = '';
-    const notes = [filters.hasFilters(state) ? L('* 含关联发布，按各自发布日期统计。', '* Includes related releases on their own dates.') : monthly ? L('* 仅统计本站收录节点。', '* Counts cover curated entries.') : L('* 仅统计本站收录节点，无记录的年份已省略。', '* Counts cover curated entries; years without entries are omitted.')];
+    const notes = [state.query.trim() ? L('* 搜索范围包括关联版本。', '* Search includes related versions.') : monthly ? L('* 仅统计本站收录节点。', '* Counts cover curated entries.') : L('* 仅统计本站收录节点，无记录的年份已省略。', '* Counts cover curated entries; years without entries are omitted.')];
     if (monthly) {
       const yearOnly = filters.select(state, ['month']).filter(release => release.date.length === 4).length;
       if (yearOnly) notes.push(L(`${yearOnly} 个节点仅记录年份，未计入月份。`, `${yearOnly} ${entryNoun(yearOnly)} dated to the year only; excluded from monthly counts.`));
@@ -297,7 +296,7 @@
     orderedEntries = filtered;
     const availableYears = filters.hasFilters(state)
       ? filters.annualCounts(state).filter(({ count }) => count > 0).map(({ year }) => year)
-      : [...new Set(releases.flatMap(release => [release, ...(release.history || [])]).map(item => item.date.slice(0, 4)))];
+      : [...new Set(releases.map(item => item.date.slice(0, 4)))];
     // A year from a shared URL stays selectable even if other filters remove its entries.
     if (state.year !== 'all' && !availableYears.includes(state.year)) availableYears.push(state.year);
     availableYears.sort((a, b) => b.localeCompare(a));

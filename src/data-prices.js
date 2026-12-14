@@ -399,23 +399,6 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       "checkedAt": "2026-12-01",
       "variants": [
         {
-          "name": "Doubao Seed 2.1 Lite",
-          "currency": "CNY",
-          "tiers": [
-            {
-              "input": 0.8,
-              "output": 2.7,
-              "label": "常规在线推理 · 文本输入 ≤ 1024K",
-              "labelEn": "Standard online inference · text input ≤ 1024K"
-            }
-          ],
-          "sources": [
-            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
-          ],
-          "note": "每百万 token 的文本缓存命中输入为 0.16 元。",
-          "noteEn": "Cached text input costs ¥0.16 per million tokens."
-        },
-        {
           "name": "Doubao Seed 2.1 Turbo",
           "currency": "CNY",
           "tiers": [
@@ -431,6 +414,28 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
           ],
           "note": "每百万 token 的文本缓存命中输入为 0.6 元。",
           "noteEn": "Cached text input costs ¥0.6 per million tokens."
+        }
+      ]
+    },
+    "seed-2-1-pro-0915": {
+      "checkedAt": "2026-12-01",
+      "variants": [
+        {
+          "name": "Doubao Seed 2.1 Lite",
+          "currency": "CNY",
+          "tiers": [
+            {
+              "input": 0.8,
+              "output": 2.7,
+              "label": "常规在线推理 · 文本输入 ≤ 1024K",
+              "labelEn": "Standard online inference · text input ≤ 1024K"
+            }
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+          ],
+          "note": "每百万 token 的文本缓存命中输入为 0.16 元。",
+          "noteEn": "Cached text input costs ¥0.16 per million tokens."
         },
         {
           "name": "Doubao Seed 2.1 Pro",
@@ -450,8 +455,8 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
           "noteEn": "Cached text input costs ¥1.2 per million tokens."
         }
       ],
-      "note": "采用火山方舟中国区现行常规在线推理文本价。Lite 为九月新增型号。",
-      "noteEn": "Current standard text rates on Volcengine Ark in mainland China. Lite joined the family in September."
+      "note": "按火山方舟中国区常规在线推理文本价计费。",
+      "noteEn": "Standard online text rates for mainland China on Volcengine Ark."
     },
     "step-5": {
       "checkedAt": "2026-12-01",
@@ -1536,7 +1541,7 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       "note": "采用 Gemini Developer API 的付费标准档文本价格；输出包含思考 tokens。",
       "noteEn": "Paid Standard text rates for the Gemini Developer API. Output includes thinking tokens."
     },
-    "deepseek-v4-1-flash": {
+    "deepseek-v4-1-flash-1017": {
       "variants": [
         {
           "name": "DeepSeek-V4.1-Flash-1017 (deepseek-flash)",

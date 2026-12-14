@@ -458,21 +458,34 @@ test('a hardware ID collision cannot import model specifications, prices or scor
   assert.match(section(html, 'detail-specs'), /Hardware specifications/);
 });
 
-test('DeepSeek checkpoint searches keep the specification, price and score on their own versions', () => {
-  const filters = globals.ATLAS_FILTERS.create(datasets.models, catalog.searchIndex('models'), catalog.get);
-  const rows = filters.select(filters.read('?year=2026&month=12&q=DeepSeek+1214'));
-  const id = 'deepseek-v4-1-flash-1214';
-  assert.deepEqual(Array.from(rows, row => row.id), [id]);
-  const parent = catalog.get('models:deepseek-v4-1-flash');
-  assert.equal(catalog.get('models:' + id).parentKey, parent.key);
-  assert.equal(parent.release.date, '2026-09-10');
-  assert.equal(rows[0].date, '2026-12-14');
-  for (const data of [globals.MODEL_ATLAS_SPECS, globals.MODEL_ATLAS_PRICES]) {
-    assert.match(data.entries[parent.release.id].variants[0].name, /1017/);
-    assert.match(data.entries[id].variants[0].name, /1214/);
+test('the unfiltered timeline and Explore show every dated DeepSeek release exactly once', () => {
+  const { data } = catalog.sections.models;
+  const filters = globals.ATLAS_FILTERS.create(data, catalog.searchIndex('models'), catalog.get);
+  const select = query => filters.select(filters.read(query));
+  const overview = select('');
+  for (const [id, date] of [
+    ['deepseek-v3-2', '2025-12-01'], ['deepseek-v4', '2026-04-24'],
+    ['deepseek-v4-flash-0731', '2026-07-31'], ['deepseek-v4-pro-0813', '2026-08-13'],
+    ['deepseek-v4-1-flash', '2026-09-10'], ['deepseek-v4-1-flash-1017', '2026-10-17'],
+    ['deepseek-v4-1-flash-1214', '2026-12-14'],
+  ]) {
+    const record = catalog.get('models:' + id);
+    assert.equal(record.release.date, date);
+    assert.equal(record.parentKey, record.key);
+    assert.equal(catalog.events.filter(e => e.key === record.key).length, 1);
+    assert.equal(overview.filter(r => r.id === id).length, 1);
+    const query = '?companies=deepseek&year=' + date.slice(0, 4) + '&month=' + date.slice(5, 7);
+    assert.ok(select(query).includes(record.release), id);
   }
-  const scores = globals.MODEL_ATLAS_SCORES.entries;
-  if (scores[id]?.aa) assert.doesNotMatch(scores[id].aa.model, /1017/);
+  for (const suffix of ['1017', '1214']) {
+    const id = 'deepseek-v4-1-flash-' + suffix;
+    assert.deepEqual(Array.from(select('?q=DeepSeek+' + suffix), r => r.id), [id]);
+    for (const data of [globals.MODEL_ATLAS_SPECS, globals.MODEL_ATLAS_PRICES]) {
+      assert.ok(data.entries[id].variants[0].name.includes(suffix));
+    }
+  }
+  assert.equal(globals.MODEL_ATLAS_PRICES.entries['deepseek-v4-1-flash'], undefined);
+  assert.equal(globals.MODEL_ATLAS_SCORES.entries['deepseek-v4-1-flash-1214']?.aa, undefined);
 });
 
 test('each related release matches its own attributes and contributes exactly once to filtered counts', () => {
@@ -489,10 +502,14 @@ test('each related release matches its own attributes and contributes exactly on
       const s = filters.read(params.toString());
       assert.deepEqual(Array.from(filters.select(s), row => row.id), [item.id], item.id);
     }
+    for (const [id, count] of Object.entries(filters.companyCounts(filters.read('')))) {
+      assert.equal(filters.select(filters.read('?companies=' + id)).length, count, id);
+    }
     for (const year of filters.years) {
       const state = filters.read('?year=' + year);
       const rows = filters.select(state);
-      assert.equal(rows.length, versions.filter(item => item.date.startsWith(year)).length);
+      assert.equal(rows.length, data.releases.filter(item => item.date.startsWith(year)).length);
+      assert.equal(rows.length, filters.annualCounts(filters.read('')).find(t => t.year === year).count);
       assert.equal(rows.length, filters.annualCounts(state).find(t => t.year === year).count);
       assert.equal(rows.filter(row => row.date.length >= 7).length, filters.monthlyCounts(state).reduce((n, t) => n + t.count, 0));
       assert.equal(rows.length, Object.values(filters.companyCounts(state)).reduce((a, b) => a + b, 0));

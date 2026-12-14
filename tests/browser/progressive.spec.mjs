@@ -64,7 +64,7 @@ for (const language of ['zh', 'en']) {
       await expect(cards).toHaveCount(total);
       const year = await page.locator('#annual-chart [data-chart-year]').first().getAttribute('data-chart-year');
       await page.locator(`#annual-chart [data-chart-year="${year}"]`).click();
-      const expectedYear = await page.evaluate(year => window.ATLAS_UI.raw.releases.flatMap(entry => [entry, ...(entry.history || [])]).filter(entry => entry.date.startsWith(year)).length, year);
+      const expectedYear = await page.evaluate(year => window.ATLAS_UI.raw.releases.filter(entry => entry.date.startsWith(year)).length, year);
       await expect(cards).toHaveCount(expectedYear);
       await expect(page.locator('[data-show-more]')).toHaveCount(0);
       await page.locator('#chart-back').click();

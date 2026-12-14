@@ -501,7 +501,14 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
           "sources": [
             "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-list"
           ]
-        },
+        }
+      ],
+      "note": "火山方舟列出的最大回答为 256K，默认上限为 4K。",
+      "noteEn": "Ark lists a maximum response of 256K with a default limit of 4K."
+    },
+    "seed-2-1-pro-0915": {
+      "checkedAt": "2026-12-01",
+      "variants": [
         {
           "name": "doubao-seed-2-1-pro-260915",
           "basis": "api",
@@ -540,8 +547,8 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
           ]
         }
       ],
-      "note": "火山方舟列出的最大回答为 256K，默认上限为 4K。六月的 Pro 与 Turbo 快照为 256K 上下文，九月的 Pro 与 Lite 快照为 1024K。",
-      "noteEn": "Ark lists a maximum response of 256K tokens and a default of 4K. The June Pro and Turbo snapshots have 256K context windows. The September Pro and Lite snapshots have 1024K."
+      "note": "火山方舟列出的最大回答为 256K，默认上限为 4K。",
+      "noteEn": "Ark lists a maximum response of 256K with a default limit of 4K."
     },
     "step-5": {
       "checkedAt": "2026-12-01",
@@ -2064,7 +2071,48 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
       "note": "输入与输出上限按 Gemini API 文档分别列出。",
       "noteEn": "Input and output limits are listed separately in the Gemini API documentation."
     },
+    "deepseek-v4-flash-0731": {
+      "checkedAt": "2026-12-14",
+      "variants": [
+        {
+          "name": "DeepSeek-V4-Flash-0731",
+          "basis": "weights",
+          "contextTokens": 1048576,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/main/config.json",
+            "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+          ]
+        }
+      ]
+    },
     "deepseek-v4-1-flash": {
+      "checkedAt": "2026-12-14",
+      "variants": [
+        {
+          "name": "DeepSeek-V4.1-Flash",
+          "basis": "weights",
+          "contextTokens": 1048576,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/config.json",
+            "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+          ]
+        }
+      ]
+    },
+    "deepseek-v4-1-flash-1017": {
       "variants": [
         {
           "name": "DeepSeek-V4.1-Flash-1017 (deepseek-flash)",
@@ -2085,8 +2133,8 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
       ],
       "checkedAt": "2026-10-17",
       "cardScope": "snapshot",
-      "note": "这里记录 10 月 17 日当前 API 所用的 1017 快照规格；时间线仍保留 9 月 10 日首次发布。",
-      "noteEn": "These specifications describe the 1017 checkpoint served by the API on October 17; the timeline retains the original September 10 release."
+      "note": "1017 版上线时的 API 规格。",
+      "noteEn": "API limits at the launch of the 1017 checkpoint."
     },
     "deepseek-v4-pro-0813": {
       "variants": [
@@ -3281,26 +3329,8 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
       ]
     },
     "ling-3-1-flash": {
-      "checkedAt": "2026-10-27",
+      "checkedAt": "2026-12-14",
       "variants": [
-        {
-          "name": "Ling-3.1-flash-1019 (weights)",
-          "basis": "weights",
-          "contextTokens": "1M",
-          "parameters": "560B",
-          "activeParameters": "25B",
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ],
-          "sources": [
-            "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019"
-          ],
-          "note": "1019 后训练版本的公开权重，区别于原版 checkpoint 与 API。",
-          "noteEn": "Public weights of the 1019 post-trained checkpoint, separate from the original checkpoint and API."
-        },
         {
           "name": "Ling-3.1-flash",
           "basis": "api",
@@ -3334,9 +3364,31 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
           ]
         }
       ],
-      "note": "1019 与原版权重均为 1M；原版 API 的 256K 限制单列，不推断其已切换为 1019。",
-      "noteEn": "Both the 1019 and original weights support 1M. The original API’s 256K limit is listed separately, without assuming that endpoint has switched to 1019.",
-      "cardScope": "snapshot"
+      "note": "原版 API 和开放权重的上下文上限不同。",
+      "noteEn": "The original API and open weights have different context limits."
+    },
+    "ling-3-1-flash-1019": {
+      "checkedAt": "2026-12-14",
+      "variants": [
+        {
+          "name": "Ling-3.1-flash-1019 (weights)",
+          "basis": "weights",
+          "contextTokens": "1M",
+          "parameters": "560B",
+          "activeParameters": "25B",
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019"
+          ],
+          "note": "1019 后训练版本的公开权重，区别于原版 checkpoint 与 API。",
+          "noteEn": "Public weights of the 1019 post-trained checkpoint, separate from the original checkpoint and API."
+        }
+      ]
     },
     "muse-wonder": {
       "checkedAt": "2026-10-15",

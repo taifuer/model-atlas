@@ -60,7 +60,10 @@ test('derived releases retain their publisher, access terms and searchable ident
   ];
   for (const [key, parent, publisher, status] of cases) {
     const entry = catalog.get(key);
-    assert.equal(entry.parentKey, parent);
+    assert.equal(entry.parentKey, key);
+    assert.ok(catalog.events.includes(entry));
+    assert.ok(entry.release.relatedIds?.includes(catalog.get(parent).release.id) ||
+      catalog.relations[key]?.some(([target]) => target === parent));
     assert.equal(entry.company.id, publisher);
     assert.equal(entry.release.openness.status, status);
     assert.equal(catalog.search(entry.release.name)[0].key, key);
@@ -70,6 +73,27 @@ test('derived releases retain their publisher, access terms and searchable ident
     assert.equal(window.MODEL_ATLAS_PRICES.entries[id], undefined, 'Audio minutes and 3D jobs do not use token rates');
     assert.equal(window.MODEL_ATLAS_SCORES.entries[id], undefined, 'Text benchmark scores do not apply');
   }
+});
+
+test('dated releases link to their peers without hiding them or duplicating them in history', async () => {
+  const { ATLAS_CATALOG: catalog, ATLAS_DETAILS: details } = await loadDetails('en');
+  const combined = [];
+  for (const entry of catalog.events) {
+    const { section, release, raw } = entry;
+    for (const child of release.history || []) combined.push(child.id);
+    if (!release.relatedIds) continue;
+    const html = details.render(section, raw, release.id, 'en');
+    assert.equal(new Set(release.relatedIds).size, release.relatedIds.length);
+    for (const id of release.relatedIds) {
+      const other = catalog.get(section + ':' + id);
+      assert.notEqual(other, entry);
+      assert.equal(other.key, other.parentKey);
+      assert.ok(other.release.relatedIds.includes(release.id), entry.key);
+      assert.ok(html.includes('data-open-entry="' + other.key + '"'), other.key);
+    }
+  }
+  // Any new exception to independent display needs an explicit editorial decision.
+  assert.deepEqual(combined.sort(), ['cowork-unified', 'gpt-6-2-sol', 'gpt-6-sol-luna-chatgpt-october']);
 });
 
 function expand(window, section, id) {

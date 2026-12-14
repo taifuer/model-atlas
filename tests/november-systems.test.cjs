@@ -42,7 +42,8 @@ test('desktop availability, Azure preview, and llama.cpp v1.0 stay with their or
   const spark = ATLAS_CATALOG.get('hardware:nvidia-rtx-spark');
   const rubin = ATLAS_CATALOG.get('hardware:nvidia-rubin');
   const llama = ATLAS_CATALOG.get('technology:llama-cpp');
-  assert.equal(spark.parentKey, 'hardware:dgx-spark');
+  assert.equal(spark.parentKey, spark.key);
+  assert.ok(spark.release.relatedIds.includes('dgx-spark'));
   assert.equal(spark.release.date, '2026-05-31');
   assert.match(spark.release.en.details, /desktops went on sale on November 18/);
   assert.equal(rubin.release.date, '2026-01-05');

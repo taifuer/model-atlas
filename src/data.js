@@ -859,13 +859,52 @@ window.MODEL_ATLAS = (() => {
       ]
     },
     {
+      "id": "seed-2-1-pro-0915",
+      "date": "2026-09-16",
+      "name": "豆包 Seed 2.1 Pro 0915",
+      "company": "bytedance",
+      "kind": "release",
+      "summary": "豆包 Seed 2.1 Pro 的 0915 版将上下文扩展到 1024K，改进了跨文件编程、图文理解和多步任务执行。",
+      "details": "火山方舟全量上线 Pro 0915，豆包工作和 TRAE 同步接入。火山方舟同月还发布了 Lite 0915。持续更新的 Seed-Evolving 接口随 Pro 一同升级，11 月 5 日进一步改进任务规划和工具调用。",
+      "dateNote": "采用火山引擎公布 Pro 全量上线的日期。0915 是版本标识，Lite 仅确认同月上线。",
+      "tags": [
+        "多模态",
+        "智能体",
+        "编程"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Doubao Seed 2.1 Pro 0915",
+        "豆包 2.1 Pro 0915",
+        "doubao-seed-2.1-lite",
+        "Seed-Evolving"
+      ],
+      "sources": [
+        {
+          "title": "火山方舟 · 模型发布公告",
+          "titleEn": "Volcengine Ark · Model releases",
+          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
+        },
+        {
+          "title": "北京市科委 · 发布日期交叉核验",
+          "titleEn": "Beijing Municipal Science and Technology Commission · Date cross-check",
+          "url": "https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202609/t20260917_4867742.html"
+        },
+        {
+          "title": "火山方舟 · 模型更新",
+          "titleEn": "Volcengine Ark · Model updates",
+          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/latest-model"
+        }
+      ]
+    },
+    {
       "id": "seed-2-1",
       "date": "2026-06-23",
       "name": "豆包 Seed 2.1",
       "company": "bytedance",
       "kind": "release",
       "summary": "Pro 和 Turbo 上线豆包、TRAE 与火山方舟，可结合文档和画面调用工具，完成多步办公与编程任务。",
-      "details": "6 月 21 日，Pro 预览版进入 Arena 编程榜。9 月 16 日，火山引擎宣布升级 Pro 0915，提供 1024K 上下文。按同一接口持续升级的 Seed-Evolving 在 11 月 5 日更新了多步任务规划和工具调用。",
+      "details": "6 月 21 日，Pro 预览版进入 Arena 编程榜。6 月 23 日发布的 Pro 和 Turbo 提供不同的推理速度和成本选择。",
       "dateNote": "按 Pro、Turbo 正式发布日记录。Arena 收录的是更早的 Pro 预览配置。",
       "tags": [
         "多模态",
@@ -881,9 +920,7 @@ window.MODEL_ATLAS = (() => {
         "Seed2.1",
         "doubao-seed-2.1-pro",
         "doubao-seed-2.1-turbo",
-        "doubao-seed-2.1-lite",
-        "seed-2.1-pro-preview",
-        "Seed-Evolving"
+        "seed-2.1-pro-preview"
       ],
       "sources": [
         {
@@ -895,16 +932,6 @@ window.MODEL_ATLAS = (() => {
           "title": "Arena · 编程榜更新",
           "titleEn": "Arena · Code leaderboard changelog",
           "url": "https://arena.ai/company/leaderboard-changelog"
-        },
-        {
-          "title": "北京市科委 · Pro 0915 日期交叉核验",
-          "titleEn": "Beijing Municipal Science and Technology Commission · Pro 0915 release date",
-          "url": "https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202609/t20260917_4867742.html"
-        },
-        {
-          "title": "火山方舟 · Seed-Evolving 版本记录",
-          "titleEn": "Volcengine Ark · Seed-Evolving version history",
-          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/latest-model"
         }
       ]
     },
@@ -2028,8 +2055,6 @@ window.MODEL_ATLAS = (() => {
       "id": "inkling-2-small",
       "date": "2026-11-05",
       "name": "Inkling 2 Small",
-      "familyName": "Inkling 2",
-      "familyNameEn": "Inkling 2",
       "company": "thinking-machines",
       "kind": "release",
       "milestone": false,
@@ -2953,9 +2978,7 @@ window.MODEL_ATLAS = (() => {
           "titleEn": "FLUX.1 schnell: Model card and weights",
           "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
         }
-      ],
-      "familyName": "FLUX 图像模型",
-      "familyNameEn": "FLUX image models"
+      ]
     },
     {
       "id": "gpt-4o-image",
@@ -3144,11 +3167,40 @@ window.MODEL_ATLAS = (() => {
       "图像生成部分为 5.6B 参数，另配 Qwen3-VL 文本编码器；同日提供基础版与蒸馏版。支持最多 10 张参考图和最高 4K 输出，并接入 Diffusers、ComfyUI 等工具。权重采用 FLUX Kommunity License v.1.0，商业使用附带条件。",
       "采用官方公告与 API 发布日志共同标注的 2026 年 10 月 15 日；基础版、蒸馏版和量化文件合并记录。"),
     {
+      "id": "ling-3-1-flash-1019",
+      "date": "2026-10-27",
+      "name": "Ling-3.1-flash-1019",
+      "company": "inclusionai",
+      "kind": "weights",
+      "summary": "蚂蚁百灵开放 1019 版权重，针对推理和智能体任务进行了新一轮后训练。",
+      "details": "模型沿用 560B 总参数、每个 token 激活 25B 的架构。官方模型卡标注 1M 上下文，权重按 MIT 许可发布。",
+      "dateNote": "按官方仓库公开权重的日期记录。1019 是模型版本标识。",
+      "tags": [
+        "开放权重",
+        "推理",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "百灵 3.1 Flash 1019"
+      ],
+      "sources": [
+        {
+          "title": "官方模型卡与权重",
+          "titleEn": "Model card and weights",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019"
+        },
+        {
+          "title": "InclusionAI · 权重提交记录",
+          "titleEn": "InclusionAI · Weight publication history",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019/commits/main"
+        }
+      ]
+    },
+    {
       "id": "ling-3-1-flash",
       "date": "2026-09-30",
       "name": "Ling-3.1-flash",
-      "familyName": "Ling 3",
-      "familyNameEn": "Ling 3",
       "company": "inclusionai",
       "kind": "release",
       "summary": "Ling-3.1-flash 支持编程、工具调用与多步骤智能体任务，可根据任务切换推理模式。",
@@ -3173,16 +3225,11 @@ window.MODEL_ATLAS = (() => {
           "title": "InclusionAI · 原版权重与许可",
           "titleEn": "InclusionAI · Original weights and license",
           "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash"
-        },
-        {
-          "title": "InclusionAI · 1019 权重与许可",
-          "titleEn": "InclusionAI · 1019 weights and license",
-          "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019"
         }
       ],
       "milestone": false,
-      "details": "结合混合线性注意力与 MoE，总参数约 560B、每个 token 激活 25B，面向持续办公、代码与工具调用任务。原版与后续 1019 版本权重均已公开，模型卡标注 MIT 许可；1019 进一步优化推理和智能体任务。两个权重版本支持 1M 上下文，原版官方 API 的 256K 限制单独记录。",
-      "dateNote": "采用蚂蚁百灵官方动态的 9 月 30 日首发日期。1019 权重于 10 月 27 日公开，作为已有节点的后续更新；不将版本名中的 1019 当作权重开放日期。"
+      "details": "模型采用混合线性注意力与 MoE 架构，总参数约 560B，每个 token 激活 25B。原版 API 上下文为 256K，开放权重支持 1M。",
+      "dateNote": "采用蚂蚁百灵公布首发消息的日期。"
     },
     event("gpt-j-6b", "2021-06-04", "GPT-J-6B", "eleutherai", "weights",
       "开放 60 亿参数的自回归语言模型，为早期可本地运行的通用语言模型提供研究基础。", ["预训练", "开放权重"],
@@ -3400,7 +3447,7 @@ window.MODEL_ATLAS = (() => {
       '该版本通过 Gemini 应用及开发者平台逐步提供，继续推进复杂推理与多模态任务。'),
     event('deepseek-v4', '2026-04-24', 'DeepSeek-V4 Preview', 'deepseek', 'preview',
       '推出 Pro 与 Flash 两条路线，支持百万 token 上下文并开放模型权重。', ['长上下文', '开放权重'], ds('news260424'), true,
-      'V4 的预览发布聚焦长上下文效率、推理与智能体编程，提供面向不同计算需求的两个型号。', '此处为预览版；V4-Pro 正式版于 8 月另行发布。'),
+      'V4 的预览发布聚焦长上下文效率、推理与智能体编程，提供面向不同计算需求的两个型号。', '按 Pro 与 Flash 预览版的共同发布日期记录。'),
     event("gemini-3-5-flash", "2026-05-19", "Gemini 3.5 Flash", "google", "release",
       "在 Google I/O 推出，将响应速度与智能体任务能力作为重点。", ["高效推理","智能体"], [source("Google · I/O 2026 Gemini 公告", "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/"), source("Google · API 发布日志", "https://ai.google.dev/gemini-api/docs/changelog")], false,
       "随 Google I/O 的 Gemini 应用更新介绍，侧重快速响应与任务执行。2026 年 10 月 8 日起，gemini-3.5-flash API 名称已弃用，请求自动路由至 Gemini 3.6 Flash。"),
@@ -3452,8 +3499,49 @@ window.MODEL_ATLAS = (() => {
       ]
     },
     event('deepseek-v4-1-flash', '2026-09-10', 'DeepSeek-V4.1-Flash', 'deepseek', 'release',
-      '新架构加入原生视觉理解，同时改进推理效率与智能体任务能力。', ['视觉理解', '高效推理'], [ds('news260910'), {"title": "DeepSeek · 1017 版本更新", "titleEn": "DeepSeek: 1017 checkpoint update", "url": "https://api-docs.deepseek.com/zh-cn/news/news261017/"}, {"title": "DeepSeek · 1017 开放权重", "titleEn": "DeepSeek: 1017 open weights", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"}, {"title": "DeepSeek · API 更新记录", "titleEn": "DeepSeek: API changelog", "url": "https://api-docs.deepseek.com/updates/"}, {"title": "DeepSeek · 工具计费", "titleEn": "DeepSeek · Tool pricing", "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"}], false,
-      '官方介绍这一版本为新架构家族中较小的模型，采用非对称编码器与解码器设计。10 月 17 日更新至 V4.1-Flash-1017，改进编程与智能体任务，网页、App 和 API 同步切换，并以 MIT 许可发布该快照权重。11 月 13 日托管服务新增搜索、文件与网页读取接口。11 月 18 日起，由模型触发的搜索和网页抓取免收单次调用费，返回内容按模型 token 计费。', '保留 9 月 10 日首次发布；10 月 17 日快照由官方称为小版本更新，作为后续进展合并记录。'),
+      'V4.1 Flash 采用非对称编码器与解码器设计，支持原生视觉理解和工具调用。', ['视觉理解', '高效推理'],
+      [ds('news260910'), source('DeepSeek · 模型权重', 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash')], false,
+      'Flash 是新架构系列中最小的型号，可结合图像与文本完成推理和编程任务。官方同时公开了模型权重和技术报告。', '采用 V4.1 Flash 首次公开发布的日期。'),
+    {
+      "id": "deepseek-v4-1-flash-1017",
+      "date": "2026-10-17",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "company": "deepseek",
+      "kind": "release",
+      "summary": "1017 版面向编程和智能体任务，缩短了完成任务所需的时间和输出长度。",
+      "details": "网页端、App 和 deepseek-flash API 同步切换至 1017 版。DeepSeek 还在 11 月 13 日开放文件与网页读取等接口，11 月 18 日起，模型调用搜索与抓取工具仅按返回内容的 token 计费。",
+      "dateNote": "采用 1017 版正式上线并开放权重的日期。",
+      "tags": [
+        "编程",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "DeepSeek V4.1 Flash 1017"
+      ],
+      "sources": [
+        {
+          "title": "DeepSeek · 1017 版本更新",
+          "titleEn": "DeepSeek: 1017 checkpoint update",
+          "url": "https://api-docs.deepseek.com/zh-cn/news/news261017/"
+        },
+        {
+          "title": "官方模型卡与权重",
+          "titleEn": "Model card and weights",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "title": "DeepSeek · 服务更新",
+          "titleEn": "DeepSeek · Service updates",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "title": "DeepSeek · 工具计费",
+          "titleEn": "DeepSeek · Tool pricing",
+          "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        }
+      ]
+    },
     event('claude-opus-5-5', '2026-09-22', 'Claude Opus 5.5', 'anthropic', 'release',
       '新一代 Opus 面向复杂知识工作、编程与需要审慎判断的任务。', ['编程', '知识工作'],
       source('Anthropic · Claude Opus 5.5', 'https://www.anthropic.com/claude-opus-5-5'), false,
@@ -3716,6 +3804,38 @@ window.MODEL_ATLAS = (() => {
     event("qwen-3-8", "2026-08-12", "Qwen3.8 开放权重系列", "qwen", "weights",
       "开放 2.4T-A95B 模型，并随后补充 27B 版本。", ["开放权重","多模态"], source("Qwen · 模型仓库", "https://github.com/QwenLM/Qwen3.8"), false,
       "官方仓库记录 2.4T-A95B 于 8 月 12 日开放，27B 于 8 月 14 日开放；家族首个节点采用前者。", "首批 2.4T-A95B 权重于 8 月 12 日开放；27B 权重于 8 月 14 日开放。"),
+    {
+      "id": "deepseek-v4-flash-0731",
+      "date": "2026-07-31",
+      "name": "DeepSeek-V4-Flash-0731",
+      "company": "deepseek",
+      "kind": "release",
+      "summary": "V4 Flash 正式版 API 开放公测，原生支持 Responses API，改进了代码编写和多步工具调用。",
+      "details": "0731 沿用 V4 Flash 预览版的架构和参数规模，重新进行了后训练。这次切换仅涉及 deepseek-v4-flash 接口，Pro、网页端和 App 保持原版本。",
+      "dateNote": "采用 DeepSeek 公布 Flash 正式版 API 公测的日期。",
+      "tags": [
+        "编程",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "DeepSeek-V4-Flash 正式版",
+        "DeepSeek V4 Flash (GA)",
+        "deepseek-v4-flash"
+      ],
+      "sources": [
+        {
+          "title": "DeepSeek · 7 月 31 日更新",
+          "titleEn": "DeepSeek · July 31 update",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "title": "官方模型卡与权重",
+          "titleEn": "Model card and weights",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+        }
+      ]
+    },
     event("deepseek-v4-pro-0813", "2026-08-13", "DeepSeek-V4-Pro 正式版", "deepseek", "release",
       "V4 Pro 转为正式版本，强化智能体任务并原生支持 Responses API。", ["智能体","工具使用"], source("DeepSeek · 官方发布日志", "https://api-docs.deepseek.com/zh-cn/news/news260813/"), false,
       "DeepSeek 于 4 月推出 V4 预览版。官方发布日志记载，V4-Pro 的 0813 快照于 8 月 13 日正式发布。"),

@@ -97,10 +97,16 @@ window.MODEL_ATLAS_EN = {
     "details": "Creators can specify a voice in words or supply a recording, then use timestamps to place dialogue. A single generation lasts up to two minutes and can be extended. Volcengine lists its domestic pay-as-you-go API at ¥1 per minute of generated audio before playback speed adjustments.",
     "dateNote": "Dated to ByteDance Seed’s announcement of the first release."
   },
+  "seed-2-1-pro-0915": {
+    "name": "Doubao Seed 2.1 Pro 0915",
+    "summary": "The 0915 update extends Seed 2.1 Pro to a 1024K context window and improves coding across files, document understanding and multi-step work.",
+    "details": "The update rolled out on Volcengine Ark, Doubao Work and TRAE. Ark also released Lite 0915 that month. The Seed-Evolving endpoint moved to the new Pro version and gained further planning and tool-use improvements on November 5.",
+    "dateNote": "Dated to the announced Pro rollout. The 0915 suffix identifies the version. Only the month is confirmed for Lite."
+  },
   "seed-2-1": {
     "name": "Doubao Seed 2.1",
     "summary": "Pro and Turbo launched in Doubao, TRAE and Volcengine Ark for office and coding tasks that combine documents, visual input and tool calls.",
-    "details": "The Pro preview entered Code Arena on June 21. On September 16, Volcengine announced the Pro 0915 update with a 1024K context window. Seed-Evolving, a separately updated API, received a November 5 update to multi-step planning and tool use.",
+    "details": "Arena listed the Pro preview on June 21. The June 23 Pro and Turbo releases offer different tradeoffs between speed and cost.",
     "dateNote": "Dated to the Pro and Turbo launch. The earlier Arena entry covers the Pro preview configuration."
   },
   "step-5": {
@@ -736,7 +742,7 @@ window.MODEL_ATLAS_EN = {
   "deepseek-v4": {
     "summary": "Pro and Flash previews introduce million-token context and open weights.",
     "details": "The entry records the preview generation, before Pro general availability.",
-    "dateNote": "This is the preview; the full V4-Pro release followed in August."
+    "dateNote": "Dated to the joint preview of Pro and Flash."
   },
   "gemini-3-5-flash": {
     "summary": "Google I/O introduces a Flash update focused on speed and agent tasks.",
@@ -897,10 +903,20 @@ window.MODEL_ATLAS_EN = {
     "details": "The official announcement focuses on browser tasks and software engineering. GPT-Rosalind-6 Research, announced on October 30 for approved life-sciences researchers, uses the same Astra weights, with no added training data or further post-training.",
     "dateNote": "Cross-checked with the September 3 official safety overview; rollout was staged."
   },
+  "deepseek-v4-flash-0731": {
+    "summary": "The production V4 Flash model entered public API testing with native Responses API support and improvements to coding and multi-step tool use.",
+    "details": "DeepSeek retrained the model at the post-training stage, keeping the preview's architecture and size. Only the deepseek-v4-flash endpoint changed. Pro, the web app and the mobile app kept their previous versions.",
+    "dateNote": "Dated to public API testing of the production Flash model."
+  },
+  "deepseek-v4-1-flash-1017": {
+    "summary": "The 1017 update reduces runtime and output length on coding and agent tasks.",
+    "details": "The web app, mobile app and deepseek-flash API switched to this checkpoint together. DeepSeek added file and web APIs on November 13. From November 18, model-initiated search and fetch calls were billed only for the tokens returned.",
+    "dateNote": "Dated to the 1017 service update and weight release."
+  },
   "deepseek-v4-1-flash": {
-    "summary": "A new architecture adds native vision and more efficient agent reasoning.",
-    "details": "An asymmetric encoder-decoder design underlies this smaller family model. The October 17 snapshot, V4.1-Flash-1017, improves coding and agent tasks and replaces the model in the web app, mobile app and API. Its weights are available under MIT. On November 13, the hosted service added application APIs for search, files and URL reading. From November 18, model-triggered searches and web fetches carry no per-call charge. The returned content is billed as model tokens.",
-    "dateNote": "Retains the September 10 model release. The October 17 checkpoint is described by DeepSeek as a minor update and is recorded here as a subsequent development."
+    "summary": "The first V4.1 release uses an asymmetric encoder and decoder for native vision and tool use.",
+    "details": "Flash is the smallest model in the new architecture family. It combines images and text for reasoning and coding. DeepSeek also released the weights and technical report.",
+    "dateNote": "Dated to the initial public release of V4.1 Flash."
   },
   "kimi-k2-8-preview": {
     "summary": "Kimi Code gains a stronger coding and agent preview.",
@@ -987,10 +1003,15 @@ window.MODEL_ATLAS_EN = {
     "details": "The first OLMo release provides 1B and 7B base models alongside the Dolma dataset, training materials and evaluation tools. Its release extends beyond weights to the resources needed to study training, representing transparent, reproducible LLM research. Models and code use Apache 2.0.",
     "dateNote": "Uses Ai2’s initial February 1, 2024 announcement, separate from later checkpoints and OLMo 2."
   },
+  "ling-3-1-flash-1019": {
+    "summary": "Ant released weights for the 1019 checkpoint after further post-training for reasoning and agent tasks.",
+    "details": "The model has 560B total parameters with 25B active per token. Its model card lists a 1M context window and an MIT license.",
+    "dateNote": "Dated to publication of the weights in the official repository. The 1019 suffix identifies the checkpoint."
+  },
   "ling-3-1-flash": {
     "summary": "Ling-3.1-flash supports coding, tool use and multi-step agent tasks, with a choice of reasoning modes.",
-    "details": "Combines hybrid linear attention with MoE, with about 560B total and 25B active parameters per token for extended office, coding and tool-use tasks. Original and later 1019 weights are public under the declared MIT license. The 1019 checkpoint further improves reasoning and agent tasks. Both weight versions support 1M context; the original official API’s 256K limit is recorded separately.",
-    "dateNote": "Uses September 30 from Ant Ling’s official news feed. The 1019 weights became public on October 27 and are recorded as a subsequent update. The version label 1019 is not treated as the weight-release date."
+    "details": "The hybrid linear attention and MoE architecture activates 25B of 560B parameters per token. The original API supports a 256K context window and the open weights support 1M.",
+    "dateNote": "Dated to the initial announcement by Ant Ling."
   },
   "muse-wonder": {
     "summary": "Meta’s new multimodal models target sustained coding, computer use, and professional tasks, with cross-session memory and sub-agent delegation.",

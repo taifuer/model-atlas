@@ -196,6 +196,13 @@
         "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model"
       ]
     },
+    "seed-2-1-pro-0915": {
+      "checkedAt": "2026-12-14",
+      "category": "multimodal",
+      "sources": [
+        "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
+      ]
+    },
     "seed-2-1": {
       "checkedAt": "2026-12-01",
       "category": "multimodal",
@@ -1274,12 +1281,25 @@
         "https://developers.openai.com/api/docs/models/gpt-6-astra"
       ]
     },
-    "deepseek-v4-1-flash": {
-      "checkedAt": "2026-10-17",
+    "deepseek-v4-flash-0731": {
+      "checkedAt": "2026-12-14",
+      "category": "text",
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+      ]
+    },
+    "deepseek-v4-1-flash-1017": {
+      "checkedAt": "2026-12-14",
       "category": "multimodal",
       "sources": [
-        "https://api-docs.deepseek.com/quick_start/pricing/",
         "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      ]
+    },
+    "deepseek-v4-1-flash": {
+      "checkedAt": "2026-12-14",
+      "category": "multimodal",
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
       ]
     },
     "kimi-k2-8-preview": {
@@ -1393,6 +1413,13 @@
       "category": "text",
       "sources": [
         "https://huggingface.co/allenai/OLMo-7B"
+      ]
+    },
+    "ling-3-1-flash-1019": {
+      "checkedAt": "2026-12-14",
+      "category": "text",
+      "sources": [
+        "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019"
       ]
     },
     "ling-3-1-flash": {

@@ -36,7 +36,7 @@ AI 模型、智能体、算力硬件与关键技术的发展时间线。
 | [算力硬件](https://ai.taifua.com/hardware.html) | GPU、专用加速器、算力系统与本地设备，规格注明具体配置。 |
 | [技术](https://ai.taifua.com/technology.html) | 基础方法、计算框架、推理部署、容器与沙箱。 |
 
-根据历史影响、明确的技术贡献、独立评测结果或有记录的实际应用选择条目。每条记录注明事件日期及收录依据。同一家族的相关阶段合并展示，各型号保留自己的日期、规格、价格、许可与评测结果。
+根据历史影响、明确的技术贡献、独立评测结果或有记录的实际应用选择条目。每条记录注明事件日期及收录依据。同系列的重要版本按各自的发布日期展示，可从详情跳转到其他版本。规格、价格、许可与评测结果对应具体型号。
 
 ## 浏览功能
 
@@ -156,7 +156,7 @@ npm run review:candidates -- --from research/candidate-discovery/reviews/<summar
 | --- | --- |
 | `src/` | 站点源码：七个页面模板、前端 JavaScript、CSS、数据及 favicon。 |
 | `src/data*.js` | 双语节点、分类、规格、价格及榜单快照。 |
-| `src/data-history.js` | 按原有 ID 归并相关发布。图表只计主条目，各次发布仍保留日期、来源和直达链接。 |
+| `src/data-history.js` | 同系列独立发布按各自日期展示和统计，详情可互相跳转。同批发布的型号及产品接入可合并展示。 |
 | `src/data-papers.js` | 标题旁的文档图标直达原始论文或团队技术报告。按具体发布版本登记，后续应用和第三方评测列在资料来源中。 |
 | `src/app.js`、`src/filters.js`、`src/site.js`、`src/icons.js`、`src/styles.css` | 渲染、筛选、导航、语言与排版。 |
 | `src/assets/` | 本地字体、图标及许可声明。 |

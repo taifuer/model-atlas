@@ -138,7 +138,8 @@ test('limits and parameter counts retain valid units and coherent ranges', () =>
 
 test('research configurations, API versions, family variants, and extensions stay distinct', () => {
   const variants = id => specs.entries[id].variants;
-  const doubao = variants('seed-2-1');
+  const doubao = [...variants('seed-2-1'), ...variants('seed-2-1-pro-0915')];
+  assert.equal(variants('seed-2-1').length, 2);
   assert.deepEqual(Array.from(doubao, variant => [variant.name, variant.contextTokens]), [
     ['doubao-seed-2-1-pro-260628', '256K'], ['doubao-seed-2-1-turbo-260628', '256K'],
     ['doubao-seed-2-1-pro-260915', '1024K'], ['doubao-seed-2-1-lite-260915', '1024K'],
@@ -168,8 +169,13 @@ test('research configurations, API versions, family variants, and extensions sta
   assert.equal(specs.entries['nemotron-3-5-vl-bolt'].cardScope, 'variant', 'Family specifications must identify their individual model');
   assert.equal(variants('reflection-beam-1')[0].basis, 'api');
   assert.equal(variants('reflection-beam-1')[0].outputTokens, '128K');
-  assert.equal(specs.entries['deepseek-v4-1-flash'].cardScope, 'snapshot');
-  assert.match(variants('deepseek-v4-1-flash')[0].name, /1017/);
+  for (const id of ['deepseek-v4-flash-0731', 'deepseek-v4-1-flash']) {
+    assert.equal(variants(id)[0].basis, 'weights');
+    assert.equal(variants(id)[0].contextTokens, 1048576);
+    assert.equal(variants(id)[0].outputTokens, undefined);
+  }
+  assert.equal(specs.entries['deepseek-v4-1-flash-1017'].cardScope, 'snapshot');
+  assert.match(variants('deepseek-v4-1-flash-1017')[0].name, /1017/);
   assert.equal(variants('kling-4')[0].video.maxDurationSeconds, 30, 'Single-generation duration excludes announced extensions');
   assert.equal(variants('kling-4')[0].video.resolutions, undefined, 'Announced 4K is not silently treated as generally available');
   assert.equal(variants('kling-4')[0].contextTokens, undefined, 'Prompt input size is not a multimodal context window');

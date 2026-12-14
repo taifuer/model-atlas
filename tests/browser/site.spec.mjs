@@ -209,10 +209,9 @@ for (const language of ['zh', 'en']) {
         await expect(result).toHaveCount(1);
         expect(page.url(), 'Typing in global search must not filter the current timeline').toBe(beforeSearch);
         await result.click();
-        await expect(page.locator('#dialog-title')).toHaveText('FlashAttention');
-        const fourth = page.locator('#history-flashattention-4[open]');
-        await expect(fourth.locator('.history-name')).toHaveText('FlashAttention-4');
-        await expect(fourth.locator('.history-date time')).toHaveAttribute('datetime', '2026-03-05');
+        await expect(page.locator('#dialog-title')).toHaveText('FlashAttention-4');
+        const fourth = page.locator('#detail-dialog[open]');
+        await expect(fourth.locator('.dialog-meta time')).toHaveAttribute('datetime', '2026-03-05');
         await expect(fourth.locator('.detail-sources a').first()).toHaveAttribute('href', 'https://arxiv.org/abs/2603.05451');
         if (file === 'index.html') {
           await page.goBack();
@@ -220,8 +219,8 @@ for (const language of ['zh', 'en']) {
           await expect(page).toHaveURL(beforeSearch);
           await page.goForward();
           await expect(page.locator('#detail-dialog')).toBeVisible();
-          await expect(page.locator('#dialog-title')).toHaveText('FlashAttention');
-          await expect(fourth.locator('summary')).toBeFocused();
+          await expect(page.locator('#dialog-title')).toHaveText('FlashAttention-4');
+          await expect(fourth.locator('.detail-header')).toBeInViewport();
           await expect(fourth.locator('.detail-overview')).toBeVisible();
         }
         const underlyingPage = new URL(page.url());

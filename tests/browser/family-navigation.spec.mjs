@@ -3,6 +3,28 @@ import { test, expect } from '@playwright/test';
 const route = (language, file) => `${language === 'en' ? '/en/' : '/'}${file}`;
 
 for (const language of ['zh', 'en']) {
+  test(`${language}: dated checkpoints are visible without searching and keep their own scores`, async ({ page }) => {
+    await page.goto(route(language, 'index.html'));
+    const latest = page.locator('#release-deepseek-v4-1-flash-1214');
+    await expect(latest).toHaveAttribute('data-date', '2026-12-14');
+    await expect(latest.locator('.card-title')).toHaveText('DeepSeek-V4.1-Flash-1214');
+    await expect(latest.locator('[data-detail-section="scores"]')).toHaveCount(0);
+    await latest.locator('.card-title button').click();
+    const dialog = page.locator('#detail-dialog');
+    await expect(dialog.locator('.detail-specs')).toContainText('384K');
+    await expect(dialog.locator('.detail-pricing')).toContainText('$0.15');
+    await dialog.locator('[data-open-entry="models:deepseek-v4-1-flash-1017"]').click();
+    await expect(dialog.locator('.dialog-meta time')).toHaveAttribute('datetime', '2026-10-17');
+    await expect(dialog.locator('.benchmark-model')).toHaveText('DeepSeek V4.1 Flash 1017 (max)');
+    await dialog.locator('[data-open-entry="models:deepseek-v4-1-flash"]').click();
+    await expect(dialog.locator('.benchmark-model')).toHaveText('DeepSeek-V4.1-Flash-20260910 (Max)');
+    await expect(dialog.locator('.detail-pricing')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(latest.locator('.card-title button')).toBeFocused();
+    await page.goto(route(language, 'explore.html'));
+    await expect(page.locator('[data-entry-key="models:deepseek-v4-1-flash-1214"]')).toHaveCount(1);
+  });
+
   test(`${language}: paper links are independent of detail, compact view and release history`, { tag: '@papers' }, async ({ page, context, isMobile }) => {
     const transformer = 'https://arxiv.org/abs/1706.03762';
     const flash4 = 'https://arxiv.org/abs/2603.05451';
@@ -40,13 +62,14 @@ for (const language of ['zh', 'en']) {
     await expect(page.locator('#detail-dialog')).toBeHidden();
     await expect(page).toHaveURL(url => url.searchParams.get('year') === '2017' && !url.hash);
     await page.goto(route(language, 'explore.html') + '?at=technology%3Aflashattention-4');
-    const family = page.locator('[data-entry-key="technology:flashattention"]');
-    await expect(family.locator('h3 + .paper-link')).toHaveAttribute('href', 'https://arxiv.org/abs/2205.14135');
-    const child = family.locator('[data-open-entry="technology:flashattention-4"]');
-    await expect(family.locator('[data-open-entry="technology:flashattention-4"] + .paper-link')).toHaveAttribute('href', flash4);
-    await child.click();
-    await expect(page.locator('#history-flashattention-4 .paper-link')).toHaveAttribute('href', flash4);
-    await expect(page.locator('#history-flashattention-4 .paper-link')).toBeVisible();
+    const fourth = page.locator('[data-entry-key="technology:flashattention-4"]');
+    await expect(fourth.locator('h3 + .paper-link')).toHaveAttribute('href', flash4);
+    await fourth.locator('h3 button').click();
+    const paperInDialog = page.locator('#detail-dialog .paper-link');
+    await expect(paperInDialog).toHaveAttribute('href', flash4);
+    await expect(paperInDialog).toBeVisible();
+    await page.locator('.detail-relations [data-open-entry="technology:flashattention"]').click();
+    await expect(paperInDialog).toHaveAttribute('href', 'https://arxiv.org/abs/2205.14135');
     if (isMobile) {
       await page.goto(route(language, 'technology.html') + '?year=2022');
       await page.locator('[data-view="detail"]').click();
@@ -125,25 +148,24 @@ for (const language of ['zh', 'en']) {
     const result = page.locator(`#search-results [data-open-entry="${childKey}"]`);
     await expect(result).toContainText('FlashAttention-4');
     await result.click();
-    await expect(page.locator('#history-flashattention-4 summary')).toBeFocused();
+    await expect(page.locator('#dialog-title')).toHaveText('FlashAttention-4');
     await page.keyboard.press('Escape');
     await page.locator('#search-toggle').click();
     await page.locator('#search').press('Enter');
     const explore = route(language, 'explore.html');
     await expect(page).toHaveURL(url => url.pathname === explore && url.searchParams.get('at') === childKey);
-    const card = page.locator('[data-entry-key="technology:flashattention"]');
-    const child = card.locator(`[data-open-entry="${childKey}"]`);
+    const card = page.locator(`[data-entry-key="${childKey}"]`);
     await expect(card).toHaveClass(/is-match/);
-    await expect(child).toBeInViewport();
-    await expect(page.locator(`[data-entry-key="${childKey}"]`)).toHaveCount(0);
+    await expect(card).toBeInViewport();
+    await expect(card).toHaveCount(1);
     await page.goto(`${explore}?at=${encodeURIComponent(childKey)}`);
-    await expect(child).toBeInViewport();
-    await child.click();
-    await expect(page.locator('#history-flashattention-4 summary')).toBeFocused();
+    await expect(card).toBeInViewport();
+    await card.locator('h3 button').click();
+    await expect(page.locator('#dialog-title')).toHaveText('FlashAttention-4');
     await page.goBack();
     await expect(page.locator('#detail-dialog')).not.toBeVisible();
     await page.goForward();
-    await expect(page.locator('#history-flashattention-4 summary')).toBeFocused();
+    await expect(page.locator('#dialog-title')).toHaveText('FlashAttention-4');
     await page.goto(`${explore}?at=models%3Atransformer`);
     await expect(page.locator('[data-entry-key="technology:transformer"]')).toBeInViewport();
   });

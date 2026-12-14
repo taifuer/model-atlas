@@ -106,7 +106,7 @@
       "checkedAt": "2026-12-12"
     },
     {
-      "releaseId": "deepseek-v4-1-flash",
+      "releaseId": "deepseek-v4-1-flash-1017",
       "model": "DeepSeek V4.1 Flash 1017 (max)",
       "score": 32,
       "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
@@ -141,7 +141,7 @@
       "checkedAt": "2026-12-12"
     },
     {
-      "releaseId": "ling-3-1-flash",
+      "releaseId": "ling-3-1-flash-1019",
       "model": "Ling 3.1 Flash 1019",
       "score": 30,
       "source": "https://artificialanalysis.ai/models/ling-3-1-flash",
@@ -412,7 +412,7 @@
       "checkedAt": "2026-12-12"
     },
     {
-      "releaseId": "ling-3-1-flash",
+      "releaseId": "ling-3-1-flash-1019",
       "url": "https://artificialanalysis.ai/models/ling-3-1-flash",
       "sha256": "ef82b0d65c6560e14595fdc141078003c51de41686e778637a94d078ea39a0c0",
       "checkedAt": "2026-12-12"

@@ -64,8 +64,10 @@ test('documented rates retain currency, units, exact versions, and first-party e
 
 test('pricing distinguishes context tiers, promotions, retired models, and hosted aliases', () => {
   const variants = id => prices.entries[id].variants;
-  assert.deepEqual(Array.from(variants('seed-2-1'), variant => [variant.name, variant.currency, variant.tiers[0].input, variant.tiers[0].output]), [
-    ['Doubao Seed 2.1 Lite', 'CNY', 0.8, 2.7], ['Doubao Seed 2.1 Turbo', 'CNY', 3, 15], ['Doubao Seed 2.1 Pro', 'CNY', 6, 30],
+  const rates = id => Array.from(variants(id), variant => [variant.name, variant.currency, variant.tiers[0].input, variant.tiers[0].output]);
+  assert.deepEqual(rates('seed-2-1'), [['Doubao Seed 2.1 Turbo', 'CNY', 3, 15]]);
+  assert.deepEqual(rates('seed-2-1-pro-0915'), [
+    ['Doubao Seed 2.1 Lite', 'CNY', 0.8, 2.7], ['Doubao Seed 2.1 Pro', 'CNY', 6, 30],
   ]);
   assert.equal(variants('gpt-6-sol-luna')[0].name, 'gpt-6-luna');
   assert.equal(variants('gpt-6-sol-luna')[0].tiers[0].input, 0.1);
@@ -76,8 +78,8 @@ test('pricing distinguishes context tiers, promotions, retired models, and hoste
   assert.equal(variants('gemini-3-8-flash')[0].tiers[0].validUntil, '2026-12-31');
   assert.equal(variants('gemini-3-1')[0].tiers[1].output, 18);
   assert.equal(variants('gpt-4-5')[0].archived, true);
-  assert.equal(variants('deepseek-v4-1-flash')[0].tiers[0].input, 0.15, 'Do not use cache-hit rate');
-  assert.equal(variants('deepseek-v4-1-flash')[0].tiers[1].input, 0.3);
+  assert.equal(variants('deepseek-v4-1-flash-1017')[0].tiers[0].input, 0.15, 'Do not use cache-hit rate');
+  assert.equal(variants('deepseek-v4-1-flash-1017')[0].tiers[1].input, 0.3);
   assert.equal(prices.entries['deepseek-v4'], undefined, 'A current alias must not backfill preview pricing');
   assert.equal(prices.entries['qwen-3-8-max'], undefined, 'Current Max rates follow the 0902 update');
   assert.equal(variants('minimax-m3')[0].tiers[0].input, 0.3, 'Use effective Standard price, not crossed-out or Priority rate');

@@ -25,7 +25,8 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "muse-wonder": "variant",
     "nemotron-3-5-vl-bolt": "variant",
     "deepseek-v4-1-flash": "snapshot",
-    "ling-3-1-flash": "snapshot",
+    "deepseek-v4-1-flash-1017": "snapshot",
+    "ling-3-1-flash-1019": "snapshot",
     "mistral-large-4-preview": "snapshot",
     "claude-fable-5-2": "variant",
     "lfm-3": "variant",
@@ -257,14 +258,6 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       }
     },
     "deepseek-v4-1-flash": {
-      "aa": {
-        "model": "DeepSeek V4.1 Flash 1017 (max)",
-        "score": 32,
-        "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-        "checkedAt": "2026-12-12",
-        "note": "对应 2026 年 10 月 17 日的 1017 快照。",
-        "noteEn": "Evaluated on the October 17, 2026 (1017) checkpoint."
-      },
       "arena": {
         "model": "DeepSeek-V4.1-Flash-20260910 (Max)",
         "score": 1474,
@@ -274,6 +267,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-12",
         "note": "此分数对应 Arena 明确标注的 20260910 受测版本，不能视为 1017 快照的成绩。",
         "noteEn": "Arena explicitly identifies the evaluated 20260910 version; this is not a score for the 1017 checkpoint."
+      }
+    },
+    "deepseek-v4-1-flash-1017": {
+      "aa": {
+        "model": "DeepSeek V4.1 Flash 1017 (max)",
+        "score": 32,
+        "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+        "checkedAt": "2026-12-12",
+        "note": "对应 2026 年 10 月 17 日的 1017 快照。",
+        "noteEn": "Evaluated on the October 17, 2026 (1017) checkpoint."
       }
     },
     "deepseek-v4-pro-0813": {
@@ -320,7 +323,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "noteEn": "Result for the released Mistral Large 4 (high), not the original October 6 preview configuration."
       }
     },
-    "ling-3-1-flash": {
+    "ling-3-1-flash-1019": {
       "aa": {
         "model": "Ling 3.1 Flash 1019",
         "score": 30,

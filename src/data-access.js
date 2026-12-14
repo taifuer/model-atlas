@@ -227,15 +227,6 @@
     "source": "https://github.com/badlogic/pi-mono"
   }
 });
-  Object.assign(models, {
-  "ling-3-1-flash": {
-    "status": "closed",
-    "checkedAt": "2026-10-11",
-    "source": "https://artificialanalysis.ai/models/ling-3-1-flash",
-    "note": "当前版本提供 API 服务，未开放模型权重；不沿用前代开放模型的许可。",
-    "noteEn": "The current version is API-only, without public weights; earlier open models’ licenses do not apply."
-  }
-});
   // License scope is recorded for the named release, not inherited by a family.
   const license = (object, objectEn, name, source) => ({ object, objectEn, name, source });
   const reviewedLicense = (target, id, licenses, zh, en) => Object.assign(target[id], {
@@ -613,18 +604,42 @@
       }
     ]
   },
-  "deepseek-v4-1-flash": {
+  "deepseek-v4-flash-0731": {
+    "status": "open",
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+    "checkedAt": "2026-12-14",
+    "licenses": [
+      {
+        "object": "模型权重",
+        "objectEn": "Model weights",
+        "name": "MIT",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/main/LICENSE"
+      }
+    ]
+  },
+  "deepseek-v4-1-flash-1017": {
     "status": "open",
     "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "checkedAt": "2026-10-17",
-    "note": "原版与 1017 更新快照均开放权重；1017 快照采用 MIT 许可。",
-    "noteEn": "Weights are available for the original model and the 1017 update; the 1017 checkpoint uses MIT.",
+    "checkedAt": "2026-12-14",
     "licenses": [
       {
         "object": "模型权重",
         "objectEn": "Model weights",
         "name": "MIT",
         "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/main/LICENSE"
+      }
+    ]
+  },
+  "deepseek-v4-1-flash": {
+    "status": "open",
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "checkedAt": "2026-12-14",
+    "licenses": [
+      {
+        "object": "模型权重",
+        "objectEn": "Model weights",
+        "name": "MIT",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/LICENSE"
       }
     ]
   }
@@ -904,10 +919,8 @@
   },
   "ling-3-1-flash": {
     "status": "open",
-    "checkedAt": "2026-10-25",
     "source": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
-    "note": "原版模型权重已公开，官方模型卡标注 MIT 许可；不能据此认定另行评测的 1019 版本权重也已公开。",
-    "noteEn": "Original weights are public and the official model card declares the MIT license. This does not establish availability of weights for the separately evaluated 1019 version.",
+    "checkedAt": "2026-12-14",
     "licenses": [
       {
         "object": "模型权重",
@@ -965,22 +978,14 @@
     "note": "通过托管产品与 API 提供，未开放模型权重。",
     "noteEn": "Available through the hosted product and API, without public model weights."
   },
-  "ling-3-1-flash": {
+  "ling-3-1-flash-1019": {
     "status": "open",
-    "checkedAt": "2026-10-27",
     "source": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
-    "note": "原版和后续 1019 权重均可下载，各自官方模型卡声明 MIT 许可。1019 与原版按独立 checkpoint 记录规格和评分。",
-    "noteEn": "Original and later 1019 weights are downloadable, with MIT declared in each official model card. Specifications and scores distinguish the two checkpoints.",
+    "checkedAt": "2026-12-14",
     "licenses": [
       {
-        "object": "原版模型权重",
-        "objectEn": "Original model weights",
-        "name": "MIT",
-        "source": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/main/README.md"
-      },
-      {
-        "object": "1019 模型权重",
-        "objectEn": "1019 model weights",
+        "object": "模型权重",
+        "objectEn": "Model weights",
         "name": "MIT",
         "source": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019/blob/main/README.md"
       }
@@ -1458,6 +1463,11 @@
       "status": "closed",
       "checkedAt": "2026-12-01",
       "source": "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model"
+    },
+    "seed-2-1-pro-0915": {
+      "status": "closed",
+      "source": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement",
+      "checkedAt": "2026-12-14"
     },
     "seed-2-1": {
       "status": "closed",

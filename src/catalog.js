@@ -143,6 +143,8 @@
     'technology:cloud-hypervisor': [['technology:kata-containers', '容器运行时', 'Container runtime']],
     'technology:torchneuron': [['technology:pytorch', '适配框架', 'Framework']],
     'technology:torchtpu': [['technology:pytorch', '适配框架', 'Framework']],
+    'models:minimax-h3': [['models:pika-h3-flex', '衍生模型', 'Derived model']],
+    'technology:pytorch': [['technology:torchneuron', '适配工具', 'Integration'], ['technology:torchtpu', '适配工具', 'Integration']],
     'models:pika-h3-flex': [['models:minimax-h3', '基础模型', 'Base model']],
   };
   const benchmarks = [

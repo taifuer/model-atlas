@@ -2028,9 +2028,7 @@ window.HARDWARE_ATLAS = {
         ],
         "note": "按单芯片记录，非 Trn2 实例或 UltraServer 的总算力。 算力为所列配置的理论峰值，非模型训练或推理的实测吞吐。稠密与稀疏算力分别标注，显存带宽不等同于芯片互联带宽；功耗为上限或板卡规格。",
         "noteEn": "Per chip, not the total of a Trn2 instance or UltraServer. Compute is the theoretical peak for the named configuration, not measured model throughput. Dense and sparse values are labeled separately. Memory bandwidth is distinct from chip interconnect bandwidth; power is the stated maximum or board rating."
-      },
-      "familyName": "AWS Trainium",
-      "familyNameEn": "AWS Trainium"
+      }
     },
     {
       "id": "rtx-5090",

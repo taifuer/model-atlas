@@ -58,8 +58,8 @@
       }
       return { ...state, companies, multiSelect };
     }
-    // The overview counts families. Once filtered, each release must meet
-    // every condition itself, even when a facet omits its own selection.
+    // A year or company selection must count the same events as its chart or button.
+    // Search can also target configurations and rollouts inside a release.
     function matches(release, state, omitted = []) {
       const ignore = key => omitted.includes(key);
       if (!ignore('companies') && state.companies.size && !state.companies.has(release.company)) return false;
@@ -80,7 +80,7 @@
       return [release, ...(release.history || [])].filter(item => matches(item, state, omitted));
     }
     function select(state, omitted = []) {
-      return (hasFilters(state) ? versions : releases).filter(release => matches(release, state, omitted));
+      return (state.query.trim() ? versions : releases).filter(release => matches(release, state, omitted));
     }
     function annualCounts(state) {
       const counts = Object.fromEntries([...years].reverse().map(year => [year, 0]));
