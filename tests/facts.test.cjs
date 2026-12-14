@@ -25,6 +25,24 @@ test('single-model chips identify a family member or later API snapshot explicit
   assert.equal(facts.scopeLabel(specs.entries['claude-opus-5-5']), '');
 });
 
+test('fact chips distinguish variants without restating a dated model title', () => {
+  for (const id of ['deepseek-v4-1-flash-1017', 'deepseek-v4-1-flash-1214']) {
+    const release = models.releases.find(item => item.id === id);
+    for (const data of [specs, prices]) {
+      const entry = data.entries[id];
+      assert.equal(entry.variants[0].name, release.name + ' (deepseek-flash)');
+      assert.equal(facts.scopeLabel(entry), '');
+    }
+  }
+  assert.equal(facts.scopeLabel(prices.entries['seed-2-1']), 'Doubao Seed 2.1 Turbo');
+  const updated = prices.entries['seed-2-1-pro-0915'];
+  const pro = facts.pricingVariant(updated);
+  assert.equal(facts.scopeLabel(updated, [pro]), 'Doubao Seed 2.1 Pro');
+  assert.deepEqual([pro.tiers[0].input, pro.tiers[0].output], [6, 30]);
+  assert.equal(facts.pricingQualifier(updated, 'zh'), '');
+  assert.equal(facts.pricingVariant(prices.entries['gpt-6-sol-luna']), prices.entries['gpt-6-sol-luna'].variants[0]);
+});
+
 test('family context, chosen price and evaluated member retain independent scopes', () => {
   const spec = specs.entries['gpt-6-sol-luna'];
   const price = prices.entries['gpt-6-sol-luna'];
@@ -56,6 +74,7 @@ test('promotions remain visible without a fixed expiry and preserve context-tier
 test('scope and promotion metadata is valid and separate from dated benchmark measurements', () => {
   const ids = new Set(models.releases.map(release => release.id));
   for (const dataset of [specs, prices]) for (const [id, entry] of Object.entries(dataset.entries)) {
+    if (entry.cardVariant) assert.ok(facts.pricingVariant(entry), id);
     if (entry.cardScope) assert.ok(['variant', 'snapshot', 'configuration'].includes(entry.cardScope), id);
     for (const variant of entry.variants) if (variant.promotional !== undefined) {
       assert.equal(typeof variant.promotional, 'boolean');

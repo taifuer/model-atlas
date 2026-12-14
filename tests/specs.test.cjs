@@ -174,7 +174,6 @@ test('research configurations, API versions, family variants, and extensions sta
     assert.equal(variants(id)[0].contextTokens, 1048576);
     assert.equal(variants(id)[0].outputTokens, undefined);
   }
-  assert.equal(specs.entries['deepseek-v4-1-flash-1017'].cardScope, 'snapshot');
   assert.match(variants('deepseek-v4-1-flash-1017')[0].name, /1017/);
   assert.equal(variants('kling-4')[0].video.maxDurationSeconds, 30, 'Single-generation duration excludes announced extensions');
   assert.equal(variants('kling-4')[0].video.resolutions, undefined, 'Announced 4K is not silently treated as generally available');

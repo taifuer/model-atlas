@@ -20,18 +20,24 @@
     return score && scopes.has(cardScope) ? score.model : '';
   }
 
+  // Prefer the named release when its documentation also lists a cheaper sibling.
+  function pricingVariant(entry) {
+    if (!entry?.cardVariant) return entry?.variants?.[0];
+    return entry.variants.find(variant => variant.name === entry.cardVariant);
+  }
+
   // Promotional status is independent of a fixed expiry. Never invent an end date.
-  // Keep "from" when the displayed pair is only the first model or context tier.
+  // A named variant only needs "from" when that variant has multiple tiers.
   function pricingQualifier(entry, language = 'zh') {
-    const variant = entry?.variants?.[0];
+    const variant = pricingVariant(entry);
     if (!variant?.tiers?.length) return '';
     const english = language === 'en';
     const status = variant.announced ? (english ? 'Announced' : '公布价')
       : variant.archived ? (english ? 'Archived' : '历史价')
       : variant.promotional ? (english ? 'Promo' : '优惠') : '';
-    const starting = entry.variants.length > 1 || variant.tiers.length > 1;
+    const starting = (!entry.cardVariant && entry.variants.length > 1) || variant.tiers.length > 1;
     return [status, starting ? (english ? 'from' : '起') : ''].filter(Boolean).join(' · ');
   }
 
-  return Object.freeze({ scopeLabel, scoreLabel, pricingQualifier });
+  return Object.freeze({ scopeLabel, scoreLabel, pricingVariant, pricingQualifier });
 });

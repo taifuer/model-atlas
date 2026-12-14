@@ -184,7 +184,7 @@
     }
     if (prices) {
       // Use one actual rate pair. Never combine minima from different models.
-      const variant = prices.variants[0];
+      const variant = facts.pricingVariant(prices);
       const rate = variant.tiers[0];
       const qualifier = facts.pricingQualifier(prices, language);
       const input = money(rate.input, variant.currency), output = money(rate.output, variant.currency);

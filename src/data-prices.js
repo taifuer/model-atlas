@@ -226,8 +226,7 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       ],
       "note": "输入价格按未命中缓存计算。高峰为周一至周五北京时间 09:00–12:00、14:00–18:00，中国法定节假日除外。其余时段按低峰计费。",
       "noteEn": "Input rates apply to cache misses. Peak hours are Monday to Friday, 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. Other hours are off-peak.",
-      "checkedAt": "2026-12-14",
-      "cardScope": "snapshot"
+      "checkedAt": "2026-12-14"
     },
     "gpt-6-3-astra": {
       "checkedAt": "2026-12-12",
@@ -415,9 +414,11 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
           "note": "每百万 token 的文本缓存命中输入为 0.6 元。",
           "noteEn": "Cached text input costs ¥0.6 per million tokens."
         }
-      ]
+      ],
+      "cardScope": "variant"
     },
     "seed-2-1-pro-0915": {
+      "cardVariant": "Doubao Seed 2.1 Pro",
       "checkedAt": "2026-12-01",
       "variants": [
         {
@@ -1568,8 +1569,7 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       ],
       "note": "未命中缓存的输入价格。高峰为周一至周五 UTC 01:00–04:00、06:00–10:00（北京时间 09:00–12:00、14:00–18:00），中国法定节假日除外；其余时段按低峰计费。11 月 18 日起，由模型调用的搜索和抓取仅按返回内容的 token 计费。直接使用 Search（文字）或 Fetch API 时，两者均按每千次成功请求 5 元人民币或 0.75 美元计费。",
       "noteEn": "Uncached input rates. Peak hours are Monday–Friday, 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. All other hours are off-peak. From November 18, model-triggered web searches and fetches are charged only for the returned tokens. Direct text Search and Fetch API calls each cost CNY 5 or USD 0.75 per 1,000 successful requests.",
-      "checkedAt": "2026-11-20",
-      "cardScope": "snapshot"
+      "checkedAt": "2026-11-20"
     },
     "deepseek-v4-pro-0813": {
       "variants": [

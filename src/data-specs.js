@@ -25,7 +25,6 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
         }
       ],
       "checkedAt": "2026-12-14",
-      "cardScope": "snapshot",
       "note": "12 月 14 日起，deepseek-flash 接口使用 1214 版。",
       "noteEn": "The deepseek-flash endpoint switched to the 1214 checkpoint on December 14."
     },
@@ -2132,7 +2131,6 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
         }
       ],
       "checkedAt": "2026-10-17",
-      "cardScope": "snapshot",
       "note": "1017 版上线时的 API 规格。",
       "noteEn": "API limits at the launch of the 1017 checkpoint."
     },
