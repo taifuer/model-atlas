@@ -1,8 +1,18 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "pixverse-v7": {
+    "summary": "V7 combines image, video and audio references to generate video with sound. Creators can time cuts, actions and dialogue to a tenth of a second.",
+    "details": "Creators can add timestamps to a prompt to specify when to cut to another shot or start the music. The long-video beta generates up to 60 seconds of video with sound in a single pass, with up to 40 shots.",
+    "dateNote": "Released on December 15. That day, Artificial Analysis placed V7 in the 1–2 rank interval for both text-to-video and image-to-video generation."
+  },
+  "seed3d-3-0": {
+    "summary": "Seed3D 3.0 builds a 3D model from one to six reference images and lets artists refine individual parts.",
+    "details": "Side and rear views reveal geometry hidden in a frontal image. Five levels of geometric detail reach up to 4K resolution. The model generates 4K or 8K texture maps for surface patterns, lettering and materials.",
+    "dateNote": "ByteDance Seed announced version 3.0 on this date."
+  },
   "deepseek-v4-1-flash-1214": {
     "summary": "The 1214 update can run tools in parallel to cut waiting time and operate a computer over longer tasks with permission.",
-    "details": "DeepSeek trained the model using both NVIDIA GPUs and Ascend 950DT chips. It reports a score of 83.3 on OSWorld v2.1. The web app, mobile app and deepseek-flash API switched to the new version with no change to API prices.",
+    "details": "DeepSeek trained this version on NVIDIA GPUs and Ascend 950DT chips. It reported 83.3 on the official 82-task offline subset of OSWorld v2.1. The web app, mobile app and deepseek-flash API switched to the 1214 checkpoint with no change to API prices.",
     "dateNote": "Dated to the release of the 1214 weights and service update. V4.1 Flash first shipped on September 10."
   },
   "seed-2-2-preview": {
@@ -158,7 +168,7 @@ window.MODEL_ATLAS_EN = {
   },
   "ling-3-2-air": {
     "summary": "Ant’s Ling team released a multimodal mixture-of-experts model that can use text, images and video for document understanding and multi-step tasks.",
-    "details": "Ling-3.2-air has 124B parameters and activates 5.5B per token. The model card documents deployment with SGLang and vLLM. The published checkpoint is configured for 262,144 tokens and carries the MIT license.",
+    "details": "The model activates 5.5B of its 124B parameters per token. The MIT-licensed weights default to 262,144 tokens. On December 10, the Qwen platform added an API served by Ant Digital with text and image input and a 1M-token context window.",
     "dateNote": "The weights became public on November 23, also the release date recorded by Artificial Analysis."
   },
   "inkling-2-mini": {
@@ -545,8 +555,8 @@ window.MODEL_ATLAS_EN = {
     "dateNote": ""
   },
   "glm-4-6": {
-    "summary": "GLM improves code, reasoning, and tool calls.",
-    "details": "The date follows the official Z.ai platform release log.",
+    "summary": "GLM-4.6 expands the context window from 128K to 200K tokens and supports tool calls during reasoning.",
+    "details": "When working across a large codebase, the model can search project documentation, read related files and revise a proposed change based on tool results.",
     "dateNote": ""
   },
   "claude-haiku-4-5": {
@@ -605,29 +615,29 @@ window.MODEL_ATLAS_EN = {
     "dateNote": ""
   },
   "mimo-v2-flash": {
-    "summary": "Xiaomi opens an efficient model for reasoning, coding, and agent tasks.",
-    "details": "The model log and official blog record the December 16 release.",
+    "summary": "Xiaomi released base and instruction-tuned MiMo-V2-Flash weights with a 256K context window.",
+    "details": "The model activates 15B of its 309B parameters per token. It interleaves sliding-window and global attention to reduce the cost of processing long sequences.",
     "dateNote": ""
   },
   "gemini-3-flash": {
-    "summary": "Gemini 3 reasoning reaches a faster, more efficient Flash tier.",
-    "details": "Flash is a distinct model, not a third-party hosting configuration.",
+    "summary": "Google made Gemini 3 Flash the default in the Gemini app and AI Mode in Search.",
+    "details": "The model can answer questions about images, analyze video clips and extract structured data. Google made it available through the Gemini API and Vertex AI.",
     "dateNote": ""
   },
   "glm-4-7": {
-    "summary": "GLM improves coding and long-context task execution.",
-    "details": "The lighter GLM-4.7-Flash followed on January 19, 2026.",
+    "summary": "GLM-4.7 can retain earlier reasoning across turns in a coding session.",
+    "details": "Developers can turn thinking on or off for each turn. During a sequence of tool calls, the model can reuse earlier analysis to avoid repeating work.",
     "dateNote": ""
   },
   "minimax-m2-1": {
-    "summary": "MiniMax improves programming across languages and practical office tasks.",
-    "details": "Records MiniMax’s December 23 model announcement.",
+    "summary": "MiniMax-M2.1 expands programming support across systems, web and mobile development.",
+    "details": "Training placed more emphasis on Rust, Go, Java, Kotlin, Objective-C and TypeScript. The model can work on low-level components and application interfaces within the same project.",
     "dateNote": ""
   },
   "glm-4-7-flash": {
-    "summary": "A lightweight model extends the GLM-4.7 family.",
-    "details": "Z.ai’s platform changelog dates the GLM-4.7-Flash release to January 19.",
-    "dateNote": ""
+    "summary": "Z.ai released the GLM-4.7-Flash weights for local deployment and coding.",
+    "details": "The mixture-of-experts model activates about 3B of its 30B parameters per token. Developers can choose whether to enable thinking and serve the model with vLLM or SGLang.",
+    "dateNote": "Z.ai published the model card and weights on Hugging Face on January 19."
   },
   "kimi-k2-5": {
     "summary": "Kimi combines visual understanding, coding, and agent collaboration.",
@@ -705,18 +715,18 @@ window.MODEL_ATLAS_EN = {
     "dateNote": ""
   },
   "minimax-m2-7": {
-    "summary": "Software engineering and professional work gain stronger agent collaboration.",
-    "details": "The date records the model debut rather than later service updates.",
+    "summary": "MiniMax-M2.7 coordinates teams of agents and finds tools on demand.",
+    "details": "During reinforcement learning experiments, MiniMax used the model to record past attempts and turn recurring procedures into reusable skills for later experiments.",
     "dateNote": ""
   },
   "gemma-4": {
-    "summary": "Gemma advances open-model reasoning and agent capabilities.",
-    "details": "The family launches under Apache 2.0; later sizes are not all separate entries.",
+    "summary": "Google released four Gemma 4 models under Apache 2.0 for devices ranging from phones to workstations.",
+    "details": "The on-device E2B and E4B models accept audio. The larger versions use a 26B mixture-of-experts architecture and a 31B dense architecture. All four understand images and video.",
     "dateNote": ""
   },
   "glm-5-1": {
-    "summary": "GLM improves long-running engineering, planning, and execution.",
-    "details": "The date follows the official Z.ai platform log.",
+    "summary": "GLM-5.1 iterates on code over long sessions by running, checking and revising its work.",
+    "details": "In a web development example from Z.ai, the model inspected the result after each round, identified missing features, styling issues and broken interactions, then planned the next changes.",
     "dateNote": ""
   },
   "muse-spark": {
@@ -750,9 +760,9 @@ window.MODEL_ATLAS_EN = {
     "dateNote": ""
   },
   "qwen-3-7-max": {
-    "summary": "Qwen improves agentic coding, office work, and long-running execution.",
-    "details": "Qwen3.7-Max targets coding, office documents, and extended tool tasks, with multi-agent orchestration.",
-    "dateNote": "Uses May 20 from the current official article. Embedded legacy content also contains May 16; the original publication time remains unconfirmed."
+    "summary": "Alibaba introduced Qwen3.7-Max at its Cloud Summit for coding and extended office tasks.",
+    "details": "The model can coordinate multiple agents working on project code, documents and tool calls, then combine their results.",
+    "dateNote": "Alibaba Cloud announced the model on May 20."
   },
   "mistral-medium-3-5": {
     "summary": "A public preview targets sustained coding and remote agent tasks.",
@@ -765,8 +775,8 @@ window.MODEL_ATLAS_EN = {
     "dateNote": ""
   },
   "step-3-7-flash": {
-    "summary": "Step improves efficient reasoning and practical agent execution.",
-    "details": "The date follows the official model article, not later hosting availability.",
+    "summary": "Step 3.7 Flash combines image understanding and web search to work from screenshots and navigate interfaces.",
+    "details": "With text and image inputs and a 256K context window, agents can compare screenshots, search results and project code within one task.",
     "dateNote": ""
   },
   "minimax-m3": {
@@ -816,8 +826,8 @@ window.MODEL_ATLAS_EN = {
     "dateNote": "Uses July 16 on the official article rather than reports or earlier availability."
   },
   "kimi-k3": {
-    "summary": "Kimi combines native vision, long context, and complex coding.",
-    "details": "At launch, Kimi K3 is available through Kimi, Kimi Work, Kimi Code, and the Kimi API; full weights are announced as a later release.",
+    "summary": "Kimi K3 combines native vision and long context to work with interface screenshots and code together.",
+    "details": "It launched in Kimi, Kimi Work, Kimi Code and the Kimi API. Moonshot AI subsequently released the full weights under the Kimi K3 License.",
     "dateNote": ""
   },
   "gemini-3-6-flash": {
@@ -826,8 +836,8 @@ window.MODEL_ATLAS_EN = {
     "dateNote": ""
   },
   "claude-opus-5": {
-    "summary": "Opus upgrades engineering, knowledge work, and computer use.",
-    "details": "This first release is distinct from Fable 5 and the later Opus 5.5.",
+    "summary": "Claude Opus 5 supports changes across codebases, document analysis and computer use.",
+    "details": "The model can work with text and images in a 1M-token context. At launch, Anthropic evaluated software engineering on Frontier-Bench and computer use on OSWorld 2.0.",
     "dateNote": ""
   },
   "qwen-3-8-max": {
@@ -836,8 +846,8 @@ window.MODEL_ATLAS_EN = {
     "dateNote": ""
   },
   "grok-4-6": {
-    "summary": "Grok improves sustained work across agents, interactive apps, and vision.",
-    "details": "Records the Grok 4.6 technical announcement and API release.",
+    "summary": "Grok 4.6 arrived in Cursor and Grok Build for changes across files and interactive app development.",
+    "details": "The model can gather information, analyze a codebase and build an interface in one extended task. It also launched through the API.",
     "dateNote": "Both the official article and API release log date Grok 4.6 to August 12."
   },
   "qwen-3-8": {
@@ -868,8 +878,8 @@ window.MODEL_ATLAS_EN = {
     "dateNote": ""
   },
   "qwen-3-8-flash": {
-    "summary": "An efficient multimodal model supports coding and high-volume agent use.",
-    "details": "The official QwenCloud log records the August 26 release.",
+    "summary": "Qwen3.8-Flash supports a 1M-token context for long documents, images and video.",
+    "details": "It can process a codebase or a long conversation in a single request. The input limit depends on the selected thinking mode.",
     "dateNote": ""
   },
   "hunyuan-hy4-preview": {
@@ -905,7 +915,7 @@ window.MODEL_ATLAS_EN = {
   },
   "deepseek-v4-flash-0731": {
     "summary": "The production V4 Flash model entered public API testing with native Responses API support and improvements to coding and multi-step tool use.",
-    "details": "DeepSeek retrained the model at the post-training stage, keeping the preview's architecture and size. Only the deepseek-v4-flash endpoint changed. Pro, the web app and the mobile app kept their previous versions.",
+    "details": "The July update kept the preview architecture and parameter count, with a new round of post-training. The experimental V4-Flash-Vision-Exp added vision on August 21. Both versions retired on September 10. Their API names now route requests to the current Flash model.",
     "dateNote": "Dated to public API testing of the production Flash model."
   },
   "deepseek-v4-1-flash-1017": {
@@ -934,8 +944,8 @@ window.MODEL_ATLAS_EN = {
     "dateNote": "Retains the September 20 preview date, cross-checked with launch reporting. Public weights and the license were verified on October 17; repository preparation dates are not used as the public release date."
   },
   "grok-4-7": {
-    "summary": "Grok improves coding, self-verification, and context management.",
-    "details": "Reasoning tiers and accelerated hosting are grouped within the model release.",
+    "summary": "Grok 4.7 checks its changes and manages a growing context during extended coding tasks.",
+    "details": "Compared with 4.6, it uses a larger base model and more reinforcement learning on tasks that take hours to complete. Training also covered the Grok Bot tool environment.",
     "dateNote": ""
   },
   "claude-opus-5-5": {
@@ -949,8 +959,8 @@ window.MODEL_ATLAS_EN = {
     "dateNote": "Cross-checked with the September 22 update to the official GPT-6 Astra page."
   },
   "mimo-v2-6": {
-    "summary": "MiMo combines multimodal understanding with large-scale reinforcement learning.",
-    "details": "Pro and Flash share the official September 22 release; accelerated hosting is not a separate model.",
+    "summary": "Xiaomi released MiMo-V2.6 Pro and Flash with text, image, audio and video inputs.",
+    "details": "Pro targets complex projects that require sustained reasoning and multiple steps. Flash targets frequent requests and batch workloads. Pro also offers an Ultraspeed service for latency-sensitive applications.",
     "dateNote": ""
   },
   "claude-sonnet-5-5": {

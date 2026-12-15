@@ -5,6 +5,73 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "pixverse-v7": {
+      "checkedAt": "2026-12-15",
+      "variants": [
+        {
+          "name": "PixVerse V7",
+          "basis": "release",
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ],
+          "note": "单次生成最多可参考 50 张图像、5 段视频和 5 段音频。",
+          "noteEn": "A request accepts up to 50 reference images, five video clips and five audio clips.",
+          "sources": [
+            "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+          ],
+          "video": {
+            "audio": "native"
+          }
+        }
+      ]
+    },
+    "seed3d-3-0": {
+      "checkedAt": "2026-12-15",
+      "variants": [
+        {
+          "name": "Seed3D 3.0",
+          "basis": "release",
+          "input": [
+            "image"
+          ],
+          "output": [
+            "3d"
+          ],
+          "note": "可分别选择几何精度和纹理分辨率。",
+          "noteEn": "Geometry detail and texture resolution can be set independently.",
+          "sources": [
+            "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+          ]
+        }
+      ]
+    },
+    "glm-4-7-flash": {
+      "checkedAt": "2026-12-15",
+      "variants": [
+        {
+          "name": "GLM-4.7-Flash",
+          "basis": "weights",
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ],
+          "parameters": "30B",
+          "activeParameters": "3B",
+          "sources": [
+            "https://huggingface.co/zai-org/GLM-4.7-Flash"
+          ]
+        }
+      ]
+    },
     "deepseek-v4-1-flash-1214": {
       "variants": [
         {
@@ -881,7 +948,7 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
       ]
     },
     "ling-3-2-air": {
-      "checkedAt": "2026-11-25",
+      "checkedAt": "2026-12-15",
       "variants": [
         {
           "name": "Ling-3.2-air",
@@ -901,8 +968,25 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
             "https://huggingface.co/inclusionAI/Ling-3.2-air",
             "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/main/config.json"
           ]
+        },
+        {
+          "name": "Ling-3.2-air · Ant Digital API",
+          "basis": "api",
+          "contextTokens": "1M",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://platform.qianwenai.com/docs/changelog/models"
+          ]
         }
-      ]
+      ],
+      "note": "262,144 token 是公开权重的默认配置。1M 上限适用于千问 AI 平台上的蚂蚁数科接口。",
+      "noteEn": "The published weights default to 262,144 tokens. The 1M limit applies to the Ant Digital API on the Qwen platform."
     },
     "inkling-2-mini": {
       "checkedAt": "2026-11-25",

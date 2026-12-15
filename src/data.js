@@ -5,6 +5,7 @@
  */
 window.MODEL_ATLAS = (() => {
   const companies = [
+    {"id": "aisphere", "name": "爱诗科技", "nameEn": "AIsphere", "aliases": "PixVerse 爱诗 AIsphere", "color": "#7958a6"},
     {"id": "sand-ai", "name": "Sand.ai", "nameEn": "Sand.ai", "aliases": "Sand AI SandAI MAGI", "color": "#947e75"},
     {"id": "meituan", "name": "美团", "nameEn": "Meituan", "aliases": "LongCat 龙猫 美团", "color": "#9d8b52"},
     {"id": "thinking-machines", "name": "Thinking Machines", "nameEn": "Thinking Machines", "aliases": "Thinking Machines Lab Inkling Tinker", "color": "#8b7968"},
@@ -176,13 +177,86 @@ window.MODEL_ATLAS = (() => {
   }
   const releases = [
     {
+      "id": "pixverse-v7",
+      "date": "2026-12-15",
+      "name": "PixVerse V7",
+      "company": "aisphere",
+      "kind": "release",
+      "summary": "可组合图片、视频和音频生成有声视频，按 0.1 秒的精度安排转场、动作和对白。",
+      "details": "创作者可以在提示词里用时间戳指定何时切换镜头或播放音乐。发布时开放测试的长视频模式可一次生成最长 60 秒的有声视频，最多包含 40 个镜头。",
+      "dateNote": "12 月 15 日发布当天，V7 在 Artificial Analysis 文生视频和图生视频盲评中的排名区间均为第 1 至第 2 名。",
+      "tags": [
+        "视频生成",
+        "多模态"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "PixVerse 7",
+        "PixVerseV7",
+        "爱诗 V7"
+      ],
+      "sources": [
+        {
+          "title": "PixVerse · V7 发布公告",
+          "titleEn": "PixVerse · V7 launch",
+          "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+        },
+        {
+          "title": "第一财经 · 长视频测试交叉核验",
+          "titleEn": "Yicai · Long video beta",
+          "url": "https://www.yicai.com/brief/103483302.html"
+        },
+        {
+          "title": "Artificial Analysis · 文生视频",
+          "titleEn": "Artificial Analysis · Text to video",
+          "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+        },
+        {
+          "title": "Artificial Analysis · 图生视频",
+          "titleEn": "Artificial Analysis · Image to video",
+          "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+        }
+      ]
+    },
+    {
+      "id": "seed3d-3-0",
+      "date": "2026-12-14",
+      "name": "Seed3D 3.0",
+      "company": "bytedance",
+      "kind": "release",
+      "summary": "根据 1 至 6 张不同视角的参考图生成三维模型，支持单独精修部件。",
+      "details": "侧面和背面的照片可补充正面图看不到的结构。五档几何精度适用于快速预览和精细建模，最高可达 4K。纹理贴图可选 4K 或 8K。",
+      "dateNote": "采用字节跳动 Seed 团队发布 3.0 的日期。",
+      "tags": [
+        "3D 生成"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Seed 3D 3.0",
+        "Seed3D 3",
+        "字节 3D"
+      ],
+      "sources": [
+        {
+          "title": "字节跳动 Seed · Seed3D 3.0 发布",
+          "titleEn": "ByteDance Seed · Seed3D 3.0 release",
+          "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+        },
+        {
+          "title": "字节跳动 Seed · 多视角生成示例",
+          "titleEn": "ByteDance Seed · Multi-view examples",
+          "url": "https://seed.bytedance.com/zh/seed3d_3_0"
+        }
+      ]
+    },
+    {
       "id": "deepseek-v4-1-flash-1214",
       "date": "2026-12-14",
       "name": "DeepSeek-V4.1-Flash-1214",
       "company": "deepseek",
       "kind": "release",
       "summary": "1214 版支持并行调用工具，缩短多步任务中的等待时间，也能在授权后持续操作电脑。",
-      "details": "DeepSeek 在 NVIDIA GPU 和昇腾 950DT 上联合训练了这一版本。按 DeepSeek 公布的测试结果，模型在 OSWorld v2.1 上的得分为 83.3。网页、App 和 deepseek-flash API 同步切换到 1214 版，API 价格不变。",
+      "details": "DeepSeek 使用 NVIDIA GPU 和昇腾 950DT 联合训练这一版本。据 DeepSeek 报告，1214 版在 OSWorld v2.1 官方无网子集（82 题）上得分为 83.3。网页、App 和 deepseek-flash API 同步切换至 1214 版，API 价格不变。",
       "dateNote": "采用 DeepSeek 公布 1214 版权重和更新服务的日期。V4.1 Flash 首次发布于 9 月 10 日。",
       "tags": [
         "智能体",
@@ -1323,7 +1397,7 @@ window.MODEL_ATLAS = (() => {
       "company": "inclusionai",
       "kind": "weights",
       "summary": "蚂蚁百灵开放多模态混合专家模型，可使用文本、图片与视频完成文档理解和多步任务。",
-      "details": "Ling-3.2-air 有 124B 参数，每个 token 激活 5.5B。模型卡提供 SGLang 和 vLLM 的部署方式，发布权重的上下文配置为 262,144 token，采用 MIT 许可证。",
+      "details": "模型总参数为 124B，每个 token 激活 5.5B。MIT 许可下的公开权重默认配置为 262,144 token。12 月 10 日，千问 AI 平台上线蚂蚁数科直供的 API，支持图文输入，上下文上限为 1M。",
       "dateNote": "11 月 23 日公开模型权重，Artificial Analysis 也将该日列为模型发布日期。",
       "tags": [
         "多模态",
@@ -1341,6 +1415,11 @@ window.MODEL_ATLAS = (() => {
           "title": "Artificial Analysis · 评测与发布日期",
           "titleEn": "Artificial Analysis · Evaluation and release date",
           "url": "https://artificialanalysis.ai/models/ling-3-2-air"
+        },
+        {
+          "title": "千问 AI 平台 · 蚂蚁数科 API 上架记录",
+          "titleEn": "Qwen · Ant Digital API listing",
+          "url": "https://platform.qianwenai.com/docs/changelog/models"
         }
       ],
       "searchAliases": [
@@ -2904,9 +2983,9 @@ window.MODEL_ATLAS = (() => {
       "milestone": false,
       "sources": [
         {
-          "title": "Midjourney · 版本历史",
-          "titleEn": "Midjourney: Version history",
-          "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+          "title": "Midjourney · 历代版本与发布日期",
+          "titleEn": "Midjourney · Version history",
+          "url": "https://docs.midjourney.com/hc/en-us/articles/33329788681101-Legacy-Features"
         },
         {
           "title": "Artificial Analysis · 2025 年第三季度报告",
@@ -3622,8 +3701,8 @@ window.MODEL_ATLAS = (() => {
       "采用混合注意力和高稀疏度设计，探索更高效的长上下文推理。", ["混合注意力","高效推理"], [source("Qwen · 官方发布", "https://qwen.ai/blog?from=res&id=4074cca80393150c248e508aa62983f9cb7d27cd"), source("Qwen · 官方模型卡", "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct")], false,
       "Qwen3-Next 结合 Gated DeltaNet、门控注意力与高稀疏度混合专家架构，并使用多 token 预测提高推理效率。", "按官方博客的 2025 年 9 月 10 日 20:00 UTC 计日，对应北京时间 9 月 11 日 04:00；页面日期随浏览器时区显示。"),
     event("glm-4-6", "2025-09-30", "GLM-4.6", "zhipu", "release",
-      "升级代码、推理与工具调用能力。", ["编程","智能体"], [source("Z.ai · 官方发布日志", "https://docs.z.ai/release-notes/new-released"), source("Z.ai · GLM-4.6 模型文档", "https://docs.z.ai/guides/llm/glm-4.6")], false,
-      "日期采用 Z.ai 官方平台发布日志。"),
+      "GLM-4.6 将上下文窗口从 128K 扩展到 200K，支持在推理过程中调用工具。", ["编程","智能体"], [source("Z.ai · 官方发布日志", "https://docs.z.ai/release-notes/new-released"), source("Z.ai · GLM-4.6 模型文档", "https://docs.z.ai/guides/llm/glm-4.6")], false,
+      "处理大型代码库时，模型可以在同一轮任务里检索项目资料、阅读相关文件，并根据工具返回的结果调整修改方案。"),
     event("claude-haiku-4-5", "2025-10-15", "Claude Haiku 4.5", "anthropic", "release",
       "面向低延迟场景的小型模型，加强编程与计算机操作能力。", ["轻量模型","编程"], source("Anthropic · 官方发布", "https://www.anthropic.com/news/claude-haiku-4-5"), false,
       "Haiku 系列作为与 Sonnet、Opus 不同的速度和成本档位单独收录。"),
@@ -3643,20 +3722,20 @@ window.MODEL_ATLAS = (() => {
       "NVIDIA 发布 Nemotron 3 家族，并率先开放 Nano 模型。", ["开放权重","智能体"], source("NVIDIA · 官方发布", "https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models"), false,
       "家族包含 Nano、Super、Ultra。此日可获取的是 Nano，后两者的路线公告不等于权重已同时开放。"),
     event("mimo-v2-flash", "2025-12-16", "MiMo-V2-Flash", "xiaomi", "weights",
-      "小米开放面向推理、编程与智能体任务的高效语言模型。", ["开放权重","高效推理"], source("小米 MiMo · 官方发布", "https://mimo.xiaomi.com/blog"), false,
-      "官方模型日志和发布博客共同记载 12 月 16 日发布。"),
+      "小米开放 MiMo-V2-Flash 的基础版和指令版权重，支持 256K 上下文。", ["开放权重","高效推理"], [source("小米 MiMo · 官方发布", "https://mimo.xiaomi.com/blog"), {"title": "小米 · 架构与模型权重", "titleEn": "Xiaomi · Architecture and weights", "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash"}], false,
+      "模型采用混合专家架构，总参数为 309B，每个 token 激活 15B。它交替使用滑动窗口注意力和全局注意力，降低长序列的计算开销。"),
     event("gemini-3-flash", "2025-12-17", "Gemini 3 Flash", "google", "release",
-      "将 Gemini 3 的推理能力扩展到更快、更高效的 Flash 档位。", ["多模态","高效推理"], source("Google · 官方博客", "https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/"), false,
-      "Flash 是独立型号，按首次官方发布单独收录；不同平台接入日期不再新增节点。"),
+      "Google 将 Gemini 3 Flash 设为 Gemini 应用和搜索 AI 模式的默认模型。", ["多模态","高效推理"], source("Google · 官方博客", "https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/"), false,
+      "模型能结合画面和文字回答问题，也可分析视频片段、提取结构化数据。开发者可通过 Gemini API 和 Vertex AI 调用。"),
     event("glm-4-7", "2025-12-22", "GLM-4.7", "zhipu", "release",
-      "增强编程与长上下文中的任务执行。", ["编程","长上下文"], source("Z.ai · 官方发布日志", "https://docs.z.ai/release-notes/new-released"), false,
-      "轻量版 GLM-4.7-Flash 于 2026 年 1 月 19 日发布。"),
+      "GLM-4.7 能在多轮编程任务中保留先前的推理过程。", ["编程","长上下文"], [source("Z.ai · 官方发布日志", "https://docs.z.ai/release-notes/new-released"), {"title": "智谱 · GLM-4.7 模型卡", "titleEn": "Z.ai · GLM-4.7 model card", "url": "https://huggingface.co/zai-org/GLM-4.7"}], false,
+      "开发者可以逐轮控制是否启用思考。处理连续的工具调用时，模型可以沿用前一步的分析，减少重复推理。"),
     event("minimax-m2-1", "2025-12-23", "MiniMax-M2.1", "minimax", "release",
-      "加强多种编程语言、办公场景与真实复杂任务中的能力。", ["编程","知识工作"], [source("MiniMax · 官方发布", "https://www.minimax.io/blog/minimax-m21")], false,
-      "记录 MiniMax 12 月 23 日的模型发布公告。"),
+      "MiniMax-M2.1 扩展了跨语言编程能力，覆盖系统开发、前端和移动应用。", ["编程","知识工作"], [source("MiniMax · 官方发布", "https://www.minimax.io/blog/minimax-m21")], false,
+      "本次训练加强了 Rust、Go、Java、Kotlin、Objective-C 和 TypeScript 等语言。处理跨平台项目时，模型可以同时修改底层模块和应用界面。"),
     event("glm-4-7-flash", "2026-01-19", "GLM-4.7-Flash", "zhipu", "release",
-      "补充 GLM-4.7 系列的轻量版本。", ["轻量模型","编程"], source("Z.ai · 官方发布日志", "https://docs.z.ai/release-notes/new-released"), false,
-      "智谱开放平台的发布日志将 GLM-4.7-Flash 的发布日期列为 1 月 19 日。"),
+      "智谱开放 GLM-4.7-Flash 权重，面向本地部署和编程任务。", ["轻量模型","编程"], [{"title": "智谱 · 模型卡与权重", "titleEn": "Z.ai · Model card and weights", "url": "https://huggingface.co/zai-org/GLM-4.7-Flash"}, {"title": "智谱 · 权重发布记录", "titleEn": "Z.ai · Publication history", "url": "https://huggingface.co/zai-org/GLM-4.7-Flash/commits/main"}], false,
+      "这款混合专家模型有 30B 参数，每个 token 约激活 3B。开发者可按任务选择是否启用思考，并通过 vLLM 或 SGLang 部署。", "1 月 19 日，智谱在 Hugging Face 公开模型卡与权重。"),
     event("step-3-5-flash", "2026-02-02", "Step 3.5 Flash", "stepfun", "weights",
       "以稀疏混合专家架构兼顾推理速度与智能体能力。", ["开放权重","高效推理"], [source("阶跃星辰 · 官方仓库", "https://github.com/stepfun-ai/StepDeepResearch"), source("阶跃星辰 · Step 3.5 Flash 模型卡", "https://huggingface.co/stepfun-ai/Step-3.5-Flash")], false,
       "模型面向推理与智能体任务，并提供可下载的权重。", "采用官方仓库 News 记载的 2 月 2 日发布记录。"),
@@ -3691,14 +3770,14 @@ window.MODEL_ATLAS = (() => {
       "MiMo 家族扩展旗舰推理和全模态能力。", ["推理","多模态"], source("小米 MiMo · 官方发布", "https://mimo.mi.com/docs/en-US/updates/model"), false,
       "同日的 Pro 与 Omni 按家族发布合并；不将仅语音生成的 TTS 另计为通用大模型。"),
     event("minimax-m2-7", "2026-03-18", "MiniMax-M2.7", "minimax", "release",
-      "增强软件工程、专业工作与多智能体协作，探索模型参与自身迭代。", ["软件工程","智能体"], source("MiniMax · 官方发布", "https://www.minimax.io/blog/minimax-m27"), false,
-      "记录 M2.7 模型首发，后续权重、服务或价格更新不重复计为新模型。"),
+      "MiniMax-M2.7 支持多个智能体分工协作，并能按任务查找所需工具。", ["软件工程","智能体"], source("MiniMax · 官方发布", "https://www.minimax.io/blog/minimax-m27"), false,
+      "MiniMax 在强化学习实验中让模型记录以往尝试、整理可复用的操作步骤，供后续实验调用。"),
     event("gemma-4", "2026-04-02", "Gemma 4", "google", "weights",
-      "升级开放模型的推理与智能体能力，并采用 Apache 2.0 许可。", ["开放权重","智能体"], source("Google · 官方博客", "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"), false,
-      "记录 Gemma 4 家族首发，后续尺寸与设备适配版本不在这里逐一展开。"),
+      "Google 以 Apache 2.0 许可发布四款 Gemma 4 模型，覆盖移动设备和工作站。", ["开放权重","智能体"], source("Google · 官方博客", "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"), false,
+      "E2B 和 E4B 面向设备端，可直接处理音频。较大的两个版本分别采用 26B 混合专家架构和 31B 稠密架构。四款模型都能理解图像和视频。"),
     event("glm-5-1", "2026-04-07", "GLM-5.1", "zhipu", "release",
-      "改进长程软件工程与规划执行。", ["软件工程","智能体"], source("Z.ai · 官方发布日志", "https://docs.z.ai/release-notes/new-released"), false,
-      "日期采用 Z.ai 官方平台发布日志。"),
+      "GLM-5.1 可以在长时间编程任务中多轮运行、检查和修改代码。", ["软件工程","智能体"], [source("Z.ai · 官方发布日志", "https://docs.z.ai/release-notes/new-released"), {"title": "智谱 · 长程任务实验", "titleEn": "Z.ai · Long-horizon experiments", "url": "https://z.ai/blog/glm-5.1"}], false,
+      "在智谱的网页开发示例中，模型每轮都检查运行结果，找出缺失的功能、样式问题或失效的交互，再安排下一轮修改。"),
     event("muse-spark", "2026-04-08", "Muse Spark", "meta", "release",
       "Meta 推出 Muse 家族首个模型，结合原生多模态、推理与工具使用。", ["多模态","推理"], source("Meta · 官方发布", "https://ai.meta.com/blog/introducing-muse-spark-msl/"), true,
       "Muse Spark 首先用于 Meta AI 产品，代表 Meta 在 Llama 系列之外的新模型路线。"),
@@ -3712,8 +3791,8 @@ window.MODEL_ATLAS = (() => {
       "升级复杂任务处理，兼顾智能体能力与推理效率。", ["智能体","多模态"], [source("小米 MiMo · 官方发布", "https://mimo.mi.com/docs/en-US/updates/model"), source("小米 MiMo · API 下线计划", "https://mimo.mi.com/docs/zh-CN/updates/deprecate")], false,
       "采用官方模型日志中两种型号同日发布的日期，区别于后续权重开放。2026 年 10 月 14 日 18:00（UTC+8）起，V2.5 / Pro API 请求分别自动路由至 V2.6 Flash / Pro 并按新版计价；旧名称于 10 月 21 日 10:00（UTC+8）失效。已开放的模型权重不受此次 API 下线影响。"),
     event("qwen-3-7-max", "2026-05-20", "Qwen3.7-Max", "qwen", "announcement",
-      "继续升级智能体编程、办公任务与长程执行能力。", ["编程","知识工作"], [source("Qwen · 官方发布", "https://qwen.ai/blog?id=qwen3.7&locale=en")], false,
-      "Qwen3.7-Max 面向编程、办公文档与长程工具任务，支持多智能体编排。", "按官方文章当前标注的 5 月 20 日记录；页面遗留内容另含 5 月 16 日，首次公开时间尚未确认。"),
+      "阿里巴巴在云峰会上公布 Qwen3.7-Max，面向编程和长程办公任务。", ["编程","知识工作"], [source("Qwen · 官方发布", "https://qwen.ai/blog?id=qwen3.7&locale=en"), {"title": "阿里云 · 峰会新闻稿", "titleEn": "Alibaba Cloud · Summit announcement", "url": "https://www.alibabacloud.com/en/press-room/alibaba-announces-comprehensive-full-stack-ai"}], false,
+      "模型可以协调多个智能体，分头处理项目代码、办公文档和工具调用，再汇总结果。", "5 月 20 日为阿里云正式公布模型的日期。"),
     event("mistral-medium-3-5", "2026-05-22", "Mistral Medium 3.5", "mistral", "preview",
       "推出面向长程编程和远程智能体任务的模型公开预览。", ["编程","智能体"], source("Mistral · 官方发布", "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/"), false,
       "128B 模型与 Vibe 远程智能体一起介绍，以公开预览和开放权重形式提供。"),
@@ -3721,8 +3800,8 @@ window.MODEL_ATLAS = (() => {
       "继续改进工具使用、复杂任务判断和协作体验。", ["智能体","协作"], source("Anthropic · 官方发布", "https://www.anthropic.com/news/claude-opus-4-8"), false,
       "在 Opus 4.7 基础上迭代，并与 Claude Code 的长程工作流程更新同步推出。"),
     event("step-3-7-flash", "2026-05-29", "Step 3.7 Flash", "stepfun", "release",
-      "继续增强高效推理和真实任务中的智能体执行能力。", ["高效推理","智能体"], source("阶跃星辰 · 官方发布", "https://static.stepfun.com/blog/step-3.7-flash/"), false,
-      "记录官方模型发布文章，而非推理平台后续接入日期。"),
+      "Step 3.7 Flash 将图像理解与网页搜索结合，支持根据截图查找资料和操作界面。", ["高效推理","智能体"], [source("阶跃星辰 · 官方发布", "https://static.stepfun.com/blog/step-3.7-flash/"), {"title": "阶跃星辰 · 模型卡", "titleEn": "StepFun · Model card", "url": "https://huggingface.co/stepfun-ai/Step-3.7-Flash"}], false,
+      "模型接受文本和图像输入，支持 256K 上下文。智能体可以在同一任务里对照网页截图、搜索结果和项目代码。"),
     event("minimax-m3", "2026-06-01", "MiniMax-M3", "minimax", "weights",
       "引入稀疏注意力与原生图像、视频理解，扩展长上下文任务。", ["多模态","长上下文"], source("MiniMax · 官方发布", "https://www.minimax.io/blog/minimax-m3"), false,
       "MiniMax Sparse Attention 与原生多模态结合，面向软件工程和知识工作；使用条件以模型许可为准。"),
@@ -3744,14 +3823,14 @@ window.MODEL_ATLAS = (() => {
       "加强编程、计算机操作和多模态理解，并配合 Meta Model API 预览。", ["多模态","工具使用"], [source("Meta · 官方发布", "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/")], false,
       "模型公告同步介绍 Meta Model API 公开预览。", "采用 Meta AI 模型公告标注的 7 月 9 日。"),
     event("kimi-k3", "2026-07-16", "Kimi K3", "moonshot", "release",
-      "结合原生视觉、长上下文与复杂编程，推进 Kimi 旗舰模型能力。", ["多模态","长上下文"], [source("Kimi · 官方发布日志", "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"), source("Kimi · K3 技术公告", "https://www.kimi.ai/blog/kimi-k3")], false,
-      "首发通过 Kimi、Kimi Work、Kimi Code 和 Kimi API 提供；完整权重在首发公告中列为后续发布计划。"),
+      "Kimi K3 结合原生视觉与长上下文，可对照界面截图和代码完成编程任务。", ["多模态","长上下文"], [source("Kimi · 官方发布日志", "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"), source("Kimi · K3 技术公告", "https://www.kimi.ai/blog/kimi-k3"), {"title": "月之暗面 · Kimi K3 权重", "titleEn": "Moonshot AI · Kimi K3 weights", "url": "https://huggingface.co/moonshotai/Kimi-K3"}], false,
+      "首发渠道包括 Kimi、Kimi Work、Kimi Code 和 Kimi API。月之暗面随后以 Kimi K3 许可协议公开完整权重。"),
     event("gemini-3-6-flash", "2026-07-21", "Gemini 3.6 Flash / 3.5 Flash-Lite", "google", "release",
       "Flash 系列继续提升推理效率，并补充更轻量的 Flash-Lite。", ["多模态","高效推理"], source("Google · 官方博客", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/"), false,
       "同日发布 3.6 Flash、3.5 Flash-Lite，并介绍用于受限安全场景的 3.5 Flash Cyber；按一次家族公告合并记录。"),
     event("claude-opus-5", "2026-07-24", "Claude Opus 5", "anthropic", "release",
-      "升级软件工程、知识工作与计算机操作，强化复杂任务的执行能力。", ["软件工程","知识工作"], source("Anthropic · 官方发布", "https://www.anthropic.com/news/claude-opus-5"), false,
-      "记录 Opus 5 首次正式发布，与此前的 Fable 5 及后续 Opus 5.5 分开。"),
+      "Claude Opus 5 支持跨代码库修改、文档分析和电脑操作。", ["软件工程","知识工作"], [source("Anthropic · 官方发布", "https://www.anthropic.com/news/claude-opus-5"), {"title": "Anthropic · 模型规格", "titleEn": "Anthropic · Model specifications", "url": "https://platform.claude.com/docs/en/models/opus-5/overview"}], false,
+      "模型可在 1M 上下文中结合文本与图像处理任务。Anthropic 在发布时分别用 Frontier-Bench 评估软件工程任务，用 OSWorld 2.0 评估电脑操作。"),
     event("qwen-3-8-max", "2026-08-03", "Qwen3.8-Max", "qwen", "release",
       "推出原生视觉语言旗舰，支持百万 token 上下文。", ["多模态","智能体"], [source("Qwen · 官方发布", "https://docs.qwencloud.com/changelog/models")], false,
       "QwenCloud 模型日志记载，Qwen3.8-Max 于 8 月 3 日首次开放，9 月 2 日发布更新快照。"),
@@ -3799,8 +3878,8 @@ window.MODEL_ATLAS = (() => {
       ]
     },
     event("grok-4-6", "2026-08-12", "Grok 4.6", "xai", "announcement",
-      "加强长程智能体、互动应用和视觉工作中的持续执行能力。", ["智能体","视觉理解"], [source("xAI · 官方发布", "https://x.ai/news/grok-4-6"), source("xAI · API 发布日志", "https://docs.x.ai/developers/release-notes")], false,
-      "记录 Grok 4.6 的模型技术公告与 API 发布。", "官方技术文章与 API 发布日志均记为 8 月 12 日。"),
+      "Grok 4.6 接入 Cursor 和 Grok Build，支持跨文件编程和交互式应用开发。", ["智能体","视觉理解"], [source("xAI · 官方发布", "https://x.ai/news/grok-4-6"), source("xAI · API 发布日志", "https://docs.x.ai/developers/release-notes")], false,
+      "模型能在连续任务中收集资料、分析代码库并搭建应用界面。开发者也可通过 API 调用。", "官方技术文章与 API 发布日志均记为 8 月 12 日。"),
     event("qwen-3-8", "2026-08-12", "Qwen3.8 开放权重系列", "qwen", "weights",
       "开放 2.4T-A95B 模型，并随后补充 27B 版本。", ["开放权重","多模态"], source("Qwen · 模型仓库", "https://github.com/QwenLM/Qwen3.8"), false,
       "官方仓库记录 2.4T-A95B 于 8 月 12 日开放，27B 于 8 月 14 日开放；家族首个节点采用前者。", "首批 2.4T-A95B 权重于 8 月 12 日开放；27B 权重于 8 月 14 日开放。"),
@@ -3811,7 +3890,7 @@ window.MODEL_ATLAS = (() => {
       "company": "deepseek",
       "kind": "release",
       "summary": "V4 Flash 正式版 API 开放公测，原生支持 Responses API，改进了代码编写和多步工具调用。",
-      "details": "0731 沿用 V4 Flash 预览版的架构和参数规模，重新进行了后训练。这次切换仅涉及 deepseek-v4-flash 接口，Pro、网页端和 App 保持原版本。",
+      "details": "0731 版沿用预览版的架构和参数规模，重新进行了后训练。8 月 21 日，DeepSeek 推出视觉理解实验版 V4-Flash-Vision-Exp。两款模型于 9 月 10 日下线，旧接口名保留兼容，调用会转至新版 Flash。",
       "dateNote": "采用 DeepSeek 公布 Flash 正式版 API 公测的日期。",
       "tags": [
         "编程",
@@ -3833,6 +3912,11 @@ window.MODEL_ATLAS = (() => {
           "title": "官方模型卡与权重",
           "titleEn": "Model card and weights",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+        },
+        {
+          "title": "DeepSeek · 旧接口兼容说明",
+          "titleEn": "DeepSeek · Legacy API names",
+          "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
         }
       ]
     },
@@ -3849,8 +3933,8 @@ window.MODEL_ATLAS = (() => {
       "结合原生视觉与线性、稀疏注意力，面向代码、浏览器和图形界面任务。", ["视觉理解","混合注意力"], [source("Z.ai · 官方发布日志", "https://docs.z.ai/release-notes/new-released")], false,
       "模型可读取界面、渲染结果和交互反馈，并支持办公文档与金融研究中的工具调用。"),
     event("qwen-3-8-flash", "2026-08-26", "Qwen3.8-Flash", "qwen", "release",
-      "面向高并发多模态应用，兼顾长上下文、编程与智能体处理。", ["多模态","高效推理"], source("Qwen · 官方发布", "https://docs.qwencloud.com/changelog/models"), false,
-      "采用 QwenCloud 官方日志的 8 月 26 日发布记录。"),
+      "Qwen3.8-Flash 支持 1M 上下文，可同时处理长文档、图片和视频。", ["多模态","高效推理"], source("Qwen · 官方发布", "https://docs.qwencloud.com/changelog/models"), false,
+      "模型能在一次请求里读取整个代码库或多轮对话记录。开发者可切换思考模式，单次输入上限随配置变化。"),
     event("hunyuan-hy4-preview", "2026-08-28", "混元 Hy4 Preview", "tencent", "preview",
       "开放新一代旗舰预览模型，扩展长上下文与复杂工作任务能力。", ["开放权重","智能体"], source("腾讯 · 官方发布", "https://www.tencent.com/tencent-releases-and-open-sources-tencent-hy4-preview/"), false,
       "模型以 Preview 名称发布并提供权重和 API；保持预览类型，不将其标成正式版。"),
@@ -3873,11 +3957,11 @@ window.MODEL_ATLAS = (() => {
       "面向长程软件工程、知识工作与金融研究的旗舰预览模型。", ["多模态","智能体"], [source("阶跃星辰 · 官方发布", "https://www.stepfun.com/step-5-preview"), source("IT之家 · 首发日期交叉核验", "https://www.ithome.com/1/004/705.htm"), {"title": "阶跃星辰 · 开放权重与模型卡", "titleEn": "StepFun: Open weights and model card", "url": "https://huggingface.co/stepfun-ai/Step-5-Preview-NVFP4"}, {"title": "阶跃星辰 · 模型许可证", "titleEn": "StepFun: Model license", "url": "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/LICENSE.txt"}], false,
       "预览模型现已提供 BF16、FP8 与 NVFP4 权重，采用 StepFun Model License 1.0。总参数 600B、激活参数 27B，支持多模态理解与百万 token 上下文。", "保留 9 月 20 日预览发布日期，由首发报道交叉核验。10 月 17 日已核实权重与许可证公开；不将仓库准备阶段的提交日期当作公开日期。"),
     event("grok-4-7", "2026-09-21", "Grok 4.7", "xai", "release",
-      "升级编程和知识工作，改善复杂任务的自我验证与上下文管理。", ["编程","知识工作"], source("xAI · 官方发布", "https://x.ai/news/grok-4-7"), false,
-      "不同推理档位与加速服务归入同一模型发布，不按榜单中的配置重复计数。"),
+      "Grok 4.7 在较长的编程任务中能检查自己的修改，并管理不断增长的上下文。", ["编程","知识工作"], source("xAI · 官方发布", "https://x.ai/news/grok-4-7"), false,
+      "相比 4.6，新版采用更大的基础模型，强化学习训练增加了需要数小时完成的任务。模型也针对 Grok Bot 的工具环境做了专门训练。"),
     event("mimo-v2-6", "2026-09-22", "MiMo-V2.6 Pro / Flash", "xiaomi", "release",
-      "结合全模态理解与大规模强化学习，升级长程任务能力。", ["全模态","智能体"], source("小米 MiMo · 官方发布", "https://mimo.mi.com/docs/en-US/updates/model"), false,
-      "采用官方模型发布日志 9 月 22 日；Pro 的加速服务不作为新模型重复计数。"),
+      "小米发布 MiMo-V2.6 Pro 和 Flash，均可理解文字、图像、音频和视频。", ["全模态","智能体"], source("小米 MiMo · 官方发布", "https://mimo.mi.com/docs/en-US/updates/model"), false,
+      "Pro 面向需要持续推理和多步执行的复杂项目，Flash 侧重高频调用和批量处理。对延迟敏感的应用还可选择 Pro 的 Ultraspeed 服务。"),
     {"id": "gpt-6-1-sol", "date": "2026-09-29", "name": "GPT-6.1 Sol", "company": "openai", "kind": "release", "summary": "升级编程、计算机操作与专业任务能力，并支持在单次请求中分派子任务。", "details": "GPT-6.1 Sol 延续 Sol 的价格定位，提供 1,050,000 tokens 上下文和图像输入，改进长程工具使用。Multi-agent 以测试功能提供；推理档位与产品接入方式合并在同一节点记录。", "dateNote": "采用 OpenAI API 更新日志的 9 月 29 日。ChatGPT Work 与 Codex 的分批开放不另作模型发布时间。", "tags": ["推理", "多模态", "智能体"], "milestone": false, "sources": [{"title": "OpenAI · API 发布日志", "url": "https://developers.openai.com/api/docs/changelog"}, {"title": "OpenAI · 模型文档", "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"}]},
     {"id": "gemini-4-argon", "date": "2026-09-30", "name": "Gemini 4 Argon", "company": "google", "kind": "announcement", "summary": "面向复杂编程、知识工作与网络防御的新一代多模态模型，支持长程推理与工具任务。", "details": "9 月 30 日先通过 Fairwind 计划向受邀网络防御团队开放，10 月 13 日转为 Gemini API 正式可用。开发者可使用付费 API；Google AI Ultra 可在 AI Studio 和 Antigravity 使用，Gemini 应用则向 Pro 与 Ultra 订阅用户开放。", "dateNote": "保留 9 月 30 日首次公告日期；10 月 13 日的 API 正式开放与应用上线作为后续进展记录。", "tags": ["多模态", "推理", "智能体"], "milestone": false, "sources": [{"title": "Google · 模型公告", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"}, {"title": "Google · API 发布日志", "url": "https://ai.google.dev/gemini-api/docs/changelog"}, {"title": "Google · 开发者开放公告", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/"}, {"title": "Google · Gemini 应用开放公告", "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/"}]},
     {
@@ -4222,7 +4306,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-14',
+    checkedAt: '2026-12-15',
     scope: '语言与多模态模型，涵盖语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -4239,5 +4323,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-14', updatedAt: '2026-12-14', companies, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-15', updatedAt: '2026-12-15', companies, companyRanking, kinds, themes, releases, coverage });
 })();

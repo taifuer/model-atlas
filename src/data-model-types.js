@@ -3,6 +3,26 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "pixverse-v7": {
+      "checkedAt": "2026-12-15",
+      "category": "multimodal",
+      "tasks": [
+        "video-generation"
+      ],
+      "sources": [
+        "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+      ]
+    },
+    "seed3d-3-0": {
+      "checkedAt": "2026-12-15",
+      "category": "multimodal",
+      "tasks": [
+        "3d-generation"
+      ],
+      "sources": [
+        "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+      ]
+    },
     "deepseek-v4-1-flash-1214": {
       "checkedAt": "2026-12-14",
       "category": "multimodal",

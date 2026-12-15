@@ -1,7 +1,7 @@
 /* Curated hardware history. Event dates and configurations retain explicit source scope. */
 window.HARDWARE_ATLAS = {
-  "asOf": "2026-12-14",
-  "updatedAt": "2026-12-14",
+  "asOf": "2026-12-15",
+  "updatedAt": "2026-12-15",
   "accessFilter": false,
   "companies": [
     {
@@ -2178,9 +2178,9 @@ window.HARDWARE_ATLAS = {
       "company": "google",
       "category": "accelerator",
       "kind": "announcement",
-      "summary": "第七代 TPU 面向大规模 AI 服务，进一步扩展芯片与系统协同。",
-      "details": "此节点记录 Ironwood 公布。后续 Cloud TPU 版本的预览或正式供应日期与芯片公告不同。",
-      "dateNote": "日期为官方公布日；后续供货安排见原始公告。",
+      "summary": "Google 公布第七代 TPU Ironwood，面向大规模推理，首款云端型号为 TPU7x。",
+      "details": "TPU7x 于 2026 年 3 月 31 日正式可用，支持训练和推理。每颗芯片配备 192 GiB 高带宽内存，可容纳更大的模型和批次。",
+      "dateNote": "2025 年 4 月 9 日为 Ironwood 首次公布日期。",
       "tags": [
         "AI 加速器"
       ],
@@ -2189,12 +2189,56 @@ window.HARDWARE_ATLAS = {
         {
           "title": "官方发布资料",
           "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/google-cloud-next-2025-sundar-pichai-keynote/"
+        },
+        {
+          "title": "Google Cloud · TPU7x 规格",
+          "titleEn": "Google Cloud · TPU7x specifications",
+          "url": "https://docs.cloud.google.com/tpu/docs/tpu7x"
+        },
+        {
+          "title": "Google Cloud · 正式供应记录",
+          "titleEn": "Google Cloud · General availability",
+          "url": "https://docs.cloud.google.com/tpu/docs/release-notes"
         }
       ],
       "en": {
-        "summary": "Seventh-generation TPUs target large-scale AI serving with closer chip and system integration.",
-        "details": "This entry records the Ironwood announcement. Preview and general availability of Cloud TPU versions have separate dates.",
-        "dateNote": "Dated to the official announcement; availability is described in the original source."
+        "summary": "Google unveiled Ironwood, its seventh-generation TPU, for large-scale inference. TPU7x was the first cloud offering in the family.",
+        "details": "TPU7x became generally available for training and inference on March 31, 2026. Each chip has 192 GiB of high-bandwidth memory for larger models and batches.",
+        "dateNote": "Google announced Ironwood on April 9, 2025."
+      },
+      "hardware": {
+        "variant": "TPU7x / Ironwood · 1 chip",
+        "checkedAt": "2026-12-15",
+        "facts": [
+          {
+            "label": "BF16 峰值",
+            "labelEn": "BF16 peak",
+            "value": "2,307 TFLOPS",
+            "chip": true,
+            "metric": "compute",
+            "precision": "BF16",
+            "sparsity": "not-stated",
+            "scope": "chip",
+            "estimate": false
+          },
+          {
+            "label": "显存",
+            "labelEn": "Memory",
+            "value": "192 GiB HBM",
+            "chip": true
+          },
+          {
+            "label": "显存带宽",
+            "labelEn": "Memory bandwidth",
+            "value": "7,380 GB/s",
+            "chip": true
+          }
+        ],
+        "sources": [
+          "https://docs.cloud.google.com/tpu/docs/tpu7x"
+        ],
+        "note": "规格对应 Cloud TPU7x 单芯片。BF16 为理论峰值，实际吞吐取决于模型和部署方式。",
+        "noteEn": "Figures are per Cloud TPU7x chip. BF16 is a theoretical peak. Throughput depends on the model and deployment."
       }
     },
     {
@@ -3217,7 +3261,7 @@ window.HARDWARE_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-06",
+    "checkedAt": "2026-12-15",
     "scope": "具有代表性的 GPU、专用加速器、算力系统及本地设备；日期优先依据一手资料，辅以署名媒体报道。区分产品公布、公开展示、供应计划与实际部署，规格保留芯片、板卡或系统范围。",
     "scopeEn": "Representative GPUs, custom accelerators, compute systems, and local devices. Dates prioritize primary sources with attributed reporting as needed. Announcements, demonstrations, availability plans, and deployments remain distinct; specifications retain chip, card, or system scope."
   }

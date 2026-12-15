@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-14",
-  "updatedAt": "2026-12-14",
+  "asOf": "2026-12-15",
+  "updatedAt": "2026-12-15",
   "companies": [
     {
       "id": "anthropic",
@@ -295,9 +295,9 @@ window.AGENT_ATLAS = {
       "company": "microsoft",
       "category": "framework",
       "kind": "announcement",
-      "summary": "通过多 Agent 对话编排复杂工作流，支持模型、工具与人的协作。",
-      "details": "采用微软研究院的官方介绍日期，框架支持可定制的多 Agent 协作。",
-      "dateNote": "",
+      "summary": "AutoGen 通过多轮对话协调多个智能体，让模型、工具和用户共同完成任务。",
+      "details": "开发者可以分别指定负责规划、写代码和执行代码的智能体，并设置需要人工参与的步骤。微软于 2026 年 11 月 20 日将 AutoGen 仓库归档，后续开发转向 Microsoft Agent Framework。",
+      "dateNote": "采用微软研究院首次介绍框架的日期。",
       "tags": [
         "工作流",
         "工具使用"
@@ -307,12 +307,22 @@ window.AGENT_ATLAS = {
         {
           "title": "官方 · 发布记录",
           "url": "https://www.microsoft.com/en-us/research/blog/autogen-enabling-next-generation-large-language-model-applications/"
+        },
+        {
+          "title": "Microsoft · AutoGen 归档记录",
+          "titleEn": "Microsoft · AutoGen archive",
+          "url": "https://github.com/microsoft/autogen"
+        },
+        {
+          "title": "Microsoft · 后续框架",
+          "titleEn": "Microsoft · Successor framework",
+          "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/"
         }
       ],
       "en": {
-        "summary": "Orchestrate workflows through conversations between models, tools, and people.",
-        "details": "Uses the Microsoft Research announcement date for a customizable multi-agent framework.",
-        "dateNote": ""
+        "summary": "AutoGen coordinates conversations between agents, tools and people.",
+        "details": "Developers can assign planning, coding and execution to different agents and decide where people should intervene. Microsoft archived the AutoGen repository on November 20, 2026. Development continues in Microsoft Agent Framework.",
+        "dateNote": "Microsoft Research introduced the framework on this date."
       }
     },
     {
@@ -1273,8 +1283,8 @@ window.AGENT_ATLAS = {
       "company": "google",
       "category": "coding",
       "kind": "release",
-      "summary": "Google 开源终端 Agent，支持编程、问题排查与工具调用。",
-      "details": "将 Gemini 带入本地命令行；这里记录工具发布而非底层模型发布。",
+      "summary": "Gemini CLI 是在终端中读取代码、排查问题和调用工具的开源智能体。",
+      "details": "自 2026 年 6 月 18 日起，用户无法再通过 Gemini Code Assist 个人免费版、Google AI Pro 或 Ultra 使用 Gemini CLI。Google 建议受影响的用户迁移至 Antigravity CLI。",
       "dateNote": "",
       "tags": [
         "编程",
@@ -1285,11 +1295,21 @@ window.AGENT_ATLAS = {
         {
           "title": "官方 · 发布记录",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-cli-open-source-ai-agent/"
+        },
+        {
+          "title": "Google · 个人账号服务变更",
+          "titleEn": "Google · Changes for consumer accounts",
+          "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+        },
+        {
+          "title": "Google · 迁移至 Antigravity CLI",
+          "titleEn": "Google · Transition to Antigravity CLI",
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
         }
       ],
       "en": {
-        "summary": "Google releases an open-source terminal agent for coding, troubleshooting, and tools.",
-        "details": "Brings Gemini to the local command line; this is a tool release, not a new model.",
+        "summary": "Gemini CLI is an open-source terminal agent for reading code, troubleshooting and calling tools.",
+        "details": "On June 18, 2026, Gemini CLI stopped serving requests through Gemini Code Assist for individuals, Google AI Pro and Google AI Ultra. Google directed affected users to Antigravity CLI.",
         "dateNote": ""
       }
     },
@@ -2040,6 +2060,76 @@ window.AGENT_ATLAS = {
       }
     },
     {
+      "id": "microsoft-agent-framework",
+      "date": "2026-04-03",
+      "name": "Microsoft Agent Framework 1.0",
+      "company": "microsoft",
+      "category": "framework",
+      "kind": "release",
+      "summary": "微软将 Semantic Kernel 和 AutoGen 的开发工具整合为一套支持 Python 与 .NET 的智能体框架。",
+      "details": "开发者可以把多个智能体的任务组织成工作流，指定顺序执行、并行处理或交接任务。检查点能保存运行状态，便于中断后继续。",
+      "dateNote": "2025 年 10 月推出预览版，2026 年 4 月 3 日发布稳定版 1.0。",
+      "tags": [
+        "工作流",
+        "工具使用"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "微软智能体框架",
+        "Semantic Kernel",
+        "AutoGen"
+      ],
+      "sources": [
+        {
+          "title": "Microsoft · 1.0 发布公告",
+          "titleEn": "Microsoft · Version 1.0 release",
+          "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/"
+        },
+        {
+          "title": "Microsoft · 源码与工作流示例",
+          "titleEn": "Microsoft · Source and workflow examples",
+          "url": "https://github.com/microsoft/agent-framework"
+        }
+      ],
+      "en": {
+        "summary": "Microsoft combined ideas from Semantic Kernel and AutoGen in an agent framework for Python and .NET.",
+        "details": "Developers can organize agents into workflows that run in sequence, run concurrently or hand off work. Checkpoints save the state of a workflow so it can resume after an interruption.",
+        "dateNote": "The preview appeared in October 2025. Version 1.0 reached general availability on April 3, 2026."
+      }
+    },
+    {
+      "id": "chatgpt-work",
+      "date": "2026-07-09",
+      "name": "ChatGPT Work",
+      "company": "openai",
+      "category": "general",
+      "kind": "product",
+      "summary": "ChatGPT Work 能在连接的应用和文件中查找资料，完成分析并交付表格、演示文稿或文档。",
+      "details": "首发版本由 GPT-5.6 驱动，可持续数小时处理同一项目。12 月 14 日，OpenAI 宣布将 Work 的能力整合进 ChatGPT，用户可在同一段对话里从提问转到执行任务。",
+      "dateNote": "7 月 9 日为 ChatGPT Work 首次上线日期。",
+      "tags": [
+        "智能体",
+        "工具使用"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "ChatGPT 工作模式",
+        "ChatGPTWork"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · ChatGPT Work 发布与整合",
+          "titleEn": "OpenAI · ChatGPT Work launch and integration",
+          "url": "https://openai.com/index/chatgpt-for-your-most-ambitious-work/"
+        }
+      ],
+      "en": {
+        "summary": "ChatGPT Work gathers information from connected apps and files and turns its analysis into spreadsheets, slides or documents.",
+        "details": "Powered by GPT-5.6 at launch, Work could stay with a project for hours. On December 14, OpenAI announced that it was bringing Work into the main ChatGPT conversation so users could move from questions to tasks in the same thread.",
+        "dateNote": "ChatGPT Work launched on July 9."
+      }
+    },
+    {
       "id": "deepseek-harness",
       "date": "2026-08-13",
       "name": "DeepSeek Harness",
@@ -2611,10 +2701,49 @@ window.AGENT_ATLAS = {
         "dateNote": "Dated to the Cursor team’s November 30 announcement in the US. It was December 1 in Beijing.",
         "name": "Grok Build Desktop"
       }
+    },
+    {
+      "id": "gemini-agent-personal",
+      "date": "2026-12-14",
+      "name": "Gemini agent（个人版）",
+      "company": "google",
+      "category": "general",
+      "kind": "product",
+      "summary": "Gemini 应用中的个人智能体可主动提醒重要邮件、协调日程，并在连续对话中执行跨应用任务。",
+      "details": "用户可授权它访问 Google 应用和网页，跟进待办事项。首批面向美国、加拿大、澳大利亚和韩国用户开放。",
+      "dateNote": "Google 在 2025 年 11 月介绍过实验功能。2026 年 12 月 14 日开始推出支持持续对话和主动提醒的新版个人智能体。",
+      "tags": [
+        "智能体",
+        "工具使用"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Gemini agent personal",
+        "Gemini 个人智能体",
+        "Gemini app"
+      ],
+      "sources": [
+        {
+          "title": "Google · 新版个人智能体",
+          "titleEn": "Google · New personal agent",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        },
+        {
+          "title": "Google · 早期实验功能",
+          "titleEn": "Google · Earlier experiment",
+          "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3-gemini-app/"
+        }
+      ],
+      "en": {
+        "summary": "The Gemini app can flag urgent emails, coordinate schedules and carry out tasks across apps in one continuous conversation.",
+        "details": "With permission, the agent can follow up on tasks across Google apps and the web. The rollout began in the US, Canada, Australia and South Korea.",
+        "dateNote": "Google introduced an experimental feature in November 2025. The new personal agent with proactive updates and continuous conversation began rolling out on December 14, 2026.",
+        "name": "Gemini agent (personal)"
+      }
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-08",
+    "checkedAt": "2026-12-15",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

@@ -29,6 +29,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://pixverse.ai/en/blog/pixverse-unveils-v7', 'pixverse-v7'],
     // IT Home reproduces the original Doubao Work announcement and model selector.
     ['https://www.ithome.com/1/041/678.htm', 'seed-2-2-preview'],
     ['https://aistudio.google.com/docs/models/gemini-nano-banana-3', 'nano-banana-3'],
@@ -50,7 +51,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement', 'seed-2-1-pro-0915'],
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5', 'step-5'],
     ['https://x.com/StepFun_ai/status/2127593712020799889', 'step-5'],
-    ['https://platform.qianwenai.com/docs/changelog/models', 'qwen-audio-3-1-live'],
+    ['https://platform.qianwenai.com/docs/changelog/models', ['qwen-audio-3-1-live', 'ling-3-2-air']],
     ['https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live', 'qwen-audio-3-1-live'],
     ['https://x.com/Alibaba_Qwen/status/2127335657353969688', 'qwen-audio-3-1-live'],
     ['https://sand.ai/blog/magi-2', 'magi-2'],
@@ -117,6 +118,12 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5-preview', 'step-5-preview'],
   ]);
   const reviewedHuggingFacePaths = new Map([
+    ['/XiaomiMiMo/MiMo-V2-Flash', 'mimo-v2-flash'],
+    ['/moonshotai/Kimi-K3', 'kimi-k3'],
+    ['/stepfun-ai/Step-3.7-Flash', 'step-3-7-flash'],
+    ['/zai-org/GLM-4.7', 'glm-4-7'],
+    ['/zai-org/GLM-4.7-Flash', 'glm-4-7-flash'],
+    ['/zai-org/GLM-4.7-Flash/commits/main', 'glm-4-7-flash'],
     ['/inclusionAI/Ling-3.2-flash', 'ling-3-2-flash'],
     ['/Qwen/Qwen4-35B-A3B', 'qwen-4-35b-a3b'],
     ['/google/medgemma-2-E4B-it', 'medgemma-2'],
@@ -187,6 +194,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ["/Tencent-Hunyuan/Hy4", "hunyuan-hy4"], ["/Tencent-Hunyuan/Hy4-flash", "hunyuan-hy4-flash"], ["/MiniMax-AI/MiniMax-H3-Image/blob/main/LICENSE", "minimax-h3-image"], ["/openai/DALL-E", "dall-e"], ["/openai/dalle-2-preview/blob/main/system-card.md", "dall-e-2"], ["/CompVis/stable-diffusion", "stable-diffusion-1"], ["/Stability-AI/generative-models", "sdxl-1"], ["/QwenLM/Qwen-Image", "qwen-image"]]);
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
+    ['https://www.yicai.com/brief/103483302.html', 'pixverse-v7'],
     ['https://www.ithome.com/1/034/953.htm', 'seed-tts-3-0'],
     ['https://www.donews.com/news/detail/8/6799788.html', 'seed-2-2-preview'],
     ['https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202609/t20260917_4867742.html', 'seed-2-1-pro-0915'],
@@ -326,6 +334,8 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   const agents = context.window.AGENT_ATLAS;
   const hosts = new Set(['zcode.z.ai', 'lkml.rescloud.iu.edu', 'cloud.google.com', 'jules.google', 'docs.replit.com', 'x.ai', 'devin.ai', 'docs.devin.ai', 'registry.npmjs.org', 'developer.cloud.tencent.com', 'docs.factory.com', 'open-vsx.org', 'blog.jetbrains.com', 'blog.kilo.ai', 'www.augmentcode.com', 'zed.dev', 'ampcode.com', 'factory.com', 'earendil.com', 'about.fb.com', 'www.microsoft.com', 'www.langchain.com', 'cognition.com', 'arxiv.org', 'replit.com', 'windsurf.com', 'cursor.com', 'www.anthropic.com', 'openai.com', 'github.blog', 'blog.google', 'antigravity.google', 'claude.com', 'support.claude.com', 'mariozechner.at', 'openclaw.ai', 'nousresearch.com', 'hermes-agent.nousresearch.com', 'www.deepseek.com', 'www.codebuddy.cn', 'cloud.tencent.com', 'qoder.com', 'qwenlm.github.io', 'kiro.dev', 'www.trae.ai', 'aider.chat', 'github.com', 'opencode.ai', 'manus.im', 'huggingface.co', 'goose-docs.ai', 'developers.googleblog.com', 'aws.amazon.com', 'blog.crewai.com', 'www.warp.dev']);
   const reviewedAgentSources = new Map([
+    ['https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/', ['autogen', 'microsoft-agent-framework']],
+    ['https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals', ['gemini-cli']],
     ['https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026', ['gemini-agent']],
     ['https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent', ['gemini-agent']],
     ['https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/', ['copilot-coding-agent']],

@@ -1321,6 +1321,16 @@
   }
 });
   Object.assign(models, {
+    "pixverse-v7": {
+      "status": "closed",
+      "source": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+      "checkedAt": "2026-12-15"
+    },
+    "seed3d-3-0": {
+      "status": "closed",
+      "source": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "checkedAt": "2026-12-15"
+    },
     "deepseek-v4-1-flash-1214": {
       "status": "open",
       "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
@@ -1595,6 +1605,21 @@
     }
   });
   Object.assign(agents, {
+    "gemini-agent-personal": {
+      "status": "closed",
+      "source": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "checkedAt": "2026-12-15"
+    },
+    "chatgpt-work": {
+      "status": "closed",
+      "source": "https://openai.com/index/chatgpt-for-your-most-ambitious-work/",
+      "checkedAt": "2026-12-15"
+    },
+    "microsoft-agent-framework": {
+      "status": "open",
+      "source": "https://github.com/microsoft/agent-framework",
+      "checkedAt": "2026-12-15"
+    },
     "claude-duet": {
       "status": "closed",
       "source": "https://claude.com/resources/articles/claude-duet",

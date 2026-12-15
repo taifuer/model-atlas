@@ -543,3 +543,41 @@ test('benchmarks have navigable anchors and whole aliases outrank incidental sub
   assert.equal(catalog.search('Fusion')[0].key, 'agents:copilot-coding-agent');
   assert.equal(catalog.search('AA').length, 0);
 });
+
+test('model and agent launches keep their event dates in search, filters and Explore', () => {
+  const cases = [
+    ['models', 'pixverse-v7', '2026-12-15', 'aisphere', 'task=video-generation', 'PixVerse V7'],
+    ['models', 'seed3d-3-0', '2026-12-14', 'bytedance', 'task=3d-generation', 'Seed3D 3.0'],
+    ['agents', 'gemini-agent-personal', '2026-12-14', 'google', 'category=general', 'Gemini agent'],
+    ['agents', 'gemini-agent', '2026-10-09', 'google', 'category=general', 'Gemini agent'],
+    ['agents', 'chatgpt-work', '2026-07-09', 'openai', 'category=general', 'ChatGPT Work'],
+    ['agents', 'microsoft-agent-framework', '2026-04-03', 'microsoft', 'category=framework', 'Microsoft Agent Framework'],
+  ];
+  for (const [section, id, date, company, filter, query] of cases) {
+    const key = section + ':' + id;
+    const record = catalog.get(key);
+    assert.equal(record.release.date, date, key);
+    assert.equal(record.parentKey, key);
+    assert.equal(catalog.events.filter(event => event.key === key).length, 1, key);
+    assert.ok(catalog.search(query).some(entry => entry.key === key), key);
+    const filters = globals.ATLAS_FILTERS.create(catalog.sections[section].data, catalog.searchIndex(section), catalog.get);
+    const state = filters.read('?year=2026&month=' + date.slice(5, 7) + '&companies=' + company + '&' + filter);
+    assert.ok(filters.select(state).includes(record.release), key);
+  }
+});
+
+test('benchmark subsets and draft media limits retain their scope in both languages', () => {
+  const flash = catalog.get('models:deepseek-v4-1-flash-1214');
+  const pixverse = catalog.get('models:pixverse-v7');
+  assert.match(catalog.text(flash, 'zh').details, /无网子集.*82.*83\.3/);
+  assert.match(catalog.text(flash, 'en').details, /83\.3.*82-task offline subset/);
+  assert.match(catalog.text(pixverse, 'zh').details, /测试.*60 秒/);
+  assert.match(catalog.text(pixverse, 'en').details, /beta.*60 seconds/);
+  assert.equal(globals.MODEL_ATLAS_SPECS.entries['pixverse-v7'].variants[0].video.maxDurationSeconds, undefined);
+});
+
+test('Ling weight settings and the hosted context window remain separate', () => {
+  const { variants } = globals.MODEL_ATLAS_SPECS.entries['ling-3-2-air'];
+  assert.equal(variants.find(v => v.basis === 'weights').contextTokens, 262144);
+  assert.equal(variants.find(v => v.basis === 'api').contextTokens, '1M');
+});
