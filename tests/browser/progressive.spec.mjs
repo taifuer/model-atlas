@@ -69,7 +69,8 @@ for (const language of ['zh', 'en']) {
       await expect(page.locator('[data-show-more]')).toHaveCount(0);
       await page.locator('#chart-back').click();
       await expect(cards).toHaveCount(initial);
-      await page.locator('#sort-button').click();
+      if (file === 'index.html') await page.locator('#sort-button').selectOption('asc');
+      else await page.locator('#sort-button').click();
       const dates = await cards.evaluateAll(nodes => nodes.map(node => node.dataset.date));
       expect(dates).toEqual([...dates].sort());
       expect(dates[0]).toBe(await page.evaluate(() => window.ATLAS_UI.raw.releases.map(entry => entry.date).sort()[0]));

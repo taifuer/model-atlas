@@ -29,6 +29,8 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html', ['seedance-2-6', 'seed-2-2-turbo', 'seed-world-1-0-preview']],
+    ['https://artificialanalysis.ai/decision-models/gemini-decision-2', 'gemini-decision-2'],
     ['https://pixverse.ai/en/blog/pixverse-unveils-v7', 'pixverse-v7'],
     // IT Home reproduces the original Doubao Work announcement and model selector.
     ['https://www.ithome.com/1/041/678.htm', 'seed-2-2-preview'],
@@ -48,7 +50,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://developer.ant-ling.com/en/docs/models/ling', 'ling-3-2-flash'],
     ['https://docs.volcengine.com/docs/doubao-voice/audio1-5marketingplan?lang=zh', 'seed-audio-1-5'],
     ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/latest-model', 'seed-2-1-pro-0915'],
-    ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement', 'seed-2-1-pro-0915'],
+    ['https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement', ['seed-2-1-pro-0915', 'seed-2-2-turbo', 'seed-world-1-0-preview']],
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5', 'step-5'],
     ['https://x.com/StepFun_ai/status/2127593712020799889', 'step-5'],
     ['https://platform.qianwenai.com/docs/changelog/models', ['qwen-audio-3-1-live', 'ling-3-2-air']],
@@ -194,6 +196,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ["/Tencent-Hunyuan/Hy4", "hunyuan-hy4"], ["/Tencent-Hunyuan/Hy4-flash", "hunyuan-hy4-flash"], ["/MiniMax-AI/MiniMax-H3-Image/blob/main/LICENSE", "minimax-h3-image"], ["/openai/DALL-E", "dall-e"], ["/openai/dalle-2-preview/blob/main/system-card.md", "dall-e-2"], ["/CompVis/stable-diffusion", "stable-diffusion-1"], ["/Stability-AI/generative-models", "sdxl-1"], ["/QwenLM/Qwen-Image", "qwen-image"]]);
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
+    ['https://www.ithome.com/1/042/676.htm', 'seedance-2-6'],
     ['https://www.yicai.com/brief/103483302.html', 'pixverse-v7'],
     ['https://www.ithome.com/1/034/953.htm', 'seed-tts-3-0'],
     ['https://www.donews.com/news/detail/8/6799788.html', 'seed-2-2-preview'],
@@ -312,7 +315,7 @@ test('organization ranking records a dated, comparable AA snapshot without score
   assert.equal(find('google').model, 'Gemini 4 Neon (xhigh)');
   assert.equal(find('google').score, 62);
   assert.equal(find('moonshot').score, 47);
-  assert.equal(find('deepseek').score, 32);
+  assert.equal(find('deepseek').score, 41);
   assert.ok(ranking.entries.indexOf(find('openai')) < ranking.entries.indexOf(find('google')), 'Preserve the Current leaderboard order when displayed scores tie');
 });
 

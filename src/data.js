@@ -48,10 +48,26 @@ window.MODEL_ATLAS = (() => {
     { id: 'llava', name: 'LLaVA 团队', nameEn: 'LLaVA Team', aliases: 'LLaVA Visual Instruction Tuning 视觉指令微调', color: '#7f8c70' },
     { id: 'bytedance', name: '字节跳动', aliases: 'ByteDance Seed 字节跳动 豆包 Doubao Dola', color: '#748e92' },
   ];
+  // Principal base of the publishing organization. Community projects have a separate group.
+  const regions = {
+    cn: ['中国', 'China'], us: ['美国', 'United States'], fr: ['法国', 'France'],
+    de: ['德国', 'Germany'], gb: ['英国', 'United Kingdom'], ca: ['加拿大', 'Canada'],
+    au: ['澳大利亚', 'Australia'], intl: ['协作项目', 'Collaborations'],
+  };
+  const organizationRegions = {
+    aisphere: 'cn', 'sand-ai': 'cn', meituan: 'cn', 'thinking-machines': 'us',
+    krea: 'us', pika: 'us', ideogram: 'ca', fal: 'us', canva: 'au', inception: 'us',
+    stability: 'gb', midjourney: 'us', liquid: 'us', bfl: 'de', reflection: 'us',
+    kuaishou: 'cn', runway: 'us', inclusionai: 'cn', eleutherai: 'intl', bigcode: 'intl',
+    allenai: 'us', openai: 'us', google: 'us', anthropic: 'us', meta: 'us', deepseek: 'cn',
+    qwen: 'cn', mistral: 'fr', xai: 'us', moonshot: 'cn', zhipu: 'cn', minimax: 'cn',
+    xiaomi: 'cn', stepfun: 'cn', microsoft: 'us', amazon: 'us', nvidia: 'us', tencent: 'cn',
+    bigscience: 'intl', stanford: 'us', llava: 'intl', bytedance: 'cn',
+  };
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-16",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
@@ -99,6 +115,11 @@ window.MODEL_ATLAS = (() => {
         "score": 42
       },
       {
+        "company": "deepseek",
+        "model": "DeepSeek V4.1 Flash 1214 (Max)",
+        "score": 41
+      },
+      {
         "company": "stepfun",
         "model": "Step 5",
         "score": 40
@@ -122,11 +143,6 @@ window.MODEL_ATLAS = (() => {
         "company": "inclusionai",
         "model": "Ling 3.2 Flash",
         "score": 33
-      },
-      {
-        "company": "deepseek",
-        "model": "DeepSeek V4.1 Flash 1017 (max)",
-        "score": 32
       },
       {
         "company": "reflection",
@@ -176,6 +192,161 @@ window.MODEL_ATLAS = (() => {
     return { id, date, name, company, kind, summary, tags, sources: Array.isArray(sources) ? sources : [sources], milestone, details, dateNote };
   }
   const releases = [
+    {
+      "id": "seedance-2-6",
+      "date": "2026-12-16",
+      "name": "Seedance 2.6",
+      "company": "bytedance",
+      "kind": "announcement",
+      "summary": "支持按参考素材生成、编辑和续写视频，改善快速运动时的画面稳定性和镜头之间的连贯性。",
+      "details": "字节跳动在火山引擎 FORCE 大会上公布旗舰版和 Flash 版，演示了武打场景中的人物动作、镜头调度与特效衔接。",
+      "dateNote": "采用大会公布日期。会上预告了后续 API 开放计划。",
+      "tags": [
+        "视频生成",
+        "多模态"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Seedance 2.6 Flash",
+        "豆包视频生成 2.6"
+      ],
+      "sources": [
+        {
+          "title": "新华财经 · 火山引擎 FORCE 大会",
+          "titleEn": "Xinhua Finance · Volcengine FORCE conference",
+          "url": "https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html"
+        },
+        {
+          "title": "IT之家 · 版本与开放计划交叉核验",
+          "titleEn": "IT Home · Editions and API rollout",
+          "url": "https://www.ithome.com/1/042/676.htm"
+        }
+      ]
+    },
+    {
+      "id": "seed-world-1-0-preview",
+      "date": "2026-12-16",
+      "name": "Seed-World 1.0 Preview",
+      "company": "bytedance",
+      "kind": "preview",
+      "summary": "从图片构建可交互的世界，用户可用键鼠探索场景，也可以输入指令或拖动物体改变环境。",
+      "details": "模型实时生成画面与声音，并记住用户对物体位置、场景布局等状态的修改。火山方舟向获邀客户提供预览接口。",
+      "dateNote": "采用大会公开展示日期。火山方舟的 261215 快照为邀请测试版。",
+      "tags": [
+        "世界模型",
+        "实时交互"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Doubao-Seed-World-1-0-preview-261215",
+        "豆包世界模型",
+        "Seed World"
+      ],
+      "sources": [
+        {
+          "title": "火山方舟 · 模型发布公告",
+          "titleEn": "Volcengine · Model release notes",
+          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
+        },
+        {
+          "title": "新华财经 · 火山引擎 FORCE 大会",
+          "titleEn": "Xinhua Finance · Volcengine FORCE conference",
+          "url": "https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html"
+        }
+      ]
+    },
+    {
+      "id": "seed-2-2-turbo",
+      "date": "2026-12-16",
+      "name": "豆包 Seed 2.2 Turbo",
+      "company": "bytedance",
+      "kind": "release",
+      "summary": "支持音频、视频、图像和文字输入，可规划任务、调用工具，完成资料检索、数据分析和长文档写作。",
+      "details": "火山方舟提供独立的 Turbo 接口，支持结构化输出和分档调节推理强度。处理长文档时，模型回答与思维链共用输出额度。",
+      "dateNote": "12 月 14 日豆包工作推出 2.2 预览版。Turbo 的接口快照标为 261215，12 月 16 日在 FORCE 大会发布。",
+      "tags": [
+        "多模态",
+        "工具使用"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "doubao-seed-2-2-turbo-261215",
+        "Doubao Seed 2.2 Turbo"
+      ],
+      "sources": [
+        {
+          "title": "火山方舟 · 模型发布公告",
+          "titleEn": "Volcengine · Model release notes",
+          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
+        },
+        {
+          "title": "新华财经 · 火山引擎 FORCE 大会",
+          "titleEn": "Xinhua Finance · Volcengine FORCE conference",
+          "url": "https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html"
+        }
+      ]
+    },
+    {
+      "id": "lyria-4",
+      "date": "2026-12-15",
+      "name": "Lyria 4",
+      "company": "google",
+      "kind": "release",
+      "summary": "可从哼唱、鼓点或已有录音开始创作歌曲，单独重写某一段或替换一件乐器。",
+      "details": "模型先规划曲目结构，再生成音乐。创作者可以保留满意的人声与编曲，只修改选中的部分。首批入口包括 Google Flow Music、Google AI Studio 和 Gemini API。",
+      "dateNote": "采用 Google 公布模型并开始分批开放的日期。",
+      "tags": [
+        "音频生成"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Google Lyria 4",
+        "音乐生成"
+      ],
+      "sources": [
+        {
+          "title": "Google DeepMind · Lyria 4",
+          "titleEn": "Google DeepMind · Lyria 4",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+        },
+        {
+          "title": "Google · Flow Music",
+          "titleEn": "Google · Flow Music",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
+        }
+      ]
+    },
+    {
+      "id": "gemini-decision-2",
+      "date": "2026-12-15",
+      "name": "Gemini Decision 2",
+      "company": "google",
+      "kind": "release",
+      "summary": "一次处理多道选择题，直接返回各选项的概率，适合批量分类、内容审核与信息筛选。",
+      "details": "同一份文字、图像、音频、视频或 PDF 可以搭配多组预设问题。Gemini Decisions API 按输入计费，每百万输入 token 为 0.10 美元，选项概率不收输出费用。",
+      "dateNote": "采用 Google 宣布开放 Gemini Decisions API 的日期。企业版同期进入公开预览。",
+      "tags": [
+        "决策",
+        "多模态"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Gemini Decisions API",
+        "决策模型"
+      ],
+      "sources": [
+        {
+          "title": "Google · Gemini Decision 2",
+          "titleEn": "Google · Gemini Decision 2",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        },
+        {
+          "title": "Artificial Analysis · 决策专项评测",
+          "titleEn": "Artificial Analysis · Decision Index",
+          "url": "https://artificialanalysis.ai/decision-models/gemini-decision-2"
+        }
+      ]
+    },
     {
       "id": "pixverse-v7",
       "date": "2026-12-15",
@@ -4306,8 +4477,8 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-15',
-    scope: '语言与多模态模型，涵盖语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
+    checkedAt: '2026-12-16',
+    scope: '语言与多模态模型，涵盖决策、语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
     references: [
@@ -4323,5 +4494,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-15', updatedAt: '2026-12-15', companies, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-16', updatedAt: '2026-12-16', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
 })();

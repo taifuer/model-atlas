@@ -41,6 +41,7 @@ Entries are selected for historical influence, a specific technical contribution
 ## Browse
 
 - Search all four timelines and filter by organization, year, task or type. Filters can be shared by URL.
+- Sort verified model results by [AA Intelligence Index](https://ai.taifua.com/en/index.html?sort=aa) or [Arena Text](https://ai.taifua.com/en/index.html?sort=arena). Filter by publisher location, release window, context length and starting API rates. “Best per organization” keeps ties within the filtered results.
 - Read detailed cards or a compact list, newest first. Entries include sources, dates and verified specifications, prices or evaluation snapshots where available.
 - Use annual and monthly charts to browse the current selection. Lists load in batches; selecting a year or a filter reveals the matching entries.
 - Open [Explore](https://ai.taifua.com/en/explore.html) from the compass icon for a combined chronology, grouped by month and day. [Benchmarks](https://ai.taifua.com/en/benchmarks.html) organizes public evaluations by field, with their methods and comparison limits.

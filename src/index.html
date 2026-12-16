@@ -43,7 +43,7 @@
     <section class="page-intro" aria-labelledby="page-title">
       <div class="intro-copy">
         <h1 id="page-title" tabindex="-1" data-zh="大模型时间线" data-en="Large Model Timeline">大模型时间线</h1>
-        <p class="intro-meta"><span id="release-total">208</span> <span data-zh="个节点" data-en="entries">个节点</span><span class="meta-divider" aria-hidden="true">·</span><span id="company-total">40</span> <span data-zh="家机构 / 团队" data-en="organizations" >家机构 / 团队</span></p>
+        <p class="intro-meta"><span id="release-total">292</span> <span data-zh="个节点" data-en="entries">个节点</span><span class="meta-divider" aria-hidden="true">·</span><span id="company-total">42</span> <span data-zh="家机构 / 团队" data-en="organizations" >家机构 / 团队</span></p>
       </div>
       <figure class="activity" id="activity" aria-labelledby="activity-title">
         <div class="activity-heading"><h2 id="activity-title" data-zh="年度节点数量" data-en="Entries by year">年度节点数量</h2><button id="chart-back" class="text-button" type="button" hidden data-zh="全部年份" data-en="All years">全部年份</button></div>
@@ -55,9 +55,9 @@
       <h2 class="sr-only" id="explore-title" data-zh="发布记录" data-en="Release history">发布记录</h2>
       <div class="filter-panel">
         <div class="filter-top">
-          <div class="filter-heading" id="filter-heading"><div class="company-heading-row"><span data-zh="厂商 / 团队" data-en="Organizations">厂商 / 团队</span><label class="selection-toggle"><span data-zh="多选" data-en="Multi-select">多选</span><input id="company-multi" type="checkbox" role="switch" aria-controls="company-filters"><span class="selection-switch" aria-hidden="true"></span></label></div><a class="subtle-link" href="about.html#company-order" data-local data-zh="机构按 AA 综合指数排序" data-en="By AA Intelligence Index">机构按 AA 综合指数排序</a></div>
+          <div class="filter-heading" id="filter-heading"><div class="company-heading-row"><span data-zh="厂商 / 团队" data-en="Organizations">厂商 / 团队</span><label class="selection-toggle"><span data-zh="多选" data-en="Multi-select">多选</span><input id="company-multi" type="checkbox" role="switch" aria-controls="company-filters"><span class="selection-switch" aria-hidden="true"></span></label></div><a class="subtle-link" href="about.html#company-order" data-local data-zh="按 AA 指数排列" data-en="By AA Index">按 AA 指数排列</a><button type="button" class="text-button more-toggle" id="more-toggle" aria-controls="more-filters" aria-expanded="false" data-zh="更多筛选" data-en="More filters">更多筛选</button></div>
           <div class="filter-options">
-            <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-heading task-select category-select openness-select milestone-only">
+            <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-heading task-select category-select openness-select milestone-only more-filters">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h8m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg>
               <span data-zh="筛选" data-en="Filters">筛选</span>
             </button>
@@ -69,11 +69,28 @@
             <label class="milestone-toggle"><input id="milestone-only" type="checkbox"><span class="switch" aria-hidden="true"></span><span data-zh="只看里程碑" data-en="Milestones" >只看里程碑</span></label>
           </div>
         </div>
+        <div class="more-filters" id="more-filters" hidden>
+          <div class="extra-options">
+            <label class="sr-only" for="region-select" data-zh="机构所在地" data-en="Organization location">机构所在地</label><select id="region-select"><option value="all" data-zh="机构所在地" data-en="Location">机构所在地</option></select>
+            <label class="sr-only" for="context-select" data-zh="上下文下限" data-en="Minimum context">上下文下限</label><select id="context-select"><option value="all" data-zh="上下文" data-en="Context">上下文</option><option value="128K" data-zh="≥ 128K" data-en="≥ 128K">≥ 128K</option><option value="256K" data-zh="≥ 256K" data-en="≥ 256K">≥ 256K</option><option value="1M" data-zh="≥ 1M" data-en="≥ 1M">≥ 1M</option></select>
+            <label class="sr-only" for="recent-select" data-zh="发布时间" data-en="Release window">发布时间</label><select id="recent-select"><option value="all" data-zh="发布时间" data-en="Released">发布时间</option><option value="7" data-zh="近 7 天" data-en="Last 7 days">近 7 天</option><option value="30" data-zh="近 30 天" data-en="Last 30 days">近 30 天</option></select>
+          </div>
+          <div class="extra-options">
+            <span class="budget-unit" data-zh="起价 / 百万 tokens" data-en="Starting price / 1M tokens">起价 / 百万 tokens</span>
+            <label class="sr-only" for="currency-select" data-zh="计价货币" data-en="Currency">计价货币</label><select id="currency-select"><option value="USD" data-zh="USD" data-en="USD">USD</option><option value="CNY" data-zh="CNY" data-en="CNY">CNY</option></select>
+            <label class="sr-only" for="input-select" data-zh="输入起价上限" data-en="Maximum starting input rate">输入起价上限</label><select id="input-select"><option value="" data-zh="输入价格" data-en="Input rate">输入价格</option></select>
+            <label class="sr-only" for="output-select" data-zh="输出起价上限" data-en="Maximum starting output rate">输出起价上限</label><select id="output-select"><option value="" data-zh="输出价格" data-en="Output rate">输出价格</option></select>
+          </div>
+        </div>
         <div class="company-filters" id="company-filters" role="group" aria-label="按厂商或团队筛选" data-aria-zh="按厂商或团队筛选" data-aria-en="Filter by organization"></div>
         <button class="company-disclosure" id="company-disclosure" type="button" aria-expanded="false" aria-controls="company-filters" hidden></button>
         <div class="active-filter-row" id="active-filter-row" hidden><div id="active-filters" class="active-filters" role="group" aria-label="已选条件" data-aria-zh="已选条件" data-aria-en="Active filters" hidden></div><button class="text-button reset-button" id="reset-filters" type="button" hidden data-zh="清除筛选" data-en="Clear filters">清除筛选</button></div>
       </div>
-      <div class="results-toolbar"><div class="results-meta"><p id="results-count" role="status" aria-live="polite"></p></div><div class="results-actions"><div class="view-switch" role="group" aria-label="时间线视图" data-aria-zh="时间线视图" data-aria-en="Timeline view"><button type="button" data-view="detail" aria-pressed="true" data-zh="详细" data-en="Detail">详细</button><button type="button" data-view="compact" aria-pressed="false" data-zh="极简" data-en="Compact">极简</button></div><button class="outline-button button-small" id="sort-button" data-zh="最新优先" data-en="Newest first">最新优先</button></div></div>
+      <div class="results-toolbar"><div class="results-meta"><p id="results-count" role="status" aria-live="polite"></p></div><div class="results-actions"><div class="view-switch" role="group" aria-label="时间线视图" data-aria-zh="时间线视图" data-aria-en="Timeline view"><button type="button" data-view="detail" aria-pressed="true" data-zh="详细" data-en="Detail">详细</button><button type="button" data-view="compact" aria-pressed="false" data-zh="极简" data-en="Compact">极简</button></div><label class="milestone-toggle" id="best-toggle" hidden><input id="best-only" type="checkbox"><span class="switch" aria-hidden="true"></span><span data-zh="每家最高分" data-en="Best per organization">每家最高分</span></label><label class="sr-only" for="sort-button" data-zh="排序方式" data-en="Sort by">排序方式</label><select id="sort-button"><option value="desc" data-zh="最新优先" data-en="Newest first">最新优先</option><option value="asc" data-zh="最早优先" data-en="Oldest first">最早优先</option><option value="aa" data-zh="AA 综合指数" data-en="AA Intelligence">AA 综合指数</option><option value="arena" data-zh="Arena 文本偏好" data-en="Arena Text">Arena 文本偏好</option></select></div></div>
+      <div class="rank-tools" hidden>
+        <span id="rank-info"></span>
+        <label class="rank-search"><span class="sr-only" data-zh="搜索型号或机构" data-en="Search models or organizations">搜索型号或机构</span><input type="search" id="rank-search" maxlength="300" placeholder="搜索型号或机构" data-placeholder-zh="搜索型号或机构" data-placeholder-en="Model or organization"></label>
+      </div>
       <div class="timeline-layout"><aside class="year-sidebar"><p class="sidebar-label" data-zh="年份" data-en="Years">年份</p><nav id="year-nav" aria-label="选择年份查看月度统计" data-aria-zh="选择年份查看月度统计" data-aria-en="Select a year for monthly counts"></nav></aside><div class="timeline" id="timeline"></div></div>
       <noscript><p>请启用 JavaScript 浏览时间线。Enable JavaScript to explore the timeline.</p></noscript>
     </section>

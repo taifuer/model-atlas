@@ -3,6 +3,61 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "seedance-2-6": {
+      "checkedAt": "2026-12-16",
+      "category": "multimodal",
+      "tasks": [
+        "video-generation"
+      ],
+      "sources": [
+        "https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html",
+        "https://www.ithome.com/1/042/676.htm"
+      ]
+    },
+    "seed-world-1-0-preview": {
+      "checkedAt": "2026-12-16",
+      "category": "multimodal",
+      "tasks": [
+        "world-simulation"
+      ],
+      "sources": [
+        "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement",
+        "https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html"
+      ]
+    },
+    "seed-2-2-turbo": {
+      "checkedAt": "2026-12-16",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement",
+        "https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html"
+      ]
+    },
+    "lyria-4": {
+      "checkedAt": "2026-12-16",
+      "category": "multimodal",
+      "tasks": [
+        "audio-generation"
+      ],
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
+      ]
+    },
+    "gemini-decision-2": {
+      "checkedAt": "2026-12-16",
+      "category": "multimodal",
+      "tasks": [
+        "decision"
+      ],
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "https://artificialanalysis.ai/decision-models/gemini-decision-2"
+      ]
+    },
     "pixverse-v7": {
       "checkedAt": "2026-12-15",
       "category": "multimodal",
@@ -2371,8 +2426,8 @@
     ...window.MODEL_ATLAS,
     categories: { text: '文本', multimodal: '多模态' },
     categoriesEn: { text: 'Text', multimodal: 'Multimodal' },
-    tasks: { language: '语言', 'speech-recognition': '语音识别', 'audio-generation': '音频生成', 'image-generation': '图像生成', 'video-generation': '视频生成', '3d-generation': '3D 生成', 'world-simulation': '世界模拟', 'robot-action': '机器人动作' },
-    tasksEn: { language: 'Language', 'speech-recognition': 'Speech recognition', 'audio-generation': 'Audio generation', 'image-generation': 'Image generation', 'video-generation': 'Video generation', '3d-generation': '3D generation', 'world-simulation': 'World simulation', 'robot-action': 'Robot actions' },
+    tasks: { language: '语言', decision: '决策', 'speech-recognition': '语音识别', 'audio-generation': '音频生成', 'image-generation': '图像生成', 'video-generation': '视频生成', '3d-generation': '3D 生成', 'world-simulation': '世界模拟', 'robot-action': '机器人动作' },
+    tasksEn: { language: 'Language', decision: 'Decision', 'speech-recognition': 'Speech recognition', 'audio-generation': 'Audio generation', 'image-generation': 'Image generation', 'video-generation': 'Video generation', '3d-generation': '3D generation', 'world-simulation': 'World simulation', 'robot-action': 'Robot actions' },
     releases: window.MODEL_ATLAS.releases.map(entry => ({ ...entry, category: data.entries[entry.id]?.category, tasks: data.entries[entry.id]?.tasks || ['language'] })),
   });
 })();

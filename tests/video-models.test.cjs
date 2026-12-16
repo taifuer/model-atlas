@@ -46,7 +46,12 @@ test('generation tasks stay separate from input modalities and language metrics'
   assert.ok(transcriptions.includes(get('whisper')));
   assert.ok(transcriptions.includes(get('nemotron-3-5-transcribe')) && language.includes(get('nemotron-3-5-transcribe')));
   assert.ok(threeD.includes(get('hunyuan3d')) && !images.includes(get('hunyuan3d')));
-  const covered = new Set([...videos, ...language, ...images, ...worlds, ...robots, ...transcriptions, ...audio, ...threeD]);
+  const decisions = filters.select(filters.read('?task=decision'));
+  assert.deepEqual(Array.from(decisions, entry => entry.id), ['gemini-decision-2']);
+  assert.ok(worlds.includes(get('seed-world-1-0-preview')));
+  assert.ok(audio.includes(get('lyria-4')));
+  assert.ok(videos.includes(get('seedance-2-6')));
+  const covered = new Set([...decisions, ...videos, ...language, ...images, ...worlds, ...robots, ...transcriptions, ...audio, ...threeD]);
   assert.deepEqual(covered, new Set(data.releases));
   for (const entry of images) {
     assert.ok(entry.tags.some(tag => ['图像生成', '图像编辑'].includes(tag)), entry.id);

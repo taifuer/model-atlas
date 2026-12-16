@@ -31,7 +31,13 @@
   const categoryName = id => english ? raw.categoriesEn?.[id] : raw.categories?.[id];
   const taskName = id => english ? raw.tasksEn?.[id] : raw.tasks?.[id];
   const searchIndex = catalog.searchIndex(page);
-  const filters = window.ATLAS_FILTERS.create(raw, searchIndex, catalog.get);
+  const { ranked, limits } = window.ATLAS_FILTERS;
+  const scores = window.MODEL_ATLAS_SCORES;
+  const filters = window.ATLAS_FILTERS.create(raw, searchIndex, catalog.get, {
+    scores: scores?.entries, specs: window.MODEL_ATLAS_SPECS?.entries, prices: window.MODEL_ATLAS_PRICES?.entries,
+  });
+  const regionName = code => raw.regions[code][english ? 1 : 0];
+  const sortButton = $('#sort-button');
   const accessLabels = { open: L('开源', 'Open source'), closed: L('闭源', 'Closed source') };
   const accessFilterLabel = value => accessLabels[value];
   let state = readState();
@@ -42,10 +48,21 @@
   const mobileFilters = matchMedia('(max-width: 760px)');
   let companiesExpanded = false;
   const filterToggle = $('#filter-toggle');
+  let showExtra = false;
+  function syncExtraFilters() {
+    const toggle = $('#more-toggle');
+    if (!toggle) return;
+    $('#more-filters').hidden = mobileFilters.matches ? filterToggle.getAttribute('aria-expanded') !== 'true' : !showExtra;
+    toggle.setAttribute('aria-expanded', String(showExtra));
+    toggle.textContent = showExtra ? L('收起筛选', 'Fewer filters') : L('更多筛选', 'More filters');
+  }
+  $('#more-toggle')?.addEventListener('click', () => { showExtra = !showExtra; syncExtraFilters(); });
+  mobileFilters.addEventListener('change', syncExtraFilters);
   filterToggle.addEventListener('click', () => {
     const expanded = filterToggle.getAttribute('aria-expanded') !== 'true';
     filterToggle.setAttribute('aria-expanded', String(expanded));
     filterToggle.querySelector('span').textContent = expanded ? L('收起筛选', 'Hide filters') : L('筛选', 'Filters');
+    syncExtraFilters();
     renderCompanyDisclosure();
   });
   const batchSize = 30;
@@ -148,6 +165,11 @@
       const variant = L(release.hardware.variant, release.hardware.variantEn || release.hardware.variant);
       return fields.length ? `<div class="card-facts">${fields.map(fact => `<button class="fact-chip" type="button" data-detail="${release.id}" data-detail-section="specs" aria-haspopup="dialog" title="${escape(variant)}" aria-label="${escape(`${variant} · ${L(fact.label, fact.labelEn)} ${L(fact.value, fact.valueEn || fact.value)} · ${L('查看规格与来源', 'View specifications and sources')}`)}">${familyTitle ? `<span class="fact-model">${escape(variant)}</span>` : ''}<span class="fact-label">${escape(L(fact.label, fact.labelEn))}</span><span>${escape(L(fact.value, fact.valueEn || fact.value))}</span></button>`).join('')}</div>` : '';
     }
+    const agent = page === 'agents' && scores?.agentEntries?.[release.id];
+    if (agent) {
+      const description = escape(`${agent.name} · ${agent.model} · ${agent.score}`);
+      return `<div class="card-facts"><button class="fact-chip" type="button" data-detail="${release.id}" data-detail-section="scores" aria-haspopup="dialog" title="${description}" aria-label="${description}"><span class="fact-model">${escape(agent.model)}</span><span class="fact-label">${L('AA 编程智能体', 'AA Coding Agent')}</span><span>${agent.score}</span></button></div>`;
+    }
     if (page !== 'models') return '';
     const specs = window.MODEL_ATLAS_SPECS?.entries[release.id];
     const prices = window.MODEL_ATLAS_PRICES?.entries[release.id];
@@ -200,10 +222,10 @@
       const description = `${usage.name} · ${label} · ${amount} / ${unit} · ${L('查看计价条件与来源', 'View conditions and source')}`;
       chips.push(chip('pricing', `${variantLabel(familyTitle ? usage.name : '')}<span class="fact-label">${escape(label)}</span><span>${amount}</span><span class="fact-unit">/ ${escape(unit)}</span>`, description));
     }
-    const scores = window.MODEL_ATLAS_SCORES?.entries[release.id];
+    const results = scores?.entries[release.id];
     for (const key of ['aa', 'arena']) {
-      const score = scores?.[key];
-      if (!score) continue;
+      const score = results?.[key];
+      if (!score || score.archived) continue;
       const label = key === 'aa' ? 'AA' : 'Arena';
       const mark = score.estimated || score.preliminary ? '*' : '';
       const metric = window.MODEL_ATLAS_SCORES.benchmarks[key];
@@ -285,16 +307,28 @@
     if (state.openness !== 'all') chip('openness', accessFilterLabel(state.openness));
     if (state.category !== 'all') chip('category', categoryName(state.category));
     if (state.task !== 'all') chip('task', taskName(state.task));
+    if (state.region !== 'all') chip('region', regionName(state.region));
+    if (state.context !== 'all') chip('context', L('上下文', 'Context') + ' ≥ ' + state.context);
+    if (state.recent !== 'all') chip('recent', L(`近 ${state.recent} 天`, `Last ${state.recent} days`));
+    for (const key of ['input', 'output']) {
+      if (state[key]) chip(key, rateLabel(key, state[key]) + ' / 1M');
+    }
+    if (state.best) chip('best', L('每家最高分', 'Best per organization'));
     if (state.milestones) chip('milestones', L('里程碑', 'Milestones'));
-    if (state.query) chip('query', L(`搜索：${state.query}`, `Search: ${state.query}`));
+    if (state.query && !ranked(state)) chip('query', L(`搜索：${state.query}`, `Search: ${state.query}`));
     $('#active-filters').innerHTML = chips.join('');
     $('#active-filters').hidden = !chips.length;
     $('#active-filter-row').hidden = !chips.length;
   }
   function render() {
-    const filtered = filters.select(state).sort((a, b) => (state.sort === 'desc' ? -1 : 1) * a.date.localeCompare(b.date));
+    const filtered = filters.ordered(state);
+    const ranking = ranked(state);
+    $('#activity').hidden = ranking;
+    $('.view-switch').hidden = ranking;
+    $('.explorer').classList.toggle('is-ranked', ranking);
+    if (page === 'models') renderModelControls(ranking);
     orderedEntries = filtered;
-    const availableYears = filters.hasFilters(state)
+    const availableYears = ranking || filters.hasFilters(state)
       ? filters.annualCounts(state).filter(({ count }) => count > 0).map(({ year }) => year)
       : [...new Set(releases.map(item => item.date.slice(0, 4)))];
     // A year from a shared URL stays selectable even if other filters remove its entries.
@@ -308,8 +342,10 @@
     $('#milestone-only').checked = state.milestones;
     $('#company-multi').checked = state.multiSelect;
     $('#company-filters').setAttribute('aria-label', state.multiSelect ? L('按机构筛选，可多选', 'Filter by organization; multiple selection') : L('按机构筛选，单选', 'Filter by organization; single selection'));
-    $('#sort-button').textContent = state.sort === 'desc' ? L('最新优先', 'Newest first') : L('最早优先', 'Oldest first');
-    $('#sort-button').setAttribute('aria-label', L('切换时间排序，当前：', 'Toggle chronological order. Current: ') + $('#sort-button').textContent);
+    if (page !== 'models') {
+      sortButton.textContent = state.sort === 'desc' ? L('最新优先', 'Newest first') : L('最早优先', 'Oldest first');
+      sortButton.setAttribute('aria-label', L('切换时间排序，当前：', 'Toggle chronological order. Current: ') + sortButton.textContent);
+    }
     const companyCounts = filters.companyCounts(state);
     document.querySelectorAll('[data-company-filter]').forEach(button => {
       const id = button.dataset.companyFilter;
@@ -323,18 +359,90 @@
     });
     document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
     renderCompanyDisclosure();
-    $('#timeline').classList.toggle('is-compact', state.view === 'compact');
-    renderChart();
+    $('#timeline').classList.toggle('is-compact', !ranking && state.view === 'compact');
+    if (!ranking) renderChart();
     renderActiveFilters();
     const hasFilter = filters.hasFilters(state);
     $('#reset-filters').hidden = !hasFilter;
     $('#results-count').innerHTML = hasFilter ? L(`找到 <strong>${filtered.length}</strong> 条发布记录`, `<strong>${filtered.length}</strong> matching releases`) : `${L('共 ', '')}<strong>${releases.length}</strong> ${totalNoun}`;
+    if (ranking) {
+      const count = new Set(filtered.map(row => row.company)).size;
+      $('#results-count').textContent = L(`${filtered.length} 个型号 · ${count} 家机构`, `${filtered.length} ${filtered.length === 1 ? 'model' : 'models'} · ${count} ${count === 1 ? 'organization' : 'organizations'}`);
+      $('.year-sidebar').hidden = true;
+      $('.timeline-layout').classList.remove('has-no-results');
+      $('#year-nav').replaceChildren();
+      scrollSections = [];
+      activeYear = '';
+      visibleCount = filtered.length;
+      renderScores(filtered);
+      return;
+    }
     const navigationYears = filters.annualCounts(state).filter(({ count }) => count > 0);
     if (state.sort === 'desc') navigationYears.reverse();
     $('#year-nav').innerHTML = navigationYears.map(({ year, count }) => `<button type="button" class="year-jump" data-chart-year="${year}" data-jump="${year}" aria-pressed="${state.year === year}" aria-label="${escape(L(`${year} 年，${count} 个节点，查看该年节点`, `${year}: ${count} ${entryNoun(count)}. View entries from this year.`))}">${year}<span>${count}</span></button>`).join('');
     $('.year-sidebar').hidden = !filtered.length;
     $('.timeline-layout').classList.toggle('has-no-results', !filtered.length);
     renderTimeline();
+  }
+  function rateLabel(key, value) {
+    const field = key === 'input' ? L('输入', 'Input') : L('输出', 'Output');
+    return field + ' ≤ ' + money(Number(value), state.currency);
+  }
+  function renderModelControls(ranking) {
+    sortButton.value = state.sort;
+    $('#best-toggle').hidden = !ranking;
+    $('#best-only').checked = state.best;
+    $('.rank-tools').hidden = !ranking;
+    const search = $('#rank-search');
+    if (search.value !== state.query) search.value = state.query;
+    for (const key of ['region', 'context', 'recent', 'currency', 'input', 'output']) {
+      const control = $('#' + key + '-select');
+      if (limits[key] && control.dataset.currency !== state.currency) {
+        control.options.length = 1;
+        for (const value of limits[key]) control.add(new Option(rateLabel(key, value), value));
+        control.dataset.currency = state.currency;
+      }
+      control.value = state[key];
+    }
+    syncExtraFilters();
+  }
+  function renderScores(rows) {
+    const aa = state.sort === 'aa';
+    const metric = scores.benchmarks[state.sort];
+    const caption = aa ? `AA Intelligence Index v${metric.version}` : 'Arena Text · Overall · Style Control';
+    const stamp = aa ? L('核对', 'Checked') + ' ' + formattedDate(metric.checkedAt) : L('榜单', 'Published') + ' ' + formattedDate(metric.publishedAt);
+    $('#rank-info').innerHTML = `<a class="subtle-link" href="${escape(metric.source)}" target="_blank" rel="noopener noreferrer">${caption}</a><span>${stamp}</span>`;
+    if (!rows.length) {
+      const other = aa ? 'arena' : 'aa';
+      const count = filters.select({ ...state, sort: other }).length;
+      const board = aa ? 'Arena' : 'AA';
+      $('#timeline').innerHTML = `<div class="empty-state"><h3>${L('当前条件下暂无已核对的成绩', 'No verified scores match these filters')}</h3>
+        ${count ? `<button class="text-button" data-board="${other}">${L('查看 ' + board + ' 的 ' + count + ' 条结果', 'View ' + count + ' on ' + board)}</button>` : '<button class="solid-button" data-reset>' + L('清除筛选', 'Reset filters') + '</button>'}</div>`;
+      return;
+    }
+    const body = rows.map(release => {
+      const score = filters.score(release, state.sort);
+      const org = escape(companyName(companyById.get(release.company)));
+      const access = accessFilterLabel(release.openness.status);
+      const context = filters.contextLimit(release, state);
+      const rate = filters.pricing(release, state);
+      const unit = rate && !rate.archived && !rate.announced && rate.tiers[0];
+      const pair = unit ? money(unit.input, rate.currency) + ' / ' + money(unit.output, rate.currency) : '';
+      const label = escape(score.model);
+      const detail = (section, value) => value ? `<button type="button" data-detail="${release.id}" data-detail-section="${section}" aria-haspopup="dialog">${value}</button>` : '—';
+      const mark = score.preliminary || score.estimated ? '*' : '';
+      const value = aa ? `<span class="score-track" aria-hidden="true"><span style="width:${Math.min(100, score.score)}%"></span></span><strong>${score.score}${mark}</strong>` : `<strong>${score.score}${mark}</strong> <small>±${score.confidenceInterval}</small>`;
+      const note = aa ? (score.modelPageOnly ? L('型号页', 'Model page') : '') : score.votes.toLocaleString('en-US') + L(' 票', ' votes');
+      return `<tr id="release-${release.id}" data-score="${score.score}" data-company="${release.company}" data-date="${release.date}">
+        <th scope="row"><div class="rank-model">${releaseIcon(release, 20)}<div><button type="button" data-detail="${release.id}" aria-haspopup="dialog">${label}</button>
+          <span class="rank-mobile">${org} · ${access} · ${dateMarkup(release)}</span></div></div></th>
+        <td>${org}<small>${access}</small></td><td>${dateMarkup(release)}</td>
+        <td class="rank-spec">${detail('specs', context ? tokenCount(context) : '')}</td>
+        <td class="rank-rate">${detail('pricing', pair)}</td>
+        <td class="rank-value">${detail('scores', value)}${note ? `<small>${note}</small>` : ''}</td></tr>`;
+    }).join('');
+    $('#timeline').innerHTML = `<table class="score-table" aria-label="${caption}"><thead><tr><th>${L('受测型号', 'Tested model')}</th><th>${L('机构', 'Organization')}</th><th>${L('发布日期', 'Released')}</th><th class="rank-spec">${L('上下文', 'Context')}</th><th class="rank-rate">${L('输入 / 输出起价', 'Input / output from')}</th><th class="rank-value">${aa ? L('AA 指数', 'AA Index') : L('偏好分数', 'Preference')}</th></tr></thead><tbody>${body}</tbody></table>
+      <p class="score-footnote">${L('仅列已核对的配置。价格按百万文本 tokens 计，点击数值可查适用条件。', 'Verified configurations only. Prices are per million text tokens. Select a value for details.')}${aa ? L('型号页表示该成绩来自同版指数的单独型号页。', 'Model page identifies scores verified separately on the same index version.') : L('偏好分数附置信区间和票数。', 'Preference scores include intervals and vote counts.')}</p>`;
   }
   function renderTimeline() {
     const filtered = orderedEntries;
@@ -377,6 +485,11 @@
     if (index >= visibleCount) { visibleLimit = index + 1; renderTimeline(); }
   }
   function scrollToYear(year) {
+    if (ranked(state)) {
+      $('.results-toolbar').scrollIntoView({ block: 'start', behavior: 'instant' });
+      sortButton.focus({ preventScroll: true });
+      return;
+    }
     const section = document.getElementById(`year-${year}`);
     if (!section) return;
     const heading = section.querySelector('h2');
@@ -411,7 +524,37 @@
   $('#openness-select')?.addEventListener('change', event => { state.openness = event.target.value; changeState(); });
   $('#chart-back').addEventListener('click', () => { state.year = 'all'; state.month = 'all'; changeState(); $('#annual-chart button:last-child')?.focus({ preventScroll: true }); });
   $('#milestone-only').addEventListener('change', event => { state.milestones = event.target.checked; changeState(); });
-  $('#sort-button').addEventListener('click', () => { state.sort = state.sort === 'asc' ? 'desc' : 'asc'; changeState(); });
+  function setSort(sort) {
+    const wasRanked = ranked(state);
+    const scrolled = window.scrollY > 0;
+    const before = $('.results-toolbar').getBoundingClientRect().top;
+    state.sort = sort;
+    if (!ranked(state)) state.best = false;
+    changeState('push', false);
+    if (scrolled && wasRanked !== ranked(state)) {
+      const offset = $('.results-toolbar').getBoundingClientRect().top - before;
+      window.scrollBy({ top: offset, behavior: 'instant' });
+    }
+  }
+  if (page === 'models') {
+    for (const code of Object.keys(raw.regions)) $('#region-select').add(new Option(regionName(code), code));
+    for (const key of ['region', 'context', 'recent', 'currency', 'input', 'output']) {
+      $('#' + key + '-select').addEventListener('change', event => {
+        state[key] = event.target.value;
+        if (key === 'currency') state.input = state.output = '';
+        changeState();
+      });
+    }
+    $('#best-only').addEventListener('change', event => { state.best = event.target.checked; changeState(); });
+    function searchRanking(event) {
+      if (event.isComposing || state.query === event.target.value) return;
+      state.query = event.target.value;
+      changeState('replace');
+    }
+    $('#rank-search').addEventListener('input', searchRanking);
+    $('#rank-search').addEventListener('compositionend', searchRanking);
+    sortButton.addEventListener('change', event => setSort(event.target.value));
+  } else sortButton.addEventListener('click', () => setSort(state.sort === 'asc' ? 'desc' : 'asc'));
   $('#reset-filters').addEventListener('click', () => { reset(); $('[data-company-filter="all"]').focus({ preventScroll: true }); });
   $('#company-multi').addEventListener('change', event => { state = filters.setMultiSelect(state, event.target.checked); changeState(); });
   $('#company-disclosure').addEventListener('click', () => { companiesExpanded = !companiesExpanded; renderCompanyDisclosure(); });
@@ -455,11 +598,14 @@
       if (key.startsWith('company:')) state.companies.delete(key.slice(8));
       else if (key === 'year') { state.year = 'all'; state.month = 'all'; }
       else if (key === 'query') state.query = '';
-      else if (key === 'milestones') state.milestones = false;
+      else if (key === 'best' || key === 'milestones') state[key] = false;
+      else if (key === 'input' || key === 'output') state[key] = '';
+      else if (['region', 'context', 'recent'].includes(key)) state[key] = 'all';
       else if (['month', 'category', 'task', 'openness'].includes(key)) state[key] = 'all';
       changeState();
       ($('#active-filters button') || $('#sort-button')).focus({ preventScroll: true });
-    } else if (button.hasAttribute('data-reset')) { reset(); $('#sort-button').focus(); }
+    } else if (button.hasAttribute('data-board')) { setSort(button.dataset.board); sortButton.focus({ preventScroll: true }); }
+    else if (button.hasAttribute('data-reset')) { reset(); $('#sort-button').focus(); }
     else if (button.hasAttribute('data-show-more')) showMore();
     else if (button.hasAttribute('data-show-all')) showMore(true);
   });
@@ -468,7 +614,7 @@
     if (record?.sections.includes(page)) revealEntry(catalog.get(record.parentKey).release.id);
   });
   window.addEventListener('hashchange', revealYearHash);
-  window.addEventListener('beforeprint', () => { visibleLimit = orderedEntries.length; renderTimeline(); });
+  window.addEventListener('beforeprint', () => { if (ranked(state)) return; visibleLimit = orderedEntries.length; renderTimeline(); });
   window.addEventListener('scroll', () => {
     if (scrollFrame) return;
     scrollFrame = requestAnimationFrame(() => { updateActiveYear(); scrollFrame = 0; });

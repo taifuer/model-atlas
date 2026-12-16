@@ -386,7 +386,7 @@ for (const language of ['zh', 'en']) {
       const headings = Array.from(scoreHtml.matchAll(/<div class="benchmark-heading">[\s\S]*?<\/strong><\/div>/g), match => match[0]);
       for (const score of Object.values(scores)) assert.ok(headings.some(heading => heading.includes(escape(score.model)) && heading.includes(`<strong>${score.score}`)), `${record.key}: exact model configuration adjacent to score`);
       if (scores.arena) {
-        assert.ok(scoreHtml.includes(`${language === 'en' ? 'Leaderboard date' : '榜单日期'} ${current.MODEL_ATLAS_SCORES.benchmarks.arena.publishedAt.replaceAll('-', '.')}`), `${record.key}: actual Arena publication date`);
+        assert.ok(scoreHtml.includes(`${language === 'en' ? 'Leaderboard date' : '榜单日期'} ${(scores.arena.publishedAt || current.MODEL_ATLAS_SCORES.benchmarks.arena.publishedAt).replaceAll('-', '.')}`), `${record.key}: actual Arena publication date`);
       }
     }
   });
@@ -396,7 +396,14 @@ for (const language of ['zh', 'en']) {
     for (const record of current.ATLAS_CATALOG.entries.filter(record => record.section !== 'models')) {
       const html = fixtureDetail(record, language);
       assert.equal(section(html, 'detail-pricing'), '', `${record.key}: no model pricing`);
-      assert.equal(section(html, 'detail-scores'), '', `${record.key}: no model scores`);
+      const agent = record.section === 'agents' && current.MODEL_ATLAS_SCORES.agentEntries?.[record.release.id];
+      const result = section(html, 'detail-scores');
+      if (agent) {
+        for (const value of [agent.name, agent.model, agent.source, '<strong>' + agent.score + '</strong>', agent.checkedAt.replaceAll('-', '.')]) {
+          assert.ok(result.includes(value), record.key + ': agent-specific score');
+        }
+        assert.doesNotMatch(result, /Intelligence Index|Arena Text/);
+      } else assert.equal(result, '', record.key + ': no model scores');
       const specs = section(html, 'detail-specs');
       const hardware = record.section === 'hardware' && record.release.hardware;
       assert.equal(Boolean(specs), Boolean(hardware), `${record.key}: only documented hardware specs`);
@@ -485,7 +492,7 @@ test('the unfiltered timeline and Explore show every dated DeepSeek release exac
     }
   }
   assert.equal(globals.MODEL_ATLAS_PRICES.entries['deepseek-v4-1-flash'], undefined);
-  assert.equal(globals.MODEL_ATLAS_SCORES.entries['deepseek-v4-1-flash-1214']?.aa, undefined);
+  assert.equal(globals.MODEL_ATLAS_SCORES.entries['deepseek-v4-1-flash-1214'].aa.score, 41);
 });
 
 test('each related release matches its own attributes and contributes exactly once to filtered counts', () => {
@@ -546,6 +553,12 @@ test('benchmarks have navigable anchors and whole aliases outrank incidental sub
 
 test('model and agent launches keep their event dates in search, filters and Explore', () => {
   const cases = [
+    ['models', 'seedance-2-6', '2026-12-16', 'bytedance', 'task=video-generation', 'Seedance 2.6'],
+    ['models', 'seed-2-2-turbo', '2026-12-16', 'bytedance', 'task=language', 'Seed 2.2 Turbo'],
+    ['models', 'seed-world-1-0-preview', '2026-12-16', 'bytedance', 'task=world-simulation', 'Seed World'],
+    ['models', 'lyria-4', '2026-12-15', 'google', 'task=audio-generation', 'Lyria 4'],
+    ['models', 'gemini-decision-2', '2026-12-15', 'google', 'task=decision', 'Gemini Decision 2'],
+    ['agents', 'skydive', '2026-12-14', 'openai', 'category=general', 'Skydive'],
     ['models', 'pixverse-v7', '2026-12-15', 'aisphere', 'task=video-generation', 'PixVerse V7'],
     ['models', 'seed3d-3-0', '2026-12-14', 'bytedance', 'task=3d-generation', 'Seed3D 3.0'],
     ['agents', 'gemini-agent-personal', '2026-12-14', 'google', 'category=general', 'Gemini agent'],
@@ -580,4 +593,60 @@ test('Ling weight settings and the hosted context window remain separate', () =>
   const { variants } = globals.MODEL_ATLAS_SPECS.entries['ling-3-2-air'];
   assert.equal(variants.find(v => v.basis === 'weights').contextTokens, 262144);
   assert.equal(variants.find(v => v.basis === 'api').contextTokens, '1M');
+});
+
+function modelFilters(scores = globals.MODEL_ATLAS_SCORES.entries) {
+  return globals.ATLAS_FILTERS.create(catalog.sections.models.data, catalog.searchIndex('models'), catalog.get, {
+    scores, prices: globals.MODEL_ATLAS_PRICES.entries, specs: globals.MODEL_ATLAS_SPECS.entries,
+  });
+}
+
+test('model rankings keep independently tested versions, with no crossover between leaderboards', () => {
+  const f = modelFilters();
+  const ids = query => Array.from(f.ordered(f.read(query)), item => item.id);
+  const aa = ids('sort=aa');
+  const arena = ids('sort=arena');
+  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [50, 61, 83]);
+  assert.ok(aa.includes('gpt-6-2-sol') || arena.includes('gpt-6-2-sol'));
+  assert.ok(!arena.includes('deepseek-v4-1-flash') && !arena.includes('deepseek-v4-1-flash-1214'));
+  assert.deepEqual(ids('sort=aa&q=deepseek+1214+max'), ['deepseek-v4-1-flash-1214']);
+  assert.deepEqual(ids('sort=aa&best=1&companies=deepseek'), ['deepseek-v4-1-flash-1214']);
+  assert.deepEqual(ids('sort=aa&best=1&region=cn&openness=open').slice(0, 2), ['kimi-k3-1-pro', 'deepseek-v4-1-flash-1214']);
+  for (const board of ['aa', 'arena']) {
+    const state = f.read('sort=' + board);
+    const all = f.ordered(state);
+    assert.equal(Object.values(f.companyCounts(state)).reduce((x, y) => x + y), all.length);
+    for (const [i, release] of all.entries()) {
+      const result = f.score(release, board);
+      assert.ok(!result.archived && (!i || f.score(all[i - 1], board).score >= result.score));
+      if (result.priceVariant !== undefined) assert.equal(f.pricing(release, state)?.name ?? null, result.priceVariant);
+      if (result.contextVariant) assert.ok(f.contextLimit(release, state) > 0);
+    }
+  }
+  const tie = modelFilters(Object.fromEntries(['1017', '1214'].map(id => ['deepseek-v4-1-flash-' + id, { aa: { score: 42 } }])));
+  assert.equal(tie.ordered(tie.read('sort=aa&best=1')).length, 2);
+  assert.deepEqual(ids('sort=aa&best=1&companies=deepseek&month=10&year=2026'), ['deepseek-v4-1-flash-1017']);
+});
+
+test('country, release window, context and price filters use known values and round-trip in URLs', () => {
+  const f = modelFilters();
+  const raw = catalog.sections.models.data;
+  const companies = Array.from(raw.allCompanies || raw.companies, row => row.id);
+  assert.deepEqual(Object.keys(raw.organizationRegions).sort(), companies.sort());
+  for (const region of Object.values(raw.organizationRegions)) assert.ok(Object.hasOwn(raw.regions, region));
+  const query = 'sort=aa&region=cn&context=1M&recent=7&input=1&output=5&best=1';
+  const state = f.read(query);
+  assert.deepEqual(f.read(f.serialize(state, 'en')), state);
+  assert.ok(f.ordered(state).some(item => item.id === 'deepseek-v4-1-flash-1214'));
+  const ids = query => Array.from(f.ordered(f.read(query)), row => row.id);
+  assert.ok(ids('input=3&output=15&currency=CNY').includes('seed-2-2-turbo'));
+  assert.ok(!ids('input=3&output=15').includes('seed-2-2-turbo'));
+  assert.ok(!ids('sort=aa&input=30').includes('muse-wonder'));
+  assert.ok(ids('sort=arena&input=30').includes('muse-wonder'));
+  assert.ok(!ids('context=1M&sort=aa').includes('lfm-3'));
+  assert.ok(!ids('context=128K&sort=arena').includes('deepseek-v3-2'));
+  assert.ok(!ids('recent=7').includes('deepseek-v4-1-flash-1017'));
+  assert.equal(f.read('sort=bogus&best=1').best, false);
+  const agents = globals.ATLAS_FILTERS.create(catalog.sections.agents.data, catalog.searchIndex('agents'), catalog.get);
+  assert.deepEqual(agents.read(query), agents.read(''));
 });

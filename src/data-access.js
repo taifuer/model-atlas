@@ -1321,6 +1321,31 @@
   }
 });
   Object.assign(models, {
+    "seedance-2-6": {
+      "status": "closed",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html",
+      "checkedAt": "2026-12-16"
+    },
+    "seed-world-1-0-preview": {
+      "status": "closed",
+      "source": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement",
+      "checkedAt": "2026-12-16"
+    },
+    "seed-2-2-turbo": {
+      "status": "closed",
+      "source": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement",
+      "checkedAt": "2026-12-16"
+    },
+    "lyria-4": {
+      "status": "closed",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "checkedAt": "2026-12-16"
+    },
+    "gemini-decision-2": {
+      "status": "closed",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "checkedAt": "2026-12-16"
+    },
     "pixverse-v7": {
       "status": "closed",
       "source": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
@@ -1605,6 +1630,11 @@
     }
   });
   Object.assign(agents, {
+    "skydive": {
+      "status": "closed",
+      "source": "https://openai.com/index/meet-skydive/",
+      "checkedAt": "2026-12-16"
+    },
     "gemini-agent-personal": {
       "status": "closed",
       "source": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",

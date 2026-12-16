@@ -9,7 +9,40 @@
     const text = record.haystack ?? record;
     return terms.every(term => text.includes(term));
   }
-  function create(raw, searchIndex, getEntry) {
+  const ranked = state => state.sort === 'aa' || state.sort === 'arena';
+  const contextSizes = { '128K': 128000, '256K': 256000, '1M': 1000000 };
+  const limits = { input: ['1', '3', '10', '30'], output: ['5', '15', '40', '100'] };
+  const budget = state => Boolean(state.input || state.output);
+  function tokens(value) {
+    if (typeof value === 'number') return value;
+    const match = /^(\d+(?:\.\d+)?)([KM])$/.exec(value);
+    return match ? Number(match[1]) * (match[2] === 'M' ? 1e6 : 1e3) : 0;
+  }
+  function create(raw, searchIndex, getEntry, facts = {}) {
+    const models = Boolean(raw.organizationRegions);
+    function score(release, sort) {
+      const result = facts.scores?.[release.id]?.[sort];
+      if (result && Number.isFinite(result.score) && !result.archived) return result;
+    }
+    // A release may group several siblings. Keep the evaluated variant's rate separate.
+    function pricing(release, state) {
+      const prices = facts.prices?.[release.id];
+      if (!prices) return;
+      if (ranked(state)) {
+        const variant = score(release, state.sort)?.priceVariant;
+        if (variant === null) return;
+        if (variant) return prices.variants.find(row => row.name === variant);
+      }
+      return prices.cardVariant ? prices.variants.find(row => row.name === prices.cardVariant) : prices.variants[0];
+    }
+    function contextLimit(release, state) {
+      let variants = facts.specs?.[release.id]?.variants || [];
+      // A grouped release's price chip may describe a different variant than its specification.
+      if (budget(state) && !ranked(state) && facts.prices?.[release.id]?.separateContext) return 0;
+      const model = ranked(state) && score(release, state.sort)?.contextVariant;
+      if (model) variants = variants.filter(row => row.name === model);
+      return Math.max(0, ...variants.filter(row => row.basis !== 'benchmark').map(row => tokens(row.contextTokens)));
+    }
     const releases = raw.releases;
     const versions = releases.flatMap(release => [release, ...(release.history || [])]);
     const firstYear = Math.min(...versions.map(release => Number(release.date.slice(0, 4))));
@@ -23,6 +56,7 @@
       const year = years.includes(params.get('year')) ? params.get('year') : 'all';
       const requestedMonth = params.get('month') || '';
       const month = year !== 'all' && /^(0[1-9]|1[0-2])$/.test(requestedMonth) && `${year}-${requestedMonth}` <= raw.asOf.slice(0, 7) ? requestedMonth : 'all';
+      const sort = models && ['aa', 'arena'].includes(params.get('sort')) ? params.get('sort') : params.get('sort') === 'asc' ? 'asc' : 'desc';
       return {
         companies,
         multiSelect: params.get('multi') === '1' || companies.size > 1,
@@ -32,7 +66,14 @@
         openness: raw.accessFilter !== false && accessTypes.has(params.get('openness')) ? params.get('openness') : 'all',
         query: (params.get('q') || '').slice(0, 300),
         milestones: params.get('milestones') === '1',
-        sort: params.get('sort') === 'asc' ? 'asc' : 'desc',
+        sort,
+        best: ranked({ sort }) && params.get('best') === '1',
+        region: Object.hasOwn(raw.regions || {}, params.get('region')) ? params.get('region') : 'all',
+        context: models && Object.hasOwn(contextSizes, params.get('context')) ? params.get('context') : 'all',
+        recent: models && ['7', '30'].includes(params.get('recent')) ? params.get('recent') : 'all',
+        currency: models && params.get('currency') === 'CNY' ? 'CNY' : 'USD',
+        input: models && limits.input.includes(params.get('input')) ? params.get('input') : '',
+        output: models && limits.output.includes(params.get('output')) ? params.get('output') : '',
         view: ['detail', 'compact'].includes(params.get('view')) ? params.get('view') : savedView === 'compact' ? 'compact' : 'detail',
       };
     }
@@ -62,6 +103,19 @@
     // Search can also target configurations and rollouts inside a release.
     function matches(release, state, omitted = []) {
       const ignore = key => omitted.includes(key);
+      if (ranked(state) && !score(release, state.sort)) return false;
+      if (state.region && state.region !== 'all' && raw.organizationRegions[release.company] !== state.region) return false;
+      if (state.context && state.context !== 'all' && contextLimit(release, state) < contextSizes[state.context]) return false;
+      if (state.recent && state.recent !== 'all') {
+        const age = (Date.parse(raw.asOf) - Date.parse(release.date)) / 86400000;
+        if (release.date.length !== 10 || age < 0 || age >= Number(state.recent)) return false;
+      }
+      if (budget(state)) {
+        const variant = pricing(release, state);
+        if (!variant || variant.currency !== state.currency || variant.archived || variant.announced) return false;
+        const rate = variant.tiers[0];
+        if (['input', 'output'].some(key => state[key] && (!Number.isFinite(rate?.[key]) || rate[key] > Number(state[key])))) return false;
+      }
       if (!ignore('companies') && state.companies.size && !state.companies.has(release.company)) return false;
       if (!ignore('year') && state.year !== 'all' && !release.date.startsWith(state.year)) return false;
       if (!ignore('month') && state.month !== 'all' && release.date.slice(5, 7) !== state.month) return false;
@@ -74,13 +128,28 @@
       const exact = query.includes(':') && getEntry?.(query.toLowerCase());
       if (exact) return release === exact.release;
       const terms = query.split(/\s+/).map(normalize).filter(Boolean);
-      return matchesText(searchIndex.get(release.id), terms);
+      const record = searchIndex.get(release.id);
+      if (!ranked(state)) return matchesText(record, terms);
+      const name = normalize(score(release, state.sort).model);
+      return matchesText({ ...record, haystack: name + ' ' + (record?.haystack ?? record ?? '') }, terms);
     }
     function matchingReleases(release, state, omitted) {
       return [release, ...(release.history || [])].filter(item => matches(item, state, omitted));
     }
     function select(state, omitted = []) {
-      return (state.query.trim() ? versions : releases).filter(release => matches(release, state, omitted));
+      const expand = state.query.trim() || ranked(state) || (state.context && state.context !== 'all') || budget(state);
+      const items = (expand ? versions : releases).filter(release => matches(release, state, omitted));
+      if (!ranked(state) || !state.best) return items;
+      const top = new Map();
+      for (const item of items) {
+        top.set(item.company, Math.max(top.get(item.company) ?? -Infinity, score(item, state.sort).score));
+      }
+      return items.filter(item => score(item, state.sort).score === top.get(item.company));
+    }
+    function ordered(state) {
+      const byDate = (a, b) => b.date.localeCompare(a.date);
+      if (!ranked(state)) return select(state).sort((a, b) => state.sort === 'asc' ? -byDate(a, b) : byDate(a, b));
+      return select(state).sort((a, b) => score(b, state.sort).score - score(a, state.sort).score || byDate(a, b) || a.id.localeCompare(b.id));
     }
     function annualCounts(state) {
       const counts = Object.fromEntries([...years].reverse().map(year => [year, 0]));
@@ -113,16 +182,21 @@
       if (state.openness !== 'all') params.set('openness', state.openness);
       if (state.query) params.set('q', state.query);
       if (state.milestones) params.set('milestones', '1');
-      if (state.sort === 'asc') params.set('sort', 'asc');
+      if (state.sort !== 'desc') params.set('sort', state.sort);
+      if (ranked(state) && state.best) params.set('best', '1');
+      for (const key of ['context', 'region', 'recent', 'input', 'output']) {
+        if (state[key] && state[key] !== 'all') params.set(key, state[key]);
+      }
+      if (budget(state) && state.currency === 'CNY') params.set('currency', 'CNY');
       params.set('view', state.view);
       return params.toString();
     }
     function hasFilters(state) {
-      return Boolean(state.companies.size || state.year !== 'all' || state.category !== 'all' || (state.task && state.task !== 'all') || state.openness !== 'all' || state.query || state.milestones);
+      return Boolean(state.best || budget(state) || [state.context, state.region, state.recent].some(value => value && value !== 'all') || state.companies.size || state.year !== 'all' || state.category !== 'all' || (state.task && state.task !== 'all') || state.openness !== 'all' || state.query || state.milestones);
     }
-    return { years, read, chooseCompany, setMultiSelect, select, matches, matchingReleases, annualCounts, monthlyCounts, companyCounts, serialize, hasFilters };
+    return { years, read, chooseCompany, setMultiSelect, select, ordered, score, pricing, contextLimit, matches, matchingReleases, annualCounts, monthlyCounts, companyCounts, serialize, hasFilters };
   }
-  const api = { create, normalize, matchesText };
+  const api = { create, normalize, matchesText, ranked, limits, tokens };
   if (typeof window !== 'undefined') window.ATLAS_FILTERS = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

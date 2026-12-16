@@ -1,5 +1,31 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "seedance-2-6": {
+    "summary": "Seedance 2.6 uses references to create, edit and extend videos, with steadier motion and continuity across cuts.",
+    "details": "ByteDance announced flagship and Flash versions at Volcengine FORCE. Its martial arts demonstrations combined character movement, camera direction and effects across shots.",
+    "dateNote": "Dated to the conference announcement. API access was scheduled to follow."
+  },
+  "seed-world-1-0-preview": {
+    "summary": "Seed-World builds interactive worlds from images. Users can navigate with a mouse and keyboard, drag objects or describe changes in words.",
+    "details": "The model generates synchronized sound and visuals in real time and tracks changes to objects and scene layout. Volcengine offers API access by invitation.",
+    "dateNote": "Dated to the public demonstration at FORCE. The 261215 checkpoint was listed for invited testers."
+  },
+  "seed-2-2-turbo": {
+    "summary": "Seed 2.2 Turbo accepts audio, video, images and text. It plans tasks and calls tools to research topics, analyze data and write long documents.",
+    "details": "The separate Turbo endpoint supports structured output and adjustable reasoning effort. Reasoning tokens and the final response share the output budget.",
+    "dateNote": "Doubao Work introduced the 2.2 preview on December 14. The Turbo checkpoint is dated 261215 and was announced at FORCE on December 16.",
+    "name": "Doubao Seed 2.2 Turbo"
+  },
+  "lyria-4": {
+    "summary": "Lyria 4 builds songs around a hummed melody, a drum loop or an existing recording. Musicians can rewrite a section or replace an instrument.",
+    "details": "The model plans the structure before generating music. Artists can keep the vocals and arrangement they like while editing selected passages. Initial access included Google Flow Music, Google AI Studio and the Gemini API.",
+    "dateNote": "Google announced the model and began its rollout on this date."
+  },
+  "gemini-decision-2": {
+    "summary": "Gemini Decision 2 scores multiple questions in a single pass, returning probabilities for each choice for classification, moderation and filtering.",
+    "details": "Developers can ask sets of predefined questions about text, images, audio, video or PDFs. The Gemini Decisions API charges $0.10 per million input tokens with no output fee for probabilities.",
+    "dateNote": "Google made the model available through the Gemini Decisions API and began a public preview for business customers."
+  },
   "pixverse-v7": {
     "summary": "V7 combines image, video and audio references to generate video with sound. Creators can time cuts, actions and dialogue to a tenth of a second.",
     "details": "Creators can add timestamps to a prompt to specify when to cut to another shot or start the music. The long-video beta generates up to 60 seconds of video with sound in a single pass, with up to 40 shots.",
@@ -1507,6 +1533,7 @@ window.MODEL_ATLAS_EN = {
   }
 };
 window.ATLAS_TAGS_EN = {
+  "决策": "Decision",
   "世界模型": "World model",
   "场景控制": "Scene control",
   "预览": "Preview",

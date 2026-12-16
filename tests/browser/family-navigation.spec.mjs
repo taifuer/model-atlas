@@ -8,7 +8,7 @@ for (const language of ['zh', 'en']) {
     const latest = page.locator('#release-deepseek-v4-1-flash-1214');
     await expect(latest).toHaveAttribute('data-date', '2026-12-14');
     await expect(latest.locator('.card-title')).toHaveText('DeepSeek-V4.1-Flash-1214');
-    await expect(latest.locator('[data-detail-section="scores"]')).toHaveCount(0);
+    await expect(latest.locator('[data-detail-section="scores"]')).toContainText('41');
     await latest.locator('.card-title button').click();
     const dialog = page.locator('#detail-dialog');
     await expect(dialog.locator('.detail-specs')).toContainText('384K');
@@ -186,3 +186,48 @@ for (const language of ['zh', 'en']) {
     await expect(page.locator('#detail-dialog .detail-overview')).toBeVisible();
   });
 }
+
+test('model rankings, board-specific search and shareable filters @smoke', async ({ page, isMobile }) => {
+  await page.goto('/index.html');
+  const sort = page.locator('#sort-button');
+  const rows = page.locator('.score-table tbody tr');
+  const search = page.locator('#rank-search');
+  await sort.selectOption('aa');
+  await expect(rows).toHaveCount(50);
+  await expect(page.locator('#activity')).toBeHidden();
+  await search.fill('1214');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toHaveAttribute('data-score', '41');
+  await rows.locator('.rank-value button').click();
+  await expect(page.locator('#detail-dialog .detail-scores')).toContainText('1214');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#detail-dialog')).toBeHidden();
+  await sort.selectOption('arena');
+  await expect(rows).toHaveCount(0);
+  await page.locator('[data-board="aa"]').click();
+  await expect(rows).toHaveCount(1);
+  await search.fill('');
+  await sort.selectOption('arena');
+  await expect(rows).toHaveCount(61);
+  await expect(rows.first().locator('.rank-value')).toContainText('±');
+  await expect(rows.first().locator('.rank-value')).toContainText('票');
+  await page.locator(isMobile ? '#filter-toggle' : '#more-toggle').click();
+  await page.locator('#region-select').selectOption('cn');
+  await page.locator('#context-select').selectOption('1M');
+  await page.locator('#best-only').check();
+  await expect(page).toHaveURL(/best=1/);
+  const count = await rows.count();
+  expect(count).toBeGreaterThan(0);
+  await page.reload();
+  await expect(rows).toHaveCount(count);
+  await expect(page.locator('#best-only')).toBeChecked();
+  await expect(page.locator('#region-select')).toHaveValue('cn');
+  await expect(page.locator('#context-select')).toHaveValue('1M');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThan(2);
+  await page.locator('#reset-filters').click();
+  await expect(rows).toHaveCount(61);
+  await sort.selectOption('desc');
+  await expect(page.locator('#activity')).toBeVisible();
+  await expect(page.locator('.view-switch')).toBeVisible();
+  await expect(rows).toHaveCount(0);
+});

@@ -62,6 +62,8 @@
       ['qwen-4-max', 'qwen-4-max-preview'],
       ['ling-3-1-flash', 'ling-3-1-flash-1019', 'ling-3-2-flash', 'ling-3-2-air'],
       ['inkling-2-small', 'inkling-2-mini'],
+      ['seed-2-2-preview', 'seed-2-2-turbo'],
+      ['seedance-2-0', 'seedance-2-5', 'seedance-2-6'],
       ['seed-2-1', 'seed-2-1-pro-0915'],
     ],
     AGENT_ATLAS: [

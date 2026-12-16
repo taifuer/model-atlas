@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-15",
-  "updatedAt": "2026-12-15",
+  "asOf": "2026-12-16",
+  "updatedAt": "2026-12-16",
   "companies": [
     {
       "id": "anthropic",
@@ -2740,10 +2740,41 @@ window.AGENT_ATLAS = {
         "dateNote": "Google introduced an experimental feature in November 2025. The new personal agent with proactive updates and continuous conversation began rolling out on December 14, 2026.",
         "name": "Gemini agent (personal)"
       }
+    },
+    {
+      "id": "skydive",
+      "date": "2026-12-14",
+      "name": "Skydive",
+      "company": "openai",
+      "category": "general",
+      "kind": "product",
+      "summary": "在 ChatGPT 桌面端用语音或文字指挥智能体操作电脑，并在执行过程中随时调整指令。",
+      "details": "Skydive 根据屏幕变化在本机应用间执行操作。首批面向 macOS 上的 Business Premium 和部分地区的 Pro 用户开放，Pro 首发范围不含欧洲经济区、英国及瑞士。",
+      "dateNote": "采用 OpenAI 开始向 macOS 用户推送的日期。",
+      "tags": [
+        "计算机操作"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "OpenAI Skydive",
+        "ChatGPT Skydive"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · Skydive 发布",
+          "titleEn": "OpenAI · Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/"
+        }
+      ],
+      "en": {
+        "summary": "Skydive lets users direct an agent by voice or text in the ChatGPT desktop app and change instructions as it works.",
+        "details": "Skydive responds to changes on screen as it works across local apps. The initial macOS rollout covered Business Premium users worldwide and Pro users outside the European Economic Area, the UK and Switzerland.",
+        "dateNote": "Dated to the start of the macOS rollout."
+      }
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-15",
+    "checkedAt": "2026-12-16",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

@@ -140,6 +140,11 @@
   }
   function benchmarkScores() {
     const data = window.MODEL_ATLAS_SCORES;
+    const agent = page === 'agents' && data?.agentEntries?.[id];
+    if (agent) {
+      const title = L('智能体评测', 'Agent benchmark');
+      return `<section class="detail-scores" aria-labelledby="${headingId('scores')}">${sectionHeading('scores', title)}<div class="benchmark-record"><div class="benchmark-heading"><div class="benchmark-identity"><${variantTag}>${escape(agent.name)}</${variantTag}><p class="benchmark-model">${escape(agent.model)}</p></div><strong>${agent.score}</strong></div><p class="benchmark-meta">${L('核对日期', 'Checked')} ${formattedDate(agent.checkedAt)}</p><a href="${escape(agent.source)}" target="_blank" rel="noopener noreferrer">${L('评测来源', 'Evaluation source')}</a></div></section>`;
+    }
     const entry = page === 'models' && data?.entries[id];
     if (!entry) return '';
     const records = Object.entries(entry).map(([key, score]) => {
@@ -148,7 +153,7 @@
       const checkedAt = score.checkedAt || metric.checkedAt || data.checkedAt;
       const caveat = score.estimated ? L('AA 估算值', 'AA estimate') : score.preliminary ? L('初步结果', 'Preliminary result') : '';
       const note = english ? score.noteEn : score.note;
-      const extra = key === 'arena' ? `${L('榜单日期', 'Leaderboard date')} ${formattedDate(metric.publishedAt)} · ${score.votes.toLocaleString('en-US')} ${L('次投票', 'votes')}${caveat ? ` · ${caveat}` : ''}` : caveat;
+      const extra = key === 'arena' ? `${L('榜单日期', 'Leaderboard date')} ${formattedDate(score.publishedAt || metric.publishedAt)} · ${score.votes.toLocaleString('en-US')} ${L('次投票', 'votes')}${caveat ? ` · ${caveat}` : ''}` : caveat;
       return `<div class="benchmark-record"><div class="benchmark-heading"><div class="benchmark-identity"><${variantTag}>${escape(title)}</${variantTag}><p class="benchmark-model">${escape(score.model)}</p></div><strong>${score.score}${score.confidenceInterval ? `<span> ±${score.confidenceInterval}</span>` : ''}${score.estimated || score.preliminary ? '<sup>*</sup>' : ''}</strong></div><p class="benchmark-meta">${L('核对日期', 'Checked')} <time datetime="${escape(checkedAt)}">${formattedDate(checkedAt)}</time>${extra ? ` · ${escape(extra)}` : ''}</p>${note ? `<p class="spec-note">${escape(note)}</p>` : ''}<a href="${escape(score.source)}" target="_blank" rel="noopener noreferrer">${L('评测来源', 'Evaluation source')}</a></div>`;
     }).join('');
     return `<section class="detail-scores" aria-labelledby="${headingId('scores')}">${sectionHeading('scores', L('评测分数', 'Benchmark scores'), '', `about.html?lang=${language}#scores`, L('评测口径', 'Methodology'))}${records}<p class="spec-note">${L('AA 衡量基准任务能力；Arena Text Overall（风格控制）反映文本对话偏好，± 为榜单置信区间。两者不直接换算。分数对应上述型号和推理配置，不代表整个系列或发布时的成绩。', 'AA measures benchmark-task performance; Arena Text Overall with Style Control reflects text-chat preferences, with the leaderboard confidence interval shown as ±. The scales are not interchangeable. Scores describe the listed configurations, not an entire family or performance at launch.')}</p></section>`;

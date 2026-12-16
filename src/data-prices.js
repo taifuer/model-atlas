@@ -199,6 +199,28 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
     }
   },
   "entries": {
+    "seed-2-2-turbo": {
+      "variants": [
+        {
+          "name": "doubao-seed-2-2-turbo-261215",
+          "currency": "CNY",
+          "tiers": [
+            {
+              "input": 3,
+              "output": 15,
+              "label": "非音频输入，最高 1024K",
+              "labelEn": "Non-audio input up to 1024K"
+            }
+          ],
+          "sources": [
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-16",
+      "note": "音频输入另计，每百万 token 45 元。",
+      "noteEn": "Audio input costs CNY 45 per million tokens."
+    },
     "deepseek-v4-1-flash-1214": {
       "variants": [
         {
@@ -2024,6 +2046,7 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       "noteEn": "Current international Pay-as-you-go Standard rates, excluding Priority, Highspeed, and Token Plan subscriptions."
     },
     "mimo-v2-6": {
+      "separateContext": true,
       "cardScope": "variant",
       "variants": [
         {
@@ -2061,6 +2084,7 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       "noteEn": "USD rates for the overseas real-time API. Mainland China has separate CNY rates; Batch and Ultraspeed are excluded."
     },
     "mimo-v2-5": {
+      "separateContext": true,
       "cardScope": "variant",
       "variants": [
         {

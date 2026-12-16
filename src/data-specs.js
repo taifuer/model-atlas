@@ -5,6 +5,94 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "seed-2-2-turbo": {
+      "variants": [
+        {
+          "name": "doubao-seed-2-2-turbo-261215",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "contextTokens": "1024K",
+          "outputTokens": "256K",
+          "sources": [
+            "https://docs.volcengine.com/docs/ark/model-list?lang=zh",
+            "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    "lyria-4": {
+      "variants": [
+        {
+          "name": "Lyria 4",
+          "basis": "release",
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ],
+          "sources": [
+            "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    "gemini-decision-2": {
+      "variants": [
+        {
+          "name": "Gemini Decision 2",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "contextTokens": "262K",
+          "sources": [
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+            "https://artificialanalysis.ai/decision-models/gemini-decision-2"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-16",
+      "note": "上下文取自 AA 的型号页。输出为各选项的概率。",
+      "noteEn": "Context length as reported by AA. The model returns probabilities for each choice."
+    },
+    "seedance-2-6": {
+      "variants": [
+        {
+          "name": "Seedance 2.6 / Flash",
+          "basis": "release",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
+          ],
+          "sources": [
+            "https://www.ithome.com/1/042/676.htm"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-16",
+      "note": "列出大会演示的参考与编辑任务。",
+      "noteEn": "Covers the reference and editing tasks shown at the announcement."
+    },
     "pixverse-v7": {
       "checkedAt": "2026-12-15",
       "variants": [
