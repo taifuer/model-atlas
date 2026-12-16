@@ -522,14 +522,15 @@ body.modal-open .back-to-top { display: none; }
 .company-chip:disabled { cursor: not-allowed; background: var(--surface); }
 .company-chip[aria-pressed="true"] { border-color: #a7bfaf; }
 .company-chip[aria-pressed="true"] .chip-count { color: var(--accent); }
-.active-filter-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px 12px; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); }
-.active-filters { display: flex; gap: 7px; flex-wrap: wrap; min-width: 0; }
-.active-filter-row .reset-button { min-height: 30px; padding: 3px 4px; white-space: nowrap; font-size: 12px; }
+.active-filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); }
+.active-filters { display: contents; }
+.active-filter-row .reset-button, .filter-chip { display: inline-flex; align-items: center; min-height: 34px; font-size: 12px; line-height: 1.5; }
+.active-filter-row .reset-button { padding: 3px 8px; white-space: nowrap; }
 .company-disclosure { flex-shrink: 0; min-height: 40px; margin: 0; padding: 4px 10px; border: 0; background: transparent; color: var(--muted); font-size: 12px; white-space: nowrap; border-radius: 5px; }
 .company-disclosure:hover { color: var(--accent); background: var(--surface); }
-.filter-chip { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 30px; padding: 3px 10px; border: 1px solid #d8e5dc; border-radius: 6px; color: var(--accent); background: var(--accent-soft); font-size: 12px; }
+.filter-chip { gap: 10px; max-width: 100%; padding: 3px 10px; border: 1px solid #d8e5dc; border-radius: 6px; color: var(--accent); background: var(--accent-soft); }
 .filter-chip > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.filter-chip > span:last-child { flex-shrink: 0; font-size: 16px; }
+.filter-chip > span:last-child { flex-shrink: 0; font-size: 16px; line-height: 1; }
 .filter-chip:hover { border-color: var(--accent); }
 .results-toolbar, .results-actions { flex-wrap: wrap; }
 .view-switch { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
@@ -612,12 +613,11 @@ body.modal-open .back-to-top { display: none; }
 @media (max-width: 760px) {
   .filter-options { width: 100%; }
   select { height: 44px; }
-  .filter-chip { min-height: 36px; }
+  .active-filter-row .reset-button, .filter-chip { min-height: 36px; }
   .view-switch button { min-height: 36px; }
   .compact-card { grid-template-columns: 42px minmax(0, 1fr) 96px; gap: 10px; }
   .fact-chip { min-height: 28px; }
   #chart-back { min-height: 36px; }
-  .active-filter-row .reset-button { min-height: 36px; }
   .card-heading { justify-content: flex-start; column-gap: 10px; row-gap: 3px; }
   .card-meta { gap: 8px; }
   .card-meta .company-label { font-size: 11px; }
@@ -850,6 +850,14 @@ body.modal-open .back-to-top { display: none; }
 }
 
 /* Model filters and the compact, single-benchmark view. */
+@media (min-width: 761px) {
+  .filter-options:has(#region-select) select {
+    min-width: 106px;
+    field-sizing: content;
+    padding-inline: 10px 32px;
+    background-position: right 10px center;
+  }
+}
 .more-toggle { min-height: 36px; font-size: 12px; }
 .more-toggle[aria-expanded=true] { font-weight: 600; }
 .more-filters, .extra-options, .rank-tools, #rank-info { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
@@ -903,7 +911,7 @@ body.modal-open .back-to-top { display: none; }
   .more-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 6px; }
   .extra-options { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px 8px; }
   .extra-options select { min-width: 0; width: 100%; height: 44px; }
-  #recent-select { grid-column: 1 / -1; }
+  #region-select { grid-column: 1 / -1; }
   .budget-unit { line-height: 1.45; }
   .results-actions #sort-button:is(select) { max-width: 100%; height: 44px; min-width: 100px; }
   .is-ranked .results-actions { width: 100%; gap: 4px 8px; }

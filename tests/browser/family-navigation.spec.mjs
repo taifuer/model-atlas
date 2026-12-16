@@ -231,8 +231,14 @@ test('model rankings, board-specific search and shareable filters @smoke', async
     expect(layout.inline).toBe(true);
     expect(layout.shift).toBeLessThan(1);
   }
-  await page.locator(isMobile ? '#filter-toggle' : '#more-toggle').click();
+  if (isMobile) await page.locator('#filter-toggle').click();
+  await expect(page.locator('#region-select')).toBeVisible();
   await page.locator('#region-select').selectOption('cn');
+  const chip = await page.locator('[data-remove-filter="region"]').boundingBox();
+  const reset = await page.locator('#reset-filters').boundingBox();
+  expect(reset.y).toBeCloseTo(chip.y, 0);
+  expect(reset.height).toBeCloseTo(chip.height, 0);
+  if (!isMobile) await page.locator('#more-toggle').click();
   await page.locator('#context-select').selectOption('1M');
   await page.locator('#best-only').check();
   await expect(page).toHaveURL(/best=1/);
