@@ -871,22 +871,29 @@ body.modal-open .back-to-top { display: none; }
 .score-table tbody tr:hover { background: #fbfcfb; }
 .score-table tbody td { white-space: nowrap; }
 .score-table small, .rank-mobile, .score-footnote { font-size: 12px; color: var(--muted); }
-.score-table td > small { display: block; }
+.score-table td > small::before { content: "·"; margin-inline: 6px; color: #9ba89f; }
 .score-table button { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; min-height: 32px; text-align: inherit; }
 .score-table button:hover { text-decoration: underline; text-underline-offset: 4px; color: var(--accent); }
 .rank-model { display: flex; align-items: center; gap: 11px; }
 .rank-model button { font-size: 15px; color: var(--ink); font-weight: 550; overflow-wrap: anywhere; }
 .rank-mobile { display: none; }
 .rank-value { text-align: right; }
-.rank-value button { min-height: 24px; }
+.rank-result { display: inline-flex; flex-direction: row-reverse; align-items: baseline; gap: 12px; }
+.rank-result button { min-height: 24px; }
+.rank-result button small { display: inline-block; min-width: 2.4em; text-align: left; }
 .rank-value strong { font-size: 17px; font-weight: 600; color: var(--accent); }
-.score-track { display: inline-block; vertical-align: middle; margin: 0 12px 5px 0; height: 6px; width: 100px; border-radius: 3px; background: #eff3f0; }
+.score-track { display: inline-block; vertical-align: middle; margin: 0 12px 5px 0; height: 6px; width: clamp(44px, 100vw - 1100px, 100px); border-radius: 3px; background: #eff3f0; }
 .score-track span { display: block; height: 100%; border-radius: 3px; background: #90af9a; }
 .score-footnote { line-height: 1.8; margin: 14px 0 0; }
 @media (max-width: 1120px) {
   .score-track { display: none; }
   .score-table :is(th, td) { padding-inline: 8px; }
   .more-filters { justify-content: flex-start; }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .score-table :is(th, td) { padding-inline: 6px; }
+  .rank-model, .rank-result { gap: 7px; }
+  .rank-model button { font-size: 14px; }
 }
 @media (min-width: 761px) and (max-width: 940px) {
   .score-table .rank-rate { display: none; }
@@ -916,4 +923,7 @@ body.modal-open .back-to-top { display: none; }
   .rank-model button::after, .rank-value button::after { content: ""; position: absolute; inset: -8px 0; }
   .rank-value strong { font-size: 16px; }
   .rank-value small { font-size: 11px; }
+}
+@media screen and (max-width: 540px) {
+  .rank-result { flex-direction: column; align-items: flex-end; gap: 0; }
 }

@@ -439,7 +439,7 @@
         <td>${org}<small>${access}</small></td><td>${dateMarkup(release)}</td>
         <td class="rank-spec">${detail('specs', context ? tokenCount(context) : '')}</td>
         <td class="rank-rate">${detail('pricing', pair)}</td>
-        <td class="rank-value">${detail('scores', value)}${note ? `<small>${note}</small>` : ''}</td></tr>`;
+        <td class="rank-value"><span class="rank-result">${detail('scores', value)}${note ? `<small>${note}</small>` : ''}</span></td></tr>`;
     }).join('');
     $('#timeline').innerHTML = `<table class="score-table" aria-label="${caption}"><thead><tr><th>${L('受测型号', 'Tested model')}</th><th>${L('机构', 'Organization')}</th><th>${L('发布日期', 'Released')}</th><th class="rank-spec">${L('上下文', 'Context')}</th><th class="rank-rate">${L('输入 / 输出起价', 'Input / output from')}</th><th class="rank-value">${aa ? L('AA 指数', 'AA Index') : L('偏好分数', 'Preference')}</th></tr></thead><tbody>${body}</tbody></table>
       <p class="score-footnote">${L('仅列已核对的配置。价格按百万文本 tokens 计，点击数值可查适用条件。', 'Verified configurations only. Prices are per million text tokens. Select a value for details.')}${aa ? L('型号页表示该成绩来自同版指数的单独型号页。', 'Model page identifies scores verified separately on the same index version.') : L('偏好分数附置信区间和票数。', 'Preference scores include intervals and vote counts.')}</p>`;

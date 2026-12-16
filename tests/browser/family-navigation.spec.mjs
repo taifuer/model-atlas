@@ -213,6 +213,24 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(rows).toHaveCount(61);
   await expect(rows.first().locator('.rank-value')).toContainText('±');
   await expect(rows.first().locator('.rank-value')).toContainText('票');
+  if (!isMobile) {
+    const layout = await rows.evaluateAll(list => {
+      const middle = element => {
+        const box = element.getBoundingClientRect();
+        return box.y + box.height / 2;
+      };
+      const edges = list.map(row => row.querySelector('.rank-value strong').getBoundingClientRect().right);
+      const inline = list.every(row => {
+        const org = document.createRange();
+        org.selectNodeContents(row.cells[1].firstChild);
+        return Math.abs(middle(org) - middle(row.cells[1].querySelector('small'))) < 5 &&
+          Math.abs(middle(row.querySelector('.rank-value strong')) - middle(row.querySelector('.rank-result > small'))) < 5;
+      });
+      return { inline, shift: Math.max(...edges) - Math.min(...edges) };
+    });
+    expect(layout.inline).toBe(true);
+    expect(layout.shift).toBeLessThan(1);
+  }
   await page.locator(isMobile ? '#filter-toggle' : '#more-toggle').click();
   await page.locator('#region-select').selectOption('cn');
   await page.locator('#context-select').selectOption('1M');
