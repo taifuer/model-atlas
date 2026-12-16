@@ -202,7 +202,9 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(page.locator('#detail-dialog .detail-scores')).toContainText('1214');
   await page.keyboard.press('Escape');
   await expect(page.locator('#detail-dialog')).toBeHidden();
+  expect(new URL(page.url()).hash).toBe('');
   await sort.selectOption('arena');
+  await expect(page).toHaveURL(/sort=arena/);
   await expect(rows).toHaveCount(0);
   await page.locator('[data-board="aa"]').click();
   await expect(rows).toHaveCount(1);

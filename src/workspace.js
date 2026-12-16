@@ -7,7 +7,7 @@
   const content = document.querySelector('#dialog-content');
   const search = document.querySelector('#search');
   const searchDialog = document.querySelector('#search-dialog');
-  let activeEntry, previousFocus, previousSelector, closingFromLocation = false;
+  let activeEntry, previousFocus, previousSelector, returningToList = false;
 
   function locationEntry() {
     try {
@@ -68,27 +68,35 @@
     }
   }
   function openHash() {
+    returningToList = false;
     const record = locationEntry();
     if (record) {
       if (!dialog.open || activeEntry?.key !== record.key) openEntry(record.key, false);
-    } else if (dialog.open) {
-      closingFromLocation = true;
-      dialog.close();
-    }
+    } else if (dialog.open) dialog.close();
   }
-  document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
-    const fromLocation = closingFromLocation;
-    closingFromLocation = false;
-    if (dialog.open) return;
-    if (!fromLocation && locationEntry()) {
-      if (history.state?.atlasDetail?.key === activeEntry?.key) history.back();
-      else {
-        const url = new URL(location.href); url.hash = '';
-        const state = { ...history.state }; delete state.atlasDetail;
-        history.replaceState(state, '', url);
+  function closeEntry() {
+    if (returningToList) return;
+    if (locationEntry()) {
+      // Keep the list inert until popstate restores its URL. Otherwise a quick
+      // filter change after Escape can be undone by the pending history.back().
+      if (history.state?.atlasDetail?.key === activeEntry?.key && history.length > 1) {
+        returningToList = true;
+        history.back();
+        return;
       }
+      const url = new URL(location.href); url.hash = '';
+      const state = { ...history.state }; delete state.atlasDetail;
+      history.replaceState(state, '', url);
     }
+    dialog.close();
+  }
+  document.querySelector('#close-dialog').addEventListener('click', closeEntry);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeEntry();
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
     const focus = previousFocus?.isConnected ? previousFocus : previousSelector ? document.querySelector(previousSelector) : null;
     focus?.focus({ preventScroll: true });
@@ -96,7 +104,7 @@
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeEntry();
   });
 
   const help = document.querySelector('#search-help');
