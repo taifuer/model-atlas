@@ -5,6 +5,7 @@
  */
 window.MODEL_ATLAS = (() => {
   const companies = [
+    {"id": "perplexity", "name": "Perplexity", "nameEn": "Perplexity", "aliases": "Perplexity AI", "color": "#20808d"},
     {"id": "aisphere", "name": "爱诗科技", "nameEn": "AIsphere", "aliases": "PixVerse 爱诗 AIsphere", "color": "#7958a6"},
     {"id": "sand-ai", "name": "Sand.ai", "nameEn": "Sand.ai", "aliases": "Sand AI SandAI MAGI", "color": "#947e75"},
     {"id": "meituan", "name": "美团", "nameEn": "Meituan", "aliases": "LongCat 龙猫 美团", "color": "#9d8b52"},
@@ -55,7 +56,7 @@ window.MODEL_ATLAS = (() => {
     au: ['澳大利亚', 'Australia'], intl: ['协作项目', 'Collaborations'],
   };
   const organizationRegions = {
-    aisphere: 'cn', 'sand-ai': 'cn', meituan: 'cn', 'thinking-machines': 'us',
+    perplexity: 'us', aisphere: 'cn', 'sand-ai': 'cn', meituan: 'cn', 'thinking-machines': 'us',
     krea: 'us', pika: 'us', ideogram: 'ca', fal: 'us', canva: 'au', inception: 'us',
     stability: 'gb', midjourney: 'us', liquid: 'us', bfl: 'de', reflection: 'us',
     kuaishou: 'cn', runway: 'us', inclusionai: 'cn', eleutherai: 'intl', bigcode: 'intl',
@@ -192,6 +193,175 @@ window.MODEL_ATLAS = (() => {
     return { id, date, name, company, kind, summary, tags, sources: Array.isArray(sources) ? sources : [sources], milestone, details, dateNote };
   }
   const releases = [
+    {
+      "id": "hunyuan-image-3-5",
+      "date": "2026-12-16",
+      "name": "混元 Hy Image 3.5",
+      "company": "tencent",
+      "kind": "release",
+      "summary": "可根据参考图生成成套图片，分多轮修改局部细节，保留主体和画面风格。",
+      "details": "腾讯云提供文生图、参考图生图和多轮编辑。设计师可以从同一组素材制作不同尺寸的海报，也可以单独调整画面中的文字、构图和背景。",
+      "dateNote": "混元博客将正式版发布日期标为 12 月 16 日，腾讯云当天已分别列出正式版和预览版。12 月 17 日媒体报道了对外发布的消息。",
+      "tags": [
+        "图像生成",
+        "图像编辑"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "腾讯混元图像 3.5",
+        "混元图像3.5",
+        "Hy Image3.5",
+        "Hunyuan Image 3.5",
+        "hy-image-v3.5"
+      ],
+      "sources": [
+        {
+          "title": "腾讯云 · 混元图像正式版与预览版",
+          "titleEn": "Tencent Cloud · Production and preview models",
+          "url": "https://cloud.tencent.com/document/product/1823/130051"
+        },
+        {
+          "title": "腾讯混元 · Hy Image3.5 正式版发布",
+          "titleEn": "Tencent Hunyuan · Hy Image 3.5 release",
+          "url": "https://hunyuan.tencent.com/blog"
+        },
+        {
+          "title": "InfoQ · 发布日期交叉核验",
+          "titleEn": "InfoQ · Public announcement date",
+          "url": "https://www.infoq.cn/news/FtvUuyMoHeWqicIqL840"
+        }
+      ]
+    },
+    {
+      "id": "gemini-live-1",
+      "date": "2026-12-16",
+      "name": "Gemini Live 1 / Live Duplex 1",
+      "company": "google",
+      "kind": "release",
+      "summary": "Live 1 支持多语言实时语音对话。Duplex 1 能在说话时继续听用户讲话、看实时画面，随时回应插话。",
+      "details": "Live 1 支持 70 多种语言和 2,000 多种预设声音，可在调用工具时口头说明进展。Duplex 1 是 Google 首款全双工音视频对话模型，能同时处理说话声和摄像头或屏幕画面，首发主要针对英语优化。",
+      "dateNote": "两款模型同日在 Google AI Studio 开放。Live 1 正式可用，Duplex 1 通过 Live Interactions API 的 v1beta 版本提供。",
+      "tags": [
+        "实时语音",
+        "多模态"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Gemini Live Duplex 1",
+        "gemini-live-duplex-1",
+        "全双工",
+        "full duplex"
+      ],
+      "sources": [
+        {
+          "title": "Google · 实时音视频对话模型",
+          "titleEn": "Google · Real-time audio and video models",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "title": "Google AI Studio · 发布状态",
+          "titleEn": "Google AI Studio · Release status",
+          "url": "https://aistudio.google.com/docs/changelog#12-16-2026"
+        }
+      ]
+    },
+    {
+      "id": "gemini-titanium",
+      "date": "2026-12-16",
+      "name": "Gemini Titanium",
+      "company": "google",
+      "kind": "release",
+      "summary": "面向网络防御的专用模型，帮助安全团队分析告警、调查事件和评估风险。",
+      "details": "Google 将 Titanium 纳入 Fairwind 计划的 Beacon 级别，供通过额外审核的合作伙伴使用。Google 内部部分团队也开始使用该模型保护线上服务。",
+      "dateNote": "按 Google 公布模型并向合资格伙伴开放的日期记录。首发仅限获批用户。",
+      "tags": [
+        "网络安全"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "谷歌 Titanium",
+        "Fairwind Beacon",
+        "cyber defense"
+      ],
+      "sources": [
+        {
+          "title": "Google · Gemini Titanium 与有限开放范围",
+          "titleEn": "Google · Gemini Titanium and restricted access",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        }
+      ]
+    },
+    {
+      "id": "hydra-1-flash",
+      "date": "2026-12-16",
+      "name": "Perplexity Hydra 1 Flash",
+      "company": "perplexity",
+      "kind": "weights",
+      "summary": "面向网络资料研究的开放权重模型，可由多个智能体分头检索、共享线索并核对证据。",
+      "details": "Perplexity 在 GLM-5.3-Flash 基础上进行强化学习后训练。多个智能体使用相同的模型权重，通过共享消息板交换中间结果。Vals AI 另行评测了单智能体配置。",
+      "dateNote": "按 Perplexity 发布技术报告和模型权重的日期记录。许可证为 MIT。",
+      "tags": [
+        "多智能体",
+        "推理"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Hydra 1 Flash",
+        "perplexity/hydra-1-flash",
+        "深度研究",
+        "multi-agent research"
+      ],
+      "sources": [
+        {
+          "title": "Perplexity · 模型卡与开放权重",
+          "titleEn": "Perplexity · Model card and weights",
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+        },
+        {
+          "title": "Perplexity · Agent API 型号与费率",
+          "titleEn": "Perplexity · Agent API models and pricing",
+          "url": "https://docs.perplexity.ai/docs/agent-api/models"
+        },
+        {
+          "title": "Vals AI · 独立评测与发布日期交叉核验",
+          "titleEn": "Vals AI · Independent evaluation and release date",
+          "url": "https://www.vals.ai/models/perplexity_hydra-1-flash"
+        }
+      ]
+    },
+    {
+      "id": "gemini-transcribe-1",
+      "date": "2026-12-10",
+      "name": "Gemini Transcribe 1 / Transcribe Live 1",
+      "company": "google",
+      "kind": "release",
+      "summary": "Transcribe 1 可为长录音生成带时间戳的文字，Transcribe Live 1 可在通话过程中实时转写。",
+      "details": "批量版单次可转写最长 8 小时的录音，提供逐词时间戳。录音短于 15 分钟时可区分最多 8 位说话人。两款模型均可添加自定义词汇，帮助识别人名和专业术语。",
+      "dateNote": "两款语音识别模型同日在 Google AI Studio 和 Gemini API 开放。",
+      "tags": [
+        "语音识别"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Gemini Transcribe Live 1",
+        "gemini-transcribe-live-1",
+        "批量转写",
+        "实时转写",
+        "streaming transcription"
+      ],
+      "sources": [
+        {
+          "title": "Google · 批量和流式语音识别",
+          "titleEn": "Google · Batch and streaming transcription",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        },
+        {
+          "title": "Artificial Analysis · 非流式转写评测交叉核验",
+          "titleEn": "Artificial Analysis · Non-streaming speech recognition",
+          "url": "https://artificialanalysis.ai/speech-to-text/non-streaming/"
+        }
+      ]
+    },
     {
       "id": "seedance-2-6",
       "date": "2026-12-16",
@@ -4477,7 +4647,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-16',
+    checkedAt: '2026-12-17',
     scope: '语言与多模态模型，涵盖决策、语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -4494,5 +4664,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-16', updatedAt: '2026-12-16', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-17', updatedAt: '2026-12-17', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
 })();

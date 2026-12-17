@@ -5,6 +5,7 @@ window.ATLAS_PAPERS = (() => {
   const report = (url, subject) => ({ type: 'report', url, subject });
   return {
     models: {
+      'hydra-1-flash': report('https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf'),
       'gpt-6-3-astra': report('https://deploymentsafety.openai.com/gpt-6-3-astra'),
       'gpt-live-1': report('https://deploymentsafety.openai.com/gpt-live'),
       'gpt-1': paper('https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf'),

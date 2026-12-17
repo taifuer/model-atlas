@@ -1,5 +1,31 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "hunyuan-image-3-5": {
+    "summary": "Hy Image 3.5 creates a series of images from references and edits individual elements across turns while preserving the subject and style.",
+    "details": "Tencent Cloud supports text prompts, reference images and multi-turn editing. Designers can reuse assets across poster sizes and revise text, composition or backgrounds separately.",
+    "dateNote": "Tencent dated its release post December 16 and listed the production and preview versions separately that day. Press coverage followed on December 17.",
+    "name": "Hy Image 3.5"
+  },
+  "gemini-live-1": {
+    "summary": "Live 1 supports multilingual voice conversations. Duplex 1 keeps listening and watching live video while it speaks, so people can interrupt naturally.",
+    "details": "Live 1 supports over 70 languages and 2,000 preset voices and can narrate progress during tool calls. Google’s first full-duplex audio and video model, Duplex 1, follows a camera or shared screen while listening and speaking. It launched with a focus on English.",
+    "dateNote": "Both became available in Google AI Studio on the same day. Live 1 reached general availability and Duplex 1 launched on the v1beta Live Interactions API."
+  },
+  "gemini-titanium": {
+    "summary": "Gemini Titanium helps security teams assess alerts, investigate incidents and evaluate risk.",
+    "details": "Google introduced Titanium through the Beacon tier of its Fairwind program for partners that pass additional review. Selected Google teams also began using it to protect production services.",
+    "dateNote": "Dated to the announcement and restricted rollout to approved partners."
+  },
+  "hydra-1-flash": {
+    "summary": "Hydra 1 Flash supports web research by individual agents or teams that divide searches, exchange findings and check evidence.",
+    "details": "Perplexity used reinforcement learning to adapt GLM-5.3-Flash for research. Agents share model weights and coordinate through a message board. Vals AI separately evaluated a single-agent configuration.",
+    "dateNote": "Perplexity released the technical report and the weights on this date. The weights carry the MIT license."
+  },
+  "gemini-transcribe-1": {
+    "summary": "Transcribe 1 timestamps words in long recordings. Transcribe Live 1 turns speech into text as a call unfolds.",
+    "details": "The batch model processes recordings up to eight hours long. It can distinguish up to eight speakers in recordings shorter than 15 minutes. Both models accept custom vocabulary to improve recognition of names and specialist terms.",
+    "dateNote": "Both speech recognition models launched in Google AI Studio and the Gemini API on the same day."
+  },
   "seedance-2-6": {
     "summary": "Seedance 2.6 uses references to create, edit and extend videos, with steadier motion and continuity across cuts.",
     "details": "ByteDance announced flagship and Flash versions at Volcengine FORCE. Its martial arts demonstrations combined character movement, camera direction and effects across shots.",

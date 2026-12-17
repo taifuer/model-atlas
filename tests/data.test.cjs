@@ -29,6 +29,9 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://hunyuan.tencent.com/blog', 'hunyuan-image-3-5'],
+    ['https://aistudio.google.com/docs/changelog#12-16-2026', 'gemini-live-1'],
+    ['https://docs.perplexity.ai/docs/agent-api/models', 'hydra-1-flash'],
     ['https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html', ['seedance-2-6', 'seed-2-2-turbo', 'seed-world-1-0-preview']],
     ['https://artificialanalysis.ai/decision-models/gemini-decision-2', 'gemini-decision-2'],
     ['https://pixverse.ai/en/blog/pixverse-unveils-v7', 'pixverse-v7'],
@@ -120,6 +123,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5-preview', 'step-5-preview'],
   ]);
   const reviewedHuggingFacePaths = new Map([
+    ['/perplexity-ai/hydra-1-flash', 'hydra-1-flash'],
     ['/XiaomiMiMo/MiMo-V2-Flash', 'mimo-v2-flash'],
     ['/moonshotai/Kimi-K3', 'kimi-k3'],
     ['/stepfun-ai/Step-3.7-Flash', 'step-3-7-flash'],
@@ -196,6 +200,9 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ["/Tencent-Hunyuan/Hy4", "hunyuan-hy4"], ["/Tencent-Hunyuan/Hy4-flash", "hunyuan-hy4-flash"], ["/MiniMax-AI/MiniMax-H3-Image/blob/main/LICENSE", "minimax-h3-image"], ["/openai/DALL-E", "dall-e"], ["/openai/dalle-2-preview/blob/main/system-card.md", "dall-e-2"], ["/CompVis/stable-diffusion", "stable-diffusion-1"], ["/Stability-AI/generative-models", "sdxl-1"], ["/QwenLM/Qwen-Image", "qwen-image"]]);
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
+    ['https://www.infoq.cn/news/FtvUuyMoHeWqicIqL840', 'hunyuan-image-3-5'],
+    ['https://www.vals.ai/models/perplexity_hydra-1-flash', 'hydra-1-flash'],
+    ['https://artificialanalysis.ai/speech-to-text/non-streaming/', 'gemini-transcribe-1'],
     ['https://www.ithome.com/1/042/676.htm', 'seedance-2-6'],
     ['https://www.yicai.com/brief/103483302.html', 'pixverse-v7'],
     ['https://www.ithome.com/1/034/953.htm', 'seed-tts-3-0'],

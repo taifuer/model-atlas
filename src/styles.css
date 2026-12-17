@@ -370,13 +370,11 @@ select:focus-visible { border-color: var(--accent); }
 .dialog-title-row .brand-icon { width: 26px; height: 26px; margin-top: 4px; }
 .dialog-title-row h2 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 .site-footer { margin-top: 52px; background: #fafbf9; border-top: 1px solid var(--line); }
-.footer-bottom { display: flex; justify-content: center; padding-block: 13px; color: var(--muted); font-size: 12px; }
-.footer-identity { display: flex; align-items: center; margin: 0; }
-.footer-home { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--body); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-block: 13px; }
+.footer-home { min-height: 44px; }
 .footer-home:hover, .footer-home:focus-visible { color: var(--accent); }
-/* Center the visible mark while keeping its full touch target. */
-.footer-github { margin-inline-end: -13px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
-.footer-github img { opacity: .62; }
+.footer-github { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
+.footer-github img { opacity: .66; }
 .footer-github:hover img, .footer-github:focus-visible img { opacity: .9; }
 .back-to-top { position: fixed; z-index: 4; right: 24px; bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--footer-offset, 0px)); width: 44px; height: 44px; padding: 0; border: 1px solid #dfe6e1; border-radius: 50%; color: var(--body); background: #fffffff7; box-shadow: 0 3px 16px #293e300b; }
 .back-to-top:hover { color: var(--accent); border-color: #aebfb3; background: var(--surface); }

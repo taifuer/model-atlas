@@ -5,6 +5,122 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "hunyuan-image-3-5": {
+      "variants": [
+        {
+          "name": "hy-image-v3.5",
+          "basis": "api",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ],
+          "sources": [
+            "https://cloud.tencent.com/document/product/1823/130051"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-17"
+    },
+    "gemini-live-1": {
+      "variants": [
+        {
+          "name": "gemini-live-1",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ],
+          "contextTokens": "128K",
+          "outputTokens": "64K",
+          "sources": [
+            "https://deepmind.google/models/model-cards/gemini-live-1/"
+          ]
+        },
+        {
+          "name": "gemini-live-duplex-1",
+          "basis": "api",
+          "input": [
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ],
+          "contextTokens": "64K",
+          "outputTokens": "64K",
+          "sources": [
+            "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-17"
+    },
+    "hydra-1-flash": {
+      "variants": [
+        {
+          "name": "perplexity/hydra-1-flash",
+          "basis": "api",
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ],
+          "contextTokens": 1048576,
+          "outputTokens": 32768,
+          "sources": [
+            "https://docs.perplexity.ai/docs/agent-api/models",
+            "https://huggingface.co/perplexity-ai/hydra-1-flash"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-17"
+    },
+    "gemini-transcribe-1": {
+      "variants": [
+        {
+          "name": "gemini-transcribe-1",
+          "basis": "api",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "inputTokens": 1048576,
+          "outputTokens": 262144,
+          "sources": [
+            "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+          ]
+        },
+        {
+          "name": "gemini-transcribe-live-1",
+          "basis": "api",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "inputTokens": 32768,
+          "outputTokens": 8192,
+          "sources": [
+            "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-17"
+    },
     "seed-2-2-turbo": {
       "variants": [
         {

@@ -7,6 +7,115 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
   "inputType": "uncached-text",
   "outputType": "text",
   "usageRates": {
+    "hunyuan-image-3-5": {
+      "name": "hy-image-v3.5",
+      "checkedAt": "2026-12-17",
+      "currency": "CNY",
+      "unit": "张",
+      "unitEn": "image",
+      "rates": [
+        {
+          "label": "标准图 1K",
+          "labelEn": "Standard 1K",
+          "amount": 0.15
+        },
+        {
+          "label": "标准图 2K",
+          "labelEn": "Standard 2K",
+          "amount": 0.2
+        },
+        {
+          "label": "透明图 1K",
+          "labelEn": "Transparent 1K",
+          "amount": 0.225
+        },
+        {
+          "label": "透明图 2K",
+          "labelEn": "Transparent 2K",
+          "amount": 0.3
+        }
+      ],
+      "sources": [
+        "https://cloud.tencent.com/product/tokenhub"
+      ],
+      "note": "腾讯云正式版按生成图片的分辨率和背景类型计费。",
+      "noteEn": "Tencent Cloud charges per generated image by resolution and background type for the production model."
+    },
+    "gemini-live-1": {
+      "name": "Gemini Live 1",
+      "checkedAt": "2026-12-17",
+      "currency": "USD",
+      "unit": "百万 tokens",
+      "unitEn": "1M tokens",
+      "rates": [
+        {
+          "label": "音频输入",
+          "labelEn": "Audio input",
+          "amount": 3
+        },
+        {
+          "label": "音频输出",
+          "labelEn": "Audio output",
+          "amount": 12
+        },
+        {
+          "label": "文本输入",
+          "labelEn": "Text input",
+          "amount": 0.75
+        },
+        {
+          "label": "文本输出",
+          "labelEn": "Text output",
+          "amount": 4.5
+        },
+        {
+          "label": "图像或视频输入",
+          "labelEn": "Image or video input",
+          "amount": 1
+        }
+      ],
+      "sources": [
+        "https://aistudio.google.com/docs/pricing#gemini-live-1",
+        "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1"
+      ],
+      "note": "以上为 Live 1 的价格。Duplex 1 按秒计费，纯音频每分钟 0.09 美元，含视频每分钟 0.105 美元。后台推理和工具调用另按每百万 token 输入 1.50 美元、输出 7.50 美元计费。",
+      "noteEn": "The rates above apply to Live 1. Duplex 1 bills by the second at $0.09 per minute for audio or $0.105 with video. Background reasoning and tool calls cost an additional $1.50 per million input tokens and $7.50 per million output tokens."
+    },
+    "gemini-transcribe-1": {
+      "name": "Gemini Transcribe 1 / Transcribe Live 1",
+      "checkedAt": "2026-12-17",
+      "currency": "USD",
+      "unit": "百万 tokens",
+      "unitEn": "1M tokens",
+      "rates": [
+        {
+          "label": "批量音频输入",
+          "labelEn": "Batch audio input",
+          "amount": 1.25
+        },
+        {
+          "label": "批量文本输出",
+          "labelEn": "Batch text output",
+          "amount": 7.5
+        },
+        {
+          "label": "实时音频输入",
+          "labelEn": "Streaming audio input",
+          "amount": 2.5
+        },
+        {
+          "label": "实时文本输出",
+          "labelEn": "Streaming text output",
+          "amount": 15
+        }
+      ],
+      "sources": [
+        "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+        "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+      ],
+      "note": "批量转写和实时转写分别计价，按输入音频和输出文本的 token 数收费。",
+      "noteEn": "Batch and streaming transcription have separate rates for audio input and text output tokens."
+    },
     "nano-banana-3": {
       "name": "Nano Banana 3",
       "checkedAt": "2026-12-12",
@@ -199,6 +308,28 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
     }
   },
   "entries": {
+    "hydra-1-flash": {
+      "variants": [
+        {
+          "name": "perplexity/hydra-1-flash",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 0.15,
+              "output": 0.5,
+              "label": "未缓存输入",
+              "labelEn": "Uncached input"
+            }
+          ],
+          "sources": [
+            "https://docs.perplexity.ai/docs/agent-api/models"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-17",
+      "note": "缓存命中时，输入每百万 token 0.03 美元。工具调用另计。",
+      "noteEn": "Cached input costs $0.03 per million tokens. Tool calls are billed separately."
+    },
     "seed-2-2-turbo": {
       "variants": [
         {

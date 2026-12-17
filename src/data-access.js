@@ -1321,6 +1321,39 @@
   }
 });
   Object.assign(models, {
+    "hunyuan-image-3-5": {
+      "status": "closed",
+      "source": "https://cloud.tencent.com/document/product/1823/130051",
+      "checkedAt": "2026-12-17"
+    },
+    "gemini-live-1": {
+      "status": "closed",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "checkedAt": "2026-12-17"
+    },
+    "gemini-titanium": {
+      "status": "closed",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "checkedAt": "2026-12-17"
+    },
+    "hydra-1-flash": {
+      "status": "open",
+      "source": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "checkedAt": "2026-12-17",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "MIT",
+          "source": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+        }
+      ]
+    },
+    "gemini-transcribe-1": {
+      "status": "closed",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "checkedAt": "2026-12-17"
+    },
     "seedance-2-6": {
       "status": "closed",
       "source": "https://www.cnfin.com/gs-lb/detail/20261216/4509979_1.html",

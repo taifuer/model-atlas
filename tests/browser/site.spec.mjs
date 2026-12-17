@@ -182,19 +182,22 @@ for (const language of ['zh', 'en']) {
       for (const file of pages) {
         await ready(page, route(language, file));
         const footer = page.locator('.site-footer');
-        await expect(footer.locator('.footer-home')).toHaveAttribute('href', await page.locator('.brand').getAttribute('href'));
+        await expect(footer.locator('.footer-home')).toHaveAttribute('href', await page.locator('header .brand').getAttribute('href'));
         const github = footer.locator('.footer-github');
         await expect(github).toHaveAccessibleName(language === 'en' ? 'Model Atlas on GitHub' : 'Model Atlas 的 GitHub 仓库');
         await expect(github).toHaveAttribute('href', 'https://github.com/taifuer/model-atlas');
         expect(await github.locator('img').evaluate(icon => icon.naturalWidth)).toBeGreaterThan(0);
         await expect(footer.locator('time')).toHaveCount(0);
-        const centerError = await footer.evaluate(el => {
-          const text = el.querySelector('.footer-identity span').getBoundingClientRect();
-          const mark = el.querySelector('.footer-github img').getBoundingClientRect();
-          const bounds = el.getBoundingClientRect();
-          return Math.abs((text.left + mark.right) / 2 - (bounds.left + bounds.width / 2));
+        await expect(footer).not.toContainText('©');
+        await expect(footer.locator('.footer-home')).toHaveText('Model Atlas');
+        await expect(footer.locator('.brand-mark')).toHaveCount(1);
+        const layout = await footer.evaluate(el => {
+          const bounds = el.querySelector('.footer-bottom').getBoundingClientRect();
+          const brand = el.querySelector('.footer-home').getBoundingClientRect();
+          const github = el.querySelector('.footer-github').getBoundingClientRect();
+          return [brand.left - bounds.left, bounds.right - github.right, brand.y - github.y];
         });
-        expect(centerError).toBeLessThanOrEqual(1);
+        for (const offset of layout) expect(Math.abs(offset)).toBeLessThanOrEqual(1);
         if (file === 'about.html') await expect(page.locator('#updates .timeline-updates time').first()).toBeVisible();
         if (['about.html', 'benchmarks.html'].includes(file)) {
           expect(await page.evaluate(() => Boolean(window.MODEL_ATLAS))).toBe(false);

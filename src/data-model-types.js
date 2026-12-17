@@ -3,6 +3,56 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "hunyuan-image-3-5": {
+      "checkedAt": "2026-12-17",
+      "category": "multimodal",
+      "tasks": [
+        "image-generation"
+      ],
+      "sources": [
+        "https://cloud.tencent.com/document/product/1823/130051"
+      ]
+    },
+    "gemini-live-1": {
+      "checkedAt": "2026-12-17",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      ]
+    },
+    "gemini-titanium": {
+      "checkedAt": "2026-12-17",
+      "category": "text",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      ]
+    },
+    "hydra-1-flash": {
+      "checkedAt": "2026-12-17",
+      "category": "text",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://huggingface.co/perplexity-ai/hydra-1-flash"
+      ]
+    },
+    "gemini-transcribe-1": {
+      "checkedAt": "2026-12-17",
+      "category": "multimodal",
+      "tasks": [
+        "speech-recognition"
+      ],
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      ]
+    },
     "seedance-2-6": {
       "checkedAt": "2026-12-16",
       "category": "multimodal",

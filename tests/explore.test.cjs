@@ -553,6 +553,11 @@ test('benchmarks have navigable anchors and whole aliases outrank incidental sub
 
 test('model and agent launches keep their event dates in search, filters and Explore', () => {
   const cases = [
+    ['models', 'hunyuan-image-3-5', '2026-12-16', 'tencent', 'task=image-generation', 'hy-image-v3.5'],
+    ['models', 'gemini-live-1', '2026-12-16', 'google', 'task=language', 'Gemini Live Duplex 1'],
+    ['models', 'gemini-titanium', '2026-12-16', 'google', 'task=language', 'Gemini Titanium'],
+    ['models', 'hydra-1-flash', '2026-12-16', 'perplexity', 'task=language', 'Hydra 1 Flash'],
+    ['models', 'gemini-transcribe-1', '2026-12-10', 'google', 'task=speech-recognition', 'Gemini Transcribe Live 1'],
     ['models', 'seedance-2-6', '2026-12-16', 'bytedance', 'task=video-generation', 'Seedance 2.6'],
     ['models', 'seed-2-2-turbo', '2026-12-16', 'bytedance', 'task=language', 'Seed 2.2 Turbo'],
     ['models', 'seed-world-1-0-preview', '2026-12-16', 'bytedance', 'task=world-simulation', 'Seed World'],
@@ -577,6 +582,21 @@ test('model and agent launches keep their event dates in search, filters and Exp
     const state = filters.read('?year=2026&month=' + date.slice(5, 7) + '&companies=' + company + '&' + filter);
     assert.ok(filters.select(state).includes(record.release), key);
   }
+});
+
+test('joint audio releases, restricted access and hosted rates retain their model scope', () => {
+  const { entries: specs } = globals.MODEL_ATLAS_SPECS;
+  const { entries: prices, usageRates } = globals.MODEL_ATLAS_PRICES;
+  const access = globals.ATLAS_ACCESS.models;
+  assert.deepEqual(Array.from(specs['gemini-live-1'].variants, v => v.contextTokens), ['128K', '64K']);
+  assert.deepEqual(Array.from(specs['gemini-transcribe-1'].variants, v => v.inputTokens), [1048576, 32768]);
+  assert.equal(usageRates['gemini-live-1'].name, 'Gemini Live 1');
+  assert.match(usageRates['gemini-live-1'].noteEn, /Duplex 1.*per minute/);
+  assert.equal(usageRates['hunyuan-image-3-5'].name, 'hy-image-v3.5');
+  assert.equal(access['gemini-titanium'].status, 'closed');
+  assert.equal(access['hydra-1-flash'].licenses[0].name, 'MIT');
+  assert.equal(prices['hydra-1-flash'].variants[0].name, specs['hydra-1-flash'].variants[0].name);
+  assert.equal(globals.ATLAS_PAPERS.models['hydra-1-flash'].type, 'report');
 });
 
 test('benchmark subsets and draft media limits retain their scope in both languages', () => {
