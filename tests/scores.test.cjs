@@ -34,6 +34,7 @@ test('published scores exactly match dated public source snapshots and known rel
   }
   assert.equal(scores.entries['gemini-4-carbon'].arena.preliminary, undefined, 'The December 18 text dataset does not publish a preliminary label');
   assert.equal(scores.benchmarks.aa.version, '5.1');
+  assert.equal(scores.entries['claude-haiku-5-5'].aa.score, 34);
   assert.equal(scores.entries['step-5'].aa.score, 36);
   assert.equal(scores.entries['step-5-preview'].aa.score, 29);
   assert.deepEqual(Array.from(models.companyRanking.entries.slice(4, 10), row => row.company), ['moonshot', 'minimax', 'qwen', 'deepseek', 'zhipu', 'mistral']);
