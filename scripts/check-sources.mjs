@@ -67,8 +67,16 @@ export function collectSources(window, sections = SECTIONS) {
     for (const [name, data] of Object.entries({ specifications: window.MODEL_ATLAS_SPECS, prices: window.MODEL_ATLAS_PRICES, scores: window.MODEL_ATLAS_SCORES, types: window.MODEL_ATLAS_TYPES })) {
       for (const [entryId, entry] of Object.entries(data?.entries || {})) visit(entry, { section: 'models', entryId }, name);
       for (const [entryId, entry] of Object.entries(data?.usageRates || {})) visit(entry, { section: 'models', entryId }, 'prices.usageRates');
-      if (data?.benchmarks) visit(data.benchmarks, { section: 'models', entryId: null }, `${name}.benchmarks`);
+      if (data?.benchmarks) {
+        const { coding, ...models } = data.benchmarks;
+        visit(models, { section: 'models', entryId: null }, `${name}.benchmarks`);
+      }
     }
+  }
+  if (sections.includes('agents')) {
+    const scores = window.MODEL_ATLAS_SCORES;
+    visit(scores?.benchmarks?.coding, { section: 'agents', entryId: null }, 'scores.benchmarks.coding');
+    for (const [entryId, entry] of Object.entries(scores?.agentEntries || {})) visit(entry, { section: 'agents', entryId }, 'scores.coding');
   }
   return [...documents.values()].map(source => ({ ...source, ...reviewPriority(source.references) })).sort((a, b) => a.url.localeCompare(b.url));
 }

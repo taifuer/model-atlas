@@ -390,6 +390,29 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
       "note": "列出大会演示的参考与编辑任务。",
       "noteEn": "Covers the reference and editing tasks shown at the announcement."
     },
+    "muse-video-2": {
+      "checkedAt": "2026-12-19",
+      "variants": [
+        {
+          "name": "Muse Video 2",
+          "basis": "release",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ],
+          "sources": [
+            "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+          ],
+          "video": {
+            "audio": "native"
+          }
+        }
+      ]
+    },
     "pixverse-v7": {
       "checkedAt": "2026-12-15",
       "variants": [

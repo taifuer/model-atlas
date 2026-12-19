@@ -11,7 +11,21 @@
   }
   // Multiple tested configurations can belong to a single timeline event.
   const scoreResults = result => result ? [result, ...(result.additionalResults || [])] : [];
-  const ranked = state => state.sort === 'aa' || state.sort === 'arena';
+  const modelBoards = ['aa', 'arena', 'agent', 't2v', 'i2v'];
+  const ranked = state => modelBoards.includes(state.sort) || state.sort === 'coding';
+  const videoBoard = sort => sort === 't2v' || sort === 'i2v';
+  // Shared links and the menu must apply the same board-specific constraints.
+  function switchSort(state, sort) {
+    const next = { ...state, sort };
+    if (!ranked(next)) next.best = false;
+    if (videoBoard(sort)) {
+      Object.assign(next, { task: 'all', category: 'all', context: 'all', currency: 'USD', input: '', output: '' });
+    } else if (modelBoards.includes(sort) && !['all', 'language'].includes(next.task)) {
+      next.task = 'all';
+    }
+    if (state.sort === 'coding' && sort !== 'coding') next.region = 'all';
+    return next;
+  }
   const contextSizes = { '128K': 128000, '256K': 256000, '1M': 1000000 };
   const limits = { input: ['1', '3', '10', '30'], output: ['5', '15', '40', '100'] };
   const budget = state => Boolean(state.input || state.output);
@@ -22,8 +36,10 @@
   }
   function create(raw, searchIndex, getEntry, facts = {}) {
     const models = Boolean(raw.organizationRegions);
+    const boards = models ? modelBoards : raw.codingRegions ? ['coding'] : [];
+    const primaryScore = (id, sort) => sort === 'coding' ? facts.agentEntries?.[id] : facts.scores?.[id]?.[sort];
     function score(release, sort) {
-      const primary = facts.scores?.[release.id]?.[sort];
+      const primary = primaryScore(release.id, sort);
       const result = release.scoreIndex ? primary?.additionalResults?.[release.scoreIndex - 1] : primary;
       if (result && Number.isFinite(result.score) && !result.archived) return result;
     }
@@ -43,6 +59,7 @@
       // A grouped release's price chip may describe a different variant than its specification.
       if (budget(state) && !ranked(state) && facts.prices?.[release.id]?.separateContext) return 0;
       const model = ranked(state) && score(release, state.sort)?.contextVariant;
+      if (model === null) return 0;
       if (model) variants = variants.filter(row => row.name === model);
       return Math.max(0, ...variants.filter(row => row.basis !== 'benchmark').map(row => tokens(row.contextTokens)));
     }
@@ -51,7 +68,7 @@
     const rankedRows = new Map();
     function rowsFor(sort) {
       if (!rankedRows.has(sort)) {
-        const rows = versions.flatMap(release => scoreResults(facts.scores?.[release.id]?.[sort])
+        const rows = versions.flatMap(release => scoreResults(primaryScore(release.id, sort))
           .map((_, scoreIndex) => scoreIndex ? { ...release, scoreIndex } : release));
         rankedRows.set(sort, rows);
       }
@@ -68,8 +85,9 @@
       const year = years.includes(params.get('year')) ? params.get('year') : 'all';
       const requestedMonth = params.get('month') || '';
       const month = year !== 'all' && /^(0[1-9]|1[0-2])$/.test(requestedMonth) && `${year}-${requestedMonth}` <= raw.asOf.slice(0, 7) ? requestedMonth : 'all';
-      const sort = models && ['aa', 'arena'].includes(params.get('sort')) ? params.get('sort') : params.get('sort') === 'asc' ? 'asc' : 'desc';
-      return {
+      const sort = boards.includes(params.get('sort')) ? params.get('sort') : params.get('sort') === 'asc' ? 'asc' : 'desc';
+      const regions = sort === 'coding' ? Object.values(raw.codingRegions) : Object.keys(raw.regions || {});
+      return switchSort({
         companies,
         multiSelect: params.get('multi') === '1' || companies.size > 1,
         year, month,
@@ -80,14 +98,14 @@
         milestones: params.get('milestones') === '1',
         sort,
         best: ranked({ sort }) && params.get('best') === '1',
-        region: Object.hasOwn(raw.regions || {}, params.get('region')) ? params.get('region') : 'all',
+        region: regions.includes(params.get('region')) ? params.get('region') : 'all',
         context: models && Object.hasOwn(contextSizes, params.get('context')) ? params.get('context') : 'all',
         recent: models && ['7', '30'].includes(params.get('recent')) ? params.get('recent') : 'all',
         currency: models && params.get('currency') === 'CNY' ? 'CNY' : 'USD',
         input: models && limits.input.includes(params.get('input')) ? params.get('input') : '',
         output: models && limits.output.includes(params.get('output')) ? params.get('output') : '',
         view: ['detail', 'compact'].includes(params.get('view')) ? params.get('view') : savedView === 'compact' ? 'compact' : 'detail',
-      };
+      }, sort);
     }
     function chooseCompany(state, id) {
       const companies = new Set(state.companies);
@@ -116,7 +134,8 @@
     function matches(release, state, omitted = []) {
       const ignore = key => omitted.includes(key);
       if (ranked(state) && !score(release, state.sort)) return false;
-      if (state.region && state.region !== 'all' && raw.organizationRegions[release.company] !== state.region) return false;
+      const locations = state.sort === 'coding' ? raw.codingRegions : raw.organizationRegions;
+      if (state.region && state.region !== 'all' && locations?.[release.company] !== state.region) return false;
       if (state.context && state.context !== 'all' && contextLimit(release, state) < contextSizes[state.context]) return false;
       if (state.recent && state.recent !== 'all') {
         const age = (Date.parse(raw.asOf) - Date.parse(release.date)) / 86400000;
@@ -142,16 +161,19 @@
       const terms = query.split(/\s+/).map(normalize).filter(Boolean);
       const record = searchIndex.get(release.id);
       if (!ranked(state)) return matchesText(record, terms);
-      const name = normalize(score(release, state.sort).model);
+      const measured = score(release, state.sort);
+      const name = normalize(measured.model);
       // A version token in a model query must not match the date or an unrelated specification.
       if (terms.length > 1 && terms.some(term => /^\d+$/.test(term) && !name.includes(term))) return false;
       // A sibling name in the shared event text must not match a different result.
-      const primary = facts.scores[release.id][state.sort];
+      const primary = primaryScore(release.id, state.sort);
       if (primary.additionalResults) {
         const names = scoreResults(primary).map(result => normalize(result.model));
         if (terms.some(term => !name.includes(term) && names.some(other => other.includes(term)))) return false;
       }
-      return matchesText({ ...record, haystack: name + ' ' + (record?.haystack ?? record ?? '') }, terms);
+      // A model mentioned in a release description is not necessarily the one tested.
+      const identity = [name, record?.identity, record?.organization].filter(Boolean).join('\0');
+      return terms.every(term => identity.includes(term));
     }
     function matchingReleases(release, state, omitted) {
       return [release, ...(release.history || [])].filter(item => matches(item, state, omitted));
@@ -170,7 +192,10 @@
     function ordered(state) {
       const byDate = (a, b) => b.date.localeCompare(a.date);
       if (!ranked(state)) return select(state).sort((a, b) => state.sort === 'asc' ? -byDate(a, b) : byDate(a, b));
-      return select(state).sort((a, b) => score(b, state.sort).score - score(a, state.sort).score || byDate(a, b) || a.id.localeCompare(b.id));
+      return select(state).sort((a, b) => {
+        const left = score(a, state.sort), right = score(b, state.sort);
+        return right.score - left.score || (left.sourceRank || 0) - (right.sourceRank || 0) || byDate(a, b) || a.id.localeCompare(b.id);
+      });
     }
     function annualCounts(state) {
       const counts = Object.fromEntries([...years].reverse().map(year => [year, 0]));
@@ -217,7 +242,7 @@
     }
     return { years, read, chooseCompany, setMultiSelect, select, ordered, score, pricing, contextLimit, matches, matchingReleases, annualCounts, monthlyCounts, companyCounts, serialize, hasFilters };
   }
-  const api = { create, scoreResults, normalize, matchesText, ranked, limits, tokens };
+  const api = { create, scoreResults, normalize, matchesText, ranked, videoBoard, switchSort, limits, tokens };
   if (typeof window !== 'undefined') window.ATLAS_FILTERS = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

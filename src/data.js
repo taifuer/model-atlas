@@ -701,6 +701,32 @@ window.MODEL_ATLAS = (() => {
       ]
     },
     {
+      "id": "muse-video-2",
+      "date": "2026-12-16",
+      "name": "Muse Video 2",
+      "company": "meta",
+      "kind": "release",
+      "summary": "根据文字或图片生成有声视频，可在 Muse 中对话修改镜头。",
+      "details": "创作者可以在多轮编辑中保留选定的画面细节，再调整动作、场景和声音。Meta 同期将创作功能引入 Instagram、Edits 和 WhatsApp。",
+      "dateNote": "12 月 16 日，Meta 公布 Muse Video 2 和 Muse Image 2，相关功能分批开放。",
+      "tags": [
+        "视频生成",
+        "多模态"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Muse Video 2.0",
+        "Meta Muse Video"
+      ],
+      "sources": [
+        {
+          "title": "Meta · 视频生成与编辑",
+          "titleEn": "Meta · Video generation and editing",
+          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+        }
+      ]
+    },
+    {
       "id": "pixverse-v7",
       "date": "2026-12-15",
       "name": "PixVerse V7",

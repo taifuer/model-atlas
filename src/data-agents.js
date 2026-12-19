@@ -1,7 +1,20 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-16",
-  "updatedAt": "2026-12-16",
+  "asOf": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "codingRegions": {
+    "anthropic": "us",
+    "openai": "us",
+    "github": "us",
+    "google": "us",
+    "perplexity": "us",
+    "opencode": "us",
+    "pi": "us",
+    "moonshot": "cn",
+    "zhipu": "cn",
+    "deepseek": "cn",
+    "qwen": "cn"
+  },
   "companies": [
     {
       "id": "anthropic",
@@ -199,6 +212,11 @@ window.AGENT_ATLAS = {
       "name": "字节跳动",
       "nameEn": "ByteDance",
       "aliases": "Doubao Work 豆包工作 飞书 Feishu"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "aliases": "Perplexity AI Computer"
     }
   ],
   "kinds": {
@@ -1468,6 +1486,39 @@ window.AGENT_ATLAS = {
       }
     },
     {
+      "id": "copilot-cli",
+      "date": "2025-09-25",
+      "name": "GitHub Copilot CLI",
+      "company": "github",
+      "category": "coding",
+      "kind": "preview",
+      "summary": "在终端中读取项目、修改代码并运行命令，关键操作由用户授权。",
+      "details": "独立终端智能体于 2025 年 9 月开放预览，2026 年 2 月 25 日正式发布。开发者可以在本地会话中制定计划、委派子任务和检查变更。",
+      "dateNote": "",
+      "tags": [
+        "编程",
+        "工具使用"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "GitHub · 公开预览",
+          "titleEn": "GitHub · Public preview",
+          "url": "https://github.blog/changelog/2025-09-25-github-copilot-cli-is-now-in-public-preview/"
+        },
+        {
+          "title": "GitHub · 正式发布",
+          "titleEn": "GitHub · General availability",
+          "url": "https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/"
+        }
+      ],
+      "en": {
+        "summary": "GitHub Copilot CLI reads projects, edits files and runs commands in the terminal with user approval.",
+        "details": "The standalone terminal agent entered public preview in September 2025 and became generally available on February 25, 2026. Developers can plan work, delegate subtasks and review changes locally.",
+        "dateNote": ""
+      }
+    },
+    {
       "id": "claude-agent-sdk",
       "date": "2025-09-29",
       "name": "Claude Agent SDK",
@@ -2095,6 +2146,39 @@ window.AGENT_ATLAS = {
         "summary": "Microsoft combined ideas from Semantic Kernel and AutoGen in an agent framework for Python and .NET.",
         "details": "Developers can organize agents into workflows that run in sequence, run concurrently or hand off work. Checkpoints save the state of a workflow so it can resume after an interruption.",
         "dateNote": "The preview appeared in October 2025. Version 1.0 reached general availability on April 3, 2026."
+      }
+    },
+    {
+      "id": "antigravity-cli",
+      "date": "2026-05-19",
+      "name": "Antigravity CLI",
+      "company": "google",
+      "category": "coding",
+      "kind": "release",
+      "summary": "在终端中启动、监控和调度多个 Antigravity 智能体。",
+      "details": "终端版与 Antigravity 2.0 共用执行框架和设置。Google 提供了从 Gemini CLI 迁移技能、钩子和扩展的路径。",
+      "dateNote": "",
+      "tags": [
+        "编程",
+        "工具使用"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Google · 终端客户端发布",
+          "titleEn": "Google · Terminal client launch",
+          "url": "https://antigravity.google/blog/introducing-google-antigravity-cli/"
+        },
+        {
+          "title": "Google · Gemini CLI 迁移说明",
+          "titleEn": "Google · Gemini CLI transition",
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
+        }
+      ],
+      "en": {
+        "summary": "Developers can start, monitor and coordinate Antigravity agents from the terminal.",
+        "details": "The terminal client shares its harness and settings with Antigravity 2.0. Google provided a migration path for skills, hooks and extensions from Gemini CLI.",
+        "dateNote": ""
       }
     },
     {
@@ -2771,10 +2855,43 @@ window.AGENT_ATLAS = {
         "details": "Skydive responds to changes on screen as it works across local apps. The initial macOS rollout covered Business Premium users worldwide and Pro users outside the European Economic Area, the UK and Switzerland.",
         "dateNote": "Dated to the start of the macOS rollout."
       }
+    },
+    {
+      "id": "perplexity-cli",
+      "date": "2026-12-17",
+      "name": "Perplexity CLI",
+      "company": "perplexity",
+      "category": "coding",
+      "kind": "release",
+      "summary": "在终端中调用 Perplexity Computer 完成编程任务，由另一款模型审查代码。",
+      "details": "首发评测中，Gemini 4 Carbon 负责编写代码，Claude Opus 5.5 负责审查。该组合在 Artificial Analysis 编程智能体指数 v2.1 中与 Copilot Fusion 并列第一。",
+      "dateNote": "",
+      "tags": [
+        "编程",
+        "工具使用"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Perplexity · 终端中的 Computer",
+          "titleEn": "Perplexity · Computer in the terminal",
+          "url": "https://www.perplexity.ai/help-center/en/articles/2026121102-use-computer-from-your-terminal-with-the-perplexity-cli"
+        },
+        {
+          "title": "Artificial Analysis · 发布与评测",
+          "titleEn": "Artificial Analysis · Launch and evaluation",
+          "url": "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index/"
+        }
+      ],
+      "en": {
+        "summary": "Perplexity CLI brings Computer to the terminal and uses a second model for code review.",
+        "details": "In the launch evaluation, Gemini 4 Carbon wrote code and Claude Opus 5.5 reviewed it. The configuration tied Copilot Fusion for first place on the Artificial Analysis Coding Agent Index v2.1.",
+        "dateNote": ""
+      }
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-16",
+    "checkedAt": "2026-12-19",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

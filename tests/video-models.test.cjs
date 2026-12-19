@@ -64,7 +64,8 @@ test('generation tasks stay separate from input modalities and language metrics'
     assert.ok(entry.tags.includes('视频生成'), entry.id);
     assert.ok(specs.entries[entry.id].variants.every(variant => variant.output.includes('video')), entry.id);
     assert.equal(context.window.MODEL_ATLAS_PRICES.entries[entry.id], undefined, 'Video must not inherit token prices');
-    assert.equal(context.window.MODEL_ATLAS_SCORES.entries[entry.id], undefined, 'Language scores do not measure video quality');
+    const scores = context.window.MODEL_ATLAS_SCORES.entries[entry.id];
+    if (scores) assert.deepEqual(Object.keys(scores).sort(), ['i2v', 't2v'].filter(key => scores[key]), 'Video results use only video boards');
   }
 });
 

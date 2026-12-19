@@ -41,7 +41,8 @@ AI 模型、智能体、算力硬件与关键技术的发展时间线。
 ## 浏览功能
 
 - 搜索四条时间线，按机构、年份、任务或类型筛选，通过链接分享当前结果。
-- 大模型可按 [AA 综合指数](https://ai.taifua.com/index.html?sort=aa) 或 [Arena 文本偏好](https://ai.taifua.com/index.html?sort=arena) 排序，支持按机构所在地、发布时间、上下文长度和 API 起价筛选。“每家最高分”保留筛选结果中的并列最高分。
+- 在 [AA 综合榜](https://ai.taifua.com/index.html?sort=aa)、[Arena 对话榜](https://ai.taifua.com/index.html?sort=arena) 和 [Arena 智能体榜](https://ai.taifua.com/index.html?sort=agent) 比较模型，支持按机构所在地、发布时间、上下文长度和 API 起价筛选。“每家最高分”保留筛选结果中的并列最高分。
+- [AA 文生视频榜](https://ai.taifua.com/index.html?sort=t2v) 和 [AA 图生视频榜](https://ai.taifua.com/index.html?sort=i2v) 分别比较两种任务的有声视频。[AA 编程智能体榜](https://ai.taifua.com/agents.html?sort=coding) 列出工具和模型的受测组合，以及每项任务的平均成本和耗时。
 - 详细卡片与极简列表，默认最新优先；节点附来源、日期，以及可核实的规格、价格或评测快照。
 - 年度与月度图表跟随当前筛选。列表分批展示，选择年份或筛选条件后展开对应记录。
 - 页头指南针进入[探索页](https://ai.taifua.com/explore.html)，按月与日期串联四条时间线；[评测页](https://ai.taifua.com/benchmarks.html)按领域整理公开榜单，说明方法和比较范围。

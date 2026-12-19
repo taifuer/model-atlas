@@ -36,6 +36,7 @@
   const products = {
     langgraph: 'langgraph-color', devin: 'devin-color', mcp: 'mcp',
     'claude-code': 'claudecode-color', 'codex-cli': 'codex', 'codex-cloud': 'codex',
+    'copilot-cli': 'githubcopilot', 'antigravity-cli': 'antigravity-color',
     'codex-app': 'codex', 'copilot-coding-agent': 'githubcopilot',
     'agent-skills': 'claude-color', cowork: 'claude-color', 'cowork-unified': 'claude-color',
     'hermes-agent': 'hermesagent', workbuddy: 'workbuddy', goose: 'goose', sashiko: 'sashiko.ico',

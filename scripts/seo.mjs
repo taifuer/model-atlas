@@ -263,7 +263,7 @@ export function renderPage(source, { page, language = 'zh', origin = DEFAULT_ORI
     }
     const updates = {};
     if (token.name === 'html') updates.lang = LANGUAGES[language];
-    for (const [prefix, target] of [['aria', 'aria-label'], ['placeholder', 'placeholder'], ['title', 'title']]) {
+    for (const [prefix, target] of [['aria', 'aria-label'], ['placeholder', 'placeholder'], ['title', 'title'], ['label', 'label']]) {
       const translated = attribute(token, `data-${prefix}-${language}`);
       if (translated !== undefined) updates[target] = translated;
     }

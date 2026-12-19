@@ -82,6 +82,11 @@ window.MODEL_ATLAS_EN = {
     "details": "Developers can ask sets of predefined questions about text, images, audio, video or PDFs. The Gemini Decisions API charges $0.10 per million input tokens with no output fee for probabilities.",
     "dateNote": "Google made the model available through the Gemini Decisions API and began a public preview for business customers."
   },
+  "muse-video-2": {
+    "summary": "Muse Video 2 generates video with sound from text or images and lets creators revise shots through conversation.",
+    "details": "Creators can preserve selected details across edits while changing motion, scenery and sound. Meta also introduced creation tools for Instagram, Edits and WhatsApp.",
+    "dateNote": "Meta announced Muse Video 2 alongside Muse Image 2 on December 16. Features rolled out in stages."
+  },
   "pixverse-v7": {
     "summary": "V7 combines image, video and audio references to generate video with sound. Creators can time cuts, actions and dialogue to a tenth of a second.",
     "details": "Creators can add timestamps to a prompt to specify when to cut to another shot or start the music. The long-video beta generates up to 60 seconds of video with sound in a single pass, with up to 40 shots.",

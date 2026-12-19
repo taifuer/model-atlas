@@ -149,16 +149,16 @@
   };
   const benchmarks = [
     ['artificial-analysis', 'Artificial Analysis', 'AA', 'Intelligence Index', '综合能力'],
-    ['arena-text', 'Arena · Text', 'Arena', 'LMArena', 'Chatbot Arena', '文本偏好'],
+    ['arena-text', 'Arena · Text', 'Arena', 'LMArena', 'Chatbot Arena', 'Arena 对话榜', '对话榜', '文本偏好'],
     ['livebench', 'LiveBench 2.0', 'LiveBench'],
     ['epoch-ai', 'Epoch AI', 'Epoch'],
     ['hle', "Humanity's Last Exam", 'HLE', '人类最后的考试'],
     ['terminal-bench', 'Terminal-Bench', 'TBench', '终端评测'],
-    ['aa-coding-agents', 'Artificial Analysis Coding Agent Index', 'AA Coding', '编程智能体'],
+    ['aa-coding-agents', 'Artificial Analysis Coding Agent Index', 'AA Coding', 'AA 编程智能体榜', '编程智能体'],
     ['osworld', 'OSWorld', 'Computer use', '电脑操作'],
-    ['arena-agent', 'Agent Arena Index', 'Arena Agent', '智能体评测'],
+    ['arena-agent', 'Agent Arena Index', 'Arena Agent', 'Arena 智能体榜', '智能体评测'],
     ['aa-image', 'AA Image', '文生图', 'Artificial Analysis Image'],
-    ['aa-video', 'AA Video', '图生视频', 'Artificial Analysis Video'],
+    ['aa-video', 'AA Video', '文生视频', '图生视频', 'Artificial Analysis Video'],
     ['mlperf', 'MLPerf Inference', '算力评测', 'MLCommons'],
     ['aa-safety', 'Artificial Analysis Safety Index', 'AA Safety', '安全评测'],
   ];

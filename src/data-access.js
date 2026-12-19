@@ -1435,6 +1435,11 @@
       "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
       "checkedAt": "2026-12-16"
     },
+    "muse-video-2": {
+      "status": "closed",
+      "source": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+      "checkedAt": "2026-12-19"
+    },
     "pixverse-v7": {
       "status": "closed",
       "source": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
@@ -1733,6 +1738,21 @@
       "status": "closed",
       "source": "https://openai.com/index/chatgpt-for-your-most-ambitious-work/",
       "checkedAt": "2026-12-15"
+    },
+    "copilot-cli": {
+      "status": "closed",
+      "source": "https://github.com/github/copilot-cli/blob/main/LICENSE.md",
+      "checkedAt": "2026-12-19"
+    },
+    "antigravity-cli": {
+      "status": "closed",
+      "source": "https://antigravity.google/blog/introducing-google-antigravity-cli/",
+      "checkedAt": "2026-12-19"
+    },
+    "perplexity-cli": {
+      "status": "closed",
+      "source": "https://www.perplexity.ai/help-center/en/articles/2026121102-use-computer-from-your-terminal-with-the-perplexity-cli",
+      "checkedAt": "2026-12-19"
     },
     "microsoft-agent-framework": {
       "status": "open",

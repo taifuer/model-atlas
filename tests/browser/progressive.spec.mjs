@@ -69,7 +69,7 @@ for (const language of ['zh', 'en']) {
       await expect(page.locator('[data-show-more]')).toHaveCount(0);
       await page.locator('#chart-back').click();
       await expect(cards).toHaveCount(initial);
-      if (file === 'index.html') await page.locator('#sort-button').selectOption('asc');
+      if (file === 'index.html' || file === 'agents.html') await page.locator('#sort-button').selectOption('asc');
       else await page.locator('#sort-button').click();
       const dates = await cards.evaluateAll(nodes => nodes.map(node => node.dataset.date));
       expect(dates).toEqual([...dates].sort());

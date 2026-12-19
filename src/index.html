@@ -86,7 +86,22 @@
         <button class="company-disclosure" id="company-disclosure" type="button" aria-expanded="false" aria-controls="company-filters" hidden></button>
         <div class="active-filter-row" id="active-filter-row" hidden><div id="active-filters" class="active-filters" role="group" aria-label="已选条件" data-aria-zh="已选条件" data-aria-en="Active filters" hidden></div><button class="text-button reset-button" id="reset-filters" type="button" hidden data-zh="清除筛选" data-en="Clear filters">清除筛选</button></div>
       </div>
-      <div class="results-toolbar"><div class="results-meta"><p id="results-count" role="status" aria-live="polite"></p></div><div class="results-actions"><div class="view-switch" role="group" aria-label="时间线视图" data-aria-zh="时间线视图" data-aria-en="Timeline view"><button type="button" data-view="detail" aria-pressed="true" data-zh="详细" data-en="Detail">详细</button><button type="button" data-view="compact" aria-pressed="false" data-zh="极简" data-en="Compact">极简</button></div><label class="milestone-toggle" id="best-toggle" hidden><input id="best-only" type="checkbox"><span class="switch" aria-hidden="true"></span><span data-zh="每家最高分" data-en="Best per organization">每家最高分</span></label><label class="sr-only" for="sort-button" data-zh="排序方式" data-en="Sort by">排序方式</label><select id="sort-button"><option value="desc" data-zh="最新优先" data-en="Newest first">最新优先</option><option value="asc" data-zh="最早优先" data-en="Oldest first">最早优先</option><option value="aa" data-zh="AA 综合指数" data-en="AA Intelligence">AA 综合指数</option><option value="arena" data-zh="Arena 文本偏好" data-en="Arena Text">Arena 文本偏好</option></select></div></div>
+      <div class="results-toolbar"><div class="results-meta"><p id="results-count" role="status" aria-live="polite"></p></div><div class="results-actions"><div class="view-switch" role="group" aria-label="时间线视图" data-aria-zh="时间线视图" data-aria-en="Timeline view"><button type="button" data-view="detail" aria-pressed="true" data-zh="详细" data-en="Detail">详细</button><button type="button" data-view="compact" aria-pressed="false" data-zh="极简" data-en="Compact">极简</button></div>
+          <label class="milestone-toggle" id="best-toggle" hidden><input id="best-only" type="checkbox"><span class="switch" aria-hidden="true"></span><span data-zh="每家最高分" data-en="Best per org">每家最高分</span></label><label class="sr-only" for="sort-button" data-zh="排序方式" data-en="Sort by">排序方式</label>
+          <select id="sort-button">
+            <optgroup label="时间" data-label-zh="时间" data-label-en="Date">
+              <option value="desc" data-zh="最新优先" data-en="Newest first">最新优先</option>
+              <option value="asc" data-zh="最早优先" data-en="Oldest first">最早优先</option>
+            </optgroup>
+            <optgroup label="榜单" data-label-zh="榜单" data-label-en="Rankings">
+              <option value="aa" data-zh="AA 综合榜" data-en="AA Intelligence">AA 综合榜</option>
+              <option value="arena" data-zh="Arena 对话榜" data-en="Arena Text">Arena 对话榜</option>
+              <option value="agent" data-zh="Arena 智能体榜" data-en="Arena Agent">Arena 智能体榜</option>
+              <option value="t2v" data-zh="AA 文生视频榜" data-en="AA Text to Video">AA 文生视频榜</option>
+              <option value="i2v" data-zh="AA 图生视频榜" data-en="AA Image to Video">AA 图生视频榜</option>
+            </optgroup>
+          </select>
+        </div></div>
       <div class="rank-tools" hidden>
         <span id="rank-info"></span>
         <label class="rank-search"><span class="sr-only" data-zh="搜索型号或机构" data-en="Search models or organizations">搜索型号或机构</span><input type="search" id="rank-search" maxlength="300" placeholder="搜索型号或机构" data-placeholder-zh="搜索型号或机构" data-placeholder-en="Model or organization"></label>

@@ -16,6 +16,34 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "category": "text-overall",
       "adjustments": "style-control",
       "checkedAt": "2026-12-19"
+    },
+    "agent": {
+      "name": "Agent Arena · Capability",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+      "publishedAt": "2026-12-18",
+      "checkedAt": "2026-12-19",
+      "category": "overall"
+    },
+    "t2v": {
+      "name": "AA-Video-T2V",
+      "version": "2.1",
+      "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+      "audio": true,
+      "checkedAt": "2026-12-19"
+    },
+    "i2v": {
+      "name": "AA-Video-I2V",
+      "version": "2.1",
+      "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+      "audio": true,
+      "checkedAt": "2026-12-19"
+    },
+    "coding": {
+      "name": "Artificial Analysis Coding Agent Index",
+      "version": "2.1",
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "methodology": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+      "checkedAt": "2026-12-19"
     }
   },
   "cardScopes": {
@@ -59,6 +87,24 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 24236,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Claude Opus 5.5 (Max)",
+        "score": 1378,
+        "sourceRank": 3,
+        "confidenceInterval": 27,
+        "sessions": 10085,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "additionalResults": [
+          {
+            "model": "Claude Opus 5.5 (High)",
+            "score": 1286,
+            "sourceRank": 8,
+            "confidenceInterval": 15,
+            "sessions": 21159,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+          }
+        ]
       }
     },
     "claude-sonnet-5-5": {
@@ -75,6 +121,24 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 22883,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Claude Sonnet 5.5 (Max)",
+        "score": 1289,
+        "sourceRank": 7,
+        "confidenceInterval": 39,
+        "sessions": 6053,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "additionalResults": [
+          {
+            "model": "Claude Sonnet 5.5 (High)",
+            "score": 1230,
+            "sourceRank": 16,
+            "confidenceInterval": 28,
+            "sessions": 9240,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+          }
+        ]
       }
     },
     "claude-fable-5-1": {
@@ -93,6 +157,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 27156,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Claude Fable 5.1 (Max)",
+        "score": 1259,
+        "sourceRank": 12,
+        "confidenceInterval": 29,
+        "sessions": 11792,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gpt-6-astra": {
@@ -111,6 +183,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 26407,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "GPT-6 Astra (Max)",
+        "score": 1260,
+        "sourceRank": 11,
+        "confidenceInterval": 28,
+        "sessions": 12188,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gpt-6-1-sol": {
@@ -129,6 +209,24 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 21387,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "GPT-6.1 Sol (Max)",
+        "score": 1233,
+        "sourceRank": 15,
+        "confidenceInterval": 13,
+        "sessions": 28064,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "additionalResults": [
+          {
+            "model": "GPT-6.1 Sol (Medium)",
+            "score": 1205,
+            "sourceRank": 20,
+            "confidenceInterval": 12,
+            "sessions": 28486,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+          }
+        ]
       }
     },
     "gemini-4-argon": {
@@ -147,6 +245,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 44564,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Gemini 4 Argon (High)",
+        "score": 1228,
+        "sourceRank": 17,
+        "confidenceInterval": 11,
+        "sessions": 41010,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "muse-spark-1-3": {
@@ -165,6 +271,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 38714,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Muse Spark 1.3 (Max)",
+        "score": 1115,
+        "sourceRank": 33,
+        "confidenceInterval": 10,
+        "sessions": 60580,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "grok-4-7": {
@@ -181,6 +295,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 33993,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Grok 4.7 (xHigh)",
+        "score": 1101,
+        "sourceRank": 40,
+        "confidenceInterval": 20,
+        "sessions": 13464,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "mimo-v2-6": {
@@ -199,6 +321,28 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19",
         "priceVariant": "mimo-v2.6-pro"
+      },
+      "agent": {
+        "model": "MiMo-V2.6-Pro",
+        "score": 1107,
+        "sourceRank": 36,
+        "confidenceInterval": 8,
+        "sessions": 73450,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "priceVariant": "mimo-v2.6-pro",
+        "contextVariant": null,
+        "additionalResults": [
+          {
+            "model": "MiMo-V2.6-Flash",
+            "score": 1090,
+            "sourceRank": 47,
+            "confidenceInterval": 6,
+            "sessions": 123381,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+            "priceVariant": "mimo-v2.6-flash",
+            "contextVariant": null
+          }
+        ]
       }
     },
     "qwen-3-8-max-0902": {
@@ -227,6 +371,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 42595,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "GLM-5.3 (Max)",
+        "score": 1098,
+        "sourceRank": 44,
+        "confidenceInterval": 13,
+        "sessions": 62409,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "step-5-preview": {
@@ -237,6 +389,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-16",
         "archived": true,
         "version": "5.0.2"
+      },
+      "agent": {
+        "model": "Step 5 Preview",
+        "score": 1044,
+        "sourceRank": 60,
+        "confidenceInterval": 20,
+        "sessions": 12335,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "kimi-k3": {
@@ -247,6 +407,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 51763,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Kimi K3 (Max)",
+        "score": 1099,
+        "sourceRank": 42,
+        "confidenceInterval": 10,
+        "sessions": 100508,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "glm-5-3-flash": {
@@ -265,6 +433,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 72155,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "GLM-5.3-Flash",
+        "score": 1064,
+        "sourceRank": 54,
+        "confidenceInterval": 10,
+        "sessions": 70289,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gemini-3-8-flash": {
@@ -283,6 +459,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 108650,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Gemini 3.8 Flash (High)",
+        "score": 1107,
+        "sourceRank": 35,
+        "confidenceInterval": 12,
+        "sessions": 36949,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "deepseek-v4-1-flash": {
@@ -308,6 +492,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "note": "对应 2026 年 10 月 17 日的 1017 快照。",
         "noteEn": "Evaluated on the October 17, 2026 (1017) checkpoint.",
         "modelPageOnly": true
+      },
+      "agent": {
+        "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+        "score": 1103,
+        "sourceRank": 38,
+        "confidenceInterval": 5,
+        "sessions": 161244,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "deepseek-v4-pro-0813": {
@@ -344,6 +536,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 3,
         "votes": 85132
+      },
+      "agent": {
+        "model": "MiniMax-M3",
+        "score": 949,
+        "sourceRank": 71,
+        "confidenceInterval": 19,
+        "sessions": 25846,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gpt-6-sol-luna": {
@@ -355,6 +555,48 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19",
         "priceVariant": "gpt-6-sol"
+      },
+      "agent": {
+        "model": "GPT-6 Sol (Max)",
+        "score": 1179,
+        "sourceRank": 23,
+        "confidenceInterval": 22,
+        "sessions": 11111,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "priceVariant": "gpt-6-sol",
+        "contextVariant": "gpt-6-sol",
+        "additionalResults": [
+          {
+            "model": "GPT-6 Luna (Max)",
+            "score": 1091,
+            "sourceRank": 46,
+            "confidenceInterval": 5,
+            "sessions": 267930,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+            "priceVariant": "gpt-6-luna",
+            "contextVariant": "gpt-6-luna"
+          },
+          {
+            "model": "GPT-6 Luna (Medium)",
+            "score": 1050,
+            "sourceRank": 56,
+            "confidenceInterval": 4,
+            "sessions": 237554,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+            "priceVariant": "gpt-6-luna",
+            "contextVariant": "gpt-6-luna"
+          },
+          {
+            "model": "GPT-6 Luna (Low)",
+            "score": 1016,
+            "sourceRank": 63,
+            "confidenceInterval": 6,
+            "sessions": 115175,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+            "priceVariant": "gpt-6-luna",
+            "contextVariant": "gpt-6-luna"
+          }
+        ]
       }
     },
     "claude-haiku-5-5": {
@@ -363,6 +605,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 34,
         "source": "https://artificialanalysis.ai/models/claude-haiku-5-5",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Claude Haiku 5.5 (High)",
+        "score": 1102,
+        "sourceRank": 39,
+        "confidenceInterval": 12,
+        "sessions": 29929,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "mistral-large-4-preview": {
@@ -381,6 +631,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 6,
         "votes": 18556
+      },
+      "agent": {
+        "model": "Mistral Large 4",
+        "score": 1016,
+        "sourceRank": 62,
+        "confidenceInterval": 20,
+        "sessions": 7202,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "ling-3-1-flash-1019": {
@@ -412,6 +670,15 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 5,
         "votes": 24740,
         "contextVariant": "Muse Wonder (muse-wonder-1.0)"
+      },
+      "agent": {
+        "model": "Muse Wonder (Max)",
+        "score": 1118,
+        "sourceRank": 32,
+        "confidenceInterval": 15,
+        "sessions": 14326,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "contextVariant": "Muse Wonder (muse-wonder-1.0)"
       }
     },
     "muse-spark-open": {
@@ -430,6 +697,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 15,
         "source": "https://artificialanalysis.ai/models/reflection-beam",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Beam 1.0 501B A23B",
+        "score": 967,
+        "sourceRank": 69,
+        "confidenceInterval": 21,
+        "sessions": 9103,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "nemotron-3-5-vl-bolt": {
@@ -438,6 +713,15 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 13,
         "source": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
         "checkedAt": "2026-12-19",
+        "contextVariant": "Nemotron 3.5 Super VL 120B-A12B"
+      },
+      "agent": {
+        "model": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+        "score": 880,
+        "sourceRank": 74,
+        "confidenceInterval": 7,
+        "sessions": 52882,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "contextVariant": "Nemotron 3.5 Super VL 120B-A12B"
       }
     },
@@ -449,6 +733,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-16",
         "archived": true,
         "version": "5.0.2"
+      },
+      "agent": {
+        "model": "MiniMax-M3.1-Flash",
+        "score": 1046,
+        "sourceRank": 59,
+        "confidenceInterval": 16,
+        "sessions": 14120,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "kimi-k3-1-pro": {
@@ -465,6 +757,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 6,
         "votes": 13832,
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Kimi K3.1 Pro (Max)",
+        "score": 1157,
+        "sourceRank": 27,
+        "confidenceInterval": 12,
+        "sessions": 21786,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gpt-6-1-terra": {
@@ -481,6 +781,24 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 7,
         "votes": 15497,
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "GPT-6.1 Terra (Max)",
+        "score": 1234,
+        "sourceRank": 14,
+        "confidenceInterval": 11,
+        "sessions": 33853,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "additionalResults": [
+          {
+            "model": "GPT-6.1 Terra (Medium)",
+            "score": 1164,
+            "sourceRank": 25,
+            "confidenceInterval": 6,
+            "sessions": 100846,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+          }
+        ]
       }
     },
     "gemini-4-carbon": {
@@ -497,6 +815,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 12069,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Gemini 4 Carbon (High)",
+        "score": 1314,
+        "sourceRank": 5,
+        "confidenceInterval": 8,
+        "sessions": 61846,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "inkling-2-small": {
@@ -505,6 +831,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 28,
         "source": "https://artificialanalysis.ai/models/inkling-2-small",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Inkling 2 Small",
+        "score": 1103,
+        "sourceRank": 37,
+        "confidenceInterval": 8,
+        "sessions": 50769,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "claude-fable-5-2": {
@@ -521,6 +855,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 7,
         "votes": 10305,
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Claude Fable 5.2 (Max)",
+        "score": 1448,
+        "sourceRank": 1,
+        "confidenceInterval": 23,
+        "sessions": 15309,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "muse-ember": {
@@ -539,6 +881,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 6,
         "votes": 13308
+      },
+      "agent": {
+        "model": "Muse Ember 1.0 (Max)",
+        "score": 1098,
+        "sourceRank": 43,
+        "confidenceInterval": 5,
+        "sessions": 238608,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "hunyuan-hy4": {
@@ -547,6 +897,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 32,
         "source": "https://artificialanalysis.ai/models/tencent-hy4",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Hy4",
+        "score": 1146,
+        "sourceRank": 29,
+        "confidenceInterval": 10,
+        "sessions": 38790,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gemini-4-hydrogen": {
@@ -563,6 +921,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 6,
         "votes": 12936,
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Gemini 4 Hydrogen (xHigh)",
+        "score": 1265,
+        "sourceRank": 10,
+        "confidenceInterval": 15,
+        "sessions": 17814,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "qwen-4-max": {
@@ -571,6 +937,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 39,
         "source": "https://artificialanalysis.ai/models/qwen4-max",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Qwen4-Max (xHigh)",
+        "score": 1166,
+        "sourceRank": 24,
+        "confidenceInterval": 15,
+        "sessions": 15545,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gpt-6-2-astra": {
@@ -589,6 +963,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 6,
         "votes": 21194,
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "GPT-6.2 Astra (Max)",
+        "score": 1247,
+        "sourceRank": 13,
+        "confidenceInterval": 18,
+        "sessions": 13033,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gpt-6-2-sol": {
@@ -605,6 +987,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 6,
         "votes": 23171,
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "GPT-6.2 Sol (Max)",
+        "score": 1220,
+        "sourceRank": 18,
+        "confidenceInterval": 19,
+        "sessions": 11849,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "lfm-3": {
@@ -634,6 +1024,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 6,
         "votes": 13829,
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Gemini 4 Neon (xHigh)",
+        "score": 1342,
+        "sourceRank": 4,
+        "confidenceInterval": 16,
+        "sessions": 15652,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "inkling-2-mini": {
@@ -650,6 +1048,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "votes": 10023,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Inkling 2 Mini",
+        "score": 1003,
+        "sourceRank": 65,
+        "confidenceInterval": 17,
+        "sessions": 11716,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "ling-3-2-air": {
@@ -684,6 +1090,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 11,
         "votes": 3336
+      },
+      "agent": {
+        "model": "MiniMax-M4",
+        "score": 1212,
+        "sourceRank": 19,
+        "confidenceInterval": 17,
+        "sessions": 21239,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "glm-5-4": {
@@ -692,6 +1106,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 37,
         "source": "https://artificialanalysis.ai/models/glm-5-4",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "GLM-5.4 (Max)",
+        "score": 1136,
+        "sourceRank": 31,
+        "confidenceInterval": 20,
+        "sessions": 9006,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "amazon-ergo": {
@@ -700,6 +1122,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 35,
         "source": "https://artificialanalysis.ai/models/amazon-ergo",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Ergo",
+        "score": 1083,
+        "sourceRank": 50,
+        "confidenceInterval": 17,
+        "sessions": 16704,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "ling-3-2-flash": {
@@ -716,6 +1146,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 24,
         "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Qwen4-35B-A3B",
+        "score": 1090,
+        "sourceRank": 48,
+        "confidenceInterval": 19,
+        "sessions": 9372,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "hunyuan-hy4-flash": {
@@ -724,6 +1162,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 22,
         "source": "https://artificialanalysis.ai/models/tencent-hy4-flash",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Hy4 Flash",
+        "score": 1057,
+        "sourceRank": 55,
+        "confidenceInterval": 15,
+        "sessions": 13985,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gpt-6-3-astra": {
@@ -740,6 +1186,24 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 11,
         "votes": 4143
+      },
+      "agent": {
+        "model": "GPT-6.3 Astra (Max)",
+        "score": 1396,
+        "sourceRank": 2,
+        "confidenceInterval": 26,
+        "sessions": 9160,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "additionalResults": [
+          {
+            "model": "GPT-6.3 Astra (Medium)",
+            "score": 1313,
+            "sourceRank": 6,
+            "confidenceInterval": 25,
+            "sessions": 5796,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+          }
+        ]
       }
     },
     "muse-ember-1-1": {
@@ -748,6 +1212,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "score": 37,
         "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
         "checkedAt": "2026-12-19"
+      },
+      "agent": {
+        "model": "Muse Ember 1.1 (Max)",
+        "score": 1113,
+        "sourceRank": 34,
+        "confidenceInterval": 16,
+        "sessions": 14633,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "deepseek-v4-1-flash-1214": {
@@ -758,6 +1230,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "note": "同为 Max 档，AA v5.1 对 1017 和 1214 两个版本的评分分别为 31 和 38。",
         "noteEn": "At Max, AA v5.1 scored the 1017 and 1214 checkpoints at 31 and 38 respectively."
+      },
+      "agent": {
+        "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+        "score": 1156,
+        "sourceRank": 28,
+        "confidenceInterval": 15,
+        "sessions": 16580,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "deepseek-r1": {
@@ -848,6 +1328,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 4,
         "votes": 72828
+      },
+      "agent": {
+        "model": "Claude Opus 5 (Max)",
+        "score": 1201,
+        "sourceRank": 21,
+        "confidenceInterval": 22,
+        "sessions": 17945,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "claude-fable-5": {
@@ -858,6 +1346,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 4,
         "votes": 45001
+      },
+      "agent": {
+        "model": "Claude Fable 5 (High)",
+        "score": 1183,
+        "sourceRank": 22,
+        "confidenceInterval": 18,
+        "sessions": 30332,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "claude-sonnet-5": {
@@ -868,6 +1364,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 4,
         "votes": 52378
+      },
+      "agent": {
+        "model": "Claude Sonnet 5 (High)",
+        "score": 1096,
+        "sourceRank": 45,
+        "confidenceInterval": 20,
+        "sessions": 23602,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "claude-sonnet-4-6": {
@@ -908,6 +1412,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 3,
         "votes": 131202
+      },
+      "agent": {
+        "model": "Gemini 3.1 Pro Preview",
+        "score": 1010,
+        "sourceRank": 64,
+        "confidenceInterval": 27,
+        "sessions": 42206,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gemini-3-5-flash": {
@@ -938,6 +1450,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 5,
         "votes": 32829
+      },
+      "agent": {
+        "model": "Gemini 3.7 Flash (High)",
+        "score": 1048,
+        "sourceRank": 58,
+        "confidenceInterval": 14,
+        "sessions": 43879,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "muse-spark": {
@@ -1028,6 +1548,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 4,
         "votes": 53603
+      },
+      "agent": {
+        "model": "GLM-5.2 (Max)",
+        "score": 1084,
+        "sourceRank": 49,
+        "confidenceInterval": 14,
+        "sessions": 53517,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "kimi-k2-5": {
@@ -1058,6 +1586,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 5,
         "votes": 34229
+      },
+      "agent": {
+        "model": "Grok 4.6 (xHigh)",
+        "score": 1078,
+        "sourceRank": 51,
+        "confidenceInterval": 20,
+        "sessions": 20999,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "mimo-v2-5": {
@@ -1085,6 +1621,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "checkedAt": "2026-12-19",
         "confidenceInterval": 10,
         "votes": 5582
+      },
+      "agent": {
+        "model": "Gemini Helium (xHigh)",
+        "score": 1285,
+        "sourceRank": 9,
+        "confidenceInterval": 23,
+        "sessions": 8067,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "muse-glimmer-1-5": {
@@ -1113,6 +1657,28 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
             "contextVariant": "mistral-5-nano"
           }
         ]
+      },
+      "agent": {
+        "model": "Mistral 5 Flash (max)",
+        "score": 1162,
+        "sourceRank": 26,
+        "confidenceInterval": 33,
+        "sessions": 4157,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "priceVariant": "mistral-5-flash",
+        "contextVariant": "mistral-5-flash",
+        "additionalResults": [
+          {
+            "model": "Mistral 5 Nano (max)",
+            "score": 1064,
+            "sourceRank": 53,
+            "confidenceInterval": 29,
+            "sessions": 4258,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+            "priceVariant": "mistral-5-nano",
+            "contextVariant": "mistral-5-nano"
+          }
+        ]
       }
     },
     "muse-glimmer": {
@@ -1131,15 +1697,1045 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "confidenceInterval": 10,
         "votes": 3760
       }
+    },
+    "gpt-5-6": {
+      "agent": {
+        "model": "GPT-5.6 Sol (xHigh)",
+        "score": 1142,
+        "sourceRank": 30,
+        "confidenceInterval": 17,
+        "sessions": 28272,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "additionalResults": [
+          {
+            "model": "GPT-5.6 Terra (xHigh)",
+            "score": 1067,
+            "sourceRank": 52,
+            "confidenceInterval": 12,
+            "sessions": 32944,
+            "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+            "contextVariant": null,
+            "priceVariant": null
+          }
+        ]
+      }
+    },
+    "qwen-3-8-max": {
+      "agent": {
+        "model": "Qwen3.8-Max",
+        "score": 1099,
+        "sourceRank": 41,
+        "confidenceInterval": 10,
+        "sessions": 59586,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+      }
+    },
+    "qwen-3-8": {
+      "agent": {
+        "model": "Qwen3.8-27B",
+        "score": 1038,
+        "sourceRank": 61,
+        "confidenceInterval": 12,
+        "sessions": 43944,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "contextVariant": "Qwen3.8-27B"
+      }
+    },
+    "hunyuan-hy3": {
+      "agent": {
+        "model": "Hy3",
+        "score": 1001,
+        "sourceRank": 66,
+        "confidenceInterval": 15,
+        "sessions": 33194,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+      }
+    },
+    "qwen-3-7-max": {
+      "agent": {
+        "model": "Qwen3.7-Max",
+        "score": 972,
+        "sourceRank": 68,
+        "confidenceInterval": 22,
+        "sessions": 24501,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+      }
+    },
+    "mistral-medium-3-5": {
+      "agent": {
+        "model": "Mistral Medium 3.5",
+        "score": 911,
+        "sourceRank": 73,
+        "confidenceInterval": 33,
+        "sessions": 9229,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+      }
+    },
+    "muse-video-2": {
+      "t2v": {
+        "model": "Muse Video 2 (720p)",
+        "score": 1260,
+        "sourceRank": 1,
+        "confidenceInterval": 13,
+        "samples": 6090,
+        "perMinute": 4.8,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Muse Video 2 (720p)",
+        "score": 1185,
+        "sourceRank": 3,
+        "confidenceInterval": 13,
+        "samples": 6324,
+        "perMinute": 4.8,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "pixverse-v7": {
+      "t2v": {
+        "model": "PixVerse V7",
+        "score": 1209,
+        "sourceRank": 2,
+        "confidenceInterval": 13,
+        "samples": 5755,
+        "perMinute": 8.45,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "PixVerse V7",
+        "score": 1186,
+        "sourceRank": 2,
+        "confidenceInterval": 13,
+        "samples": 6137,
+        "perMinute": 8.45,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "happywan": {
+      "t2v": {
+        "model": "HappyWan",
+        "score": 1197,
+        "sourceRank": 3,
+        "confidenceInterval": 14,
+        "samples": 4154,
+        "perMinute": 12,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "HappyWan",
+        "score": 1186,
+        "sourceRank": 1,
+        "confidenceInterval": 16,
+        "samples": 3481,
+        "perMinute": 12,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "wan-3-0-video": {
+      "t2v": {
+        "model": "Wan 3.0",
+        "score": 1169,
+        "sourceRank": 6,
+        "confidenceInterval": 11,
+        "samples": 10785,
+        "perMinute": 12,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Wan 3.0",
+        "score": 1107,
+        "sourceRank": 20,
+        "confidenceInterval": 12,
+        "samples": 8956,
+        "perMinute": 12,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "minimax-h3": {
+      "t2v": {
+        "model": "MiniMax H3 (768p)",
+        "score": 1161,
+        "sourceRank": 7,
+        "confidenceInterval": 11,
+        "samples": 10907,
+        "perMinute": 4.8,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "MiniMax H3 (768p)",
+        "score": 1133,
+        "sourceRank": 11,
+        "confidenceInterval": 12,
+        "samples": 8830,
+        "perMinute": 4.8,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "seedance-2-5": {
+      "t2v": {
+        "model": "Dreamina Seedance 2.5",
+        "score": 1151,
+        "sourceRank": 9,
+        "confidenceInterval": 11,
+        "samples": 10831,
+        "perMinute": 34.12,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+        "additionalResults": [
+          {
+            "model": "Dreamina Seedance 2.5 Flash (720p)",
+            "score": 1117,
+            "sourceRank": 22,
+            "confidenceInterval": 13,
+            "samples": 4845,
+            "perMinute": 9,
+            "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+          }
+        ]
+      },
+      "i2v": {
+        "model": "Dreamina Seedance 2.5",
+        "score": 1158,
+        "sourceRank": 4,
+        "confidenceInterval": 12,
+        "samples": 8877,
+        "perMinute": 34.12,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+        "additionalResults": [
+          {
+            "model": "Dreamina Seedance 2.5 Flash (720p)",
+            "score": 1126,
+            "sourceRank": 13,
+            "confidenceInterval": 14,
+            "samples": 4874,
+            "perMinute": 9,
+            "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+          }
+        ]
+      }
+    },
+    "flux-3-max": {
+      "t2v": {
+        "model": "FLUX 3 Max",
+        "score": 1149,
+        "sourceRank": 10,
+        "confidenceInterval": 12,
+        "samples": 7233,
+        "perMinute": 8.7,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "FLUX 3 Max",
+        "score": 1065,
+        "sourceRank": 26,
+        "confidenceInterval": 12,
+        "samples": 9013,
+        "perMinute": 8.7,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "magi-2": {
+      "t2v": {
+        "model": "MAGI-2",
+        "score": 1149,
+        "sourceRank": 11,
+        "confidenceInterval": 12,
+        "samples": 7020,
+        "perMinute": 4.8,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "MAGI-2",
+        "score": 1156,
+        "sourceRank": 5,
+        "confidenceInterval": 12,
+        "samples": 7359,
+        "perMinute": 4.8,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "gemini-omni-1-2-flash": {
+      "t2v": {
+        "model": "Gemini Omni Flash 1.2",
+        "score": 1148,
+        "sourceRank": 13,
+        "confidenceInterval": 11,
+        "samples": 8349,
+        "perMinute": 6.26,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Gemini Omni Flash 1.2",
+        "score": 1083,
+        "sourceRank": 23,
+        "confidenceInterval": 12,
+        "samples": 7246,
+        "perMinute": 6.26,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "kling-4": {
+      "t2v": {
+        "model": "Kling 4.0",
+        "score": 1143,
+        "sourceRank": 15,
+        "confidenceInterval": 13,
+        "samples": 5527,
+        "perMinute": 12.6,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Kling 4.0",
+        "score": 1137,
+        "sourceRank": 10,
+        "confidenceInterval": 14,
+        "samples": 5108,
+        "perMinute": 12.6,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "seedance-2-0": {
+      "t2v": {
+        "model": "Dreamina Seedance 2.0",
+        "score": 1135,
+        "sourceRank": 16,
+        "confidenceInterval": 11,
+        "samples": 9894,
+        "perMinute": 22.45,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Dreamina Seedance 2.0",
+        "score": 1139,
+        "sourceRank": 9,
+        "confidenceInterval": 12,
+        "samples": 8960,
+        "perMinute": 22.45,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "gemini-omni-1-1-flash": {
+      "t2v": {
+        "model": "Gemini Omni Flash 1.1",
+        "score": 1120,
+        "sourceRank": 20,
+        "confidenceInterval": 11,
+        "samples": 11236,
+        "perMinute": 9.12,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Gemini Omni Flash 1.1",
+        "score": 1043,
+        "sourceRank": 29,
+        "confidenceInterval": 12,
+        "samples": 8905,
+        "perMinute": 9.12,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "pika-h3-flex": {
+      "t2v": {
+        "model": "Pika H3 Flex",
+        "score": 1119,
+        "sourceRank": 21,
+        "confidenceInterval": 11,
+        "samples": 7829,
+        "perMinute": 2.1,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Pika H3 Flex",
+        "score": 1112,
+        "sourceRank": 19,
+        "confidenceInterval": 12,
+        "samples": 6791,
+        "perMinute": 2.1,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "kling-3": {
+      "t2v": {
+        "model": "Kling 3.0 Omni 1080p (Pro)",
+        "score": 1011,
+        "sourceRank": 32,
+        "confidenceInterval": 11,
+        "samples": 8333,
+        "perMinute": 8.4,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+        "additionalResults": [
+          {
+            "model": "Kling 3.0 1080p (Pro)",
+            "score": 1000,
+            "sourceRank": 33,
+            "confidenceInterval": 0,
+            "samples": 9553,
+            "perMinute": 10.08,
+            "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+          }
+        ]
+      },
+      "i2v": {
+        "model": "Kling 3.0 Omni 1080p (Pro)",
+        "score": 1002,
+        "sourceRank": 34,
+        "confidenceInterval": 12,
+        "samples": 7157,
+        "perMinute": 8.4,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+        "additionalResults": [
+          {
+            "model": "Kling 3.0 1080p (Pro)",
+            "score": 1000,
+            "sourceRank": 35,
+            "confidenceInterval": 0,
+            "samples": 7163,
+            "perMinute": 10.08,
+            "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+          }
+        ]
+      }
+    },
+    "veo-3-1": {
+      "t2v": {
+        "model": "Veo 3.1",
+        "score": 962,
+        "sourceRank": 36,
+        "confidenceInterval": 12,
+        "samples": 8027,
+        "perMinute": 24,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+        "additionalResults": [
+          {
+            "model": "Veo 3.1 Fast",
+            "score": 950,
+            "sourceRank": 37,
+            "confidenceInterval": 12,
+            "samples": 8964,
+            "perMinute": 7.2,
+            "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+          },
+          {
+            "model": "Veo 3.1 Lite",
+            "score": 949,
+            "sourceRank": 38,
+            "confidenceInterval": 12,
+            "samples": 7956,
+            "perMinute": 4.8,
+            "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+          }
+        ]
+      },
+      "i2v": {
+        "model": "Veo 3.1",
+        "score": 950,
+        "sourceRank": 38,
+        "confidenceInterval": 13,
+        "samples": 7141,
+        "perMinute": 24,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+        "additionalResults": [
+          {
+            "model": "Veo 3.1 Lite",
+            "score": 932,
+            "sourceRank": 39,
+            "confidenceInterval": 13,
+            "samples": 6984,
+            "perMinute": 4.8,
+            "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+          },
+          {
+            "model": "Veo 3.1 Fast",
+            "score": 928,
+            "sourceRank": 41,
+            "confidenceInterval": 13,
+            "samples": 7018,
+            "perMinute": 7.2,
+            "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+          }
+        ]
+      }
     }
   },
   "agentEntries": {
-    "deepseek-harness": {
+    "perplexity-cli": {
+      "model": "Perplexity CLI · Gemini 4 Carbon (high) + Claude Opus 5.5 critic (max)",
+      "score": 60,
+      "toolVersion": "2026.12.08",
+      "cost": 10.92,
+      "seconds": 3521,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/perplexity-cli",
       "name": "Artificial Analysis Coding Agent Index",
-      "model": "DSH · DeepSeek V4.1 Flash 1214 (Max)",
+      "checkedAt": "2026-12-19"
+    },
+    "copilot-cli": {
+      "model": "GitHub Copilot CLI · Copilot Fusion (max)",
+      "score": 60,
+      "toolVersion": "1.0.117",
+      "cost": 4.13,
+      "seconds": 1787,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/copilot-cli",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "GitHub Copilot CLI · GLM-5.3-Flash (Max)",
+          "score": 35,
+          "toolVersion": "1.0.85",
+          "cost": 0.47,
+          "seconds": 4762,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/copilot-cli"
+        },
+        {
+          "model": "GitHub Copilot CLI · GPT-6 Luna (Max)",
+          "score": 21,
+          "toolVersion": "1.0.85",
+          "cost": 0.16,
+          "seconds": 1597,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/copilot-cli"
+        }
+      ]
+    },
+    "antigravity-cli": {
+      "model": "Antigravity CLI · Gemini 4 Neon (Xhigh)",
+      "score": 59,
+      "toolVersion": "1.5.8",
+      "cost": 6.86,
+      "seconds": 1829,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "Antigravity CLI · Gemini 4 Carbon (High)",
+          "score": 55,
+          "toolVersion": "1.4.3",
+          "cost": 9.75,
+          "seconds": 2015,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        },
+        {
+          "model": "Antigravity CLI · Gemini 4 Neon (High)",
+          "score": 55,
+          "toolVersion": "1.5.8",
+          "cost": 4.1,
+          "seconds": 1406,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        },
+        {
+          "model": "Antigravity CLI · Gemini 4 Hydrogen (Xhigh)",
+          "score": 52,
+          "toolVersion": "1.5.8",
+          "cost": 4.45,
+          "seconds": 1926,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        },
+        {
+          "model": "Antigravity CLI · Gemini 4 Hydrogen (High)",
+          "score": 50,
+          "toolVersion": "1.5.8",
+          "cost": 2.24,
+          "seconds": 1186,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        },
+        {
+          "model": "Antigravity CLI · Gemini Helium (Xhigh)",
+          "score": 50,
+          "toolVersion": "1.6.0",
+          "cost": 1.73,
+          "seconds": 898,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        },
+        {
+          "model": "Antigravity CLI · Gemini Helium (High)",
+          "score": 47,
+          "toolVersion": "1.6.0",
+          "cost": 1.27,
+          "seconds": 806,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        },
+        {
+          "model": "Antigravity CLI · Gemini 4 Argon (High)",
+          "score": 45,
+          "toolVersion": "1.2.10",
+          "cost": 9.46,
+          "seconds": 2264,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        },
+        {
+          "model": "Antigravity CLI · Gemini Helium (Medium)",
+          "score": 34,
+          "toolVersion": "1.6.0",
+          "cost": 0.63,
+          "seconds": 500,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        },
+        {
+          "model": "Antigravity CLI · Gemini Helium (Low)",
+          "score": 14,
+          "toolVersion": "1.6.0",
+          "cost": 0.22,
+          "seconds": 232,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
+        }
+      ]
+    },
+    "claude-code": {
+      "model": "Claude Code · Claude Fable 5.2 (Xhigh, Default Fallback)",
+      "score": 58,
+      "toolVersion": "2.1.291",
+      "cost": 15.47,
+      "seconds": 3195,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "Claude Code · Claude Fable 5.2 (High, Default Fallback)",
+          "score": 58,
+          "toolVersion": "2.1.291",
+          "cost": 7.51,
+          "seconds": 1879,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Opus 5.5 (Max, Default Fallback)",
+          "score": 58,
+          "toolVersion": "2.1.280",
+          "cost": 12.61,
+          "seconds": 3919,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Sonnet 5.5 (Max, Default Fallback)",
+          "score": 56,
+          "toolVersion": "2.1.280",
+          "cost": 11.4,
+          "seconds": 5207,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Fable 5.2 (Max, Default Fallback)",
+          "score": 56,
+          "toolVersion": "2.1.291",
+          "cost": 44.22,
+          "seconds": 7768,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Fable 5.2 (Medium, Default Fallback)",
+          "score": 53,
+          "toolVersion": "2.1.291",
+          "cost": 2.89,
+          "seconds": 908,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Fable 5.1 (Max, Default Fallback)",
+          "score": 52,
+          "toolVersion": "2.1.259 / 2.1.263",
+          "cost": 11.7,
+          "seconds": 2181,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Fable 5.2 (Low, Default Fallback)",
+          "score": 48,
+          "toolVersion": "2.1.291",
+          "cost": 2.49,
+          "seconds": 801,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Opus 5.5 (Medium, Default Fallback)",
+          "score": 47,
+          "toolVersion": "2.1.280",
+          "cost": 1.88,
+          "seconds": 1042,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · GLM-5.3-Flash (Max)",
+          "score": 39,
+          "toolVersion": "2.1.296",
+          "cost": 0.58,
+          "seconds": 4068,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Step 5 Preview",
+          "score": 36,
+          "toolVersion": "2.1.220",
+          "cost": 5.99,
+          "seconds": 3571,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Qwen3.8 Max",
+          "score": 33,
+          "toolVersion": "2.1.224 / 2.1.236 / 2.1.261 / 2.1.266",
+          "cost": 4.03,
+          "seconds": 4886,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Haiku 5.5 (Max)",
+          "score": 30,
+          "toolVersion": "2.1.289",
+          "cost": 2.25,
+          "seconds": 4646,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · Claude Sonnet 5.5 (Medium, Default Fallback)",
+          "score": 29,
+          "toolVersion": "2.1.280",
+          "cost": 0.63,
+          "seconds": 667,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        },
+        {
+          "model": "Claude Code · GPT-6 Luna (Max)",
+          "score": 22,
+          "toolVersion": "2.1.318",
+          "cost": 0.18,
+          "seconds": 1381,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code"
+        }
+      ]
+    },
+    "codex-cli": {
+      "model": "Codex · GPT-6.3 Astra (Max)",
+      "score": 55,
+      "toolVersion": "0.174.0",
+      "cost": 6.2,
+      "seconds": 1360,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/codex",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "Codex · GPT-6.3 Astra (Xhigh)",
+          "score": 54,
+          "toolVersion": "0.174.0",
+          "cost": 3.35,
+          "seconds": 862,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.3 Astra (High)",
+          "score": 54,
+          "toolVersion": "0.174.0",
+          "cost": 2.15,
+          "seconds": 631,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Astra (Max)",
+          "score": 53,
+          "toolVersion": "0.166.0",
+          "cost": 5.12,
+          "seconds": 1507,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Astra (Xhigh)",
+          "score": 53,
+          "toolVersion": "0.166.0",
+          "cost": 3.2,
+          "seconds": 992,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6 Astra (Max)",
+          "score": 53,
+          "toolVersion": "0.151.0 / 0.153.4",
+          "cost": 7.63,
+          "seconds": 1559,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Astra (High)",
+          "score": 52,
+          "toolVersion": "0.166.0",
+          "cost": 2.37,
+          "seconds": 947,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.1 Sol (Max)",
+          "score": 52,
+          "toolVersion": "0.154.0",
+          "cost": 1.51,
+          "seconds": 1314,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.3 Astra (Medium)",
+          "score": 50,
+          "toolVersion": "0.174.0",
+          "cost": 1.05,
+          "seconds": 484,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Sol (Xhigh)",
+          "score": 50,
+          "toolVersion": "0.166.0",
+          "cost": 0.9,
+          "seconds": 756,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Astra (Medium)",
+          "score": 49,
+          "toolVersion": "0.166.0",
+          "cost": 1.2,
+          "seconds": 695,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.1 Terra (Max)",
+          "score": 49,
+          "toolVersion": "0.163.0 / 0.166.0",
+          "cost": 1.53,
+          "seconds": 1686,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Sol (Max)",
+          "score": 49,
+          "toolVersion": "0.166.0",
+          "cost": 1.22,
+          "seconds": 1051,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Sol (High)",
+          "score": 47,
+          "toolVersion": "0.166.0",
+          "cost": 0.76,
+          "seconds": 635,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Sol (Medium)",
+          "score": 45,
+          "toolVersion": "0.166.0",
+          "cost": 0.57,
+          "seconds": 506,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Sol (Low)",
+          "score": 37,
+          "toolVersion": "0.166.0",
+          "cost": 0.33,
+          "seconds": 432,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.2 Astra (Low)",
+          "score": 36,
+          "toolVersion": "0.166.0",
+          "cost": 0.7,
+          "seconds": 469,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6.3 Astra (Low)",
+          "score": 34,
+          "toolVersion": "0.174.0",
+          "cost": 0.52,
+          "seconds": 364,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GLM-5.3-Flash (Max)",
+          "score": 28,
+          "toolVersion": "0.159.3",
+          "cost": 0.59,
+          "seconds": 5505,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        },
+        {
+          "model": "Codex · GPT-6 Luna (Max)",
+          "score": 26,
+          "toolVersion": "0.154.0",
+          "cost": 0.19,
+          "seconds": 1412,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/codex"
+        }
+      ]
+    },
+    "deepseek-harness": {
+      "model": "DeepSeek Harness · DeepSeek V4.1 Flash 1214 (Max)",
       "score": 49,
+      "toolVersion": "0.3.0rc2",
+      "cost": 0.43,
+      "seconds": 1163,
       "source": "https://artificialanalysis.ai/agents/coding-agents/deepseek-harness",
-      "checkedAt": "2026-12-16"
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "DeepSeek Harness · DeepSeek V4.1 Flash 1214 (High)",
+          "score": 47,
+          "toolVersion": "0.3.0rc2",
+          "cost": 0.36,
+          "seconds": 1007,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/deepseek-harness"
+        },
+        {
+          "model": "DeepSeek Harness · GLM-5.3-Flash (Max)",
+          "score": 37,
+          "toolVersion": "0.2.1rc2",
+          "cost": 0.7,
+          "seconds": 3850,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/deepseek-harness"
+        },
+        {
+          "model": "DeepSeek Harness · DeepSeek V4.1 Flash 1017 (Max)",
+          "score": 37,
+          "toolVersion": "0.2.1rc2",
+          "cost": 0.32,
+          "seconds": 1887,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/deepseek-harness"
+        },
+        {
+          "model": "DeepSeek Harness · GPT-6 Luna (Max)",
+          "score": 22,
+          "toolVersion": "0.2.1rc2",
+          "cost": 0.35,
+          "seconds": 1502,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/deepseek-harness"
+        }
+      ]
+    },
+    "kimi-cli-1": {
+      "model": "Kimi Code CLI · Kimi K3.1 Pro",
+      "score": 49,
+      "toolVersion": "2.5.1",
+      "cost": 2.94,
+      "seconds": 2509,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/kimi-code-cli",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "Kimi Code CLI · Kimi K3.1 Pro (High)",
+          "score": 39,
+          "toolVersion": "2.5.1",
+          "cost": 2.5,
+          "seconds": 1406,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/kimi-code-cli"
+        },
+        {
+          "model": "Kimi Code CLI · GLM-5.3-Flash (Max)",
+          "score": 37,
+          "toolVersion": "0.43.0",
+          "cost": 0.56,
+          "seconds": 4469,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/kimi-code-cli"
+        },
+        {
+          "model": "Kimi Code CLI · GPT-6 Luna (Max)",
+          "score": 20,
+          "toolVersion": "0.43.0",
+          "cost": 0.34,
+          "seconds": 2674,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/kimi-code-cli"
+        }
+      ]
+    },
+    "opencode-1": {
+      "model": "OpenCode · GLM-5.3 (Max)",
+      "score": 40,
+      "toolVersion": "1.18.29",
+      "cost": 5.41,
+      "seconds": 3167,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/opencode",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19"
+    },
+    "opencode-2": {
+      "model": "OpenCode · GLM-5.3-Flash (Max)",
+      "score": 39,
+      "toolVersion": "2.0.30",
+      "cost": 0.6,
+      "seconds": 4355,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/opencode",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "OpenCode · GPT-6 Luna (Max)",
+          "score": 23,
+          "toolVersion": "2.2.5",
+          "cost": 0.16,
+          "seconds": 1222,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/opencode"
+        }
+      ]
+    },
+    "zcode-open-source": {
+      "model": "ZCode · GLM-5.3-Flash (Max)",
+      "score": 37,
+      "toolVersion": "3.18.2",
+      "cost": 0.54,
+      "seconds": 2734,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/zcode",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "ZCode · GPT-6 Luna (Max)",
+          "score": 21,
+          "toolVersion": "3.18.2",
+          "cost": 0.97,
+          "seconds": 4540,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/zcode"
+        }
+      ]
+    },
+    "qwen-code": {
+      "model": "Qwen Code · GLM-5.3-Flash (Max)",
+      "score": 35,
+      "toolVersion": "0.26.9",
+      "cost": 0.54,
+      "seconds": 5269,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "Qwen Code · GPT-6 Luna (Max)",
+          "score": 17,
+          "toolVersion": "0.26.9",
+          "cost": 0.17,
+          "seconds": 1839,
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      ]
+    },
+    "pi-agent": {
+      "model": "Pi · GLM-5.3-Flash (Max)",
+      "score": 30,
+      "toolVersion": "0.99.1",
+      "cost": 0.41,
+      "seconds": 3450,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-19",
+      "additionalResults": [
+        {
+          "model": "Pi · GPT-6 Luna (Max)",
+          "score": 21,
+          "toolVersion": "0.99.1",
+          "cost": 0.11,
+          "seconds": 1136,
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      ]
     }
   }
 });

@@ -23,7 +23,7 @@
       if (previousFocus.dataset.detailSection) previousSelector += `[data-detail-section="${CSS.escape(previousFocus.dataset.detailSection)}"]`;
     } else if (previousFocus?.dataset.openEntry) previousSelector = `[data-open-entry="${CSS.escape(previousFocus.dataset.openEntry)}"]`;
   }
-  function openEntry(key, update = true, section = '') {
+  function openEntry(key, update = true, section = '', result = '') {
     if (typeof update === 'string') { section = update; update = true; }
     let record = catalog.get(key);
     if (!record) return;
@@ -61,6 +61,10 @@
       }
     } else if (['specs', 'pricing', 'scores', 'history'].includes(section)) {
       heading = content.querySelector(`#${section}-title`);
+    }
+    if (section === 'scores' && result && heading) {
+      const record = heading.closest('.detail-scores')?.querySelector(`[data-result="${CSS.escape(result)}"]`);
+      if (record) heading = record;
     }
     if (heading) {
       heading.focus({ preventScroll: true });
@@ -165,7 +169,7 @@
     if (trigger) {
       if (trigger.matches('a[href]') && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
       event.preventDefault();
-      openEntry(trigger.dataset.openEntry || `${page}:${trigger.dataset.detail}`, true, trigger.dataset.detailSection);
+      openEntry(trigger.dataset.openEntry || `${page}:${trigger.dataset.detail}`, true, trigger.dataset.detailSection, trigger.dataset.result);
     }
     const copy = event.target.closest('[data-copy]');
     if (copy && activeEntry) {

@@ -140,26 +140,38 @@
   }
   function benchmarkScores() {
     const data = window.MODEL_ATLAS_SCORES;
-    const agent = page === 'agents' && data?.agentEntries?.[id];
-    if (agent) {
-      const title = L('智能体评测', 'Agent benchmark');
-      return `<section class="detail-scores" aria-labelledby="${headingId('scores')}">${sectionHeading('scores', title)}<div class="benchmark-record"><div class="benchmark-heading"><div class="benchmark-identity"><${variantTag}>${escape(agent.name)}</${variantTag}><p class="benchmark-model">${escape(agent.model)}</p></div><strong>${agent.score}</strong></div><p class="benchmark-meta">${L('核对日期', 'Checked')} ${formattedDate(agent.checkedAt)}</p><a href="${escape(agent.source)}" target="_blank" rel="noopener noreferrer">${L('评测来源', 'Evaluation source')}</a></div></section>`;
-    }
-    const entry = page === 'models' && data?.entries[id];
+    const tool = page === 'agents' && data?.agentEntries?.[id];
+    const entry = tool ? { coding: tool } : page === 'models' && data?.entries[id];
     if (!entry) return '';
     const results = Object.entries(entry).flatMap(([key, primary]) =>
-      window.ATLAS_FILTERS.scoreResults(primary).map(score => ({ key, score })));
-    const records = results.map(({ key, score }) => {
+      window.ATLAS_FILTERS.scoreResults(primary).map((score, index) => ({ key, score, index })));
+    const records = results.map(({ key, score, index }) => {
       const metric = data.benchmarks[key];
       const version = score.version || metric.version;
       const title = metric.name + (version ? ' v' + version : '') + (score.archived ? L(' · 历史成绩', ' · Archived') : '');
       const checkedAt = score.checkedAt || metric.checkedAt || data.checkedAt;
-      const caveat = score.estimated ? L('AA 估算值', 'AA estimate') : score.preliminary ? L('初步结果', 'Preliminary result') : '';
+      const publishedAt = score.publishedAt || metric.publishedAt;
       const note = english ? score.noteEn : score.note;
-      const extra = key === 'arena' ? `${L('榜单日期', 'Leaderboard date')} ${formattedDate(score.publishedAt || metric.publishedAt)} · ${score.votes.toLocaleString('en-US')} ${L('次投票', 'votes')}${caveat ? ` · ${caveat}` : ''}` : caveat;
-      return `<div class="benchmark-record"><div class="benchmark-heading"><div class="benchmark-identity"><${variantTag}>${escape(title)}</${variantTag}><p class="benchmark-model">${escape(score.model)}</p></div><strong>${score.score}${score.confidenceInterval ? `<span> ±${score.confidenceInterval}</span>` : ''}${score.estimated || score.preliminary ? '<sup>*</sup>' : ''}</strong></div><p class="benchmark-meta">${L('核对日期', 'Checked')} <time datetime="${escape(checkedAt)}">${formattedDate(checkedAt)}</time>${extra ? ` · ${escape(extra)}` : ''}</p>${note ? `<p class="spec-note">${escape(note)}</p>` : ''}<a href="${escape(score.source)}" target="_blank" rel="noopener noreferrer">${L('评测来源', 'Evaluation source')}</a></div>`;
+      const meta = [];
+      if (publishedAt) meta.push(L('榜单日期', 'Leaderboard date') + ' ' + formattedDate(publishedAt));
+      if (score.votes) meta.push(score.votes.toLocaleString('en-US') + L(' 次投票', ' votes'));
+      if (score.sessions) meta.push(score.sessions.toLocaleString('en-US') + L(' 次会话', ' sessions'));
+      if (score.samples) meta.push(L('有声视频', 'With audio'), score.samples.toLocaleString('en-US') + L(' 个样本', ' samples'), '$' + score.perMinute.toFixed(2) + L(' / 分钟', ' / min'));
+      if (score.estimated) meta.push(L('AA 估算值', 'AA estimate'));
+      if (score.preliminary) meta.push(L('初步结果', 'Preliminary result'));
+      if (tool) meta.push(L('工具版本 ', 'Tool version ') + score.toolVersion, '$' + score.cost.toFixed(2) + L(' / 任务', ' / task'), Math.round(score.seconds / 60) + L(' 分钟 / 任务', ' min / task'));
+      const heading = tool ? '' : `<${variantTag}>${escape(title)}</${variantTag}>`;
+      const source = `<a href="${escape(score.source)}" target="_blank" rel="noopener noreferrer">${L('评测来源', 'Evaluation source')}</a>`;
+      const checked = tool ? '' : `${L('核对日期', 'Checked')} <time datetime="${checkedAt}">${formattedDate(checkedAt)}</time>${meta.length ? ' · ' : ''}`;
+      return `<div class="benchmark-record"><div class="benchmark-heading"><div class="benchmark-identity" data-result="${key}-${index}" tabindex="-1">${heading}<p class="benchmark-model">${escape(score.model)}</p></div><strong>${score.score}${score.confidenceInterval ? `<span> ±${score.confidenceInterval}</span>` : ''}${score.estimated || score.preliminary ? '<sup>*</sup>' : ''}</strong></div><p class="benchmark-meta">${checked}${escape(meta.join(' · '))}</p>${note ? `<p class="spec-note">${escape(note)}</p>` : ''}${tool ? '' : source}</div>`;
     }).join('');
-    return `<section class="detail-scores" aria-labelledby="${headingId('scores')}">${sectionHeading('scores', L('评测分数', 'Benchmark scores'), '', `about.html?lang=${language}#scores`, L('评测口径', 'Methodology'))}${records}<p class="spec-note">${L('AA 衡量基准任务能力；Arena Text Overall（风格控制）反映文本对话偏好，± 为榜单置信区间。两者不直接换算。分数对应上述型号和推理配置，不代表整个系列或发布时的成绩。', 'AA measures benchmark-task performance; Arena Text Overall with Style Control reflects text-chat preferences, with the leaderboard confidence interval shown as ±. The scales are not interchangeable. Scores describe the listed configurations, not an entire family or performance at launch.')}</p></section>`;
+    const title = tool ? L('智能体评测', 'Agent benchmark') : L('评测分数', 'Benchmark scores');
+    const method = sectionHeading('scores', title, tool ? tool.checkedAt : '', `about.html?lang=${language}#scores`, L('评测口径', 'Methodology'));
+    const info = tool
+      ? `<p class="spec-note"><a href="${escape(tool.source)}" target="_blank" rel="noopener noreferrer">${escape(tool.name)} v${data.benchmarks.coding.version}</a> · ${L('平均成本与耗时按单项任务计算。', 'Average cost and time per task.')}</p>`
+      : '';
+    const caveat = tool ? '' : `<p class="spec-note">${L('分数仅适用于列出的受测配置。请在同一榜单和版本内比较。± 表示榜单给出的置信区间。', 'Compare the listed configurations within the same board and version. ± indicates the reported confidence interval.')}</p>`;
+    return `<section class="detail-scores" aria-labelledby="${headingId('scores')}">${method}${info}${records}${caveat}</section>`;
   }
     const release = releaseText(original);
     const access = raw.accessFilter !== false ? original.openness : null;

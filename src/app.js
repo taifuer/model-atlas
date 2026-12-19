@@ -31,13 +31,16 @@
   const categoryName = id => english ? raw.categoriesEn?.[id] : raw.categories?.[id];
   const taskName = id => english ? raw.tasksEn?.[id] : raw.tasks?.[id];
   const searchIndex = catalog.searchIndex(page);
-  const { ranked, limits } = window.ATLAS_FILTERS;
+  const { ranked, videoBoard, switchSort, limits } = window.ATLAS_FILTERS;
   const scores = window.MODEL_ATLAS_SCORES;
   const filters = window.ATLAS_FILTERS.create(raw, searchIndex, catalog.get, {
-    scores: scores?.entries, specs: window.MODEL_ATLAS_SPECS?.entries, prices: window.MODEL_ATLAS_PRICES?.entries,
+    scores: scores?.entries, agentEntries: scores?.agentEntries,
+    specs: window.MODEL_ATLAS_SPECS?.entries, prices: window.MODEL_ATLAS_PRICES?.entries,
   });
-  const regionName = code => raw.regions[code][english ? 1 : 0];
+  const regionName = code => window.MODEL_ATLAS.regions[code][english ? 1 : 0];
   const sortButton = $('#sort-button');
+  const hasBoards = sortButton.tagName === 'SELECT';
+  const controlKeys = page === 'agents' ? ['region'] : ['region', 'context', 'recent', 'currency', 'input', 'output'];
   const accessLabels = { open: L('开源', 'Open source'), closed: L('闭源', 'Closed source') };
   const accessFilterLabel = value => accessLabels[value];
   let state = readState();
@@ -327,7 +330,7 @@
     $('#activity').hidden = ranking;
     $('.view-switch').hidden = ranking;
     $('.explorer').classList.toggle('is-ranked', ranking);
-    if (page === 'models') renderModelControls(ranking);
+    if (hasBoards) renderBoardControls(ranking);
     orderedEntries = filtered;
     const availableYears = ranking || filters.hasFilters(state)
       ? filters.annualCounts(state).filter(({ count }) => count > 0).map(({ year }) => year)
@@ -343,7 +346,7 @@
     $('#milestone-only').checked = state.milestones;
     $('#company-multi').checked = state.multiSelect;
     $('#company-filters').setAttribute('aria-label', state.multiSelect ? L('按机构筛选，可多选', 'Filter by organization; multiple selection') : L('按机构筛选，单选', 'Filter by organization; single selection'));
-    if (page !== 'models') {
+    if (!hasBoards) {
       sortButton.textContent = state.sort === 'desc' ? L('最新优先', 'Newest first') : L('最早优先', 'Oldest first');
       sortButton.setAttribute('aria-label', L('切换时间排序，当前：', 'Toggle chronological order. Current: ') + sortButton.textContent);
     }
@@ -368,7 +371,7 @@
     $('#results-count').innerHTML = hasFilter ? L(`找到 <strong>${filtered.length}</strong> 条发布记录`, `<strong>${filtered.length}</strong> matching releases`) : `${L('共 ', '')}<strong>${releases.length}</strong> ${totalNoun}`;
     if (ranking) {
       const count = new Set(filtered.map(row => row.company)).size;
-      $('#results-count').textContent = L(`${filtered.length} 个型号 · ${count} 家机构`, `${filtered.length} ${filtered.length === 1 ? 'model' : 'models'} · ${count} ${count === 1 ? 'organization' : 'organizations'}`);
+      $('#results-count').textContent = L(`${filtered.length} 个受测配置 · ${count} 家机构`, `${filtered.length} ${filtered.length === 1 ? 'configuration' : 'configurations'} · ${count} ${count === 1 ? 'organization' : 'organizations'}`);
       $('.year-sidebar').hidden = true;
       $('.timeline-layout').classList.remove('has-no-results');
       $('#year-nav').replaceChildren();
@@ -389,14 +392,22 @@
     const field = key === 'input' ? L('输入', 'Input') : L('输出', 'Output');
     return field + ' ≤ ' + money(Number(value), state.currency);
   }
-  function renderModelControls(ranking) {
+  function renderBoardControls(ranking) {
     sortButton.value = state.sort;
+    if (page === 'agents') $('#region-select').hidden = !ranking;
+    else {
+      const video = videoBoard(state.sort);
+      $('#task-select').hidden = ranking;
+      $('#category-select').hidden = video;
+      $('#context-select').hidden = video;
+      $('.budget-unit').parentElement.hidden = video;
+    }
     $('#best-toggle').hidden = !ranking;
     $('#best-only').checked = state.best;
     $('.rank-tools').hidden = !ranking;
     const search = $('#rank-search');
     if (search.value !== state.query) search.value = state.query;
-    for (const key of ['region', 'context', 'recent', 'currency', 'input', 'output']) {
+    for (const key of controlKeys) {
       const control = $('#' + key + '-select');
       if (limits[key] && control.dataset.currency !== state.currency) {
         control.options.length = 1;
@@ -408,42 +419,83 @@
     syncExtraFilters();
   }
   function renderScores(rows) {
-    const aa = state.sort === 'aa';
-    const metric = scores.benchmarks[state.sort];
-    const caption = aa ? `AA Intelligence Index v${metric.version}` : 'Arena Text · Overall · Style Control';
-    const stamp = aa ? L('核对', 'Checked') + ' ' + formattedDate(metric.checkedAt) : L('榜单', 'Published') + ' ' + formattedDate(metric.publishedAt);
+    const key = state.sort;
+    const metric = scores.benchmarks[key];
+    const coding = key === 'coding';
+    const video = videoBoard(key);
+    const caption = {
+      aa: 'AA Intelligence Index', arena: 'Arena Text · Overall · Style Control',
+      agent: 'Agent Arena · Capability', coding: 'AA Coding Agent Index',
+      t2v: 'AA-Video-T2V', i2v: 'AA-Video-I2V',
+    }[key] + (metric.version ? ' v' + metric.version : '') + (metric.audio ? L(' · 有声视频', ' · With audio') : '');
+    const stamp = metric.publishedAt ? L('榜单', 'Published') + ' ' + formattedDate(metric.publishedAt) : L('核对', 'Checked') + ' ' + formattedDate(metric.checkedAt);
     $('#rank-info').innerHTML = `<a class="subtle-link" href="${escape(metric.source)}" target="_blank" rel="noopener noreferrer">${caption}</a><span>${stamp}</span>`;
     if (!rows.length) {
-      const other = aa ? 'arena' : 'aa';
-      const count = filters.select({ ...state, sort: other }).length;
-      const board = aa ? 'Arena' : 'AA';
+      const choices = [...sortButton.options].filter(option => option.value !== key && ranked({ sort: option.value }));
+      const buttons = choices.map(option => {
+        const count = filters.select(switchSort(state, option.value)).length;
+        return count ? `<button class="text-button" data-board="${option.value}">${escape(option.text)} (${count})</button>` : '';
+      }).join('');
       $('#timeline').innerHTML = `<div class="empty-state"><h3>${L('当前条件下暂无已核对的成绩', 'No verified scores match these filters')}</h3>
-        ${count ? `<button class="text-button" data-board="${other}">${L('查看 ' + board + ' 的 ' + count + ' 条结果', 'View ' + count + ' on ' + board)}</button>` : '<button class="solid-button" data-reset>' + L('清除筛选', 'Reset filters') + '</button>'}</div>`;
+        ${buttons}<button class="solid-button" data-reset>${L('清除筛选', 'Reset filters')}</button></div>`;
       return;
     }
+
+    const unit = video ? L('每分钟价格', 'Price / min') : L('单任务成本', 'Cost / task');
+    const scoreTitle = {
+      aa: L('AA 指数', 'AA Index'), arena: L('对话评分', 'Chat score'), agent: L('智能体指数', 'Agent index'),
+      coding: L('编程指数', 'Coding index'), t2v: 'Elo', i2v: 'Elo',
+    }[key];
+    const metrics = video || coding
+      ? `<th>${video ? L('样本量', 'Samples') : L('平均耗时', 'Avg. time')}</th><th>${unit}</th>`
+      : `<th>${L('发布日期', 'Released')}</th><th class="rank-spec">${L('上下文', 'Context')}</th><th class="rank-rate">${L('输入 / 输出起价', 'Input / output from')}</th>`;
     const body = rows.map(release => {
-      const score = filters.score(release, state.sort);
+      const result = filters.score(release, key);
       const org = escape(companyName(companyById.get(release.company)));
       const access = accessFilterLabel(release.openness.status);
-      const context = filters.contextLimit(release, state);
-      const rate = filters.pricing(release, state);
-      const unit = rate && !rate.archived && !rate.announced && rate.tiers[0];
-      const pair = unit ? money(unit.input, rate.currency) + ' / ' + money(unit.output, rate.currency) : '';
-      const label = escape(score.model);
-      const detail = (section, value) => value ? `<button type="button" data-detail="${release.id}" data-detail-section="${section}" aria-haspopup="dialog">${value}</button>` : '—';
-      const mark = score.preliminary || score.estimated ? '*' : '';
-      const value = aa ? `<span class="score-track" aria-hidden="true"><span style="width:${Math.min(100, score.score)}%"></span></span><strong>${score.score}${mark}</strong>` : `<strong>${score.score}${mark}</strong> <small>±${score.confidenceInterval}</small>`;
-      const note = aa ? (score.modelPageOnly ? L('型号页', 'Model page') : '') : score.votes.toLocaleString('en-US') + L(' 票', ' votes');
-      return `<tr id="release-${release.id}${release.scoreIndex ? '-config-' + release.scoreIndex : ''}" data-score="${score.score}" data-company="${release.company}" data-date="${release.date}">
-        <th scope="row"><div class="rank-model">${releaseIcon(release, 20)}<div><button type="button" data-detail="${release.id}" aria-haspopup="dialog">${label}</button>
-          <span class="rank-mobile">${org} · ${access} · ${dateMarkup(release)}</span></div></div></th>
-        <td>${org}<small>${access}</small></td><td>${dateMarkup(release)}</td>
-        <td class="rank-spec">${detail('specs', context ? tokenCount(context) : '')}</td>
-        <td class="rank-rate">${detail('pricing', pair)}</td>
-        <td class="rank-value"><span class="rank-result">${detail('scores', value)}${note ? `<small>${note}</small>` : ''}</span></td></tr>`;
+      const config = `${key}-${release.scoreIndex || 0}`;
+      const detail = (section, value) => value ? `<button type="button" data-detail="${release.id}" data-detail-section="${section}"${section === 'scores' ? ` data-result="${config}"` : ''} aria-haspopup="dialog">${value}</button>` : '—';
+      let columns, mobile = `${access} · ${dateMarkup(release)}`, note = '';
+      if (video || coding) {
+        const count = video ? result.samples.toLocaleString('en-US') : Math.round(result.seconds / 60) + L(' 分钟', ' min');
+        const price = '$' + (video ? result.perMinute : result.cost).toFixed(2);
+        columns = `<td>${count}</td><td>${price}</td>`;
+        mobile = video ? price + L(' / 分钟', ' / min') : price + L(' / 任务', ' / task');
+        note = video ? count + L(' 个样本', ' samples') : count;
+      } else {
+        const context = filters.contextLimit(release, state);
+        const rate = filters.pricing(release, state);
+        const tier = rate && !rate.archived && !rate.announced && rate.tiers[0];
+        const pair = tier ? money(tier.input, rate.currency) + ' / ' + money(tier.output, rate.currency) : '';
+        columns = `<td>${dateMarkup(release)}</td><td class="rank-spec">${detail('specs', context ? tokenCount(context) : '')}</td><td class="rank-rate">${detail('pricing', pair)}</td>`;
+        if (result.votes) note = result.votes.toLocaleString('en-US') + L(' 票', ' votes');
+        if (result.sessions) note = result.sessions.toLocaleString('en-US') + L(' 次会话', ' sessions');
+        if (result.modelPageOnly) note = L('型号页', 'Model page');
+      }
+      const mark = result.preliminary || result.estimated ? '*' : '';
+      const track = key === 'aa' || coding ? `<span class="score-track" aria-hidden="true"><span style="width:${Math.min(100, result.score)}%"></span></span>` : '';
+      const interval = result.confidenceInterval != null ? ` <small>${result.confidenceInterval ? '±' + result.confidenceInterval : ''}</small>` : '';
+      const value = `${track}<strong>${result.score}${mark}</strong>${interval}`;
+      const [tool, model] = result.model.split(' · ');
+      const name = coding && model ? `${escape(tool)} <span class="rank-config">${escape(model)}</span>` : escape(result.model);
+      return `<tr id="release-${release.id}${release.scoreIndex ? '-config-' + release.scoreIndex : ''}" data-score="${result.score}" data-company="${release.company}" data-date="${release.date}">
+        <th scope="row"><div class="rank-model">${releaseIcon(release, 20)}<div><button type="button" data-detail="${release.id}" aria-haspopup="dialog">${name}</button>
+          <span class="rank-mobile">${org} · ${mobile}</span></div></div></th>
+        <td>${org}<small>${access}</small></td>${columns}
+        <td class="rank-value"><span class="rank-result">${detail('scores', value)}${note ? `<small${video || coding ? ' class="rank-mobile"' : ''}>${note}</small>` : ''}</span></td></tr>`;
     }).join('');
-    $('#timeline').innerHTML = `<table class="score-table" aria-label="${caption}"><thead><tr><th>${L('受测型号', 'Tested model')}</th><th>${L('机构', 'Organization')}</th><th>${L('发布日期', 'Released')}</th><th class="rank-spec">${L('上下文', 'Context')}</th><th class="rank-rate">${L('输入 / 输出起价', 'Input / output from')}</th><th class="rank-value">${aa ? L('AA 指数', 'AA Index') : L('偏好分数', 'Preference')}</th></tr></thead><tbody>${body}</tbody></table>
-      <p class="score-footnote">${L('仅列已核对的配置。价格按百万文本 tokens 计，点击数值可查适用条件。', 'Verified configurations only. Prices are per million text tokens. Select a value for details.')}${aa ? L('型号页表示该成绩来自同版指数的单独型号页。', 'Model page identifies scores verified separately on the same index version.') : L('偏好分数附置信区间和票数。', 'Preference scores include intervals and vote counts.')}</p>`;
+    const label = coding ? L('工具与受测模型', 'Tool and tested model') : L('受测型号', 'Tested model');
+    const description = video
+      ? L('Elo 来自有声视频盲选。分辨率按榜单标注，价格按生成一分钟视频计。', 'Elo comes from blind comparisons with audio. Resolutions are shown where reported. Prices are per minute of generated video.')
+      : coding
+        ? L('每行对应一组工具和模型配置，耗时和 API 成本均为每项任务的平均值。', 'Each row pairs a tool with a model configuration. Time and API cost are averages per task.')
+        : ({
+          aa: L('“型号页”表示成绩来自同版指数的单独型号页。', '“Model page” marks results verified separately on the same index version.'),
+          agent: L('指数反映模型在 Arena 真实会话中执行多步任务的表现。', 'The index measures how models perform on multistep tasks in live Arena sessions.'),
+          arena: L('对话评分来自用户盲选，已校正回答风格的影响。', 'Chat scores come from blind votes adjusted for response style.'),
+        }[key] + L('价格按百万文本 tokens 计。', ' Prices are per million text tokens.'));
+    $('#timeline').innerHTML = `<table class="score-table" aria-label="${caption}"><thead><tr><th>${label}</th><th>${L('机构', 'Organization')}</th>${metrics}<th class="rank-value">${scoreTitle}</th></tr></thead><tbody>${body}</tbody></table>
+      <p class="score-footnote">${L('仅列已核对的配置。', 'Verified configurations only. ')}${description}</p>`;
   }
   function renderTimeline() {
     const filtered = orderedEntries;
@@ -526,20 +578,19 @@
   $('#chart-back').addEventListener('click', () => { state.year = 'all'; state.month = 'all'; changeState(); $('#annual-chart button:last-child')?.focus({ preventScroll: true }); });
   $('#milestone-only').addEventListener('change', event => { state.milestones = event.target.checked; changeState(); });
   function setSort(sort) {
-    const wasRanked = ranked(state);
     const scrolled = window.scrollY > 0;
     const before = $('.results-toolbar').getBoundingClientRect().top;
-    state.sort = sort;
-    if (!ranked(state)) state.best = false;
+    state = switchSort(state, sort);
     changeState('push', false);
-    if (scrolled && wasRanked !== ranked(state)) {
+    if (scrolled) {
       const offset = $('.results-toolbar').getBoundingClientRect().top - before;
       window.scrollBy({ top: offset, behavior: 'instant' });
     }
   }
-  if (page === 'models') {
-    for (const code of Object.keys(raw.regions)) $('#region-select').add(new Option(regionName(code), code));
-    for (const key of ['region', 'context', 'recent', 'currency', 'input', 'output']) {
+  if (hasBoards) {
+    const regions = page === 'agents' ? new Set(Object.values(raw.codingRegions)) : Object.keys(raw.regions);
+    for (const code of regions) $('#region-select').add(new Option(regionName(code), code));
+    for (const key of controlKeys) {
       $('#' + key + '-select').addEventListener('change', event => {
         state[key] = event.target.value;
         if (key === 'currency') state.input = state.output = '';

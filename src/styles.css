@@ -882,6 +882,12 @@ body.modal-open .back-to-top { display: none; }
 .score-table button:hover { text-decoration: underline; text-underline-offset: 4px; color: var(--accent); }
 .rank-model { display: flex; align-items: center; gap: 11px; }
 .rank-model button { font-size: 15px; color: var(--ink); font-weight: 550; overflow-wrap: anywhere; }
+.rank-model > div { min-width: 0; }
+.rank-config { margin-left: 6px; color: var(--body); font-weight: 400; font-size: 13px; }
+.benchmark-record:has(.benchmark-identity[data-result]:focus) strong { color: var(--accent); }
+.benchmark-identity[data-result]:focus { outline: none; }
+.benchmark-record:has(.benchmark-identity[data-result]:focus) .benchmark-model { color: var(--accent); font-weight: 600; }
+.empty-state [data-board] { margin-inline: 8px; }
 .rank-mobile { display: none; }
 .rank-value { text-align: right; }
 .rank-result { display: inline-flex; flex-direction: row-reverse; align-items: baseline; gap: 12px; }
@@ -893,6 +899,7 @@ body.modal-open .back-to-top { display: none; }
 .score-footnote { line-height: 1.8; margin: 14px 0 0; }
 @media (max-width: 1120px) {
   .score-track { display: none; }
+  .rank-config { display: block; margin-left: 0; }
   .score-table :is(th, td) { padding-inline: 8px; }
   .more-filters { justify-content: flex-start; }
 }
@@ -922,6 +929,7 @@ body.modal-open .back-to-top { display: none; }
   #rank-info { gap: 2px 8px; }
   .score-table :is(th, td) { padding: 11px 4px; }
   .rank-mobile { display: block; font-size: 11px; }
+  .rank-config { font-size: 12px; margin: 2px 0; }
   .rank-model { align-items: start; gap: 8px; }
   .rank-model img { width: 17px; height: 17px; margin-top: 3px; }
   .rank-model button { min-height: 0; font-size: 14px; line-height: 1.5; }

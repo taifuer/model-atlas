@@ -168,6 +168,16 @@
         "https://artificialanalysis.ai/decision-models/gemini-decision-2"
       ]
     },
+    "muse-video-2": {
+      "checkedAt": "2026-12-19",
+      "category": "multimodal",
+      "tasks": [
+        "video-generation"
+      ],
+      "sources": [
+        "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+      ]
+    },
     "pixverse-v7": {
       "checkedAt": "2026-12-15",
       "category": "multimodal",
