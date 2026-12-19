@@ -7,6 +7,25 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
   "inputType": "uncached-text",
   "outputType": "text",
   "usageRates": {
+    "muse-realtime-voice": {
+      "name": "muse-realtime-voice-1.0",
+      "checkedAt": "2026-12-19",
+      "currency": "USD",
+      "unit": "分钟",
+      "unitEn": "min",
+      "rates": [
+        {
+          "label": "实时语音",
+          "labelEn": "Real-time voice",
+          "amount": 0.02
+        }
+      ],
+      "sources": [
+        "https://dev.meta.ai/models/muse-realtime-voice"
+      ],
+      "note": "按语音会话时长计费，后台模型调用另计。",
+      "noteEn": "Charged by voice session duration. Backend model calls are billed separately."
+    },
     "hunyuan-image-3-5": {
       "name": "hy-image-v3.5",
       "checkedAt": "2026-12-17",
@@ -308,6 +327,83 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
     }
   },
   "entries": {
+    "gemini-helium": {
+      "variants": [
+        {
+          "name": "gemini-helium",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 1.5,
+              "output": 7.5,
+              "label": "标准价",
+              "labelEn": "Standard"
+            }
+          ],
+          "sources": [
+            "https://aistudio.google.com/docs/pricing#gemini-helium"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19"
+    },
+    "mistral-5": {
+      "variants": [
+        {
+          "name": "mistral-5-nano",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 0.105,
+              "output": 0.3,
+              "label": "标准价",
+              "labelEn": "Standard"
+            }
+          ],
+          "sources": [
+            "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+          ]
+        },
+        {
+          "name": "mistral-5-flash",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 0.21,
+              "output": 0.6,
+              "label": "标准价",
+              "labelEn": "Standard"
+            }
+          ],
+          "sources": [
+            "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19"
+    },
+    "gemini-titanium": {
+      "variants": [
+        {
+          "name": "Gemini Titanium",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 6,
+              "output": 30,
+              "label": "全球端点",
+              "labelEn": "Global endpoint"
+            }
+          ],
+          "sources": [
+            "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "note": "仅限获批用户，其他区域的价格另列。",
+      "noteEn": "Restricted to approved users. Regional endpoints have separate pricing."
+    },
     "hydra-1-flash": {
       "variants": [
         {

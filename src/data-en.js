@@ -1,5 +1,35 @@
 /* English editorial copy. Original dates and sources remain in data.js. */
 window.MODEL_ATLAS_EN = {
+  "gemini-helium": {
+    "summary": "Gemini Helium processes documents, images, audio and video for high-volume workloads and parallel agents.",
+    "details": "Google adapted Helium from Gemini 4 Hydrogen. Developers can choose from five reasoning levels and run subagents in parallel for tasks such as reviewing code and organizing research.",
+    "dateNote": "Google made Helium generally available in Google AI Studio and the Gemini API on this date."
+  },
+  "muse-glimmer-1-5": {
+    "summary": "Meta added video input and a one-million-token context window to its 30B model for local coding and agent tasks.",
+    "details": "Version 1.5 retains the original text decoder architecture and introduces a new vision encoder and new weights. Meta released full-precision weights, two quantized versions and tools for local inference on personal computers.",
+    "dateNote": "Meta announced version 1.5 and released its weights on this date."
+  },
+  "mistral-5": {
+    "summary": "Mistral and NVIDIA jointly pretrained two mixture-of-experts models for text and image inputs, tool use and long documents.",
+    "details": "Nano targets high-volume, latency-sensitive reasoning. Flash focuses on coding and multi-step agent tasks. Mistral handled post-training for both models and offers API access and downloadable weights.",
+    "dateNote": "Both models entered public preview with downloadable weights on this date. Scores and API prices are listed separately."
+  },
+  "muse-realtime-voice": {
+    "summary": "Muse Realtime Voice keeps a conversation going while a separate agent works on longer tasks.",
+    "details": "Users can interrupt at any point. The model takes audio and returns speech with a transcript. A Muse text model or a developer’s own agent can handle delegated tasks and report back during the conversation.",
+    "dateNote": "Dated to the developer API launch. The model already powered voice conversations in Muse."
+  },
+  "inkling-interaction": {
+    "summary": "Inkling Interaction follows live video and speech, uses tools and responds as the user gives further instructions.",
+    "details": "The model processes interactions in 200-millisecond steps, deciding when to listen, speak or use a tool. A user can share a screen and guide the model by voice while it works.",
+    "dateNote": "The public playground opened on this date. Initial API access was limited to partners, with a waitlist for other developers."
+  },
+  "muse-glimmer": {
+    "summary": "Meta released a 30B multimodal model for local image and text processing and tool use on personal computers.",
+    "details": "Distilled from Muse Spark, the original Glimmer runs on a Mac or a PC with a single consumer GPU. It can use screenshots and text instructions to carry out local tasks.",
+    "dateNote": "Released as Muse Glimmer and later identified as version 1.0 in Meta’s documentation."
+  },
   "hunyuan-image-3-5": {
     "summary": "Hy Image 3.5 creates a series of images from references and edits individual elements across turns while preserving the subject and style.",
     "details": "Tencent Cloud supports text prompts, reference images and multi-turn editing. Designers can reuse assets across poster sizes and revise text, composition or backgrounds separately.",

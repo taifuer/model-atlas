@@ -17,7 +17,7 @@ async function loadDetails(language) {
     releaseText: release => window.ATLAS_CATALOG.text({ release }, language),
   };
   const context = vm.createContext({ window, URL });
-  for (const file of ['data-specs.js', 'data-prices.js', 'data-scores.js', 'details.js']) {
+  for (const file of ['data-specs.js', 'data-prices.js', 'data-scores.js', 'filters.js', 'details.js']) {
     vm.runInContext(readFileSync(path.join(__dirname, '..', 'src', file), 'utf8'), context, { filename: file });
   }
   return window;

@@ -378,13 +378,20 @@ for (const language of ['zh', 'en']) {
       if (!scores) continue;
       const scoreHtml = section(html, 'detail-scores');
       const checkedRecords = Array.from(scoreHtml.matchAll(/<div class="benchmark-record">[\s\S]*?<\/a><\/div>/g), match => match[0]);
-      for (const [key, score] of Object.entries(scores)) {
+      const results = Object.entries(scores).flatMap(([key, primary]) =>
+        [primary, ...(primary.additionalResults || [])].map(score => ({ key, score })));
+      assert.equal(checkedRecords.length, results.length);
+      for (const { key, score } of results) {
         const expected = score.checkedAt || current.MODEL_ATLAS_SCORES.benchmarks[key].checkedAt || current.MODEL_ATLAS_SCORES.checkedAt;
         const content = checkedRecords.find(record => record.includes(escape(score.model)) && record.includes(`href="${escape(score.source)}"`));
         assert.ok(content?.includes(`datetime="${expected}"`), `${record.key}: ${key} keeps its own check date`);
+        if (score.archived) {
+          assert.ok(content.includes(language === 'en' ? 'Archived' : '历史成绩'));
+          if (key === 'aa') assert.ok(content.includes('v' + score.version));
+        }
       }
       const headings = Array.from(scoreHtml.matchAll(/<div class="benchmark-heading">[\s\S]*?<\/strong><\/div>/g), match => match[0]);
-      for (const score of Object.values(scores)) assert.ok(headings.some(heading => heading.includes(escape(score.model)) && heading.includes(`<strong>${score.score}`)), `${record.key}: exact model configuration adjacent to score`);
+      for (const { score } of results) assert.ok(headings.some(heading => heading.includes(escape(score.model)) && heading.includes(`<strong>${score.score}`)), `${record.key}: exact model configuration adjacent to score`);
       if (scores.arena) {
         assert.ok(scoreHtml.includes(`${language === 'en' ? 'Leaderboard date' : '榜单日期'} ${(scores.arena.publishedAt || current.MODEL_ATLAS_SCORES.benchmarks.arena.publishedAt).replaceAll('-', '.')}`), `${record.key}: actual Arena publication date`);
       }
@@ -492,7 +499,7 @@ test('the unfiltered timeline and Explore show every dated DeepSeek release exac
     }
   }
   assert.equal(globals.MODEL_ATLAS_PRICES.entries['deepseek-v4-1-flash'], undefined);
-  assert.equal(globals.MODEL_ATLAS_SCORES.entries['deepseek-v4-1-flash-1214'].aa.score, 41);
+  assert.equal(globals.MODEL_ATLAS_SCORES.entries['deepseek-v4-1-flash-1214'].aa.score, 38);
 });
 
 test('each related release matches its own attributes and contributes exactly once to filtered counts', () => {
@@ -553,6 +560,12 @@ test('benchmarks have navigable anchors and whole aliases outrank incidental sub
 
 test('model and agent launches keep their event dates in search, filters and Explore', () => {
   const cases = [
+    ['models', 'gemini-helium', '2026-12-18', 'google', 'task=language', 'Gemini Helium'],
+    ['models', 'muse-glimmer-1-5', '2026-12-18', 'meta', 'task=language', 'Muse Glimmer 1.5'],
+    ['models', 'mistral-5', '2026-12-17', 'mistral', 'task=language', 'Mistral 5 Nano'],
+    ['models', 'muse-realtime-voice', '2026-12-17', 'meta', 'task=language', 'Muse Realtime Voice'],
+    ['models', 'inkling-interaction', '2026-12-17', 'thinking-machines', 'task=language', 'Inkling Interaction'],
+    ['models', 'muse-glimmer', '2026-08-10', 'meta', 'task=language', 'Muse Glimmer 1.0'],
     ['models', 'hunyuan-image-3-5', '2026-12-16', 'tencent', 'task=image-generation', 'hy-image-v3.5'],
     ['models', 'gemini-live-1', '2026-12-16', 'google', 'task=language', 'Gemini Live Duplex 1'],
     ['models', 'gemini-titanium', '2026-12-16', 'google', 'task=language', 'Gemini Titanium'],
@@ -626,10 +639,19 @@ test('model rankings keep independently tested versions, with no crossover betwe
   const ids = query => Array.from(f.ordered(f.read(query)), item => item.id);
   const aa = ids('sort=aa');
   const arena = ids('sort=arena');
-  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [50, 61, 83]);
+  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [37, 63, 80]);
   assert.ok(aa.includes('gpt-6-2-sol') || arena.includes('gpt-6-2-sol'));
   assert.ok(!arena.includes('deepseek-v4-1-flash') && !arena.includes('deepseek-v4-1-flash-1214'));
   assert.deepEqual(ids('sort=aa&q=deepseek+1214+max'), ['deepseek-v4-1-flash-1214']);
+  assert.ok(!aa.includes('step-5-preview'));
+  assert.deepEqual(ids('q=Mistral-5'), ['mistral-5']);
+  const resultRows = query => {
+    const state = f.read('sort=aa&q=Mistral+5' + query);
+    return Array.from(f.ordered(state), release => [f.score(release, 'aa').score, f.pricing(release, state).name]);
+  };
+  assert.deepEqual(resultRows(''), [[37, 'mistral-5-flash'], [33, 'mistral-5-nano']]);
+  assert.deepEqual(resultRows('+nano'), [[33, 'mistral-5-nano']]);
+  assert.deepEqual(resultRows('&best=1'), [[37, 'mistral-5-flash']]);
   assert.deepEqual(ids('sort=aa&best=1&companies=deepseek'), ['deepseek-v4-1-flash-1214']);
   assert.deepEqual(ids('sort=aa&best=1&region=cn&openness=open').slice(0, 2), ['kimi-k3-1-pro', 'deepseek-v4-1-flash-1214']);
   for (const board of ['aa', 'arena']) {

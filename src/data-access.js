@@ -1321,6 +1321,62 @@
   }
 });
   Object.assign(models, {
+    "gemini-helium": {
+      "status": "closed",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "checkedAt": "2026-12-19"
+    },
+    "muse-glimmer-1-5": {
+      "status": "open",
+      "source": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "checkedAt": "2026-12-19",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "Apache 2.0",
+          "source": "https://dev.meta.ai/docs/muse-glimmer"
+        }
+      ]
+    },
+    "mistral-5": {
+      "status": "open",
+      "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+      "checkedAt": "2026-12-19",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "Mistral Ecosystem Open Weight License",
+          "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+        }
+      ],
+      "note": "部分商业用途需另行授权，适用条件见各型号的权重许可。",
+      "noteEn": "Some commercial uses require a separate agreement. See the license for each checkpoint."
+    },
+    "muse-realtime-voice": {
+      "status": "closed",
+      "source": "https://research.meta.ai/blog/muse-realtime-voice",
+      "checkedAt": "2026-12-19"
+    },
+    "inkling-interaction": {
+      "status": "closed",
+      "source": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "checkedAt": "2026-12-19"
+    },
+    "muse-glimmer": {
+      "status": "open",
+      "source": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model",
+      "checkedAt": "2026-12-19",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "Apache 2.0",
+          "source": "https://dev.meta.ai/docs/muse-glimmer"
+        }
+      ]
+    },
     "hunyuan-image-3-5": {
       "status": "closed",
       "source": "https://cloud.tencent.com/document/product/1823/130051",

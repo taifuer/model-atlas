@@ -5,6 +5,187 @@
 window.MODEL_ATLAS_SPECS = Object.freeze({
   "checkedAt": "2026-10-03",
   "entries": {
+    "gemini-helium": {
+      "variants": [
+        {
+          "name": "gemini-helium",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "contextTokens": "1M",
+          "sources": [
+            "https://deepmind.google/models/model-cards/gemini-helium/",
+            "https://aistudio.google.com/docs/changelog#12-18-2026"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "note": "上下文为输入和输出合计。单次输出上限取决于请求方式。",
+      "noteEn": "Context includes input and output. Output limits depend on the request mode."
+    },
+    "muse-glimmer-1-5": {
+      "variants": [
+        {
+          "name": "Muse Glimmer 1.5",
+          "basis": "weights",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "parameters": "30B",
+          "contextTokens": 1048576,
+          "sources": [
+            "https://dev.meta.ai/docs/muse-glimmer"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19"
+    },
+    "muse-glimmer": {
+      "variants": [
+        {
+          "name": "Muse Glimmer 1.0",
+          "basis": "weights",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "parameters": "30B",
+          "contextTokens": "128K",
+          "sources": [
+            "https://dev.meta.ai/docs/muse-glimmer"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19"
+    },
+    "inkling-interaction": {
+      "variants": [
+        {
+          "name": "Inkling Interaction",
+          "basis": "release",
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ],
+          "parameters": "≈410B",
+          "activeParameters": "≈11.6B",
+          "contextTokens": "311K",
+          "sources": [
+            "https://thinkingmachines.ai/news/inkling-interaction/",
+            "https://artificialanalysis.ai/models/inkling-interaction"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "note": "上下文长度取自 Artificial Analysis 的受测配置。",
+      "noteEn": "The context length refers to the configuration listed by Artificial Analysis."
+    },
+    "muse-realtime-voice": {
+      "variants": [
+        {
+          "name": "muse-realtime-voice-1.0",
+          "basis": "api",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ],
+          "note": "语音回复附文字转录。",
+          "noteEn": "Speech responses include a transcript.",
+          "sources": [
+            "https://dev.meta.ai/docs/muse-realtime-voice"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19"
+    },
+    "mistral-5": {
+      "variants": [
+        {
+          "name": "mistral-5-nano",
+          "basis": "api",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "contextTokens": "1M",
+          "outputTokens": "256K",
+          "parameters": "95.2B",
+          "activeParameters": "6.7B",
+          "sources": [
+            "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+            "https://docs.mistral.ai/models/mistral-5-nano"
+          ]
+        },
+        {
+          "name": "mistral-5-flash",
+          "basis": "api",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "contextTokens": "1M",
+          "outputTokens": "256K",
+          "parameters": "422.1B",
+          "activeParameters": "24.1B",
+          "sources": [
+            "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+            "https://docs.mistral.ai/models/mistral-5-flash"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19"
+    },
+    "gemini-titanium": {
+      "variants": [
+        {
+          "name": "Gemini Titanium",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-19"
+    },
     "hunyuan-image-3-5": {
       "variants": [
         {

@@ -147,9 +147,12 @@
     }
     const entry = page === 'models' && data?.entries[id];
     if (!entry) return '';
-    const records = Object.entries(entry).map(([key, score]) => {
+    const results = Object.entries(entry).flatMap(([key, primary]) =>
+      window.ATLAS_FILTERS.scoreResults(primary).map(score => ({ key, score })));
+    const records = results.map(({ key, score }) => {
       const metric = data.benchmarks[key];
-      const title = metric.name + (metric.version ? ` v${metric.version}` : '');
+      const version = score.version || metric.version;
+      const title = metric.name + (version ? ' v' + version : '') + (score.archived ? L(' · 历史成绩', ' · Archived') : '');
       const checkedAt = score.checkedAt || metric.checkedAt || data.checkedAt;
       const caveat = score.estimated ? L('AA 估算值', 'AA estimate') : score.preliminary ? L('初步结果', 'Preliminary result') : '';
       const note = english ? score.noteEn : score.note;

@@ -29,6 +29,8 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://aistudio.google.com/docs/changelog#12-18-2026', 'gemini-helium'],
+    ['https://thinkingmachines.ai/news/inkling-interaction/', 'inkling-interaction'],
     ['https://hunyuan.tencent.com/blog', 'hunyuan-image-3-5'],
     ['https://aistudio.google.com/docs/changelog#12-16-2026', 'gemini-live-1'],
     ['https://docs.perplexity.ai/docs/agent-api/models', 'hydra-1-flash'],
@@ -123,6 +125,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5-preview', 'step-5-preview'],
   ]);
   const reviewedHuggingFacePaths = new Map([
+    ['/meta-models/Muse-Glimmer-1.5-30B', 'muse-glimmer-1-5'],
     ['/perplexity-ai/hydra-1-flash', 'hydra-1-flash'],
     ['/XiaomiMiMo/MiMo-V2-Flash', 'mimo-v2-flash'],
     ['/moonshotai/Kimi-K3', 'kimi-k3'],
@@ -309,21 +312,23 @@ test('organization ranking records a dated, comparable AA snapshot without score
   }
   const find = company => ranking.entries.find(entry => entry.company === company);
   assert.equal(find('openai').model, 'GPT-6.3 Astra (max)');
-  assert.equal(find('openai').score, 64);
-  assert.equal(find('reflection').model, 'Beam 2.0 (Pre-RL Checkpoint)');
-  assert.equal(find('reflection').score, 31);
-  assert.equal(find('liquid').model, 'LFM3-1.7B');
+  assert.equal(find('openai').score, 61);
+  assert.equal(find('reflection').model, 'Beam 1.0');
+  assert.equal(find('reflection').score, 15);
+  assert.equal(find('liquid'), undefined, 'A v5.0.2 score cannot stand in for a missing v5.1 score');
+  assert.equal(find('mistral').model, 'Mistral 5 Flash (Max)');
+  assert.equal(find('mistral').score, 37);
   assert.equal(find('anthropic').model, 'Claude Fable 5.2 (max with fallback)');
   assert.equal(ranking.entries[0].company, 'anthropic');
   assert.equal(find('tencent').model, 'Tencent Hy4');
   assert.equal(find('amazon').model, 'Amazon Ergo');
-  assert.equal(find('amazon').score, 38);
+  assert.equal(find('amazon').score, 35);
   for (const company of ['bytedance', 'microsoft']) assert.equal(find(company), undefined, 'Earlier-version scores cannot fill missing v5 results');
   assert.equal(find('google').model, 'Gemini 4 Neon (xhigh)');
-  assert.equal(find('google').score, 62);
-  assert.equal(find('moonshot').score, 47);
-  assert.equal(find('deepseek').score, 41);
-  assert.ok(ranking.entries.indexOf(find('openai')) < ranking.entries.indexOf(find('google')), 'Preserve the Current leaderboard order when displayed scores tie');
+  assert.equal(find('google').score, 59);
+  assert.equal(find('moonshot').score, 43);
+  assert.equal(find('deepseek').score, 38);
+  assert.ok(ranking.entries.indexOf(find('moonshot')) < ranking.entries.indexOf(find('minimax')), 'Preserve the Current leaderboard order when displayed scores tie');
 });
 
 test('English content covers every model and retains date clarifications', () => {

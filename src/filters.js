@@ -9,6 +9,8 @@
     const text = record.haystack ?? record;
     return terms.every(term => text.includes(term));
   }
+  // Multiple tested configurations can belong to a single timeline event.
+  const scoreResults = result => result ? [result, ...(result.additionalResults || [])] : [];
   const ranked = state => state.sort === 'aa' || state.sort === 'arena';
   const contextSizes = { '128K': 128000, '256K': 256000, '1M': 1000000 };
   const limits = { input: ['1', '3', '10', '30'], output: ['5', '15', '40', '100'] };
@@ -21,7 +23,8 @@
   function create(raw, searchIndex, getEntry, facts = {}) {
     const models = Boolean(raw.organizationRegions);
     function score(release, sort) {
-      const result = facts.scores?.[release.id]?.[sort];
+      const primary = facts.scores?.[release.id]?.[sort];
+      const result = release.scoreIndex ? primary?.additionalResults?.[release.scoreIndex - 1] : primary;
       if (result && Number.isFinite(result.score) && !result.archived) return result;
     }
     // A release may group several siblings. Keep the evaluated variant's rate separate.
@@ -45,6 +48,15 @@
     }
     const releases = raw.releases;
     const versions = releases.flatMap(release => [release, ...(release.history || [])]);
+    const rankedRows = new Map();
+    function rowsFor(sort) {
+      if (!rankedRows.has(sort)) {
+        const rows = versions.flatMap(release => scoreResults(facts.scores?.[release.id]?.[sort])
+          .map((_, scoreIndex) => scoreIndex ? { ...release, scoreIndex } : release));
+        rankedRows.set(sort, rows);
+      }
+      return rankedRows.get(sort);
+    }
     const firstYear = Math.min(...versions.map(release => Number(release.date.slice(0, 4))));
     const lastYear = Number(raw.asOf.slice(0, 4));
     const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => String(lastYear - index));
@@ -126,19 +138,28 @@
       const query = ignore('query') ? '' : state.query.trim();
       if (!query) return true;
       const exact = query.includes(':') && getEntry?.(query.toLowerCase());
-      if (exact) return release === exact.release;
+      if (exact) return release.id === exact.release.id;
       const terms = query.split(/\s+/).map(normalize).filter(Boolean);
       const record = searchIndex.get(release.id);
       if (!ranked(state)) return matchesText(record, terms);
       const name = normalize(score(release, state.sort).model);
+      // A version token in a model query must not match the date or an unrelated specification.
+      if (terms.length > 1 && terms.some(term => /^\d+$/.test(term) && !name.includes(term))) return false;
+      // A sibling name in the shared event text must not match a different result.
+      const primary = facts.scores[release.id][state.sort];
+      if (primary.additionalResults) {
+        const names = scoreResults(primary).map(result => normalize(result.model));
+        if (terms.some(term => !name.includes(term) && names.some(other => other.includes(term)))) return false;
+      }
       return matchesText({ ...record, haystack: name + ' ' + (record?.haystack ?? record ?? '') }, terms);
     }
     function matchingReleases(release, state, omitted) {
       return [release, ...(release.history || [])].filter(item => matches(item, state, omitted));
     }
     function select(state, omitted = []) {
-      const expand = state.query.trim() || ranked(state) || (state.context && state.context !== 'all') || budget(state);
-      const items = (expand ? versions : releases).filter(release => matches(release, state, omitted));
+      const expand = state.query.trim() || (state.context && state.context !== 'all') || budget(state);
+      const candidates = ranked(state) ? rowsFor(state.sort) : expand ? versions : releases;
+      const items = candidates.filter(release => matches(release, state, omitted));
       if (!ranked(state) || !state.best) return items;
       const top = new Map();
       for (const item of items) {
@@ -196,7 +217,7 @@
     }
     return { years, read, chooseCompany, setMultiSelect, select, ordered, score, pricing, contextLimit, matches, matchingReleases, annualCounts, monthlyCounts, companyCounts, serialize, hasFilters };
   }
-  const api = { create, normalize, matchesText, ranked, limits, tokens };
+  const api = { create, scoreResults, normalize, matchesText, ranked, limits, tokens };
   if (typeof window !== 'undefined') window.ATLAS_FILTERS = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

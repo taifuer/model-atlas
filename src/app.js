@@ -224,16 +224,17 @@
     }
     const results = scores?.entries[release.id];
     for (const key of ['aa', 'arena']) {
-      const score = results?.[key];
-      if (!score || score.archived) continue;
-      const label = key === 'aa' ? 'AA' : 'Arena';
-      const mark = score.estimated || score.preliminary ? '*' : '';
-      const metric = window.MODEL_ATLAS_SCORES.benchmarks[key];
-      const checkedAt = score.checkedAt || metric.checkedAt || window.MODEL_ATLAS_SCORES.checkedAt;
-      const publishedAt = score.publishedAt || metric.publishedAt;
-      const published = publishedAt ? ` · ${L('榜单日期', 'Leaderboard date')} ${formattedDate(publishedAt)}` : '';
-      const description = `${window.MODEL_ATLAS_SCORES.benchmarks[key].name} · ${score.model} · ${score.score}${mark}${published} · ${L('核对日期', 'Checked')} ${formattedDate(checkedAt)} · ${L('查看配置与评测口径', 'View configuration and methodology')}`;
-      chips.push(chip('scores', `${variantLabel(familyTitle ? score.model : facts.scoreLabel(score, window.MODEL_ATLAS_SCORES.cardScopes?.[release.id]))}<span class="fact-label">${label}</span><span>${score.score}${mark}</span>`, description));
+      for (const score of window.ATLAS_FILTERS.scoreResults(results?.[key])) {
+        if (score.archived) continue;
+        const label = key === 'aa' ? 'AA' : 'Arena';
+        const mark = score.estimated || score.preliminary ? '*' : '';
+        const metric = window.MODEL_ATLAS_SCORES.benchmarks[key];
+        const checkedAt = score.checkedAt || metric.checkedAt || window.MODEL_ATLAS_SCORES.checkedAt;
+        const publishedAt = score.publishedAt || metric.publishedAt;
+        const published = publishedAt ? ` · ${L('榜单日期', 'Leaderboard date')} ${formattedDate(publishedAt)}` : '';
+        const description = `${window.MODEL_ATLAS_SCORES.benchmarks[key].name} · ${score.model} · ${score.score}${mark}${published} · ${L('核对日期', 'Checked')} ${formattedDate(checkedAt)} · ${L('查看配置与评测口径', 'View configuration and methodology')}`;
+        chips.push(chip('scores', `${variantLabel(familyTitle ? score.model : facts.scoreLabel(score, window.MODEL_ATLAS_SCORES.cardScopes?.[release.id]))}<span class="fact-label">${label}</span><span>${score.score}${mark}</span>`, description));
+      }
     }
     return chips.length ? `<div class="card-facts">${chips.join('')}</div>` : '';
   }
@@ -433,7 +434,7 @@
       const mark = score.preliminary || score.estimated ? '*' : '';
       const value = aa ? `<span class="score-track" aria-hidden="true"><span style="width:${Math.min(100, score.score)}%"></span></span><strong>${score.score}${mark}</strong>` : `<strong>${score.score}${mark}</strong> <small>±${score.confidenceInterval}</small>`;
       const note = aa ? (score.modelPageOnly ? L('型号页', 'Model page') : '') : score.votes.toLocaleString('en-US') + L(' 票', ' votes');
-      return `<tr id="release-${release.id}" data-score="${score.score}" data-company="${release.company}" data-date="${release.date}">
+      return `<tr id="release-${release.id}${release.scoreIndex ? '-config-' + release.scoreIndex : ''}" data-score="${score.score}" data-company="${release.company}" data-date="${release.date}">
         <th scope="row"><div class="rank-model">${releaseIcon(release, 20)}<div><button type="button" data-detail="${release.id}" aria-haspopup="dialog">${label}</button>
           <span class="rank-mobile">${org} · ${access} · ${dateMarkup(release)}</span></div></div></th>
         <td>${org}<small>${access}</small></td><td>${dateMarkup(release)}</td>

@@ -8,7 +8,7 @@ for (const language of ['zh', 'en']) {
     const latest = page.locator('#release-deepseek-v4-1-flash-1214');
     await expect(latest).toHaveAttribute('data-date', '2026-12-14');
     await expect(latest.locator('.card-title')).toHaveText('DeepSeek-V4.1-Flash-1214');
-    await expect(latest.locator('[data-detail-section="scores"]')).toContainText('41');
+    await expect(latest.locator('[data-detail-section="scores"]')).toContainText('38');
     await latest.locator('.card-title button').click();
     const dialog = page.locator('#detail-dialog');
     await expect(dialog.locator('.detail-specs')).toContainText('384K');
@@ -193,11 +193,23 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   const rows = page.locator('.score-table tbody tr');
   const search = page.locator('#rank-search');
   await sort.selectOption('aa');
-  await expect(rows).toHaveCount(50);
+  await expect(rows).toHaveCount(37);
   await expect(page.locator('#activity')).toBeHidden();
+  await search.fill('Mistral 5');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toContainText('Flash');
+  await expect(rows.last()).toContainText('Nano');
+  await expect(rows.first().locator('.rank-rate')).toContainText('$0.21');
+  await expect(rows.last().locator('.rank-rate')).toContainText('$0.105');
+  await search.fill('Mistral 5 Nano');
+  await expect(rows).toHaveCount(1);
+  await rows.locator('.rank-value button').click();
+  await expect(page.locator('#detail-dialog .benchmark-record')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#detail-dialog')).toBeHidden();
   await search.fill('1214');
   await expect(rows).toHaveCount(1);
-  await expect(rows.first()).toHaveAttribute('data-score', '41');
+  await expect(rows.first()).toHaveAttribute('data-score', '38');
   await rows.locator('.rank-value button').click();
   await expect(page.locator('#detail-dialog .detail-scores')).toContainText('1214');
   await page.keyboard.press('Escape');
@@ -210,7 +222,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(rows).toHaveCount(1);
   await search.fill('');
   await sort.selectOption('arena');
-  await expect(rows).toHaveCount(61);
+  await expect(rows).toHaveCount(63);
   await expect(rows.first().locator('.rank-value')).toContainText('±');
   await expect(rows.first().locator('.rank-value')).toContainText('票');
   if (!isMobile) {
@@ -251,7 +263,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(page.locator('#context-select')).toHaveValue('1M');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThan(2);
   await page.locator('#reset-filters').click();
-  await expect(rows).toHaveCount(61);
+  await expect(rows).toHaveCount(63);
   await sort.selectOption('desc');
   await expect(page.locator('#activity')).toBeVisible();
   await expect(page.locator('.view-switch')).toBeVisible();

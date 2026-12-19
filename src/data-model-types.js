@@ -3,6 +3,66 @@
   const data = {
   "checkedAt": "2026-10-03",
   "entries": {
+    "gemini-helium": {
+      "checkedAt": "2026-12-19",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      ]
+    },
+    "muse-glimmer-1-5": {
+      "checkedAt": "2026-12-19",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://research.meta.ai/blog/muse-glimmer-1-5"
+      ]
+    },
+    "mistral-5": {
+      "checkedAt": "2026-12-19",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+      ]
+    },
+    "muse-realtime-voice": {
+      "checkedAt": "2026-12-19",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://research.meta.ai/blog/muse-realtime-voice"
+      ]
+    },
+    "inkling-interaction": {
+      "checkedAt": "2026-12-19",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://thinkingmachines.ai/news/inkling-interaction/"
+      ]
+    },
+    "muse-glimmer": {
+      "checkedAt": "2026-12-19",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+      ]
+    },
     "hunyuan-image-3-5": {
       "checkedAt": "2026-12-17",
       "category": "multimodal",
@@ -24,13 +84,13 @@
       ]
     },
     "gemini-titanium": {
-      "checkedAt": "2026-12-17",
-      "category": "text",
+      "checkedAt": "2026-12-19",
+      "category": "multimodal",
       "tasks": [
         "language"
       ],
       "sources": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        "https://cloud.google.com/vertex-ai/generative-ai/pricing"
       ]
     },
     "hydra-1-flash": {

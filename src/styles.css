@@ -343,7 +343,7 @@ select:hover { border-color: #aebfb3; background-color: var(--surface); }
 select:focus-visible { border-color: var(--accent); }
 .milestone-toggle { font-size: 13px; min-height: 38px; }
 .company-filters { gap: 6px; margin-top: 10px; }
-.company-chip { min-height: 34px; padding: 5px 10px; border-color: var(--line); background: white; font-size: 12px; border-radius: 6px; }
+.company-chip { min-height: 34px; padding: 5px 9px; border-color: var(--line); background: white; font-size: 12px; border-radius: 6px; }
 .company-chip:hover { border-color: #bbcabe; background: #f7f9f8; }
 .company-chip[aria-pressed="true"] { border-color: #d8e5dc; background: var(--accent-soft); }
 .solid-button, .outline-button { transition: background .15s, border-color .15s, color .15s; }

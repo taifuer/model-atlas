@@ -71,7 +71,8 @@ for (const language of ['zh', 'en']) {
 
     const copy = (id, name) => textContent(field(cards.get('benchmark-' + id), 'benchmark-' + name));
     const resources = id => tags(field(cards.get('benchmark-' + id), 'benchmark-links'), 'a').map(link => link.href);
-    assert.equal(copy('artificial-analysis', 'version'), 'Index v5.0.2');
+    assert.equal(copy('artificial-analysis', 'version'), 'Index v5.1');
+    assert.match(copy('artificial-analysis', 'facts'), language === 'en' ? /nine evaluations/ : /9 项评测/);
     assert.equal(copy('aa-coding-agents', 'version'), 'v2.1');
     assert.ok(resources('aa-coding-agents').includes('https://artificialanalysis.ai/methodology/coding-agents-benchmarking'));
     for (const [id, href] of Object.entries({
@@ -96,7 +97,7 @@ for (const language of ['zh', 'en']) {
     assert.match(textContent(weights[1]), language === 'en' ? /Suite weights/ : /分项权重/);
     assert.equal(copy('terminal-bench', 'version'), '4.1');
     const scope = copy('terminal-bench', 'scope');
-    for (const expected of ['v5.0.2', '4.1', '66']) assert.ok(scope.includes(expected), scope);
+    for (const expected of ['v5.1', '4.1', '66']) assert.ok(scope.includes(expected), scope);
     const arena = cards.get('benchmark-arena-agent');
     assert.equal(textContent(/<h3\b[^>]*>([\s\S]*?)<\/h3>/.exec(arena)[1]), 'Agent Arena Index');
     assert.match(copy('arena-agent', 'facts'), language === 'en' ? /anchored/ : /锚点/);

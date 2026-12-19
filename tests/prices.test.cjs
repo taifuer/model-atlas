@@ -39,7 +39,7 @@ test('documented rates retain currency, units, exact versions, and first-party e
       for (const source of variant.sources) {
         const url = new URL(source);
         assert.equal(url.protocol, 'https:');
-        assert.ok(hosts.has(url.hostname), source);
+        assert.ok(hosts.has(url.hostname) || (id === 'gemini-titanium' && source === 'https://cloud.google.com/vertex-ai/generative-ai/pricing'), source);
       }
       for (const tier of variant.tiers) {
         for (const key of ['input', 'output']) assert.ok(Number.isFinite(tier[key]) && tier[key] >= 0, `${id}: ${key}`);

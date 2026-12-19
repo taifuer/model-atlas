@@ -68,112 +68,107 @@ window.MODEL_ATLAS = (() => {
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-12-16",
+    "checkedAt": "2026-12-19",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
-    "version": "5.0.2",
+    "version": "5.1",
     "selection": "highest-listed-score",
     "entries": [
       {
         "company": "anthropic",
         "model": "Claude Fable 5.2 (max with fallback)",
-        "score": 65
+        "score": 62
       },
       {
         "company": "openai",
         "model": "GPT-6.3 Astra (max)",
-        "score": 64
+        "score": 61
       },
       {
         "company": "google",
         "model": "Gemini 4 Neon (xhigh)",
-        "score": 62
+        "score": 59
       },
       {
         "company": "meta",
         "model": "Muse Wonder Full (max)",
-        "score": 50
-      },
-      {
-        "company": "minimax",
-        "model": "MiniMax-M4 (Max)",
-        "score": 47
+        "score": 46
       },
       {
         "company": "moonshot",
         "model": "Kimi K3.1 Pro",
-        "score": 47
+        "score": 43
+      },
+      {
+        "company": "minimax",
+        "model": "MiniMax-M4 (Max)",
+        "score": 43
       },
       {
         "company": "qwen",
         "model": "Qwen4 Max",
-        "score": 43
-      },
-      {
-        "company": "zhipu",
-        "model": "GLM-5.4 (max)",
-        "score": 42
+        "score": 39
       },
       {
         "company": "deepseek",
         "model": "DeepSeek V4.1 Flash 1214 (Max)",
-        "score": 41
+        "score": 38
+      },
+      {
+        "company": "zhipu",
+        "model": "GLM-5.4 (max)",
+        "score": 37
+      },
+      {
+        "company": "mistral",
+        "model": "Mistral 5 Flash (Max)",
+        "score": 37
       },
       {
         "company": "stepfun",
         "model": "Step 5",
-        "score": 40
+        "score": 36
       },
       {
         "company": "amazon",
         "model": "Amazon Ergo",
-        "score": 38
+        "score": 35
       },
       {
         "company": "xai",
         "model": "Grok 4.7 (xhigh)",
-        "score": 35
+        "score": 34
       },
       {
         "company": "tencent",
         "model": "Tencent Hy4",
-        "score": 35
+        "score": 32
       },
       {
         "company": "inclusionai",
         "model": "Ling 3.2 Flash",
-        "score": 33
-      },
-      {
-        "company": "reflection",
-        "model": "Beam 2.0 (Pre-RL Checkpoint)",
-        "score": 31
+        "score": 29
       },
       {
         "company": "thinking-machines",
         "model": "Inkling 2 Small",
-        "score": 31
+        "score": 28
       },
       {
         "company": "xiaomi",
         "model": "MiMo-V2.6-Pro",
-        "score": 30
+        "score": 27
       },
       {
-        "company": "mistral",
-        "model": "Mistral Large 4 (high)",
-        "score": 26
+        "company": "reflection",
+        "model": "Beam 1.0",
+        "score": 15
       },
       {
         "company": "nvidia",
         "model": "Nemotron 3.5 Super VL",
-        "score": 14
-      },
-      {
-        "company": "liquid",
-        "model": "LFM3-1.7B",
-        "score": 6
+        "score": 13
       }
     ]
   };
@@ -193,6 +188,194 @@ window.MODEL_ATLAS = (() => {
     return { id, date, name, company, kind, summary, tags, sources: Array.isArray(sources) ? sources : [sources], milestone, details, dateNote };
   }
   const releases = [
+    {
+      "id": "gemini-helium",
+      "date": "2026-12-18",
+      "name": "Gemini Helium",
+      "company": "google",
+      "kind": "release",
+      "summary": "面向高并发请求和并行智能体任务，可结合文档、图像、音频和视频生成文本。",
+      "details": "Google 在 Gemini 4 Hydrogen 的基础上开发了 Helium。开发者可选择五档推理强度，让多个子智能体同时处理代码检查、资料整理等任务。",
+      "dateNote": "以 Google AI Studio 和 Gemini API 正式开放的日期为准。",
+      "tags": [
+        "多模态",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "gemini-helium",
+        "谷歌 Helium"
+      ],
+      "sources": [
+        {
+          "title": "Google · Gemini Helium 发布",
+          "titleEn": "Google · Introducing Gemini Helium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "title": "Google AI Studio · 正式开放记录",
+          "titleEn": "Google AI Studio · General availability",
+          "url": "https://aistudio.google.com/docs/changelog#12-18-2026"
+        }
+      ]
+    },
+    {
+      "id": "muse-glimmer-1-5",
+      "date": "2026-12-18",
+      "name": "Muse Glimmer 1.5",
+      "company": "meta",
+      "kind": "weights",
+      "summary": "Meta 为本地编程和智能体任务更新了 300 亿参数模型，加入视频输入，上下文扩展至约 100 万 token。",
+      "details": "1.5 延续初代的文本解码器架构，更换视觉编码器和模型权重。Meta 同时提供全精度权重、两种量化版本和本地推理工具，可在个人电脑上运行。",
+      "dateNote": "按 Meta 公布 1.5 版并开放权重的日期记录。",
+      "tags": [
+        "端侧部署",
+        "编程",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Muse Glimmer 1.5 30B",
+        "Muse-Glimmer-1.5-30B"
+      ],
+      "sources": [
+        {
+          "title": "Meta · Muse Glimmer 1.5 发布",
+          "titleEn": "Meta · Muse Glimmer 1.5 release",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+        },
+        {
+          "title": "Meta · 1.5 版模型权重",
+          "titleEn": "Meta · Version 1.5 weights",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        }
+      ]
+    },
+    {
+      "id": "mistral-5",
+      "date": "2026-12-17",
+      "name": "Mistral 5 Nano / Flash",
+      "company": "mistral",
+      "kind": "preview",
+      "summary": "Mistral 与 NVIDIA 联合预训练的两款混合专家模型，支持图文输入、工具调用和长文档处理。",
+      "details": "Nano 面向高频、低延迟的推理请求，Flash 侧重编程和多步智能体任务。两款模型均由 Mistral 完成后训练，可通过 API 调用或下载权重自行部署。",
+      "dateNote": "两款模型同日进入公开预览并开放权重。评测结果和 API 价格按型号分别列出。",
+      "tags": [
+        "编程",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Mistral 5 Nano",
+        "Mistral 5 Flash",
+        "mistral-5-0-nano",
+        "mistral-5-0-flash",
+        "NemoChonks"
+      ],
+      "sources": [
+        {
+          "title": "Mistral · 公开预览与模型规格",
+          "titleEn": "Mistral · Public preview and specifications",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+        },
+        {
+          "title": "Mistral · Nano 与 Flash",
+          "titleEn": "Mistral · Nano and Flash",
+          "url": "https://mistral.ai/news/mistral-5/"
+        }
+      ]
+    },
+    {
+      "id": "muse-realtime-voice",
+      "date": "2026-12-17",
+      "name": "Muse Realtime Voice",
+      "company": "meta",
+      "kind": "release",
+      "summary": "智能体可以一边与用户语音交谈，一边把需要较长时间的任务交给后台处理。",
+      "details": "用户可在对话中随时插话。语音模型接收音频，返回语音和文字转录。后台的 Muse 文本模型或开发者自己的智能体负责执行任务，再把结果交回对话。",
+      "dateNote": "按 Meta 对开发者开放语音 API 的日期记录。该模型此前已用于 Muse。",
+      "tags": [
+        "实时语音",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "muse-realtime-voice-1.0",
+        "语音对话",
+        "speech to speech"
+      ],
+      "sources": [
+        {
+          "title": "Meta · 实时语音模型发布",
+          "titleEn": "Meta · Introducing Muse Realtime Voice",
+          "url": "https://research.meta.ai/blog/muse-realtime-voice"
+        },
+        {
+          "title": "Meta · 语音 API",
+          "titleEn": "Meta · Speech API",
+          "url": "https://dev.meta.ai/docs/muse-realtime-voice"
+        }
+      ]
+    },
+    {
+      "id": "inkling-interaction",
+      "date": "2026-12-17",
+      "name": "Inkling Interaction",
+      "company": "thinking-machines",
+      "kind": "release",
+      "summary": "实时交互模型能在对话中观察视频、听取用户的补充说明，并调用工具完成操作。",
+      "details": "模型以 200 毫秒为一个交互单元，持续决定何时聆听、回应或使用工具。用户可以一边展示屏幕，一边口头引导模型调整操作。",
+      "dateNote": "在线演示于当天向公众开放。首批 API 仅面向合作伙伴，其他开发者可申请候补。",
+      "tags": [
+        "实时语音",
+        "多模态",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Inkling 2 Interaction",
+        "实时交互",
+        "Thinking Machines Lab"
+      ],
+      "sources": [
+        {
+          "title": "Thinking Machines · 实时交互模型",
+          "titleEn": "Thinking Machines · Introducing Inkling Interaction",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+        }
+      ]
+    },
+    {
+      "id": "muse-glimmer",
+      "date": "2026-08-10",
+      "name": "Muse Glimmer",
+      "company": "meta",
+      "kind": "weights",
+      "summary": "Meta 开放了面向个人电脑的 300 亿参数多模态模型，可在本地处理图文和调用工具。",
+      "details": "初代 Glimmer 由 Muse Spark 蒸馏而来，支持在 Mac 或配备单张消费级显卡的电脑上运行。模型可结合截图和文字指令执行本地任务。",
+      "dateNote": "首发名称为 Muse Glimmer，后续文档称为 Muse Glimmer 1.0。",
+      "tags": [
+        "端侧部署",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Muse Glimmer 1.0",
+        "Muse Glimmer 30B"
+      ],
+      "sources": [
+        {
+          "title": "Meta · 初代 Muse Glimmer",
+          "titleEn": "Meta · Introducing Muse Glimmer",
+          "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+        },
+        {
+          "title": "Meta · 两代 Glimmer 规格",
+          "titleEn": "Meta · Glimmer version comparison",
+          "url": "https://dev.meta.ai/docs/muse-glimmer"
+        }
+      ]
+    },
     {
       "id": "hunyuan-image-3-5",
       "date": "2026-12-16",
@@ -4647,7 +4830,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-17',
+    checkedAt: '2026-12-19',
     scope: '语言与多模态模型，涵盖决策、语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -4664,5 +4847,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-17', updatedAt: '2026-12-17', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-19', updatedAt: '2026-12-19', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
 })();
