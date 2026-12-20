@@ -22,8 +22,25 @@ function rankings(page) {
 }
 const models = rankings('models'), agents = rankings('agents');
 
+test('new model and coding results retain the measured configuration and billing unit', () => {
+  assert.deepEqual(agents.results('coding&region=fr').map(r => r.id), Array(6).fill('mistral-vibe'));
+  const muse = agents.results('coding&q=Muse+Code');
+  assert.equal(muse.length, 7);
+  assert.ok(muse.every(row => row.id === 'muse-code'));
+  assert.deepEqual(agents.results('coding&q=Gemini+Helium').slice(0, 2).map(r => [r.cost, r.seconds]), [[1.72, 942], [1.27, 829]]);
+  assert.equal(models.results('agent&q=Muse+Spark+1.2')[0].score, 978);
+  assert.equal(models.results('arena&q=Muse+Spark+1.2')[0].score, 1494);
+  const { usageRates } = MODEL_ATLAS_PRICES;
+  assert.deepEqual(Array.from(usageRates['gpt-live-1-2'].rates, r => r.amount), [0.05, 0.07]);
+  assert.equal(usageRates['muse-image-2'].rates[0].amount, 0.01);
+  assert.deepEqual(Array.from(usageRates['muse-video-2'].rates, r => r.amount), [0.08, 0.08]);
+  assert.equal(catalog.get('models:muse-video-2').release.date, '2026-12-15');
+  assert.equal(catalog.get('models:gpt-live-1-1').parentKey, 'models:gpt-live-1-2');
+  assert.deepEqual(Array.from(MODEL_ATLAS_SPECS.entries['gpt-live-1-2'].variants, v => v.input.includes('video')), [true, false]);
+});
+
 test('each ranked configuration belongs to one dated entry on the correct timeline', () => {
-  for (const [key, count] of Object.entries({ agent: 70, coding: 67, t2v: 19, i2v: 19 })) {
+  for (const [key, count] of Object.entries({ agent: 71, coding: 80, t2v: 19, i2v: 19 })) {
     const f = key === 'coding' ? agents : models;
     const rows = f.results(key);
     assert.equal(rows.length, count);
@@ -39,7 +56,9 @@ test('each ranked configuration belongs to one dated entry on the correct timeli
       assert.ok(row.source.startsWith(metric.source));
       assert.ok(Number.isFinite(row.score));
       if (key === 'coding') {
-        assert.ok(row.toolVersion && row.cost > 0 && row.seconds > 0);
+        assert.ok(row.toolVersion && row.seconds > 0);
+        if (row.model === 'Muse Code · Muse Glimmer 1.5 (Xhigh)') assert.equal(row.cost, null);
+        else assert.ok(row.cost > 0);
         assert.ok(catalog.sections.agents.data.codingRegions[catalog.get('agents:' + row.id).release.company]);
       } else {
         assert.ok(Number.isInteger(row.sourceRank) && row.sourceRank > 0 && row.confidenceInterval >= 0);

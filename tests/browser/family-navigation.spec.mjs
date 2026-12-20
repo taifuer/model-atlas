@@ -30,7 +30,7 @@ for (const language of ['zh', 'en']) {
     const flash4 = 'https://arxiv.org/abs/2603.05451';
     await context.route(transformer, route => route.fulfill({ contentType: 'text/plain', body: 'Paper' }));
     if (isMobile) await page.setViewportSize({ width: 320, height: 844 });
-    await page.goto(route(language, 'index.html') + '?year=2017');
+    await page.goto(route(language, 'technology.html') + '?year=2017');
     const card = page.locator('#release-transformer');
     const title = card.locator('.card-title button');
     const paper = card.locator('.paper-link');
@@ -86,18 +86,17 @@ for (const language of ['zh', 'en']) {
     }
   });
 
-  test(`${language}: the 2017 model timeline lists the Transformer paper and opens its details in place`, async ({ page }) => {
-    const file = route(language, 'index.html');
-    await page.goto(`${file}?lang=${language}`);
-    await expect(page.locator('.intro-copy')).not.toContainText('Transformer');
-    const year = page.locator('#annual-chart [data-chart-year="2017"]');
-    await expect(year).toHaveAttribute('data-count', '1');
-    await year.click();
-    await expect(page.locator('#annual-chart [data-chart-month="06"]')).toHaveAttribute('data-count', '1');
-    await expect(page.locator('.release-card')).toHaveCount(1);
+  test(`${language}: Transformer appears only in Technology and old model links stay usable`, async ({ page }) => {
+    await page.goto(route(language, 'index.html') + '?year=2018');
+    await expect(page.locator('#release-gpt-1')).toBeVisible();
+    await expect(page.locator('#annual-chart [data-chart-year="2017"], #release-transformer')).toHaveCount(0);
+    await page.goto(route(language, 'index.html') + '?year=2017#release-transformer');
+    await expect(page.locator('#dialog-title')).toHaveText('Transformer');
+    const file = route(language, 'technology.html');
+    await page.goto(`${file}?lang=${language}&year=2017`);
     const paper = page.locator('#year-2017 #release-transformer');
     await expect(paper.locator('time')).toHaveAttribute('datetime', '2017-06-12');
-    await expect(paper.locator('.event-kind')).toHaveText(language === 'en' ? 'Research paper' : '论文公开');
+    await expect(paper.locator('.event-kind')).toHaveText(language === 'en' ? 'Research paper' : '研究论文');
     await expect(paper.locator('.access-tag, .fact-chip')).toHaveCount(0);
     await expect(paper).not.toContainText('undefined');
     await paper.getByRole('button', { name: /Transformer/ }).click();
@@ -193,7 +192,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   const rows = page.locator('.score-table tbody tr');
   const search = page.locator('#rank-search');
   await sort.selectOption('aa');
-  await expect(rows).toHaveCount(37);
+  await expect(rows).toHaveCount(39);
   await expect(page.locator('#activity')).toBeHidden();
   await search.fill('Mistral 5');
   await expect(rows).toHaveCount(2);
@@ -223,7 +222,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(rows).toHaveCount(1);
   await search.fill('');
   await sort.selectOption('arena');
-  await expect(rows).toHaveCount(63);
+  await expect(rows).toHaveCount(64);
   await expect(rows.first().locator('.rank-value')).toContainText('±');
   await expect(rows.first().locator('.rank-value')).toContainText('票');
   if (!isMobile) {
@@ -264,7 +263,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(page.locator('#context-select')).toHaveValue('1M');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThan(2);
   await page.locator('#reset-filters').click();
-  await expect(rows).toHaveCount(63);
+  await expect(rows).toHaveCount(64);
   await sort.selectOption('desc');
   await expect(page.locator('#activity')).toBeVisible();
   await expect(page.locator('.view-switch')).toBeVisible();
@@ -282,7 +281,7 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(sort.locator('option[value="arena"]')).toHaveText('Arena 对话榜');
   await expect(sort.locator('optgroup')).toHaveCount(2);
   await page.locator('#reset-filters').click();
-  await expect(rows).toHaveCount(70);
+  await expect(rows).toHaveCount(71);
   await search.fill('DeepSeek 1214');
   await expect(rows).toHaveCount(1);
   await expect(rows.first().locator('.rank-value')).toContainText('1156');
@@ -311,10 +310,19 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(page.locator('#detail-dialog')).toBeHidden();
   await page.goto('/en/agents.html?sort=coding');
   await expect(sort.locator('optgroup').last()).toHaveAttribute('label', 'Rankings');
-  await expect(rows).toHaveCount(67);
+  await expect(rows).toHaveCount(80);
   await expect(rows.first()).toContainText('Perplexity CLI');
   await expect(rows.first()).toContainText('$10.92');
   await checkWidth();
+  await search.fill('Muse Glimmer 1.5');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText('Muse Code');
+  await expect(rows.first()).not.toContainText('$0.00');
+  await rows.first().locator('.rank-value button').click();
+  await expect(page.locator('#detail-dialog .detail-scores')).toContainText('Cost unavailable');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#detail-dialog')).toBeHidden();
+  await search.fill('');
   if (isMobile) await page.locator('#filter-toggle').click();
   await page.locator('#region-select').selectOption('cn');
   await search.fill('DeepSeek 1214');

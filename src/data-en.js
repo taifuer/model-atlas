@@ -83,9 +83,9 @@ window.MODEL_ATLAS_EN = {
     "dateNote": "Google made the model available through the Gemini Decisions API and began a public preview for business customers."
   },
   "muse-video-2": {
-    "summary": "Muse Video 2 generates video with sound from text or images and lets creators revise shots through conversation.",
-    "details": "Creators can preserve selected details across edits while changing motion, scenery and sound. Meta also introduced creation tools for Instagram, Edits and WhatsApp.",
-    "dateNote": "Meta announced Muse Video 2 alongside Muse Image 2 on December 16. Features rolled out in stages."
+    "summary": "Muse Video 2 generates 4–30 seconds of 720p video with sound from text, images, video and audio references.",
+    "details": "Creators can preserve a character, product or style from the references while refining motion, camera work and sound over successive edits.",
+    "dateNote": "Meta opened access through its Model API and Muse Code on December 15. It announced updates to Instagram, Edits and WhatsApp on December 16."
   },
   "pixverse-v7": {
     "summary": "V7 combines image, video and audio references to generate video with sound. Creators can time cuts, actions and dialogue to a tenth of a second.",
@@ -1591,6 +1591,26 @@ window.MODEL_ATLAS_EN = {
     "details": "Hy4 flash activates about 12 billion parameters per token and supports image understanding and tool calls. Tencent published base and post-trained weights, including an FP8 version. Tencent Cloud TokenHub bills uncached input and output separately.",
     "dateNote": "Tencent announced Hy4 flash on November 16. The flagship Hy4 launched on November 4.",
     "name": "Hunyuan Hy4 flash"
+  },
+  "gpt-live-1-2": {
+    "summary": "GPT-Live-1.2 follows a live camera feed during voice conversations, so callers can ask about what they are doing.",
+    "details": "The model keeps listening while speaking and adapts to changes in the scene. ChatGPT on iOS and Android supports camera and screen sharing. Developers can stream audio and video over one WebRTC connection.",
+    "dateNote": "OpenAI announced live video input for ChatGPT and the API on the same day."
+  },
+  "gpt-live-1-1": {
+    "summary": "OpenAI updated ChatGPT Voice with improved multilingual pronunciation and instruction following.",
+    "details": "GPT-Live-1.1 and GPT-Live-1.1 Quip succeeded GPT-Live-1 and mini respectively. The API version also improved voice fidelity and multilingual speech.",
+    "dateNote": "Dated to the OpenAI system card."
+  },
+  "muse-image-2": {
+    "summary": "Muse Image 2 combines multiple reference images and supports targeted edits from text instructions.",
+    "details": "Separate references can guide the subject, composition and style. Each result can become the input for another edit while preserving the rest of the image.",
+    "dateNote": "Meta opened access through its Model API and Muse Code on December 15 and announced consumer features the next day."
+  },
+  "muse-spark-1-2": {
+    "summary": "Meta brought a one-million-token context window to long-running coding tasks across many files.",
+    "details": "Training included whole-repository generation. The model can follow dependencies, call tools and revise code based on execution results in one session. It powered the first Muse Code beta.",
+    "dateNote": "Released alongside the Muse Code beta."
   }
 };
 window.ATLAS_TAGS_EN = {

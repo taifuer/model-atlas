@@ -170,7 +170,7 @@ test('the chronology contains primary releases and the catalog resolves each his
   assert.equal(catalog.get('transformer'), undefined, 'Bare IDs must not silently choose a timeline');
 });
 
-test('both timelines list the same Transformer paper and Explore counts it once', () => {
+test('Transformer belongs only to Technology and legacy model keys resolve to it', () => {
   const model = catalog.get('models:transformer');
   const technology = catalog.get('technology:transformer');
   assert.ok(model && technology);
@@ -179,10 +179,11 @@ test('both timelines list the same Transformer paper and Explore counts it once'
   const shared = catalog.events.filter(record => record.release.id === 'transformer');
   assert.equal(shared.length, 1);
   assert.equal(shared[0].key, 'technology:transformer');
-  assert.deepEqual(Array.from(shared[0].sections), ['technology', 'models']);
+  assert.deepEqual(Array.from(shared[0].sections), ['technology']);
+  assert.equal(catalog.searchIndex('models').has('transformer'), false);
   for (const [section, dataset] of Object.entries(datasets)) {
     const listed = catalog.sections[section].data.releases;
-    assert.equal(listed.length, dataset.releases.length + (section === 'models' ? 1 : 0));
+    assert.equal(listed.length, dataset.releases.length);
     const paper = Array.from(listed).filter(release => release.id === 'transformer');
     assert.deepEqual(paper, technology.sections.includes(section) ? [technology.release] : []);
   }
@@ -639,7 +640,7 @@ test('model rankings keep independently tested versions, with no crossover betwe
   const ids = query => Array.from(f.ordered(f.read(query)), item => item.id);
   const aa = ids('sort=aa');
   const arena = ids('sort=arena');
-  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [37, 63, 80]);
+  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [39, 64, 81]);
   assert.ok(aa.includes('gpt-6-2-sol') || arena.includes('gpt-6-2-sol'));
   assert.ok(!arena.includes('deepseek-v4-1-flash') && !arena.includes('deepseek-v4-1-flash-1214'));
   assert.deepEqual(ids('sort=aa&q=deepseek+1214+max'), ['deepseek-v4-1-flash-1214']);
@@ -683,7 +684,10 @@ test('country, release window, context and price filters use known values and ro
   const ids = query => Array.from(f.ordered(f.read(query)), row => row.id);
   assert.ok(ids('input=3&output=15&currency=CNY').includes('seed-2-2-turbo'));
   assert.ok(!ids('input=3&output=15').includes('seed-2-2-turbo'));
-  assert.ok(!ids('sort=aa&input=30').includes('muse-wonder'));
+  const wonder = query => Array.from(f.ordered(f.read('sort=aa&q=Muse+Wonder' + query)), row => f.score(row, 'aa').model);
+  assert.deepEqual(wonder(''), ['Muse Wonder Full (max)', 'Muse Wonder (Max)']);
+  assert.deepEqual(wonder('&input=30'), ['Muse Wonder (Max)'], 'Full does not have a token price');
+  assert.deepEqual(wonder('&input=3'), []);
   assert.ok(ids('sort=arena&input=30').includes('muse-wonder'));
   assert.ok(!ids('context=1M&sort=aa').includes('lfm-3'));
   assert.ok(!ids('context=128K&sort=arena').includes('deepseek-v3-2'));

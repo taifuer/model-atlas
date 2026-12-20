@@ -391,25 +391,33 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
       "noteEn": "Covers the reference and editing tasks shown at the announcement."
     },
     "muse-video-2": {
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "variants": [
         {
           "name": "Muse Video 2",
-          "basis": "release",
+          "basis": "api",
           "input": [
             "text",
-            "image"
+            "image",
+            "video",
+            "audio"
           ],
           "output": [
             "video",
             "audio"
           ],
           "sources": [
-            "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+            "https://dev.meta.ai/models/muse-video"
           ],
           "video": {
+            "maxDurationSeconds": 30,
+            "resolutions": [
+              "720p"
+            ],
             "audio": "native"
-          }
+          },
+          "note": "单次生成 4 至 30 秒。",
+          "noteEn": "Each clip lasts 4 to 30 seconds."
         }
       ]
     },
@@ -6366,6 +6374,99 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
           "sources": [
             "https://kling.ai/quickstart/kling-image-4-user-guide"
           ]
+        }
+      ]
+    },
+    "muse-image-2": {
+      "checkedAt": "2026-12-20",
+      "variants": [
+        {
+          "name": "Muse Image 2",
+          "basis": "api",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ],
+          "sources": [
+            "https://dev.meta.ai/models/muse-image"
+          ]
+        }
+      ]
+    },
+    "gpt-live-1-2": {
+      "checkedAt": "2026-12-20",
+      "variants": [
+        {
+          "name": "GPT-Live-1.2",
+          "basis": "api",
+          "input": [
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio"
+          ],
+          "sources": [
+            "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+          ]
+        },
+        {
+          "name": "GPT-Live-1.2 Quip",
+          "basis": "service",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ],
+          "sources": [
+            "https://deploymentsafety.openai.com/gpt-live-1-2"
+          ],
+          "note": "ChatGPT 免费版与 Go 的默认语音模型，仅支持音频，未提供 API。",
+          "noteEn": "The default voice model for ChatGPT Free and Go supports audio only and has no API."
+        }
+      ]
+    },
+    "gpt-live-1-1": {
+      "checkedAt": "2026-12-20",
+      "variants": [
+        {
+          "name": "GPT-Live-1.1 / Quip",
+          "basis": "release",
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ],
+          "sources": [
+            "https://deploymentsafety.openai.com/gpt-live-1-1/change-log"
+          ]
+        }
+      ]
+    },
+    "muse-spark-1-2": {
+      "checkedAt": "2026-12-20",
+      "variants": [
+        {
+          "name": "Muse Spark 1.2",
+          "basis": "api",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://dev.meta.ai/models/muse-spark-1-2",
+            "https://dev.meta.ai/resources/blog/build-with-muse-code"
+          ],
+          "contextTokens": "1M"
         }
       ]
     }

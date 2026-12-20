@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-19",
-  "updatedAt": "2026-12-19",
+  "asOf": "2026-12-20",
+  "updatedAt": "2026-12-20",
   "codingRegions": {
     "anthropic": "us",
     "openai": "us",
@@ -13,7 +13,9 @@ window.AGENT_ATLAS = {
     "moonshot": "cn",
     "zhipu": "cn",
     "deepseek": "cn",
-    "qwen": "cn"
+    "qwen": "cn",
+    "meta": "us",
+    "mistral": "fr"
   },
   "companies": [
     {
@@ -35,6 +37,11 @@ window.AGENT_ATLAS = {
       "id": "google",
       "name": "Google",
       "aliases": "谷歌 Gemini"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "aliases": "Mistral AI Vibe"
     },
     {
       "id": "cursor",
@@ -1834,6 +1841,43 @@ window.AGENT_ATLAS = {
       }
     },
     {
+      "id": "mistral-vibe",
+      "date": "2025-12-09",
+      "name": "Mistral Vibe CLI",
+      "company": "mistral",
+      "category": "coding",
+      "kind": "release",
+      "summary": "Mistral 推出开源终端编程智能体，可搜索代码、修改多个文件并执行命令。",
+      "details": "Vibe CLI 随 Devstral 2 发布。它会读取项目结构和 Git 状态，结合当前工作目录中的文件理解任务，支持在终端中检查改动。",
+      "dateNote": "采用 Mistral 与 Devstral 2 一同发布 Vibe CLI 的日期。",
+      "tags": [
+        "编程",
+        "工具使用"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "mistral-vibe",
+        "Vibe CLI"
+      ],
+      "sources": [
+        {
+          "title": "Mistral · 发布公告",
+          "titleEn": "Mistral · Launch announcement",
+          "url": "https://mistral.ai/news/devstral-2-vibe-cli"
+        },
+        {
+          "title": "Mistral · 代码仓库",
+          "titleEn": "Mistral · Source code",
+          "url": "https://github.com/mistralai/mistral-vibe"
+        }
+      ],
+      "en": {
+        "summary": "Mistral released an open-source terminal agent for searching code, editing files and running commands.",
+        "details": "Vibe CLI launched alongside Devstral 2. It reads the project structure and Git status to understand the current workspace and lets developers review changes in the terminal.",
+        "dateNote": "Dated to the joint announcement of Vibe CLI and Devstral 2."
+      }
+    },
+    {
       "id": "cowork",
       "date": "2026-01-12",
       "name": "Claude Cowork",
@@ -2211,6 +2255,43 @@ window.AGENT_ATLAS = {
         "summary": "ChatGPT Work gathers information from connected apps and files and turns its analysis into spreadsheets, slides or documents.",
         "details": "Powered by GPT-5.6 at launch, Work could stay with a project for hours. On December 14, OpenAI announced that it was bringing Work into the main ChatGPT conversation so users could move from questions to tasks in the same thread.",
         "dateNote": "ChatGPT Work launched on July 9."
+      }
+    },
+    {
+      "id": "muse-code",
+      "date": "2026-08-05",
+      "name": "Muse Code",
+      "company": "meta",
+      "category": "coding",
+      "kind": "preview",
+      "summary": "Meta 推出终端编程智能体，可将跨文件的开发任务分给多个子智能体。",
+      "details": "首个测试版使用 Muse Spark 1.2，能读取项目文件、规划修改并运行测试。它可在终端中独立使用，与 Meta 的个人助手 Muse 分开发布。",
+      "dateNote": "采用 Meta 首次开放测试版的日期。",
+      "tags": [
+        "编程",
+        "工具使用"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Muse CLI",
+        "Meta Muse Code"
+      ],
+      "sources": [
+        {
+          "title": "Meta · Muse Spark 1.2 和 Muse Code",
+          "titleEn": "Meta · Muse Spark 1.2 and Muse Code",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-code"
+        },
+        {
+          "title": "Artificial Analysis · 工具评测",
+          "titleEn": "Artificial Analysis · Coding agent evaluation",
+          "url": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
+        }
+      ],
+      "en": {
+        "summary": "Meta introduced a terminal coding agent that can divide work across multiple agents.",
+        "details": "The first beta used Muse Spark 1.2 to inspect project files, plan changes and run tests. Meta released this terminal tool separately from its personal assistant, Muse.",
+        "dateNote": "Dated to the first public beta."
       }
     },
     {
@@ -2891,7 +2972,7 @@ window.AGENT_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-19",
+    "checkedAt": "2026-12-20",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

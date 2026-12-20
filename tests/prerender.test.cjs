@@ -75,7 +75,11 @@ for (const language of ['zh', 'en']) {
         }
         dates.push(original.date);
       }
-      if (page === 'models' || page === 'technology') {
+      if (page === 'models') {
+        assert.doesNotMatch(html, /id="release-transformer"|#year-2017|id="year-2017"/);
+        assert.ok(html.includes('id="release-gpt-1"'));
+      }
+      if (page === 'technology') {
         const year = html.match(/<section class="year-section" id="year-2017"[^>]*>([\s\S]*?)<\/section>/)?.[1];
         assert.match(year, /<article id="release-transformer"[^>]*data-date="2017-06-12"/);
         assert.match(html, /class="year-jump" href="[^"]*#year-2017"/);

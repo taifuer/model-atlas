@@ -27,14 +27,8 @@
       for (const child of release.history || []) register(child, primary.key);
     }
   }
-  // Both timelines list the architecture paper. Explore and search share its original record.
-  const transformer = byKey.get('technology:transformer');
-  const models = sections.models.data;
-  if (transformer && models) {
-    transformer.sections.push('models');
-    sections.models.data = { ...models, releases: [transformer.release, ...models.releases] };
-  }
-  const get = key => key === 'models:transformer' ? transformer : byKey.get(key);
+  // Keep old model permalinks and saved Explore positions working.
+  const get = key => byKey.get(key === 'models:transformer' ? 'technology:transformer' : key);
   const language = value => value === 'en' ? 'en' : 'zh';
   const text = (entry, lang) => lang === 'en' ? { ...entry.release, ...(entry.release.en || window.MODEL_ATLAS_EN?.[entry.release.id]) } : entry.release;
   function title(entry, lang) {
@@ -135,6 +129,12 @@
   }
   // Project lineage and integrations are separate from release history.
   const relations = {
+    'models:gpt-1': [['technology:transformer', '基础架构', 'Architecture']],
+    'technology:transformer': [['models:gpt-1', '早期应用', 'Early application']],
+    'technology:alexnet': [['hardware:geforce-gtx-580', '训练硬件', 'Training hardware']],
+    'hardware:geforce-gtx-580': [['technology:alexnet', '训练案例', 'Training use']],
+    'models:muse-spark-1-2': [['agents:muse-code', '首发应用', 'Launch application']],
+    'agents:muse-code': [['models:muse-spark-1-2', '首发模型', 'Launch model']],
     'models:seed-2-2-preview': [['agents:doubao-work', '使用入口', 'Available in']],
     'agents:doubao-work': [['models:seed-2-2-preview', '可选模型', 'Available model']],
     'agents:roo-code-3-2': [['agents:kilo-code', '衍生项目', 'Derived project']],

@@ -1,13 +1,13 @@
 // Curated public benchmark snapshot. Exact configurations only; not launch scores.
 window.MODEL_ATLAS_SCORES = Object.freeze({
-  "checkedAt": "2026-12-19",
+  "checkedAt": "2026-12-20",
   "benchmarks": {
     "aa": {
       "name": "Artificial Analysis Intelligence Index",
       "version": "5.1",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     "arena": {
       "name": "Arena Text · Overall · Style Control",
@@ -15,13 +15,13 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
       "category": "text-overall",
       "adjustments": "style-control",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     "agent": {
       "name": "Agent Arena · Capability",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
       "publishedAt": "2026-12-18",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "category": "overall"
     },
     "t2v": {
@@ -29,21 +29,21 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "version": "2.1",
       "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
       "audio": true,
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     "i2v": {
       "name": "AA-Video-I2V",
       "version": "2.1",
       "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
       "audio": true,
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     "coding": {
       "name": "Artificial Analysis Coding Agent Index",
       "version": "2.1",
       "source": "https://artificialanalysis.ai/agents/coding-agents",
       "methodology": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     }
   },
   "cardScopes": {
@@ -597,6 +597,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
             "contextVariant": "gpt-6-luna"
           }
         ]
+      },
+      "aa": {
+        "model": "GPT-6 Luna (Max)",
+        "score": 24,
+        "source": "https://artificialanalysis.ai/models/gpt-6-luna",
+        "checkedAt": "2026-12-20",
+        "contextVariant": "gpt-6-luna",
+        "priceVariant": "gpt-6-luna"
       }
     },
     "claude-haiku-5-5": {
@@ -660,7 +668,17 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "source": "https://artificialanalysis.ai/models/muse-wonder-full",
         "checkedAt": "2026-12-19",
         "contextVariant": "Muse Wonder Full",
-        "priceVariant": null
+        "priceVariant": null,
+        "additionalResults": [
+          {
+            "model": "Muse Wonder (Max)",
+            "score": 40,
+            "source": "https://artificialanalysis.ai/models/muse-wonder",
+            "checkedAt": "2026-12-20",
+            "contextVariant": "Muse Wonder (muse-wonder-1.0)",
+            "priceVariant": "muse-wonder-1.0"
+          }
+        ]
       },
       "arena": {
         "model": "Muse Wonder (Max)",
@@ -2154,6 +2172,25 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
           }
         ]
       }
+    },
+    "muse-spark-1-2": {
+      "arena": {
+        "model": "Muse Spark 1.2 (xHigh)",
+        "score": 1494,
+        "confidenceInterval": 5,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+        "checkedAt": "2026-12-20",
+        "votes": 24527
+      },
+      "agent": {
+        "model": "Muse Spark 1.2 (xHigh)",
+        "score": 978,
+        "confidenceInterval": 13,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+        "checkedAt": "2026-12-20",
+        "sessions": 39258,
+        "sourceRank": 67
+      }
     }
   },
   "agentEntries": {
@@ -2203,7 +2240,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 1829,
       "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "additionalResults": [
         {
           "model": "Antigravity CLI · Gemini 4 Carbon (High)",
@@ -2241,8 +2278,8 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
           "model": "Antigravity CLI · Gemini Helium (Xhigh)",
           "score": 50,
           "toolVersion": "1.6.0",
-          "cost": 1.73,
-          "seconds": 898,
+          "cost": 1.72,
+          "seconds": 942,
           "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
         },
         {
@@ -2250,7 +2287,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
           "score": 47,
           "toolVersion": "1.6.0",
           "cost": 1.27,
-          "seconds": 806,
+          "seconds": 829,
           "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli"
         },
         {
@@ -2734,6 +2771,118 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
           "cost": 0.11,
           "seconds": 1136,
           "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      ]
+    },
+    "muse-code": {
+      "model": "Muse Code · Muse Ember 1.1 (Max)",
+      "score": 46,
+      "toolVersion": "1.4.25-R9361.1",
+      "cost": 0.08,
+      "seconds": 1220,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-20",
+      "additionalResults": [
+        {
+          "model": "Muse Code · Muse Wonder (Max)",
+          "score": 44,
+          "toolVersion": "1.4.5-R5426.1",
+          "cost": 7.59,
+          "seconds": 1632,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
+        },
+        {
+          "model": "Muse Code · Muse Ember (Max)",
+          "score": 40,
+          "toolVersion": "1.4.14-R7309.1",
+          "cost": 0.22,
+          "seconds": 1191,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
+        },
+        {
+          "model": "Muse Code · Muse Spark 1.3 (Max)",
+          "score": 37,
+          "toolVersion": "1.0.3-R2198.1",
+          "cost": 4.34,
+          "seconds": 1467,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
+        },
+        {
+          "model": "Muse Code · Muse Glimmer 1.5 (Xhigh)",
+          "score": 36,
+          "toolVersion": "1.4.25-R9361.1",
+          "cost": null,
+          "seconds": 2108,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
+        },
+        {
+          "model": "Muse Code · GLM-5.3-Flash (Max)",
+          "score": 32,
+          "toolVersion": "1.4.20-R8619.1",
+          "cost": 0.8,
+          "seconds": 5143,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
+        },
+        {
+          "model": "Muse Code · GPT-6 Luna (Max)",
+          "score": 23,
+          "toolVersion": "1.4.14-R7309.1",
+          "cost": 0.61,
+          "seconds": 4238,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
+        }
+      ]
+    },
+    "mistral-vibe": {
+      "model": "Mistral Vibe · Mistral 5 Flash (Max)",
+      "score": 43,
+      "toolVersion": "2.26.0-ml5-5-0-flash-max-r13",
+      "cost": 0.67,
+      "seconds": 1815,
+      "source": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe",
+      "name": "Artificial Analysis Coding Agent Index",
+      "checkedAt": "2026-12-20",
+      "additionalResults": [
+        {
+          "model": "Mistral Vibe · Mistral Large 4 (High)",
+          "score": 41,
+          "toolVersion": "3.0.0-v14",
+          "cost": 1.34,
+          "seconds": 2942,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe"
+        },
+        {
+          "model": "Mistral Vibe · GLM-5.3-Flash (Max)",
+          "score": 37,
+          "toolVersion": "3.1.0",
+          "cost": 0.38,
+          "seconds": 6029,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe"
+        },
+        {
+          "model": "Mistral Vibe · Mistral 5 Nano (Max)",
+          "score": 31,
+          "toolVersion": "2.26.0-ml5-5-0-nano-max-r13",
+          "cost": 0.35,
+          "seconds": 2027,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe"
+        },
+        {
+          "model": "Mistral Vibe · Mistral Large 4 (Medium)",
+          "score": 30,
+          "toolVersion": "3.0.0-v14",
+          "cost": 1.02,
+          "seconds": 2583,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe"
+        },
+        {
+          "model": "Mistral Vibe · GPT-6 Luna (Max)",
+          "score": 21,
+          "toolVersion": "3.1.0",
+          "cost": 0.23,
+          "seconds": 1957,
+          "source": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe"
         }
       ]
     }

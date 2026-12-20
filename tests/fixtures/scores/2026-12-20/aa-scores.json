@@ -1,0 +1,461 @@
+{
+  "metric": {
+    "name": "Artificial Analysis Intelligence Index",
+    "version": "5.1",
+    "source": "https://artificialanalysis.ai/leaderboards/models",
+    "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+    "checkedAt": "2026-12-20"
+  },
+  "records": [
+    {
+      "releaseId": "claude-opus-5-5",
+      "model": "Claude Opus 5.5 (max with fallback)",
+      "score": 55,
+      "source": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "claude-sonnet-5-5",
+      "model": "Claude Sonnet 5.5 (max with fallback)",
+      "score": 52,
+      "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "claude-fable-5-1",
+      "model": "Claude Fable 5.1 (max with fallback)",
+      "score": 49,
+      "source": "https://artificialanalysis.ai/models/claude-fable-5-1",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "gpt-6-astra",
+      "model": "GPT-6 Astra (max)",
+      "score": 57,
+      "source": "https://artificialanalysis.ai/models/gpt-6-astra",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "gpt-6-1-sol",
+      "model": "GPT-6.1 Sol (max)",
+      "score": 55,
+      "source": "https://artificialanalysis.ai/models/gpt-6-1-sol",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "gemini-4-argon",
+      "model": "Gemini 4 Argon (high)",
+      "score": 51,
+      "source": "https://artificialanalysis.ai/models/gemini-4-argon",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "muse-spark-1-3",
+      "model": "Muse Spark 1.3 (max)",
+      "score": 37,
+      "source": "https://artificialanalysis.ai/models/muse-spark-1-3",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "grok-4-7",
+      "model": "Grok 4.7 (xhigh)",
+      "score": 34,
+      "source": "https://artificialanalysis.ai/models/grok-4-7",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "mimo-v2-6",
+      "model": "MiMo-V2.6-Pro",
+      "score": 27,
+      "source": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+      "checkedAt": "2026-12-19",
+      "priceVariant": "mimo-v2.6-pro"
+    },
+    {
+      "releaseId": "qwen-3-8-max-0902",
+      "model": "Qwen3.8 Max (0902)",
+      "score": 34,
+      "source": "https://artificialanalysis.ai/models/qwen3-8-max",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "glm-5-3",
+      "model": "GLM-5.3 (max)",
+      "score": 32,
+      "source": "https://artificialanalysis.ai/models/glm-5-3",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "step-5-preview",
+      "model": "Step 5 Preview",
+      "score": 29,
+      "source": "https://artificialanalysis.ai/models/step-5-preview",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "glm-5-3-flash",
+      "model": "GLM-5.3-Flash (Max)",
+      "score": 26,
+      "source": "https://artificialanalysis.ai/models/glm-5-3-flash",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "gemini-3-8-flash",
+      "model": "Gemini 3.8 Flash (high)",
+      "score": 31,
+      "source": "https://artificialanalysis.ai/models/gemini-3-8-flash",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "deepseek-v4-1-flash-1017",
+      "model": "DeepSeek V4.1 Flash 1017 (max)",
+      "score": 31,
+      "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+      "checkedAt": "2026-12-19",
+      "modelPageOnly": true
+    },
+    {
+      "releaseId": "deepseek-v4-pro-0813",
+      "model": "DeepSeek V4 Pro 0813 (max)",
+      "score": 23,
+      "source": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "minimax-m3",
+      "model": "MiniMax-M3",
+      "score": 19,
+      "source": "https://artificialanalysis.ai/models/minimax-m3",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "gpt-6-sol-luna",
+      "model": "GPT-6 Luna (Max)",
+      "score": 24,
+      "source": "https://artificialanalysis.ai/models/gpt-6-luna",
+      "checkedAt": "2026-12-20",
+      "contextVariant": "gpt-6-luna",
+      "priceVariant": "gpt-6-luna"
+    },
+    {
+      "releaseId": "claude-haiku-5-5",
+      "model": "Claude Haiku 5.5 (max)",
+      "score": 34,
+      "source": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "mistral-large-4-preview",
+      "model": "Mistral Large 4 (high)",
+      "score": 24,
+      "source": "https://artificialanalysis.ai/models/mistral-large-4",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "ling-3-1-flash-1019",
+      "model": "Ling 3.1 Flash 1019",
+      "score": 30,
+      "source": "https://artificialanalysis.ai/models/ling-3-1-flash",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "muse-wonder",
+      "model": "Muse Wonder Full (max)",
+      "score": 46,
+      "source": "https://artificialanalysis.ai/models/muse-wonder-full",
+      "checkedAt": "2026-12-19",
+      "contextVariant": "Muse Wonder Full",
+      "priceVariant": null
+    },
+    {
+      "releaseId": "muse-wonder",
+      "model": "Muse Wonder (Max)",
+      "score": 40,
+      "source": "https://artificialanalysis.ai/models/muse-wonder",
+      "checkedAt": "2026-12-20",
+      "contextVariant": "Muse Wonder (muse-wonder-1.0)",
+      "priceVariant": "muse-wonder-1.0"
+    },
+    {
+      "releaseId": "muse-spark-open",
+      "model": "Muse Spark Open (xhigh)",
+      "score": 25,
+      "source": "https://artificialanalysis.ai/models/muse-spark-open",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "reflection-beam-1",
+      "model": "Beam 1.0",
+      "score": 15,
+      "source": "https://artificialanalysis.ai/models/reflection-beam",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "nemotron-3-5-vl-bolt",
+      "model": "Nemotron 3.5 Super VL",
+      "score": 13,
+      "source": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
+      "checkedAt": "2026-12-19",
+      "contextVariant": "Nemotron 3.5 Super VL 120B-A12B"
+    },
+    {
+      "releaseId": "minimax-m3-1-flash",
+      "model": "MiniMax-M3.1-Flash",
+      "score": 29,
+      "source": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "kimi-k3-1-pro",
+      "model": "Kimi K3.1 Pro",
+      "score": 43,
+      "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "gpt-6-1-terra",
+      "model": "GPT-6.1 Terra (max)",
+      "score": 47,
+      "source": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "gemini-4-carbon",
+      "model": "Gemini 4 Carbon (high)",
+      "score": 55,
+      "source": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "inkling-2-small",
+      "model": "Inkling 2 Small",
+      "score": 28,
+      "source": "https://artificialanalysis.ai/models/inkling-2-small",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "claude-fable-5-2",
+      "model": "Claude Fable 5.2 (max with fallback)",
+      "score": 62,
+      "source": "https://artificialanalysis.ai/models/claude-fable-5-2",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "muse-ember",
+      "model": "Muse Ember (max)",
+      "score": 36,
+      "source": "https://artificialanalysis.ai/models/muse-ember",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "hunyuan-hy4",
+      "model": "Tencent Hy4",
+      "score": 32,
+      "source": "https://artificialanalysis.ai/models/tencent-hy4",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "gemini-4-hydrogen",
+      "model": "Gemini 4 Hydrogen (xhigh)",
+      "score": 50,
+      "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "qwen-4-max",
+      "model": "Qwen4 Max",
+      "score": 39,
+      "source": "https://artificialanalysis.ai/models/qwen4-max",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "gpt-6-2-astra",
+      "model": "GPT-6.2 Astra (max)",
+      "score": 62,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "gpt-6-2-sol",
+      "model": "GPT-6.2 Sol (max)",
+      "score": 54,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "lfm-3",
+      "model": "LFM3-1.7B",
+      "score": 6,
+      "source": "https://artificialanalysis.ai/models/lfm3-1-7b",
+      "checkedAt": "2026-12-16",
+      "contextVariant": "LFM3-1.7B",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "gemini-4-neon",
+      "model": "Gemini 4 Neon (xhigh)",
+      "source": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "score": 59,
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "inkling-2-mini",
+      "model": "Inkling 2 Mini",
+      "score": 19,
+      "source": "https://artificialanalysis.ai/models/inkling-2-mini",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "ling-3-2-air",
+      "model": "Ling-3.2-air",
+      "score": 23,
+      "source": "https://artificialanalysis.ai/models/ling-3-2-air",
+      "checkedAt": "2026-12-16",
+      "archived": true,
+      "version": "5.0.2"
+    },
+    {
+      "releaseId": "step-5",
+      "model": "Step 5",
+      "score": 36,
+      "source": "https://artificialanalysis.ai/models/step-5",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "minimax-m4",
+      "model": "MiniMax-M4 (Max)",
+      "score": 43,
+      "source": "https://artificialanalysis.ai/models/minimax-m4",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "glm-5-4",
+      "model": "GLM-5.4 (max)",
+      "score": 37,
+      "source": "https://artificialanalysis.ai/models/glm-5-4",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "amazon-ergo",
+      "model": "Amazon Ergo",
+      "score": 35,
+      "source": "https://artificialanalysis.ai/models/amazon-ergo",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "ling-3-2-flash",
+      "model": "Ling 3.2 Flash",
+      "score": 29,
+      "source": "https://artificialanalysis.ai/models/ling-3-2-flash",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "qwen-4-35b-a3b",
+      "model": "Qwen4 35B A3B (xhigh)",
+      "score": 24,
+      "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "hunyuan-hy4-flash",
+      "model": "Tencent Hy4 Flash",
+      "score": 22,
+      "source": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "gpt-6-3-astra",
+      "model": "GPT-6.3 Astra (max)",
+      "score": 61,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "muse-ember-1-1",
+      "model": "Muse Ember 1.1 (max)",
+      "score": 37,
+      "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "deepseek-v4-1-flash-1214",
+      "model": "DeepSeek V4.1 Flash 1214 (Max)",
+      "score": 38,
+      "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "gemini-helium",
+      "model": "Gemini Helium (Xhigh)",
+      "score": 55,
+      "source": "https://artificialanalysis.ai/models/gemini-helium",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "muse-glimmer-1-5",
+      "model": "Muse Glimmer 1.5 (Xhigh)",
+      "score": 31,
+      "source": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "releaseId": "mistral-5",
+      "model": "Mistral 5 Flash (Max)",
+      "score": 37,
+      "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+      "checkedAt": "2026-12-19",
+      "priceVariant": "mistral-5-flash",
+      "contextVariant": "mistral-5-flash"
+    },
+    {
+      "releaseId": "mistral-5",
+      "model": "Mistral 5 Nano (Max)",
+      "score": 33,
+      "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+      "checkedAt": "2026-12-19",
+      "priceVariant": "mistral-5-nano",
+      "contextVariant": "mistral-5-nano"
+    },
+    {
+      "releaseId": "muse-glimmer",
+      "model": "Muse Glimmer (High)",
+      "score": 6,
+      "source": "https://artificialanalysis.ai/models/muse-glimmer",
+      "checkedAt": "2026-12-19",
+      "modelPageOnly": true
+    }
+  ]
+}

@@ -2,9 +2,10 @@
 (() => {
   'use strict';
 
-  // Same launch or product integration. Keep its own facts and permalink in the detail.
+  // Related versions grouped in the detail keep their own dates, facts and permalinks.
   const combined = {
     MODEL_ATLAS: {
+      'gpt-live-1-2': ['gpt-live-1-1'],
       'gpt-6-2-astra': ['gpt-6-2-sol'],
       'gpt-6-sol-luna': ['gpt-6-sol-luna-chatgpt-october'],
     },
@@ -45,7 +46,8 @@
       ['qwen-3-8-max', 'qwen-3-7-max', 'qwen-3-8-flash', 'qwen-3-8-max-0902'],
       ['step-5', 'step-5-preview'],
       ['step-3-5-flash', 'step-3-7-flash'],
-      ['muse-spark', 'muse-spark-1-1', 'muse-spark-1-3'],
+      ['muse-spark', 'muse-spark-1-1', 'muse-spark-1-2', 'muse-spark-1-3'],
+      ['gpt-live-1', 'gpt-live-1-2'],
       ['grok-4', 'grok-4-5'],
       ['gemini-3-5-flash', 'gemini-3-6-flash'],
       ['grok-4-7', 'grok-4-6'],
@@ -119,8 +121,8 @@
     const members = new Set(Object.values(variants).flat());
     const releases = data.releases.filter(release => !members.has(release.id)).map(release => {
       const history = variants[release.id];
-      if (history) return { ...release, history: history.slice().sort(byDate).map(id => byId.get(id)) };
       const relatedIds = related.get(release.id);
+      if (history) return { ...release, relatedIds, history: history.slice().sort(byDate).map(id => byId.get(id)) };
       return relatedIds ? { ...release, relatedIds } : release;
     });
     window[section] = Object.freeze({ ...data, releases, allCompanies: data.companies });

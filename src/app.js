@@ -458,9 +458,10 @@
       let columns, mobile = `${access} · ${dateMarkup(release)}`, note = '';
       if (video || coding) {
         const count = video ? result.samples.toLocaleString('en-US') : Math.round(result.seconds / 60) + L(' 分钟', ' min');
-        const price = '$' + (video ? result.perMinute : result.cost).toFixed(2);
+        const amount = video ? result.perMinute : result.cost;
+        const price = Number.isFinite(amount) ? '$' + amount.toFixed(2) : '—';
         columns = `<td>${count}</td><td>${price}</td>`;
-        mobile = video ? price + L(' / 分钟', ' / min') : price + L(' / 任务', ' / task');
+        mobile = Number.isFinite(amount) ? price + (video ? L(' / 分钟', ' / min') : L(' / 任务', ' / task')) : L('成本未公布', 'Cost unavailable');
         note = video ? count + L(' 个样本', ' samples') : count;
       } else {
         const context = filters.contextLimit(release, state);

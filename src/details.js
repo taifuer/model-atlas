@@ -159,7 +159,11 @@
       if (score.samples) meta.push(L('有声视频', 'With audio'), score.samples.toLocaleString('en-US') + L(' 个样本', ' samples'), '$' + score.perMinute.toFixed(2) + L(' / 分钟', ' / min'));
       if (score.estimated) meta.push(L('AA 估算值', 'AA estimate'));
       if (score.preliminary) meta.push(L('初步结果', 'Preliminary result'));
-      if (tool) meta.push(L('工具版本 ', 'Tool version ') + score.toolVersion, '$' + score.cost.toFixed(2) + L(' / 任务', ' / task'), Math.round(score.seconds / 60) + L(' 分钟 / 任务', ' min / task'));
+      if (tool) {
+        meta.push(L('工具版本 ', 'Tool version ') + score.toolVersion);
+        meta.push(Number.isFinite(score.cost) ? '$' + score.cost.toFixed(2) + L(' / 任务', ' / task') : L('成本未公布', 'Cost unavailable'));
+        meta.push(Math.round(score.seconds / 60) + L(' 分钟 / 任务', ' min / task'));
+      }
       const heading = tool ? '' : `<${variantTag}>${escape(title)}</${variantTag}>`;
       const source = `<a href="${escape(score.source)}" target="_blank" rel="noopener noreferrer">${L('评测来源', 'Evaluation source')}</a>`;
       const checked = tool ? '' : `${L('核对日期', 'Checked')} <time datetime="${checkedAt}">${formattedDate(checkedAt)}</time>${meta.length ? ' · ' : ''}`;

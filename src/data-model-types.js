@@ -169,13 +169,13 @@
       ]
     },
     "muse-video-2": {
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-20",
       "category": "multimodal",
       "tasks": [
         "video-generation"
       ],
       "sources": [
-        "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+        "https://dev.meta.ai/models/muse-video"
       ]
     },
     "pixverse-v7": {
@@ -2537,6 +2537,47 @@
       ],
       "sources": [
         "https://cloud.tencent.com/document/product/1823/130051"
+      ]
+    },
+    "muse-image-2": {
+      "checkedAt": "2026-12-20",
+      "category": "multimodal",
+      "tasks": [
+        "image-generation"
+      ],
+      "sources": [
+        "https://dev.meta.ai/models/muse-image"
+      ]
+    },
+    "gpt-live-1-2": {
+      "checkedAt": "2026-12-20",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+      ]
+    },
+    "gpt-live-1-1": {
+      "checkedAt": "2026-12-20",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://deploymentsafety.openai.com/gpt-live-1-1/change-log"
+      ]
+    },
+    "muse-spark-1-2": {
+      "checkedAt": "2026-12-20",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://dev.meta.ai/models/muse-spark-1-2",
+        "https://dev.meta.ai/resources/blog/build-with-muse-code"
       ]
     }
   }

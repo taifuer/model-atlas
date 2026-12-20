@@ -1,8 +1,8 @@
 // Primary-source history of AI methods, computing frameworks, and deployment.
 (() => {
   const data = {
-  "asOf": "2026-12-12",
-  "updatedAt": "2026-12-12",
+  "asOf": "2026-12-20",
+  "updatedAt": "2026-12-20",
   "accessFilter": false,
   "companies": [
     {
@@ -255,6 +255,42 @@
   "themes": {},
   "themesEn": {},
   "releases": [
+    {
+      "id": "controlnet",
+      "date": "2023-02-10",
+      "name": "ControlNet",
+      "company": "stanford",
+      "category": "methods",
+      "kind": "paper",
+      "summary": "让扩散模型按边缘轮廓、深度图或人体姿态生成图像，便于精确控制构图。",
+      "details": "研究团队保留预训练扩散模型的参数，复制编码层用于学习空间条件。新分支通过初始权重为零的卷积层连接到原网络，训练初期能保持原模型的生成能力。",
+      "dateNote": "采用论文在 arXiv 的首次提交日期。论文随后发表于 ICCV 2023。",
+      "tags": [],
+      "milestone": true,
+      "searchAliases": [
+        "Adding Conditional Control to Text-to-Image Diffusion Models",
+        "Lvmin Zhang",
+        "条件控制",
+        "可控生成"
+      ],
+      "sources": [
+        {
+          "title": "ControlNet · 原始论文",
+          "titleEn": "ControlNet · Paper",
+          "url": "https://arxiv.org/abs/2302.05543"
+        },
+        {
+          "title": "作者代码仓库",
+          "titleEn": "Authors’ implementation",
+          "url": "https://github.com/lllyasviel/ControlNet"
+        }
+      ],
+      "en": {
+        "summary": "ControlNet guides image generation with edges, depth maps or body poses to give users control over composition.",
+        "details": "The authors froze a pretrained diffusion model and copied its encoding layers into a trainable branch. Zero-initialized convolutions connect the branch to the original network, preserving its behavior at the start of training.",
+        "dateNote": "Dated to the first arXiv submission. The paper later appeared at ICCV 2023."
+      }
+    },
     {
       "id": "dit",
       "date": "2022-12-19",
@@ -632,7 +668,7 @@
       "category": "methods",
       "kind": "paper",
       "summary": "利用 GPU 训练深层卷积网络，在 ImageNet 图像分类中取得显著进展。",
-      "details": "多伦多大学团队用两块 GPU 训练深层卷积网络，以 ReLU 加快训练，并用数据增强与 dropout 控制过拟合。论文报告的七个网络集成在 ILSVRC 2012 图像分类赛中取得 15.3% 的 top-5 测试错误率，第二名为 26.2%，展示了深层网络在大规模图像识别中的效果。",
+      "details": "多伦多大学团队用两块各配备 3 GB 显存的 GeForce GTX 580 训练深层卷积网络，以 ReLU 加快训练，并用数据增强与 dropout 控制过拟合。论文报告的七个网络集成在 ILSVRC 2012 图像分类赛中取得 15.3% 的 top-5 测试错误率，第二名为 26.2%，展示了深层网络在大规模图像识别中的效果。",
       "dateNote": "采用 NIPS 2012 官方议程中该论文的 Spotlight 展示日期（12 月 4 日），不作为论文最早公开或 ImageNet 比赛结果公布的日期。",
       "tags": [],
       "milestone": true,
@@ -644,11 +680,16 @@
         {
           "title": "NIPS 2012 官方议程",
           "url": "https://neurips.cc/archive/2012/Schedule.html"
+        },
+        {
+          "title": "AlexNet 论文 · 训练配置",
+          "titleEn": "AlexNet paper · Training hardware",
+          "url": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
         }
       ],
       "en": {
         "summary": "A deep convolutional network trained on GPUs advances ImageNet image classification.",
-        "details": "The University of Toronto team trains a deep convolutional network on two GPUs, using ReLU to speed training and data augmentation and dropout to control overfitting. Its seven-network ensemble records a 15.3% top-5 test error in the ILSVRC 2012 classification competition, against 26.2% for the runner-up, demonstrating deep networks at large-scale image recognition.",
+        "details": "The University of Toronto team trains a deep convolutional network on two GeForce GTX 580 GPUs with 3 GB of memory each, using ReLU to speed training and data augmentation and dropout to control overfitting. Its seven-network ensemble records a 15.3% top-5 test error in the ILSVRC 2012 classification competition, against 26.2% for the runner-up, demonstrating deep networks at large-scale image recognition.",
         "dateNote": "Dated to the paper’s December 4 Spotlight presentation in the official NIPS 2012 schedule, rather than its earliest circulation or the ImageNet competition results."
       }
     },
@@ -3164,7 +3205,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-08",
+    "checkedAt": "2026-12-20",
     "scope": "算法、计算框架、推理部署与容器沙箱中具有经典性、代表性或影响力的公开节点。",
     "method": "以原始论文、项目公告与发布记录核对日期，区分预览、正式可用和后续更新；不逐条收录常规软件版本。",
     "references": []

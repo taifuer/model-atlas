@@ -324,6 +324,74 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       ],
       "note": "两档价格均已包含参考图像，适用于 1 MP 输出。",
       "noteEn": "Both prices include reference images and apply to 1 MP output."
+    },
+    "muse-image-2": {
+      "name": "muse-image-2.0",
+      "checkedAt": "2026-12-20",
+      "currency": "USD",
+      "unit": "张",
+      "unitEn": "image",
+      "rates": [
+        {
+          "label": "生成图片",
+          "labelEn": "Image output",
+          "amount": 0.01
+        }
+      ],
+      "sources": [
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ],
+      "note": "按返回的图片数量计费。",
+      "noteEn": "Billed per image returned."
+    },
+    "muse-video-2": {
+      "name": "muse-video-2.0",
+      "checkedAt": "2026-12-20",
+      "currency": "USD",
+      "unit": "秒",
+      "unitEn": "video second",
+      "rates": [
+        {
+          "label": "视频输出",
+          "labelEn": "Video output",
+          "amount": 0.08
+        },
+        {
+          "label": "视频输入",
+          "labelEn": "Video input",
+          "amount": 0.08
+        }
+      ],
+      "sources": [
+        "https://dev.meta.ai/docs/pricing-rate-limits",
+        "https://dev.meta.ai/models/muse-video"
+      ],
+      "note": "按生成时长计费，使用视频参考素材时另计输入时长。生成的音轨和图片参考素材包含在输出价格内。",
+      "noteEn": "Generated footage and input video are billed separately by duration. The output rate includes the soundtrack and reference images."
+    },
+    "gpt-live-1-2": {
+      "name": "gpt-live-1.2",
+      "checkedAt": "2026-12-20",
+      "currency": "USD",
+      "unit": "分钟",
+      "unitEn": "min",
+      "rates": [
+        {
+          "label": "纯语音",
+          "labelEn": "Audio only",
+          "amount": 0.05
+        },
+        {
+          "label": "共享视频时",
+          "labelEn": "While sharing video",
+          "amount": 0.07
+        }
+      ],
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+      ],
+      "note": "按秒计费。共享视频时的价格已含语音，后台模型与工具调用另计。",
+      "noteEn": "Billed by the second. The video rate includes audio. Backend models and tools are billed separately."
     }
   },
   "entries": {
@@ -2801,6 +2869,29 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
           "noteEn": "Cached input costs ¥0.02 per million tokens. The 50% discount ended at noon Beijing time on November 30, 2026."
         }
       ]
+    },
+    "muse-spark-1-2": {
+      "checkedAt": "2026-12-20",
+      "variants": [
+        {
+          "name": "muse-spark-1.2",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 1.25,
+              "output": 4.25,
+              "label": "标准模式",
+              "labelEn": "Standard mode"
+            }
+          ],
+          "sources": [
+            "https://dev.meta.ai/docs/pricing-rate-limits",
+            "https://dev.meta.ai/models/muse-spark-1-2"
+          ]
+        }
+      ],
+      "note": "标准模式下的未缓存输入和输出价格。",
+      "noteEn": "Standard mode with uncached input."
     }
   }
 });

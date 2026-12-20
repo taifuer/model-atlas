@@ -349,6 +349,9 @@ test('agent entries have distinct categories, bilingual descriptions, and primar
   const agents = context.window.AGENT_ATLAS;
   const hosts = new Set(['zcode.z.ai', 'lkml.rescloud.iu.edu', 'cloud.google.com', 'jules.google', 'docs.replit.com', 'x.ai', 'devin.ai', 'docs.devin.ai', 'registry.npmjs.org', 'developer.cloud.tencent.com', 'docs.factory.com', 'open-vsx.org', 'blog.jetbrains.com', 'blog.kilo.ai', 'www.augmentcode.com', 'zed.dev', 'ampcode.com', 'factory.com', 'earendil.com', 'about.fb.com', 'www.microsoft.com', 'www.langchain.com', 'cognition.com', 'arxiv.org', 'replit.com', 'windsurf.com', 'cursor.com', 'www.anthropic.com', 'openai.com', 'github.blog', 'blog.google', 'antigravity.google', 'claude.com', 'support.claude.com', 'mariozechner.at', 'openclaw.ai', 'nousresearch.com', 'hermes-agent.nousresearch.com', 'www.deepseek.com', 'www.codebuddy.cn', 'cloud.tencent.com', 'qoder.com', 'qwenlm.github.io', 'kiro.dev', 'www.trae.ai', 'aider.chat', 'github.com', 'opencode.ai', 'manus.im', 'huggingface.co', 'goose-docs.ai', 'developers.googleblog.com', 'aws.amazon.com', 'blog.crewai.com', 'www.warp.dev']);
   const reviewedAgentSources = new Map([
+    ['https://mistral.ai/news/devstral-2-vibe-cli', ['mistral-vibe']],
+    ['https://dev.meta.ai/resources/blog/build-with-muse-code', ['muse-code']],
+    ['https://artificialanalysis.ai/agents/coding-agents/muse-code', ['muse-code']],
     ['https://www.perplexity.ai/help-center/en/articles/2026121102-use-computer-from-your-terminal-with-the-perplexity-cli', ['perplexity-cli']],
     ['https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index/', ['perplexity-cli']],
     ['https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/', ['autogen', 'microsoft-agent-framework']],

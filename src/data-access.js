@@ -1437,8 +1437,8 @@
     },
     "muse-video-2": {
       "status": "closed",
-      "source": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-      "checkedAt": "2026-12-19"
+      "source": "https://dev.meta.ai/models/muse-video",
+      "checkedAt": "2026-12-20"
     },
     "pixverse-v7": {
       "status": "closed",
@@ -1785,6 +1785,48 @@
       "checkedAt": "2026-11-25",
       "status": "closed",
       "source": "https://claude.com/resources/articles/introducing-claude-ship"
+    }
+  });
+  Object.assign(models, {
+    "muse-image-2": {
+      "status": "closed",
+      "source": "https://dev.meta.ai/models/muse-image",
+      "checkedAt": "2026-12-20"
+    },
+    "gpt-live-1-2": {
+      "status": "closed",
+      "source": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "checkedAt": "2026-12-20"
+    },
+    "gpt-live-1-1": {
+      "status": "closed",
+      "source": "https://deploymentsafety.openai.com/gpt-live-1-1/change-log",
+      "checkedAt": "2026-12-20"
+    },
+    "muse-spark-1-2": {
+      "status": "closed",
+      "source": "https://dev.meta.ai/models/muse-spark-1-2",
+      "checkedAt": "2026-12-20"
+    }
+  });
+  Object.assign(agents, {
+    "muse-code": {
+      "status": "closed",
+      "checkedAt": "2026-12-20",
+      "source": "https://dev.meta.ai/resources/blog/build-with-muse-code"
+    },
+    "mistral-vibe": {
+      "status": "open",
+      "checkedAt": "2026-12-20",
+      "source": "https://github.com/mistralai/mistral-vibe",
+      "licenses": [
+        {
+          "object": "工具源码",
+          "objectEn": "Tool source code",
+          "name": "Apache 2.0",
+          "source": "https://github.com/mistralai/mistral-vibe"
+        }
+      ]
     }
   });
   const apply = (dataset, metadata) => Object.freeze({

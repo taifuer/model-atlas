@@ -59,8 +59,8 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['muse-glimmer-1-5'].aa.score, 31);
   assert.equal(scores.entries['muse-realtime-voice'], undefined);
   assert.equal(scores.entries['inkling-interaction'], undefined);
-  assert.equal(scores.benchmarks.aa.checkedAt, '2026-12-19');
-  assert.equal(scores.checkedAt, '2026-12-19');
+  assert.equal(scores.benchmarks.aa.checkedAt, '2026-12-20');
+  assert.equal(scores.checkedAt, '2026-12-20');
   assert.equal(models.companyRanking.checkedAt, scores.benchmarks.aa.checkedAt);
   assert.equal(scores.entries['gemini-4-neon'].aa.model, 'Gemini 4 Neon (xhigh)');
   assert.equal(scores.entries['gemini-4-neon'].aa.score, 59);
@@ -81,7 +81,7 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['claude-fable-5-2'].arena.model, 'Claude Fable 5.2 (Max)');
   assert.equal(scores.entries['lfm-3'].aa.model, 'LFM3-1.7B');
   assert.equal(scores.cardScopes['lfm-3'], 'variant');
-  assert.equal(scores.benchmarks.arena.checkedAt, '2026-12-19');
+  assert.equal(scores.benchmarks.arena.checkedAt, '2026-12-20');
   assert.equal(scores.benchmarks.arena.publishedAt, '2026-12-18', 'Dataset retrieval date is not the leaderboard publication date');
   assert.equal(scores.entries['muse-wonder'].aa.model, 'Muse Wonder Full (max)');
   assert.equal(scores.cardScopes['muse-wonder'], 'variant');
@@ -90,7 +90,10 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['claude-sonnet-5-5'].arena.model, 'Claude Sonnet 5.5 (xHigh)');
   assert.equal(scores.entries['gpt-6-sol-luna-chatgpt-october'], undefined, 'Do not transfer September API scores to the ChatGPT October versions');
   assert.equal(scores.entries['qwen-3-8-max-0902'].arena, undefined, 'An undated Max alias must not be assigned to the 0902 snapshot');
-  for (const id of ['gpt-6-sol-luna', 'kimi-k3', 'hunyuan-hy3', 'mistral-medium-3-5']) assert.equal(scores.entries[id]?.aa, undefined, 'Do not carry v4 scores into the v5 snapshot');
+  assert.equal(scores.entries['gpt-6-sol-luna'].aa.model, 'GPT-6 Luna (Max)');
+  assert.equal(scores.entries['gpt-6-sol-luna'].aa.score, 24);
+  assert.equal(scores.entries['muse-wonder'].aa.additionalResults[0].score, 40);
+  for (const id of ['kimi-k3', 'hunyuan-hy3', 'mistral-medium-3-5']) assert.equal(scores.entries[id]?.aa, undefined, 'Do not carry v4 scores into the v5 snapshot');
   assert.equal(scores.entries['gpt-6-sol-luna'].arena.model, 'GPT-6 Sol (Max)');
   assert.equal(scores.entries['deepseek-v4-1-flash-1017'].aa.model, 'DeepSeek V4.1 Flash 1017 (max)');
   assert.equal(scores.entries['deepseek-v4-1-flash-1017'].aa.score, 31);

@@ -1,7 +1,7 @@
 /* Curated hardware history. Event dates and configurations retain explicit source scope. */
 window.HARDWARE_ATLAS = {
-  "asOf": "2026-12-15",
-  "updatedAt": "2026-12-15",
+  "asOf": "2026-12-20",
+  "updatedAt": "2026-12-20",
   "accessFilter": false,
   "companies": [
     {
@@ -114,6 +114,72 @@ window.HARDWARE_ATLAS = {
     "本地与边缘": "Local & edge"
   },
   "releases": [
+    {
+      "id": "geforce-gtx-580",
+      "date": "2010-11-09",
+      "name": "GeForce GTX 580",
+      "company": "nvidia",
+      "category": "gpu",
+      "kind": "announcement",
+      "summary": "NVIDIA 发布基于 Fermi 架构的显卡。两年后，AlexNet 团队用两块 GTX 580 训练图像分类网络。",
+      "details": "AlexNet 团队将网络分配到两块显存各为 3 GB 的 GTX 580 上，只在部分层交换数据。训练一个网络约需五至六天。",
+      "dateNote": "日期取自显卡发布公告。训练配置和用时见 2012 年的 AlexNet 论文。",
+      "tags": [
+        "GPU"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "GTX580",
+        "Fermi",
+        "AlexNet"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA · 产品发布",
+          "titleEn": "NVIDIA · Product announcement",
+          "url": "https://www.nvidia.com/zh-tw/about-nvidia/press-releases/2010/geforce-gtx-580-world-fastest-dx11-gpu-20101109/"
+        },
+        {
+          "title": "NVIDIA · 架构与规格",
+          "titleEn": "NVIDIA · Architecture and specifications",
+          "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/54481926f6091d273500019d/"
+        },
+        {
+          "title": "AlexNet 论文 · 训练配置",
+          "titleEn": "AlexNet paper · Training hardware",
+          "url": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+        }
+      ],
+      "en": {
+        "summary": "NVIDIA introduced the Fermi-based GPU that the AlexNet team would use to train its image classifier two years later.",
+        "details": "The team split the network across two GTX 580 cards with 3 GB of memory each. Only selected layers exchanged data between GPUs. Training one network took about five to six days.",
+        "dateNote": "Dated to the GPU announcement. The training configuration and duration come from the 2012 AlexNet paper."
+      },
+      "hardware": {
+        "variant": "GeForce GTX 580",
+        "checkedAt": "2026-12-20",
+        "facts": [
+          {
+            "label": "架构",
+            "labelEn": "Architecture",
+            "value": "Fermi",
+            "chip": true
+          },
+          {
+            "label": "CUDA 核心",
+            "labelEn": "CUDA cores",
+            "value": "512",
+            "chip": true
+          }
+        ],
+        "sources": [
+          "https://nvidianews.nvidia.com/_gallery/download_pdf/54481926f6091d273500019d/",
+          "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+        ],
+        "note": "3 GB 为 AlexNet 论文所用显卡的单卡显存容量。",
+        "noteEn": "The 3 GB memory figure applies to each card used in the AlexNet paper."
+      }
+    },
     {
       "id": "tesla-k80",
       "date": "2014-11-16",
@@ -2465,7 +2531,7 @@ window.HARDWARE_ATLAS = {
       "category": "gpu",
       "kind": "announcement",
       "summary": "Rubin GPU、Vera CPU 与新一代互连共同构成下一代 AI 计算平台。",
-      "details": "NVIDIA 在 CES 公布平台设计。9 月 30 日，NVIDIA 确认 CoreWeave 已提供 Vera Rubin NVL72，Cognition 已运行生产工作负载。10 月 27 日，Vera Rubin NVL72 和 Vera CPU 在 Oracle Cloud 正式供应，多吉瓦扩容和 HGX Rubin NVL8 列入后续计划。11 月 6 日，Google Cloud 宣布搭载 NVL72 的 A5X 实例正式供应。11 月 16 日，NVIDIA 在 SC26 公布面向科学计算的 Rubin HPC GPU，预计 2028 年供货。11 月 19 日，NVIDIA 确认 Vera Rubin NVL72 已在 Azure 数据中心运行，微软正在扩大相应虚拟机的预览范围。 12 月 1 日，NVIDIA 与 SpaceX 公布面向轨道计算的 Kyber Galaxy 设计，采用 72 颗 Rubin GPU 和 36 颗 Vera CPU。轨道部署仍在规划中。",
+      "details": "NVIDIA 在 CES 公布平台设计。9 月 30 日，NVIDIA 确认 CoreWeave 已提供 Vera Rubin NVL72，Cognition 已运行生产工作负载。10 月 27 日，Vera Rubin NVL72 和 Vera CPU 在 Oracle Cloud 正式供应，多吉瓦扩容和 HGX Rubin NVL8 列入后续计划。11 月 6 日，Google Cloud 宣布搭载 NVL72 的 A5X 实例正式供应。11 月 16 日，NVIDIA 在 SC26 公布面向科学计算的 Rubin HPC GPU，预计 2028 年供货。11 月 19 日，NVIDIA 确认 Vera Rubin NVL72 已在 Azure 数据中心运行，微软正在扩大相应虚拟机的预览范围。 12 月 1 日，AWS 正式推出 EC2 P7-VeraRubin UltraServers 和 P7-Rubin 实例。同日，NVIDIA 与 SpaceX 公布面向轨道计算的 Kyber Galaxy 设计，采用 72 颗 Rubin GPU 和 36 颗 Vera CPU。轨道部署仍在规划中。",
       "dateNote": "日期为官方公布日；后续供货安排见原始公告。",
       "tags": [
         "GPU"
@@ -2510,11 +2576,16 @@ window.HARDWARE_ATLAS = {
           "title": "NVIDIA · Kyber Galaxy 轨道计算设计",
           "titleEn": "NVIDIA · Kyber Galaxy orbital computing design",
           "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
+        },
+        {
+          "title": "AWS · EC2 P7 正式供应",
+          "titleEn": "AWS · EC2 P7 general availability",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/"
         }
       ],
       "en": {
         "summary": "Rubin GPUs, Vera CPUs, and new interconnects form a new AI compute platform.",
-        "details": "NVIDIA unveiled the platform at CES. On September 30 it confirmed that CoreWeave offered Vera Rubin NVL72 and Cognition was running production workloads on it. Vera Rubin NVL72 and Vera CPUs became generally available on Oracle Cloud on October 27, with multi-gigawatt expansion and HGX Rubin NVL8 planned. On November 6, Google Cloud announced general availability of its NVL72-based A5X instances. NVIDIA announced the Rubin HPC GPU for scientific computing at SC26 on November 16, with shipments expected in 2028. On November 19, NVIDIA confirmed that Vera Rubin NVL72 systems were running in Azure data centers and Microsoft was expanding access to the VM preview. On December 1, NVIDIA and SpaceX announced Kyber Galaxy, an orbital computing design with 72 Rubin GPUs and 36 Vera CPUs. Deployment in orbit was still planned.",
+        "details": "NVIDIA unveiled the platform at CES. On September 30 it confirmed that CoreWeave offered Vera Rubin NVL72 and Cognition was running production workloads on it. Vera Rubin NVL72 and Vera CPUs became generally available on Oracle Cloud on October 27, with multi-gigawatt expansion and HGX Rubin NVL8 planned. On November 6, Google Cloud announced general availability of its NVL72-based A5X instances. NVIDIA announced the Rubin HPC GPU for scientific computing at SC26 on November 16, with shipments expected in 2028. On November 19, NVIDIA confirmed that Vera Rubin NVL72 systems were running in Azure data centers and Microsoft was expanding access to the VM preview. On December 1, AWS made EC2 P7-VeraRubin UltraServers and P7-Rubin instances generally available. The same day, NVIDIA and SpaceX announced Kyber Galaxy, an orbital computing design with 72 Rubin GPUs and 36 Vera CPUs. Deployment in orbit was still planned.",
         "dateNote": "Dated to the official announcement; availability is described in the original source."
       },
       "hardware": {
@@ -3261,7 +3332,7 @@ window.HARDWARE_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-15",
+    "checkedAt": "2026-12-20",
     "scope": "具有代表性的 GPU、专用加速器、算力系统及本地设备；日期优先依据一手资料，辅以署名媒体报道。区分产品公布、公开展示、供应计划与实际部署，规格保留芯片、板卡或系统范围。",
     "scopeEn": "Representative GPUs, custom accelerators, compute systems, and local devices. Dates prioritize primary sources with attributed reporting as needed. Announcements, demonstrations, availability plans, and deployments remain distinct; specifications retain chip, card, or system scope."
   }

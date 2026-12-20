@@ -31,6 +31,8 @@ test('specifications identify existing entries, exact variants, and first-party 
     'https://aistudio.google.com/docs/models/gemini-nano-banana-3',
     'https://aistudio.google.com/docs/models/gemini-2.5-flash-image',
     'https://deploymentsafety.openai.com/gpt-live',
+    'https://deploymentsafety.openai.com/gpt-live-1-1/change-log',
+    'https://deploymentsafety.openai.com/gpt-live-1-2',
     'https://artificialanalysis.ai/models/muse-ember-1-1',
     'https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1',
     'https://github.com/AlibabaCloud-Official/HappyWan',

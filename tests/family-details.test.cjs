@@ -93,7 +93,7 @@ test('dated releases link to their peers without hiding them or duplicating them
     }
   }
   // Any new exception to independent display needs an explicit editorial decision.
-  assert.deepEqual(combined.sort(), ['cowork-unified', 'gpt-6-2-sol', 'gpt-6-sol-luna-chatgpt-october']);
+  assert.deepEqual(combined.sort(), ['cowork-unified', 'gpt-6-2-sol', 'gpt-6-sol-luna-chatgpt-october', 'gpt-live-1-1']);
 });
 
 function expand(window, section, id) {

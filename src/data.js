@@ -68,7 +68,7 @@ window.MODEL_ATLAS = (() => {
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-12-19",
+    "checkedAt": "2026-12-20",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
@@ -174,7 +174,7 @@ window.MODEL_ATLAS = (() => {
   };
   const kinds = { paper: '论文公开', release: '模型发布', preview: '预览发布', product: '产品上线', weights: '权重开放', announcement: '官方公告' };
   const themes = {
-    '2017': '注意力与序列建模', '2018': '预训练研究', '2019': '规模与迁移学习', '2020': '少样本学习',
+    '2018': '预训练研究', '2019': '规模与迁移学习', '2020': '少样本学习',
     '2021': '代码与图像生成', '2022': '对话产品与扩散模型', '2023': '主流模型系列',
     '2024': '多模态、开放权重与推理', '2025': '推理模型与工具调用', '2026': '多模态与智能体',
   };
@@ -188,6 +188,39 @@ window.MODEL_ATLAS = (() => {
     return { id, date, name, company, kind, summary, tags, sources: Array.isArray(sources) ? sources : [sources], milestone, details, dateNote };
   }
   const releases = [
+    {
+      "id": "gpt-live-1-2",
+      "date": "2026-12-18",
+      "name": "GPT-Live-1.2",
+      "company": "openai",
+      "kind": "release",
+      "summary": "在语音对话中实时理解摄像头画面，用户可以边操作边提问。",
+      "details": "GPT-Live-1.2 在说话时仍能听到用户的声音，并根据画面变化调整回答。ChatGPT 的 iOS 和 Android 应用支持共享摄像头或屏幕。开发者可通过同一条 WebRTC 连接传输音频和视频。",
+      "dateNote": "OpenAI 同日公布 ChatGPT 和 API 的视频输入功能。",
+      "tags": [
+        "实时语音",
+        "多模态"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "GPT-Live-1.2 Quip",
+        "ChatGPT Voice",
+        "全双工视频",
+        "full-duplex video"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · 发布公告",
+          "titleEn": "OpenAI · Announcement",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "title": "OpenAI · API 规格与价格",
+          "titleEn": "OpenAI · API specifications and rates",
+          "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+        }
+      ]
+    },
     {
       "id": "gemini-helium",
       "date": "2026-12-18",
@@ -701,14 +734,49 @@ window.MODEL_ATLAS = (() => {
       ]
     },
     {
+      "id": "muse-image-2",
+      "date": "2026-12-15",
+      "name": "Muse Image 2",
+      "company": "meta",
+      "kind": "release",
+      "summary": "可结合多张参考图生成图片，也能按文字指令局部修改画面。",
+      "details": "用户可以分别指定人物、构图和风格的参考图。多轮编辑时可把上一次的结果作为输入，只调整选定的细节。",
+      "dateNote": "12 月 15 日向 Meta Model API 和 Muse Code 开放。Meta 于次日公布消费端应用的更新。",
+      "tags": [
+        "图像生成",
+        "图像编辑"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "muse-image-2.0"
+      ],
+      "sources": [
+        {
+          "title": "Meta · 开发者公告",
+          "titleEn": "Meta · Developer announcement",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2"
+        },
+        {
+          "title": "Meta · 图像模型卡",
+          "titleEn": "Meta · Image model card",
+          "url": "https://dev.meta.ai/models/muse-image"
+        },
+        {
+          "title": "Meta · 应用更新",
+          "titleEn": "Meta · App updates",
+          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+        }
+      ]
+    },
+    {
       "id": "muse-video-2",
-      "date": "2026-12-16",
+      "date": "2026-12-15",
       "name": "Muse Video 2",
       "company": "meta",
       "kind": "release",
-      "summary": "根据文字或图片生成有声视频，可在 Muse 中对话修改镜头。",
-      "details": "创作者可以在多轮编辑中保留选定的画面细节，再调整动作、场景和声音。Meta 同期将创作功能引入 Instagram、Edits 和 WhatsApp。",
-      "dateNote": "12 月 16 日，Meta 公布 Muse Video 2 和 Muse Image 2，相关功能分批开放。",
+      "summary": "根据文字、图片、视频和音频参考素材生成 4 至 30 秒的 720p 有声视频。",
+      "details": "创作者可以沿用参考素材中的人物、产品或风格，在多轮编辑中调整动作、镜头和声音。",
+      "dateNote": "12 月 15 日向 Meta Model API 和 Muse Code 开放。12 月 16 日，Meta 公布 Instagram、Edits 和 WhatsApp 等应用的更新。",
       "tags": [
         "视频生成",
         "多模态"
@@ -720,8 +788,18 @@ window.MODEL_ATLAS = (() => {
       ],
       "sources": [
         {
-          "title": "Meta · 视频生成与编辑",
-          "titleEn": "Meta · Video generation and editing",
+          "title": "Meta · 开发者公告",
+          "titleEn": "Meta · Developer announcement",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2"
+        },
+        {
+          "title": "Meta · 视频模型卡",
+          "titleEn": "Meta · Video model card",
+          "url": "https://dev.meta.ai/models/muse-video"
+        },
+        {
+          "title": "Meta · 应用更新",
+          "titleEn": "Meta · App updates",
           "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
         }
       ]
@@ -964,6 +1042,31 @@ window.MODEL_ATLAS = (() => {
           "title": "Artificial Analysis · 型号与评测",
           "titleEn": "Artificial Analysis · Model evaluation",
           "url": "https://artificialanalysis.ai/models/muse-ember-1-1"
+        }
+      ]
+    },
+    {
+      "id": "gpt-live-1-1",
+      "date": "2026-10-15",
+      "name": "GPT-Live-1.1 / Quip",
+      "company": "openai",
+      "kind": "release",
+      "summary": "OpenAI 更新 ChatGPT 语音模型，改善多语言发音和指令遵循。",
+      "details": "GPT-Live-1.1 和 GPT-Live-1.1 Quip 分别接替 GPT-Live-1 和 mini。API 版本也改进了语音还原和多语言对话。",
+      "dateNote": "采用 OpenAI 系统卡的发布日期。",
+      "tags": [
+        "实时语音",
+        "多模态"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "GPT-Live-1.1 Quip"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · 1.1 系统卡",
+          "titleEn": "OpenAI · 1.1 system card",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-1/change-log"
         }
       ]
     },
@@ -4491,6 +4594,33 @@ window.MODEL_ATLAS = (() => {
     event("gemini-3-8-flash", "2026-09-02", "Gemini 3.8 Flash", "google", "release",
       "提升长程编程与专业推理，同期发布受限提供的 Cyber 版本。", ["推理","智能体"], source("Google · 官方博客", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"), false,
       "Flash 面向常规开发与产品使用；Flash Cyber 通过特定计划向获准用户提供，不能理解为全量开放。"),
+    {
+      "id": "muse-spark-1-2",
+      "date": "2026-08-05",
+      "name": "Muse Spark 1.2",
+      "company": "meta",
+      "kind": "release",
+      "summary": "Meta 将百万 token 上下文用于跨文件编程，支持智能体规划并执行长时间任务。",
+      "details": "模型在完整代码库生成等任务上接受训练，能在一次会话中跟踪依赖关系、调用工具并根据执行结果修改代码。它是 Muse Code 首个测试版使用的模型。",
+      "dateNote": "与 Muse Code 测试版同日发布。",
+      "tags": [
+        "编程",
+        "智能体"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Meta · Muse Spark 1.2 和 Muse Code",
+          "titleEn": "Meta · Muse Spark 1.2 and Muse Code",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-code"
+        },
+        {
+          "title": "Meta · 模型卡",
+          "titleEn": "Meta · Model card",
+          "url": "https://dev.meta.ai/models/muse-spark-1-2"
+        }
+      ]
+    },
     event("muse-spark-1-3", "2026-09-02", "Muse Spark 1.3", "meta", "release",
       "改善长程智能体任务与编程，增强同一会话中的持续协作。", ["智能体","编程"], source("Meta · 官方发布", "https://research.meta.ai/blog/introducing-muse-spark-1-3"), false,
       "通过 Muse Code 和 Meta Model API 提供；max 等推理配置合并到这一发布节点。"),
@@ -4856,7 +4986,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-19',
+    checkedAt: '2026-12-20',
     scope: '语言与多模态模型，涵盖决策、语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -4873,5 +5003,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-19', updatedAt: '2026-12-19', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-20', updatedAt: '2026-12-20', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
 })();

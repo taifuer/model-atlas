@@ -8,6 +8,8 @@ window.ATLAS_PAPERS = (() => {
       'hydra-1-flash': report('https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf'),
       'gpt-6-3-astra': report('https://deploymentsafety.openai.com/gpt-6-3-astra'),
       'gpt-live-1': report('https://deploymentsafety.openai.com/gpt-live'),
+      'gpt-live-1-1': report('https://deploymentsafety.openai.com/gpt-live-1-1/change-log'),
+      'gpt-live-1-2': report('https://deploymentsafety.openai.com/gpt-live-1-2'),
       'gpt-1': paper('https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf'),
       'bert': paper('https://arxiv.org/abs/1810.04805'),
       'gpt-2': paper('https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf'),
@@ -119,6 +121,7 @@ window.ATLAS_PAPERS = (() => {
       'ascend-910c-cloudmatrix384': paper('https://arxiv.org/abs/2506.12708', 'CloudMatrix384'),
     },
     technology: {
+      'controlnet': paper('https://arxiv.org/abs/2302.05543'),
       'dit': paper('https://arxiv.org/abs/2212.09748'),
       'mflashkv': paper('https://arxiv.org/abs/2612.09588'),
       'cuda-sdk': paper('https://research.nvidia.com/publication/2008-03_scalable-parallel-programming-cuda'),
