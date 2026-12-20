@@ -102,6 +102,8 @@
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
+    // The close event is queued. Keep focus if the user already moved to another control.
+    if (document.activeElement !== document.body && !dialog.contains(document.activeElement)) return;
     const focus = previousFocus?.isConnected ? previousFocus : previousSelector ? document.querySelector(previousSelector) : null;
     focus?.focus({ preventScroll: true });
   });

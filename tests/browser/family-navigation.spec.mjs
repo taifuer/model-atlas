@@ -287,9 +287,15 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(rows.first().locator('.rank-value')).toContainText('1156');
   await rows.first().locator('.rank-value button').click();
   await expect(page.locator('#detail-dialog .benchmark-identity:focus')).toContainText('Agent Arena');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#detail-dialog')).toBeHidden();
+  // Move straight to search after the history change, before the queued close event.
+  const nextFocus = await page.evaluate(() => new Promise(resolve => {
+    window.addEventListener('popstate', () => document.querySelector('#rank-search').focus(), { once: true });
+    document.querySelector('#detail-dialog').addEventListener('close', () => resolve(document.activeElement.id), { once: true });
+    document.querySelector('#close-dialog').click();
+  }));
+  expect(nextFocus).toBe('rank-search');
   await search.fill('');
+  await expect(rows).toHaveCount(71);
   await sort.selectOption('t2v');
   await expect(rows).toHaveCount(19);
   await expect(rows.first()).toContainText('Muse Video 2 (720p)');
