@@ -315,7 +315,8 @@ html { scroll-padding-top: 104px; }
 .annual-bar { display: grid; grid-template-rows: 84px 22px; justify-items: stretch; gap: 4px; border: 0; padding: 0 3px; background: none; color: var(--muted); border-radius: 4px; font-variant-numeric: tabular-nums; }
 .bar-track { position: relative; height: 64px; margin-top: 20px; border-bottom: 1px solid var(--line); }
 .bar-fill { position: absolute; bottom: 0; left: 50%; width: min(48%, 32px); transform: translateX(-50%); height: var(--bar-height); background: #c0d0c5; border-radius: 3px 3px 0 0; transition: background .15s; }
-.bar-fill.current-year { background: #819d8b; }
+.annual-bar:not([data-count="0"]) .bar-fill { min-height: 2px; }
+.bar-fill.current-year { background: #739783; }
 .bar-count { position: absolute; bottom: calc(var(--bar-height) + 4px); left: 0; width: 100%; text-align: center; font-size: 12px; line-height: 18px; }
 .bar-year { font-size: 12px; line-height: 22px; width: max-content; justify-self: center; }
 .annual-bar.is-unlabeled .bar-year { visibility: hidden; }
@@ -340,7 +341,74 @@ html { scroll-padding-top: 104px; }
 .filter-options { gap: 14px; flex-wrap: wrap; }
 select { appearance: none; height: 40px; min-width: 116px; max-width: 100%; font-size: 13px; padding: 0 36px 0 12px; border-radius: 8px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23707973' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; transition: border-color .15s, background-color .15s; }
 select:hover { border-color: #aebfb3; background-color: var(--surface); }
-select:focus-visible { border-color: var(--accent); }
+select:focus-visible, .rank-search input:focus-visible {
+  border-color: var(--accent);
+  outline: 3px solid #45665124;
+  outline-offset: 0;
+}
+.explorer select:has(> option:checked:not(:first-child)) {
+  border-color: #afc7b7;
+  background-color: #f3f8f5;
+  color: #345940;
+}
+/* Keep the platform picker on touch devices and browsers without base-select. */
+@media (hover: hover) and (pointer: fine) {
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    select, select::picker(select) { appearance: base-select; }
+    select { gap: 0; align-items: center; }
+    select::picker-icon { display: none; }
+    select:open {
+      background-color: white;
+      border-color: #779784;
+      box-shadow: 0 0 0 3px #45665114;
+    }
+    select::picker(select) {
+      margin-block: 5px;
+      padding: 5px;
+      width: max-content;
+      min-width: max(152px, anchor-size(width));
+      max-width: calc(100vw - 24px);
+      max-height: min(380px, 60vh);
+      border: 1px solid #dfe7e1;
+      border-radius: 11px;
+      background: white;
+      color: var(--body);
+      box-shadow: 0 3px 8px #25382d08, 0 10px 30px #25382d14;
+      scrollbar-width: thin;
+      scrollbar-color: #c7d4cb transparent;
+      overscroll-behavior: contain;
+      scroll-padding-block: 5px;
+    }
+    #sort-button::picker(select) {
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block;
+      justify-self: end;
+    }
+    select optgroup { padding: 0; font: inherit; color: var(--muted); font-size: 12px; }
+    select optgroup + optgroup { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
+    select optgroup::before { color: var(--muted); font-size: 11px; font-weight: 500; padding: 4px 10px; }
+    select option {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: var(--body);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    select option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+    select option:hover, select option:focus-visible { background: var(--surface); color: var(--ink); }
+    select option:checked { background: var(--accent-soft); color: #345940; font-weight: 600; }
+    select option:focus-visible { outline: 1px solid #86a691; outline-offset: -1px; }
+  }
+}
+@media (forced-colors: active) {
+  select:focus-visible, .rank-search input:focus-visible { outline: 2px solid Highlight; }
+}
 .milestone-toggle { font-size: 13px; min-height: 38px; }
 .company-filters { gap: 6px; margin-top: 10px; }
 .company-chip { min-height: 34px; padding: 5px 9px; border-color: var(--line); background: white; font-size: 12px; border-radius: 6px; }
@@ -534,6 +602,8 @@ body.modal-open .back-to-top { display: none; }
 .view-switch { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .view-switch button { min-height: 30px; padding: 3px 12px; background: transparent; border: 0; border-radius: 5px; color: var(--muted); font-size: 12px; }
 .view-switch button[aria-pressed="true"] { background: white; color: var(--accent); box-shadow: 0 1px 4px #21352a12; }
+.view-switch button:hover { color: var(--accent); }
+.view-switch button:focus-visible, .company-chip:focus-visible, .annual-bar:focus-visible { outline-offset: 1px; }
 #chart-back { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 30px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); font-size: 12px; white-space: nowrap; }
 #chart-back:hover { border-color: #bbcabe; background: var(--accent-soft); }
 .monthly-chart { grid-auto-flow: row; grid-template-columns: repeat(12, minmax(0, 1fr)); }

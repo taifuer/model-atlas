@@ -1,28 +1,56 @@
-body[data-page="explore"] { --lane-models:#557961; --lane-agents:#607f99; --lane-hardware:#a58458; --lane-technology:#8c78a0; overflow-anchor:none; }
+body[data-page="explore"] {
+  --lane-models:#548a74;
+  --lane-agents:#668ec0;
+  --lane-hardware:#d39b55;
+  --lane-technology:#9581b7;
+  overflow-anchor:none;
+}
 .journey-heading { display:flex; align-items:baseline; justify-content:flex-start; flex-wrap:wrap; gap:8px 24px; margin-bottom:16px; }
 .journey-heading h1 { margin:0; font-size:32px; line-height:1.3; letter-spacing:-.035em; font-weight:600; }
 .journey-heading p { margin:0; font-size:12px; color:var(--muted); }
-.journey-overview { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:12px 24px; padding:0 0 26px; }
+.journey-overview { display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px; padding-bottom:20px; }
 .journey-overview>p { display:flex; align-items:center; gap:9px; margin:0; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
 .journey-divider { margin-inline:3px; }
 .journey-legend { display:flex; gap:21px; flex-wrap:wrap; }
-.journey-legend>span { display:flex; align-items:center; gap:7px; font-size:11px; color:var(--body); }
-.journey-legend i { width:5px; height:5px; border-radius:50%; background:var(--event-color); }
-.journey-legend small { font-size:11px; color:var(--muted); }
+.journey-legend>span { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--body); }
+.journey-legend i, .journey-breakdown i { width:8px; height:8px; border-radius:2px; background:var(--event-color); }
+.journey-legend small { font-size:inherit; color:var(--muted); font-variant-numeric:tabular-nums; }
 .journey-controls { position:sticky; top:var(--journey-header,73px); z-index:4; background:white; border-block:1px solid var(--line); }
 .journey-years { display:flex; gap:3px; padding:10px 0 6px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#dce4de transparent; }
-.journey-years button { flex:1 0 48px; display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; padding:5px 4px; border:0; border-radius:5px; background:transparent; font-size:11px; line-height:1.5; color:var(--muted); font-variant-numeric:tabular-nums; }
+.journey-years button {
+  flex:1 0 48px; display:flex; flex-direction:column; align-items:center; gap:6px;
+  min-width:0; padding:6px 0 4px; border:0; border-radius:7px;
+  background:transparent; color:var(--muted); font-size:12px; line-height:1.5; font-variant-numeric:tabular-nums;
+}
 .journey-years button:hover,.journey-months button:hover { background:var(--surface); color:var(--ink); }
-.journey-years button[aria-current],.journey-months button[aria-current] { color:var(--accent); background:var(--accent-soft); font-weight:600; }
-.journey-year-chart { position:relative; display:flex; align-items:flex-end; justify-content:center; height:88px; width:100%; margin-top:20px; }
-.journey-year-bar { display:flex; flex-direction:column-reverse; width:24px; height:var(--year-height); border-radius:2px 2px 0 0; overflow:hidden; opacity:.75; }
-.journey-year-bar i { display:block; min-height:0; }
-.journey-year-count { position:absolute; bottom:calc(var(--year-height) + 4px); left:0; width:100%; text-align:center; font-size:11px; line-height:16px; font-weight:400; }
-.journey-years button[aria-current] .journey-year-bar { opacity:1; }
+.journey-controls nav button:focus-visible { outline-offset:-2px; }
+.journey-years button[aria-current] { color:#345940; background:#f1f6f3; font-weight:600; }
+.journey-months button[aria-current] { color:var(--accent); background:var(--accent-soft); font-weight:600; }
+.journey-year-chart {
+  display:flex; flex-direction:column-reverse; align-items:center;
+  height:clamp(104px,15vh,136px); width:100%; margin-top:22px;
+  box-shadow:0 1px var(--line);
+}
+.journey-year-bar {
+  flex:none; display:flex; flex-direction:column-reverse;
+  width:min(50%,32px); height:max(2px,var(--year-height));
+  border-radius:3px 3px 0 0; overflow:hidden;
+}
+.journey-year-bar i { min-height:0; }
+.journey-year-count { flex:none; margin-bottom:4px; font-size:12px; line-height:17px; }
+.journey-breakdown {
+  position:absolute; top:10px; z-index:1; pointer-events:none;
+  display:grid; grid-template-rows:repeat(2,21px); grid-auto-flow:column; column-gap:20px;
+  padding:7px 12px; border:1px solid var(--line); border-radius:9px; background:white;
+  box-shadow:0 3px 14px #25382d0d; font-size:12px; color:var(--body); font-variant-numeric:tabular-nums;
+}
+.journey-breakdown:has(:only-child) { grid-template-rows:21px; }
+.journey-breakdown span { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.journey-breakdown strong { margin-left:auto; padding-left:6px; font-weight:500; color:var(--ink); }
 .journey-control-row { display:flex; align-items:center; gap:14px; min-height:53px; border-top:1px solid #f0f2f0; padding:7px 0; }
 .journey-active-year { font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; }
 .journey-months { display:flex; gap:3px; flex:1; min-width:0; align-items:center; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#dce4de transparent; }
-.journey-months button { flex-shrink:0; border:0; padding:7px 9px; min-height:34px; border-radius:5px; background:transparent; font-size:11px; line-height:1.7; white-space:nowrap; color:var(--muted); }
+.journey-months button { flex-shrink:0; border:0; padding:7px 10px; min-height:34px; border-radius:6px; background:transparent; font-size:12px; line-height:1.6; white-space:nowrap; color:var(--muted); font-variant-numeric:tabular-nums; }
 #journey-events { padding:32px 0 0; }
 .journey-period { margin:0 0 38px; scroll-margin-top:calc(var(--journey-header,73px) + var(--journey-controls,138px) + 24px); }
 .journey-period h2 { display:flex; align-items:baseline; gap:13px; margin:0 0 18px; font-size:23px; font-weight:500; line-height:1.4; letter-spacing:-.025em; }
@@ -47,7 +75,7 @@ body[data-page="explore"] { --lane-models:#557961; --lane-agents:#607f99; --lane
 .journey-category[data-category="agents"] { color:#466c86; background:#eef4f8; border-color:#dce6ee; }
 .journey-category[data-category="hardware"] { color:#896639; background:#faf5ec; border-color:#eee3d1; }
 .journey-category[data-category="technology"] { color:#756087; background:#f5f0f8; border-color:#e7deed; }
-.journey-summary { font-size:12px; line-height:1.85; color:var(--body); margin:0; overflow-wrap:anywhere; }
+.journey-summary { font-size:13px; line-height:1.8; color:var(--body); margin:0; overflow-wrap:anywhere; }
 .journey-event.is-match { border-color:#92ad98; background:#f7faf7; }
 .journey-search { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:8px 0; border-top:1px solid var(--line); font-size:11px; color:var(--muted); }
 .journey-search p { min-width:0; max-width:100%; margin:0; line-height:1.65; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
@@ -68,19 +96,35 @@ body[data-page="explore"] { --lane-models:#557961; --lane-agents:#607f99; --lane
 @media(max-width:760px) {
  .journey-heading { align-items:flex-start; flex-direction:column; gap:8px; margin-bottom:15px; }
  .journey-heading h1 { font-size:27px; }.journey-heading p { font-size:11px; }
- .journey-overview { align-items:flex-start; flex-direction:column; gap:12px; padding-bottom:22px; }
- .journey-overview>p { font-size:11px; }.journey-legend { gap:9px 16px; }.journey-legend>span { font-size:11px; gap:5px; }
- .journey-controls { top:var(--journey-header,65px); }.journey-years { padding-top:7px; gap:2px; }.journey-years button { flex:0 0 calc((100% + 2px) / var(--slots, 7) - 2px); gap:4px; font-size:11px; padding-block:4px; }.journey-year-chart { height:68px; }.journey-year-bar { width:20px; }
+ .journey-overview { align-items:flex-start; flex-direction:column; gap:10px; padding-bottom:18px; }
+ .journey-overview>p { font-size:11px; }
+ .journey-legend { gap:6px 12px; }
+ .journey-legend>span { font-size:11px; gap:5px; }
+ .journey-controls { top:var(--journey-header,65px); }
+ .journey-years { padding-top:7px; gap:2px; }
+ .journey-years button { flex:0 0 calc((100% + 2px) / var(--slots, 7) - 2px); gap:4px; font-size:11px; padding-block:4px; }
+ .journey-year-chart { height:clamp(70px,10svh,92px); margin-top:20px; }
+ .journey-year-count { font-size:11px; }
+ .journey-year-bar { width:22px; }
+ .journey-legend i { width:7px; height:7px; }
  .journey-control-row { gap:8px; padding-block:5px; min-height:44px; }.journey-active-year { font-size:11px; }.journey-months { flex:1; }.journey-months button { flex-basis:calc((100% + 3px) / var(--slots, 7) - 3px); padding-inline:4px; font-size:11px; min-height:36px; }
  .journey-years, .journey-months { scroll-snap-type:x proximity; }
  .journey-years button, .journey-months button { scroll-snap-align:start; }
  #journey-events { padding-top:25px; }.journey-period { margin-bottom:29px; }.journey-period h2 { font-size:20px; gap:10px; margin-bottom:15px; }
  .journey-days { grid-template-columns:1fr; gap:18px; }.journey-day { grid-column:auto; }.journey-day-cards { grid-template-columns:1fr; gap:9px; }.journey-day-date { margin-bottom:6px; }
- .journey-event { padding:15px 16px 16px; }.journey-event > .entry-title-group { margin-bottom:7px; }.journey-event h3 button { gap:9px; }.journey-event h3 img { width:22px; height:22px; flex-basis:22px; }.journey-summary { font-size:12px; line-height:1.9; }.journey-event-meta { margin-bottom:7px; }
+ .journey-event { padding:15px 16px 16px; }.journey-event > .entry-title-group { margin-bottom:7px; }.journey-event h3 button { gap:9px; }.journey-event h3 img { width:22px; height:22px; flex-basis:22px; }.journey-event-meta { margin-bottom:7px; }
+ .journey-breakdown { grid-template-rows:auto; grid-auto-flow:row; font-size:11px; padding:6px 9px; }
  .journey-search { flex-direction:column; align-items:flex-start; gap:5px; }.journey-search>div { gap:20px; }.explore-references { gap:8px 16px; }
 }
+@media(max-width:359px) {
+ .journey-legend { display:grid; grid-template-columns:repeat(2,max-content); column-gap:24px; }
+}
+@media(max-width:389px) {
+ .journey-legend:lang(en) { display:grid; grid-template-columns:repeat(2,max-content); column-gap:24px; }
+}
 @media(max-height:540px) {
- .journey-year-chart { height:44px; margin-top:20px; }
+ .journey-year-chart { height:clamp(40px,11vh,56px); margin-top:20px; }
  .journey-years { padding-block:6px 4px; }
+ .journey-breakdown { display:none; }
 }
 @media(prefers-reduced-motion:reduce) { .journey-event { transition:none; } }

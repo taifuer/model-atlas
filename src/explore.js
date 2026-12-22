@@ -50,8 +50,18 @@
     return `<section class="journey-period${period.entries.length === 1 ? ' is-single' : ''}" id="period-${period.key}" data-period-index="${index}" aria-labelledby="period-title-${period.key}"><h2 id="period-title-${period.key}"><span>${periodName(period)}</span><small>${noun(period.entries.length)}</small></h2><div class="journey-days">${period.days.map(dayHTML).join('')}</div></section>`;
   }
   const peak = Math.max(...years.map(year => year.entries.length), 1);
+  function yearHTML({ year, entries, counts }) {
+    const categories = sections.filter(key => counts[key]);
+    const description = categories.map(key => `${label(key)} ${counts[key]}`).join(L('，', ', '));
+    const segments = categories.map(key => `<i style="flex:${counts[key]};background:var(--lane-${key})"></i>`).join('');
+    return `<button type="button" data-year="${year}" aria-label="${year} · ${noun(entries.length)} · ${escape(description)}">
+      <span class="journey-year-chart" style="--year-height:${entries.length / peak * 100}%" aria-hidden="true">
+        <span class="journey-year-bar">${segments}</span>
+        <span class="journey-year-count">${entries.length}</span>
+      </span><span>${year}</span></button>`;
+  }
   root.innerHTML = `<div class="journey-overview"><p>${years.at(-1).year}<span aria-hidden="true">—</span>${years[0].year}<span class="journey-divider" aria-hidden="true">·</span>${noun(entries.length)}</p><div class="journey-legend">${sections.map(key => `<span style="--event-color:var(--lane-${key})"><i aria-hidden="true"></i>${label(key)}<small>${entries.filter(entry => entry.section === key).length}</small></span>`).join('')}</div></div>
-    <div class="journey-controls"><nav class="journey-years" aria-label="${L('按年份定位', 'Navigate by year')}">${years.map(year => `<button type="button" data-year="${year.year}" aria-label="${year.year} · ${noun(year.entries.length)}" title="${year.year} · ${noun(year.entries.length)}"><span class="journey-year-chart" style="--year-height:${year.entries.length / peak * 100}%" aria-hidden="true"><span class="journey-year-bar">${sections.filter(key => year.counts[key]).map(key => `<i style="flex:${year.counts[key]};background:var(--lane-${key})"></i>`).join('')}</span><span class="journey-year-count">${year.entries.length}</span></span><span>${year.year}</span></button>`).join('')}</nav><div class="journey-control-row"><span class="journey-active-year" id="journey-active-year"></span><nav class="journey-months" id="journey-months" aria-label="${L('按月份定位', 'Navigate by month')}"></nav></div></div>
+    <div class="journey-controls"><nav class="journey-years" aria-label="${L('按年份定位', 'Navigate by year')}">${years.map(yearHTML).join('')}</nav><div class="journey-breakdown" aria-hidden="true" hidden></div><div class="journey-control-row"><span class="journey-active-year" id="journey-active-year"></span><nav class="journey-months" id="journey-months" aria-label="${L('按月份定位', 'Navigate by month')}"></nav></div></div>
     <div class="journey-search" id="journey-search" hidden><p id="journey-search-status" role="status"></p><div><button id="journey-match-previous">${L('上一个', 'Previous match')}</button><button id="journey-match-next">${L('下一个', 'Next match')}</button><button id="journey-search-clear">${L('清除搜索', 'Clear search')}</button></div></div>
     <div id="journey-events"></div><div class="timeline-disclosure"><p id="journey-disclosure-status" role="status"></p><div class="disclosure-actions"><button type="button" class="outline-button" id="journey-more" aria-controls="journey-events">${L('显示更多', 'Show more')}</button><button type="button" class="disclosure-all" id="journey-all" aria-controls="journey-events">${L('显示全部', 'Show all')}</button></div></div>`;
   const cards = new Map();
@@ -193,7 +203,33 @@
     update(); writeLocation();
     if (scroll) follow(currentIndex, key);
   }
+  // The button's accessible name contains the same breakdown, even without a pointer.
+  const breakdown = controls.querySelector('.journey-breakdown');
+  function hideBreakdown() { breakdown.hidden = true; }
+  function showBreakdown(button) {
+    const { counts } = years.find(item => item.year === button.dataset.year);
+    const bounds = controls.getBoundingClientRect();
+    const rect = button.getBoundingClientRect();
+    const after = rect.left + rect.width / 2 < bounds.left + bounds.width / 2;
+    breakdown.style.left = after ? `${rect.right - bounds.left + 6}px` : 'auto';
+    breakdown.style.right = after ? 'auto' : `${bounds.right - rect.left + 6}px`;
+    breakdown.innerHTML = sections.filter(key => counts[key]).map(key =>
+      `<span><i style="--event-color:var(--lane-${key})"></i>${label(key)}<strong>${counts[key]}</strong></span>`
+    ).join('');
+    breakdown.hidden = false;
+  }
+  for (const button of yearNav.querySelectorAll('button')) {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showBreakdown(button);
+    });
+    button.addEventListener('focus', () => { if (button.matches(':focus-visible')) showBreakdown(button); });
+    button.addEventListener('pointerleave', hideBreakdown);
+    button.addEventListener('blur', hideBreakdown);
+  }
+  yearNav.addEventListener('scroll', hideBreakdown, { passive: true });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') hideBreakdown(); });
   yearNav.addEventListener('click', event => {
+    hideBreakdown();
     const button = event.target.closest('[data-year]');
     if (button) { appendThrough(lastInYear.get(button.dataset.year)); goTo(firstInYear.get(button.dataset.year)); }
   });
@@ -266,6 +302,7 @@
     });
   }, { passive: true });
   function resizeNavigation() {
+    hideBreakdown();
     // Fit whole year and month labels on narrow screens, including after rotation.
     for (const nav of [yearNav, monthsNav]) {
       nav.style.setProperty('--slots', Math.max(1, Math.floor(nav.clientWidth / 46)));
