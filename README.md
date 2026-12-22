@@ -102,7 +102,7 @@ Records are maintained manually. Dates distinguish papers, announcements, previe
 
 The [benchmark directory](https://ai.taifua.com/en/benchmarks.html) gives the task, version and method for each model or agent evaluation. Scores are compared within the same benchmark and version. Artificial Analysis labels GDPval-AA v2.1 Legacy, so its results are linked under [historical evaluations](https://ai.taifua.com/en/about.html#historical-evaluations). Hardware references include [MLPerf](https://mlcommons.org/benchmarks/inference-datacenter/).
 
-The site's “open / closed” filter is an editorial classification of the listed models and tools. It does not describe this repository's license or replace each product's license terms. The [About page](https://ai.taifua.com/about.html?lang=en) explains the conventions.
+The openness filter distinguishes models with public weights from those whose developers have announced a future release of weights. It also covers access to tool source code. It does not describe this repository's license or replace each product's license terms. The [About page](https://ai.taifua.com/about.html?lang=en) explains the conventions.
 
 <details>
 <summary>Maintainer tools: source checks and candidate review</summary>

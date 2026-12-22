@@ -640,7 +640,7 @@ test('model rankings keep independently tested versions, with no crossover betwe
   const ids = query => Array.from(f.ordered(f.read(query)), item => item.id);
   const aa = ids('sort=aa');
   const arena = ids('sort=arena');
-  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [39, 64, 81]);
+  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [43, 66, 85]);
   assert.ok(aa.includes('gpt-6-2-sol') || arena.includes('gpt-6-2-sol'));
   assert.ok(!arena.includes('deepseek-v4-1-flash') && !arena.includes('deepseek-v4-1-flash-1214'));
   assert.deepEqual(ids('sort=aa&q=deepseek+1214+max'), ['deepseek-v4-1-flash-1214']);
@@ -677,11 +677,13 @@ test('country, release window, context and price filters use known values and ro
   const companies = Array.from(raw.allCompanies || raw.companies, row => row.id);
   assert.deepEqual(Object.keys(raw.organizationRegions).sort(), companies.sort());
   for (const region of Object.values(raw.organizationRegions)) assert.ok(Object.hasOwn(raw.regions, region));
-  const query = 'sort=aa&region=cn&context=1M&recent=7&input=1&output=5&best=1';
+  const query = 'sort=aa&region=cn&context=1M&recent=30&input=1&output=5&best=1';
   const state = f.read(query);
   assert.deepEqual(f.read(f.serialize(state, 'en')), state);
   assert.ok(f.ordered(state).some(item => item.id === 'deepseek-v4-1-flash-1214'));
   const ids = query => Array.from(f.ordered(f.read(query)), row => row.id);
+  assert.ok(ids('sort=aa&openness=planned').includes('kimi-k3-2-flash'));
+  assert.ok(!ids('sort=aa&input=1&output=5').includes('kimi-k3-2-flash'), 'Announced rates are not active prices');
   assert.ok(ids('input=3&output=15&currency=CNY').includes('seed-2-2-turbo'));
   assert.ok(!ids('input=3&output=15').includes('seed-2-2-turbo'));
   const wonder = query => Array.from(f.ordered(f.read('sort=aa&q=Muse+Wonder' + query)), row => f.score(row, 'aa').model);

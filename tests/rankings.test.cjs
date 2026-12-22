@@ -28,8 +28,8 @@ test('new model and coding results retain the measured configuration and billing
   assert.equal(muse.length, 7);
   assert.ok(muse.every(row => row.id === 'muse-code'));
   assert.deepEqual(agents.results('coding&q=Gemini+Helium').slice(0, 2).map(r => [r.cost, r.seconds]), [[1.72, 942], [1.27, 829]]);
-  assert.equal(models.results('agent&q=Muse+Spark+1.2')[0].score, 978);
-  assert.equal(models.results('arena&q=Muse+Spark+1.2')[0].score, 1494);
+  assert.equal(models.results('agent&q=Muse+Spark+1.2')[0].score, 983);
+  assert.equal(models.results('arena&q=Muse+Spark+1.2')[0].score, 1493);
   const { usageRates } = MODEL_ATLAS_PRICES;
   assert.deepEqual(Array.from(usageRates['gpt-live-1-2'].rates, r => r.amount), [0.05, 0.07]);
   assert.equal(usageRates['muse-image-2'].rates[0].amount, 0.01);
@@ -40,7 +40,7 @@ test('new model and coding results retain the measured configuration and billing
 });
 
 test('each ranked configuration belongs to one dated entry on the correct timeline', () => {
-  for (const [key, count] of Object.entries({ agent: 71, coding: 80, t2v: 19, i2v: 19 })) {
+  for (const [key, count] of Object.entries({ agent: 72, coding: 91, t2v: 19, i2v: 19 })) {
     const f = key === 'coding' ? agents : models;
     const rows = f.results(key);
     assert.equal(rows.length, count);
@@ -78,11 +78,11 @@ test('each ranked configuration belongs to one dated entry on the correct timeli
 test('capability index uses its own points, sessions and dated configurations', () => {
   const results = models.results('agent&companies=deepseek');
   assert.deepEqual(results.map(r => [r.id, r.score, r.sessions]), [
-    ['deepseek-v4-1-flash-1214', 1156, 16580], ['deepseek-v4-1-flash-1017', 1103, 161244],
+    ['deepseek-v4-1-flash-1214', 1154, 16522], ['deepseek-v4-1-flash-1017', 1103, 160898],
   ]);
-  assert.equal(models.results('agent&q=deepseek+1214')[0].sourceRank, 28);
+  assert.equal(models.results('agent&q=deepseek+1214')[0].sourceRank, 29);
   assert.equal(models.results('agent&q=GPT+6.3').length, 2);
-  assert.equal(models.results('agent&q=GPT+6.3+medium')[0].score, 1313);
+  assert.equal(models.results('agent&q=GPT+6.3+medium')[0].score, 1312);
   assert.equal(models.results('agent&q=GPT+5.6+Terra&input=30').length, 0);
   assert.equal(models.results('agent&q=MiMo+Flash&context=128K').length, 0);
   assert.equal(models.read('sort=coding').sort, 'desc');
@@ -92,10 +92,10 @@ test('capability index uses its own points, sessions and dated configurations', 
 test('video boards stay separate and cannot inherit token budgets or neighboring checkpoints', () => {
   const state = models.read('sort=i2v&task=language&category=text&context=1M&input=3&output=5&currency=CNY');
   assert.equal(models.hasFilters(state), false);
-  assert.equal(models.ordered(state)[0].id, 'happywan', 'use the published order when displayed Elo ties');
+  assert.equal(models.ordered(state)[0].id, 'pixverse-v7');
   assert.equal(models.results('t2v')[0].id, 'muse-video-2');
   assert.deepEqual(models.results('t2v&q=Seedance+2.5').map(r => r.score), [1151, 1117]);
-  assert.deepEqual(models.results('i2v&q=Seedance+2.5').map(r => r.score), [1158, 1126]);
+  assert.deepEqual(models.results('i2v&q=Seedance+2.5').map(r => r.score), [1158, 1127]);
   assert.equal(models.results('i2v&q=Seedance+2.6').length, 0);
 });
 

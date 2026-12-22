@@ -79,6 +79,7 @@
     const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => String(lastYear - index));
     const knownCompanyIds = new Set((raw.allCompanies || raw.companies).map(company => company.id));
     const accessTypes = new Set(['all', 'open', 'closed']);
+    if (models) accessTypes.add('planned');
     function read(search, savedView = 'detail') {
       const params = new URLSearchParams(search);
       const companies = new Set(params.getAll('companies').flatMap(value => value.split(',')).map(id => id.trim()).filter(id => knownCompanyIds.has(id)));

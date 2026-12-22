@@ -192,7 +192,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   const rows = page.locator('.score-table tbody tr');
   const search = page.locator('#rank-search');
   await sort.selectOption('aa');
-  await expect(rows).toHaveCount(39);
+  await expect(rows).toHaveCount(43);
   await expect(page.locator('#activity')).toBeHidden();
   await search.fill('Mistral 5');
   await expect(rows).toHaveCount(2);
@@ -203,7 +203,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await search.fill('Mistral 5 Nano');
   await expect(rows).toHaveCount(1);
   await rows.locator('.rank-value button').click();
-  await expect(page.locator('#detail-dialog .benchmark-record')).toHaveCount(4);
+  await expect(page.locator('#detail-dialog .benchmark-record')).toHaveCount(6);
   await expect(page.locator('#detail-dialog .benchmark-identity:focus')).toContainText('Nano');
   await page.keyboard.press('Escape');
   await expect(page.locator('#detail-dialog')).toBeHidden();
@@ -222,7 +222,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(rows).toHaveCount(1);
   await search.fill('');
   await sort.selectOption('arena');
-  await expect(rows).toHaveCount(64);
+  await expect(rows).toHaveCount(66);
   await expect(rows.first().locator('.rank-value')).toContainText('±');
   await expect(rows.first().locator('.rank-value')).toContainText('票');
   if (!isMobile) {
@@ -263,7 +263,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(page.locator('#context-select')).toHaveValue('1M');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThan(2);
   await page.locator('#reset-filters').click();
-  await expect(rows).toHaveCount(64);
+  await expect(rows).toHaveCount(66);
   await sort.selectOption('desc');
   await expect(page.locator('#activity')).toBeVisible();
   await expect(page.locator('.view-switch')).toBeVisible();
@@ -281,10 +281,10 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(sort.locator('option[value="arena"]')).toHaveText('Arena 对话榜');
   await expect(sort.locator('optgroup')).toHaveCount(2);
   await page.locator('#reset-filters').click();
-  await expect(rows).toHaveCount(71);
+  await expect(rows).toHaveCount(72);
   await search.fill('DeepSeek 1214');
   await expect(rows).toHaveCount(1);
-  await expect(rows.first().locator('.rank-value')).toContainText('1156');
+  await expect(rows.first().locator('.rank-value')).toContainText('1154');
   await rows.first().locator('.rank-value button').click();
   await expect(page.locator('#detail-dialog .benchmark-identity:focus')).toContainText('Agent Arena');
   // Move straight to search after the history change, before the queued close event.
@@ -295,7 +295,7 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   }));
   expect(nextFocus).toBe('rank-search');
   await search.fill('');
-  await expect(rows).toHaveCount(71);
+  await expect(rows).toHaveCount(72);
   await sort.selectOption('t2v');
   await expect(rows).toHaveCount(19);
   await expect(rows.first()).toContainText('Muse Video 2 (720p)');
@@ -304,10 +304,10 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(page.locator('.score-table .rank-rate')).toHaveCount(0);
   await checkWidth();
   await sort.selectOption('i2v');
-  await expect(rows.first()).toContainText('HappyWan');
+  await expect(rows.first()).toContainText('PixVerse V7');
   await search.fill('Seedance 2.5');
   await expect(rows).toHaveCount(2);
-  await expect(rows.last()).toContainText('1126');
+  await expect(rows.last()).toContainText('1127');
   await page.reload();
   await expect(rows.last()).toContainText('Flash');
   await rows.last().locator('.rank-value button').click();
@@ -316,7 +316,7 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(page.locator('#detail-dialog')).toBeHidden();
   await page.goto('/en/agents.html?sort=coding');
   await expect(sort.locator('optgroup').last()).toHaveAttribute('label', 'Rankings');
-  await expect(rows).toHaveCount(80);
+  await expect(rows).toHaveCount(91);
   await expect(rows.first()).toContainText('Perplexity CLI');
   await expect(rows.first()).toContainText('$10.92');
   await checkWidth();
@@ -347,4 +347,26 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(sort).toHaveValue('coding');
   await expect(rows).toHaveCount(1);
   await checkWidth();
+});
+
+test('planned weights stay separate across languages, ranking rows and details', async ({ page, isMobile }) => {
+  await page.goto('/index.html');
+  const access = page.locator('#openness-select');
+  if (isMobile) await page.locator('#filter-toggle').click();
+  await access.selectOption('planned');
+  await expect(page.locator('[data-remove-filter="openness"]')).toContainText('计划开放权重');
+  const kimi = page.locator('#release-kimi-k3-2-flash');
+  await expect(kimi.locator('.access-tag')).toHaveText('计划开放权重');
+  await expect(kimi).toContainText('公布价');
+  await expect(page.locator('#release-step-5-preview')).toHaveCount(0);
+  await kimi.locator('.card-title button').click();
+  await expect(page.locator('#detail-dialog')).toContainText('计划开放权重');
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/openness=planned/);
+  await page.goto('/en/index.html?openness=planned&sort=aa');
+  await expect(access).toHaveValue('planned');
+  await expect(kimi.locator(isMobile ? '.rank-mobile' : 'td > small')).toContainText('Weights planned');
+  await expect(kimi.locator('.rank-value')).toContainText('43');
+  await expect(page.locator('#release-claude-opus-5-6')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThan(2);
 });

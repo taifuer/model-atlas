@@ -8,11 +8,11 @@ const context = { window: {} };
 for (const file of ['data.js', 'data-en.js', 'data-agents.js', 'data-access.js']) vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8'), context);
 const { MODEL_ATLAS: models, AGENT_ATLAS: agents, ATLAS_ACCESS: access } = context.window;
 
-test('every model and agent has one explicit binary classification and dated evidence', () => {
+test('every model and agent has one explicit access classification and dated evidence', () => {
   for (const [data, metadata] of [[models, access.models], [agents, access.agents]]) {
     assert.deepEqual(Object.keys(metadata).sort(), Array.from(data.releases, release => release.id).sort());
     for (const release of data.releases) {
-      assert.ok(['open', 'closed'].includes(release.openness.status), release.id);
+      assert.ok((data === models ? ['open', 'planned', 'closed'] : ['open', 'closed']).includes(release.openness.status), release.id);
       assert.equal(new URL(release.openness.source).protocol, 'https:', release.id);
       assert.ok(release.openness.checkedAt >= access.checkedAt && release.openness.checkedAt <= data.updatedAt);
       if (release.openness.note) assert.ok(release.openness.noteEn, release.id);
@@ -43,20 +43,22 @@ test('licenses distinguish weights, components and SDK scope without changing th
   for (const id of ['llama-2', 'gemma-1', 'gemma-2', 'gemma-3', 'gemma-4', 'stanford-alpaca', 'chatglm-6b', 'starcoder', 'zcode-open-source', 'claude-agent-sdk']) assert.equal(accessFor(id).status, 'open', id);
 });
 
-test('open and closed filters partition results under combined filters and chart counts', () => {
+test('access filters partition results under combined filters and chart counts', () => {
   for (const data of [models, agents]) {
+    const choices = data === models ? ['open', 'planned', 'closed'] : ['open', 'closed'];
     const filters = create(data, new Map(data.releases.map(release => [release.id, release.id])));
     for (const query of ['', '?year=2026', '?year=2025&companies=google', '?milestones=1', '?category=coding']) {
       const state = filters.read(query);
       const all = filters.select(state);
-      const openState = { ...state, openness: 'open' }, closedState = { ...state, openness: 'closed' };
-      const open = filters.select(openState), closed = filters.select(closedState);
-      assert.equal(open.length + closed.length, all.length, query);
-      assert.equal(new Set([...open, ...closed].map(release => release.id)).size, all.length, query);
-      assert.equal(filters.annualCounts(openState).reduce((sum, item) => sum + item.count, 0) + filters.annualCounts(closedState).reduce((sum, item) => sum + item.count, 0), filters.annualCounts(state).reduce((sum, item) => sum + item.count, 0));
+      const states = choices.map(openness => ({ ...state, openness }));
+      const results = states.flatMap(current => filters.select(current));
+      assert.equal(results.length, all.length, query);
+      assert.equal(new Set(results.map(release => release.id)).size, all.length, query);
+      const total = current => filters.annualCounts(current).reduce((sum, item) => sum + item.count, 0);
+      assert.equal(states.reduce((sum, current) => sum + total(current), 0), total(state), query);
     }
     for (const obsolete of ['restricted', 'unknown', 'open-weights']) assert.equal(filters.read(`?openness=${obsolete}`).openness, 'all');
-    for (const value of ['open', 'closed']) assert.equal(filters.read('?' + filters.serialize(filters.read(`?openness=${value}`), 'en')).openness, value);
+    for (const value of choices) assert.equal(filters.read('?' + filters.serialize(filters.read(`?openness=${value}`), 'en')).openness, value);
   }
 });
 
@@ -87,4 +89,19 @@ test('public base models and later weight releases preserve version scope and ev
   assert.equal(jules.en.name, 'Jules');
   assert.equal(jules.kind, 'preview');
   assert.match(jules.dateNote, /公测/);
+});
+
+test('weight commitments are scoped to an exact model version and excluded from open models', () => {
+  const filters = create(models, new Map());
+  const planned = filters.select(filters.read('?openness=planned'));
+  const ids = Array.from(planned, release => release.id);
+  for (const id of ['kimi-k3-2-flash', 'minimax-m4', 'step-5', 'glm-5-4', 'magi-2']) assert.ok(ids.includes(id), id);
+  for (const release of planned) {
+    assert.match(release.openness.note, /权重/);
+    assert.ok(release.openness.noteEn);
+    assert.ok(!release.openness.licenses?.length);
+  }
+  assert.equal(models.releases.find(r => r.id === 'step-5-preview').openness.status, 'open');
+  assert.ok(!ids.includes('groot-2'), 'A code announcement alone is insufficient');
+  assert.equal(create(agents, new Map()).read('?openness=planned').openness, 'all');
 });

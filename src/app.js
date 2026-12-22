@@ -41,7 +41,7 @@
   const sortButton = $('#sort-button');
   const hasBoards = sortButton.tagName === 'SELECT';
   const controlKeys = page === 'agents' ? ['region'] : ['region', 'context', 'recent', 'currency', 'input', 'output'];
-  const accessLabels = { open: L('开源', 'Open source'), closed: L('闭源', 'Closed source') };
+  const accessLabels = raw.accessLabels?.[language];
   const accessFilterLabel = value => accessLabels[value];
   let state = readState();
   let stateSearch = location.search;

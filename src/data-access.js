@@ -1516,8 +1516,8 @@
       ]
     },
     "minimax-m4": {
-      "status": "closed",
-      "checkedAt": "2026-12-08",
+      "status": "planned",
+      "checkedAt": "2026-12-22",
       "source": "https://github.com/MiniMax-AI/MiniMax-M4",
       "note": "API 已开放，团队在官方仓库预告后续发布权重。",
       "noteEn": "The API is live. The team lists weight publication as forthcoming in its repository."
@@ -1604,8 +1604,8 @@
       "source": "https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity"
     },
     "step-5": {
-      "checkedAt": "2026-12-01",
-      "status": "closed",
+      "checkedAt": "2026-12-22",
+      "status": "planned",
       "source": "https://x.com/StepFun_ai/status/2127593712020799889",
       "note": "正式版通过 API 提供。团队预告将开放权重，此前已公开的是 Step 5 Preview。",
       "noteEn": "The full release is available through the API. StepFun announced plans to publish its weights. The weights already available belong to Step 5 Preview."
@@ -1683,16 +1683,16 @@
       "noteEn": "The 1.8B, 7B and 30B-A3B weights all use Apache 2.0."
     },
     "magi-2": {
-      "checkedAt": "2026-11-25",
-      "status": "closed",
+      "checkedAt": "2026-12-22",
+      "status": "planned",
       "source": "https://sand.ai/blog/magi-2",
-      "note": "Higgsfield 已提供正式版。已公开的权重属于 8 月发布的 MAGI-2 Preview，Sand.ai 计划另行开放正式版权重。",
-      "noteEn": "Higgsfield offers the full model. The public weights belong to the August MAGI-2 Preview. Sand.ai plans a separate weight release for the full model."
+      "note": "Sand.ai 预告将开源正式版。目前可下载的是 MAGI-2 Preview 的研究权重。",
+      "noteEn": "Sand.ai plans to open the full model. The research weights currently available are for MAGI-2 Preview."
     },
     "glm-5-4": {
-      "checkedAt": "2026-12-06",
-      "status": "closed",
-      "source": "https://docs.z.ai/guides/llm/glm-5.4",
+      "checkedAt": "2026-12-22",
+      "status": "planned",
+      "source": "https://z.ai/blog/glm-5.4",
       "note": "开放按量 API，首发渠道为 GLM Coding Plan、ZCode 和 Z.ai Chat。团队仍计划在完成安全加固后开放权重。",
       "noteEn": "The metered API is available alongside the original GLM Coding Plan, ZCode and Z.ai Chat services. Z.ai plans to release the weights after further safety work."
     },
@@ -1829,10 +1829,38 @@
       ]
     }
   });
+  Object.assign(models, {
+    "kimi-k3-2-flash": {
+      "status": "planned",
+      "checkedAt": "2026-12-22",
+      "source": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "note": "已在 Kimi 产品中推出。官方计划在随后数周开放 API 和模型权重。",
+      "noteEn": "Available in Kimi products. Moonshot plans to roll out API access and publish the weights in the following weeks."
+    },
+    "claude-opus-5-6": {
+      "status": "closed",
+      "checkedAt": "2026-12-22",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+    },
+    "claude-sonnet-5-6": {
+      "status": "closed",
+      "checkedAt": "2026-12-22",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+    },
+    "subq-savant-1-5": {
+      "status": "closed",
+      "checkedAt": "2026-12-22",
+      "source": "https://docs.subq.ai/using-the-api/models/"
+    }
+  });
+  const accessLabels = {
+    zh: { open: '开源', planned: '计划开放权重', closed: '闭源' },
+    en: { open: 'Open source', planned: 'Weights planned', closed: 'Closed source' },
+  };
   const apply = (dataset, metadata) => Object.freeze({
-    ...dataset, opennessCheckedAt: checkedAt, updatedAt: [dataset.updatedAt || dataset.asOf, checkedAt].sort().at(-1),
+    ...dataset, accessLabels, opennessCheckedAt: checkedAt, updatedAt: [dataset.updatedAt || dataset.asOf, checkedAt].sort().at(-1),
     releases: dataset.releases.map(release => {
-      if (!['open', 'closed'].includes(metadata[release.id]?.status)) throw new Error(`Missing access classification: ${release.id}`);
+      if (!Object.hasOwn(accessLabels.zh, metadata[release.id]?.status)) throw new Error(`Missing access classification: ${release.id}`);
       return { ...release, openness: { source: release.sources[0].url, checkedAt, ...metadata[release.id] } };
     }),
   });

@@ -5,6 +5,8 @@ window.ATLAS_PAPERS = (() => {
   const report = (url, subject) => ({ type: 'report', url, subject });
   return {
     models: {
+      'claude-opus-5-6': report('https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card'),
+      'claude-sonnet-5-6': report('https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card'),
       'hydra-1-flash': report('https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf'),
       'gpt-6-3-astra': report('https://deploymentsafety.openai.com/gpt-6-3-astra'),
       'gpt-live-1': report('https://deploymentsafety.openai.com/gpt-live'),

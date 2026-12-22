@@ -147,7 +147,7 @@ window.MODEL_ATLAS_EN = {
   "minimax-m4": {
     "summary": "MiniMax released M4, a natively multimodal reasoning model for document analysis, coding and multi-step tool use.",
     "details": "Its mixture-of-experts architecture has 2.74T parameters with 66B active per token and a one-million-token context. The team later documented the reinforcement learning system used to train M4 in its Forge V2.0 report.",
-    "dateNote": "The API opened on December 3. As of December 8, the official repository still listed the weights as forthcoming."
+    "dateNote": "Dated to API availability on December 3. The team plans to publish the weights separately."
   },
   "medgemma-2": {
     "summary": "Google released two models for health AI research that can process medical images and long clinical records locally and call external tools.",
@@ -1611,6 +1611,26 @@ window.MODEL_ATLAS_EN = {
     "summary": "Meta brought a one-million-token context window to long-running coding tasks across many files.",
     "details": "Training included whole-repository generation. The model can follow dependencies, call tools and revise code based on execution results in one session. It powered the first Muse Code beta.",
     "dateNote": "Released alongside the Muse Code beta."
+  },
+  "kimi-k3-2-flash": {
+    "summary": "Moonshot’s first Flash model supports a 1M-token context and accepts images and video for document analysis, coding and multi-step tasks.",
+    "details": "The rollout covers Kimi Work, Kimi Code, the web and mobile apps. Announced API rates in China are CNY 2 for input, 8 for output and 0.04 for cached input per million tokens.",
+    "dateNote": "Dated to the product rollout in Beijing time. Moonshot plans to offer API access and publish the weights in the following weeks."
+  },
+  "claude-opus-5-6": {
+    "summary": "Opus 5.6 improves complex coding and spatial reasoning, including work with engineering drawings, 3D scenes and long documents.",
+    "details": "For changes spanning many files, the model looks more closely at sources and checks its work. It retains the 1M-token context window and standard API rates of Opus 5.5.",
+    "dateNote": "Dated to Anthropic’s joint release announcement."
+  },
+  "claude-sonnet-5-6": {
+    "summary": "Sonnet 5.6 becomes the default on Claude’s free plan, with a focus on high-volume coding, document work and everyday questions.",
+    "details": "It handles well-defined jobs in parallel, such as resolving individual bugs, organizing research and drafting documents. Standard API rates are $2 for input and $10 for output per million tokens.",
+    "dateNote": "Dated to Anthropic’s joint release announcement."
+  },
+  "subq-savant-1-5": {
+    "summary": "SubQ Savant 1.5 retains a 4M-token context window and improves coding across files and tool use during long tasks.",
+    "details": "It can process code, documents and images in one request and supports function calling and structured outputs. Access is available through the Subquadratic API and Vercel AI Gateway.",
+    "dateNote": "The original Savant debuted on December 2. This entry covers version 1.5, listed as early access in the API documentation."
   }
 };
 window.ATLAS_TAGS_EN = {

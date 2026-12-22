@@ -17,7 +17,7 @@
     const headingTag = nested ? 'h4' : 'h3';
     const variantTag = nested ? 'h5' : 'h4';
     const categoryName = id => english ? raw.categoriesEn?.[id] : raw.categories?.[id];
-    const accessLabels = { open: L('开源', 'Open source'), closed: L('闭源', 'Closed source') };
+    const accessLabels = raw.accessLabels?.[language];
     const releaseIcon = (release, size) => { const src = window.ATLAS_ICONS.release(release); return src ? `<img class="brand-icon" src="${escape(src)}" width="${size}" height="${size}" alt="" aria-hidden="true">` : ''; };
     const dateMarkup = release => release.date.length === 4 ? `<span>${release.date}</span>` : `<time datetime="${release.date}">${formattedDate(release.date)}</time>`;
     const money = (value, currency) => (currency === 'USD' ? '$' : currency === 'CNY' ? '¥' : currency + ' ') + Number(value).toLocaleString('en-US', { maximumFractionDigits: 6 });

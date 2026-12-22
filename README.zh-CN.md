@@ -102,7 +102,7 @@ CI 运行完整浏览器回归，覆盖响应式布局、键盘导航、字体�
 
 [评测页](https://ai.taifua.com/benchmarks.html)注明模型与智能体评测的任务、版本和方法，分数在同一基准和版本内比较。Artificial Analysis 已将 GDPval-AA v2.1 标为 Legacy，其结果保留在[历史评测资料](https://ai.taifua.com/about.html#historical-evaluations)中。算力评测参考 [MLPerf](https://mlcommons.org/benchmarks/inference-datacenter/)。
 
-页面中的“开源 / 闭源”是对所收录模型与工具的编辑分类，与本项目的源码许可证无关，也不能替代各产品的实际许可条款。详细口径见[关于页](https://ai.taifua.com/about.html?lang=zh)。
+“开源状态”区分已开放权重、计划开放权重及闭源模型，也说明工具源码的开放情况，与本项目的源码许可证无关，也不能替代各产品的实际许可条款。详细口径见[关于页](https://ai.taifua.com/about.html?lang=zh)。
 
 <details>
 <summary>维护工具：来源巡检与候选审核</summary>

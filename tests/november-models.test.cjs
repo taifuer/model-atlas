@@ -66,7 +66,7 @@ test('Hy4 retains its original launch and separates checkpoint capabilities from
 
 test('MAGI-2 keeps its video tariff separate from text API token prices', () => {
   const model = release('magi-2');
-  assert.equal(model.openness.status, 'closed', 'Preview weights belong to a different checkpoint');
+  assert.equal(model.openness.status, 'planned', 'Preview weights belong to a different checkpoint');
   assert.deepEqual(Array.from(model.tasks), ['video-generation']);
   assert.equal(prices.entries[model.id], undefined);
   assert.match(english[model.id].details, /0\.08/);

@@ -20,6 +20,7 @@ window.MODEL_ATLAS = (() => {
     {"id": "midjourney", "name": "Midjourney", "nameEn": "Midjourney", "aliases": "Midjourney MJ 图像生成", "color": "#758879"},
     {"id": "liquid", "name": "Liquid AI", "nameEn": "Liquid AI", "aliases": "LiquidAI LFM 液态人工智能", "color": "#65879a"},
     {"id": "bfl", "name": "Black Forest Labs", "nameEn": "Black Forest Labs", "aliases": "BFL FLUX 黑森林实验室", "color": "#6b7468"},
+    { id: 'subquadratic', name: 'Subquadratic', nameEn: 'Subquadratic', aliases: 'SubQ Savant', color: '#3f7d31' },
     { id: 'reflection', name: 'Reflection', nameEn: 'Reflection', aliases: 'Reflection AI Beam', color: '#788f78' },
     { id: 'kuaishou', name: '快手', nameEn: 'Kuaishou', aliases: 'Kling 可灵', color: '#a87e61' },
     { id: 'runway', name: 'Runway', nameEn: 'Runway', aliases: 'Gen-1 Gen-2 Gen-3 Gen-4', color: '#798078' },
@@ -58,7 +59,7 @@ window.MODEL_ATLAS = (() => {
   const organizationRegions = {
     perplexity: 'us', aisphere: 'cn', 'sand-ai': 'cn', meituan: 'cn', 'thinking-machines': 'us',
     krea: 'us', pika: 'us', ideogram: 'ca', fal: 'us', canva: 'au', inception: 'us',
-    stability: 'gb', midjourney: 'us', liquid: 'us', bfl: 'de', reflection: 'us',
+    stability: 'gb', midjourney: 'us', liquid: 'us', bfl: 'de', reflection: 'us', subquadratic: 'us',
     kuaishou: 'cn', runway: 'us', inclusionai: 'cn', eleutherai: 'intl', bigcode: 'intl',
     allenai: 'us', openai: 'us', google: 'us', anthropic: 'us', meta: 'us', deepseek: 'cn',
     qwen: 'cn', mistral: 'fr', xai: 'us', moonshot: 'cn', zhipu: 'cn', minimax: 'cn',
@@ -68,7 +69,7 @@ window.MODEL_ATLAS = (() => {
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-12-20",
+    "checkedAt": "2026-12-22",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
@@ -77,8 +78,8 @@ window.MODEL_ATLAS = (() => {
     "entries": [
       {
         "company": "anthropic",
-        "model": "Claude Fable 5.2 (max with fallback)",
-        "score": 62
+        "model": "Claude Opus 5.6 (max with fallback)",
+        "score": 65
       },
       {
         "company": "openai",
@@ -97,7 +98,7 @@ window.MODEL_ATLAS = (() => {
       },
       {
         "company": "moonshot",
-        "model": "Kimi K3.1 Pro",
+        "model": "Kimi K3.1 Pro (Max)",
         "score": 43
       },
       {
@@ -114,6 +115,11 @@ window.MODEL_ATLAS = (() => {
         "company": "deepseek",
         "model": "DeepSeek V4.1 Flash 1214 (Max)",
         "score": 38
+      },
+      {
+        "company": "subquadratic",
+        "model": "SubQ Savant 1.5",
+        "score": 37
       },
       {
         "company": "zhipu",
@@ -188,6 +194,136 @@ window.MODEL_ATLAS = (() => {
     return { id, date, name, company, kind, summary, tags, sources: Array.isArray(sources) ? sources : [sources], milestone, details, dateNote };
   }
   const releases = [
+    {
+      "id": "kimi-k3-2-flash",
+      "date": "2026-12-22",
+      "name": "Kimi K3.2 Flash",
+      "company": "moonshot",
+      "kind": "release",
+      "summary": "月之暗面首款 Flash 模型，支持 100 万 token 上下文，可结合图片和视频处理文档、编程和多步任务。",
+      "details": "首批上线 Kimi Work、Kimi Code、网页版和移动端。国内 API 公布价为每百万 token 输入 2 元、输出 8 元，缓存命中输入 0.04 元。",
+      "dateNote": "按北京时间记录产品上线日期。月之暗面计划在随后数周开放 API 和模型权重。",
+      "tags": [
+        "多模态",
+        "长上下文",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "Kimi K3.2-Flash",
+        "Kimi-K3.2-Flash"
+      ],
+      "sources": [
+        {
+          "title": "Kimi · 模型与定价",
+          "titleEn": "Kimi · Model and pricing",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+        },
+        {
+          "title": "新京报 · 上线与定价交叉核验",
+          "titleEn": "The Beijing News · Rollout and pricing in China",
+          "url": "https://www.bjnews.com.cn/detail/1797907032129153.html"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-6",
+      "date": "2026-12-21",
+      "name": "Claude Opus 5.6",
+      "company": "anthropic",
+      "kind": "release",
+      "summary": "Opus 5.6 改进了复杂编程和空间推理，可结合工程图、三维场景和长文档核对实现细节。",
+      "details": "在跨文件修改代码时，模型会更深入地查阅资料并检查结果。支持 100 万 token 上下文，标准 API 费率与 Opus 5.5 相同。",
+      "dateNote": "采用 Anthropic 联合发布公告的日期。",
+      "tags": [
+        "编程",
+        "视觉理解",
+        "推理"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Anthropic · 发布公告",
+          "titleEn": "Anthropic · Announcement",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "title": "Claude · 型号规格",
+          "titleEn": "Claude · Model specifications",
+          "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+        },
+        {
+          "title": "Anthropic · 系统卡",
+          "titleEn": "Anthropic · System card",
+          "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "date": "2026-12-21",
+      "name": "Claude Sonnet 5.6",
+      "company": "anthropic",
+      "kind": "release",
+      "summary": "Sonnet 5.6 成为 Claude 免费版的默认模型，面向批量编程、文档处理和日常问答。",
+      "details": "适合并行处理范围明确的任务，例如逐项修复缺陷、整理资料和起草文档。标准 API 每百万 token 输入 2 美元、输出 10 美元。",
+      "dateNote": "采用 Anthropic 联合发布公告的日期。",
+      "tags": [
+        "编程",
+        "知识工作"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Anthropic · 发布公告",
+          "titleEn": "Anthropic · Announcement",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "title": "Claude · 型号规格",
+          "titleEn": "Claude · Model specifications",
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+        },
+        {
+          "title": "Anthropic · 系统卡",
+          "titleEn": "Anthropic · System card",
+          "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
+        }
+      ]
+    },
+    {
+      "id": "subq-savant-1-5",
+      "date": "2026-12-21",
+      "name": "SubQ Savant 1.5",
+      "company": "subquadratic",
+      "kind": "preview",
+      "summary": "SubQ Savant 1.5 保留 400 万 token 上下文，改进了跨文件编程和长任务中的工具调用。",
+      "details": "可在同一请求中处理代码库、文档和图片，支持函数调用与结构化输出。开发者可通过 Subquadratic API 和 Vercel AI Gateway 使用。",
+      "dateNote": "12 月 2 日推出初代 Savant。这里记录 1.5 版的发布，官方文档列为早期访问。",
+      "tags": [
+        "长上下文",
+        "编程",
+        "智能体"
+      ],
+      "milestone": false,
+      "sources": [
+        {
+          "title": "Subquadratic · 版本说明",
+          "titleEn": "Subquadratic · Release notes",
+          "url": "https://subq.ai/subq-savant-1-5"
+        },
+        {
+          "title": "Subquadratic · 规格与定价",
+          "titleEn": "Subquadratic · Models and pricing",
+          "url": "https://docs.subq.ai/using-the-api/models/"
+        },
+        {
+          "title": "Vercel · AI Gateway 上线",
+          "titleEn": "Vercel · AI Gateway availability",
+          "url": "https://vercel.com/changelog/subq-savant-1-5-now-available-on-ai-gateway"
+        }
+      ]
+    },
     {
       "id": "gpt-live-1-2",
       "date": "2026-12-18",
@@ -1221,7 +1357,7 @@ window.MODEL_ATLAS = (() => {
       "kind": "release",
       "summary": "MiniMax 发布原生多模态推理模型 M4，用于跨文档分析、编程和需要多步工具调用的任务。",
       "details": "M4 采用混合专家架构，共 2.74 万亿参数，每个 token 激活 660 亿参数，上下文为 100 万 token。训练团队随后发表 Forge V2.0 的技术说明，介绍用于 M4 的大规模强化学习系统。",
-      "dateNote": "12 月 3 日开放 API。截至 12 月 8 日，官方仓库仍将权重开放列为后续计划。",
+      "dateNote": "按 12 月 3 日 API 开放时间记录。团队计划另行发布权重。",
       "tags": [
         "多模态",
         "推理",
@@ -4986,7 +5122,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-20',
+    checkedAt: '2026-12-22',
     scope: '语言与多模态模型，涵盖决策、语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -5003,5 +5139,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-20', updatedAt: '2026-12-20', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-22', updatedAt: '2026-12-22', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
 })();

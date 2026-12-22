@@ -29,6 +29,9 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://subq.ai/subq-savant-1-5', 'subq-savant-1-5'],
+    ['https://docs.subq.ai/using-the-api/models/', 'subq-savant-1-5'],
+    ['https://vercel.com/changelog/subq-savant-1-5-now-available-on-ai-gateway', 'subq-savant-1-5'],
     ['https://aistudio.google.com/docs/changelog#12-18-2026', 'gemini-helium'],
     ['https://thinkingmachines.ai/news/inkling-interaction/', 'inkling-interaction'],
     ['https://hunyuan.tencent.com/blog', 'hunyuan-image-3-5'],
@@ -203,6 +206,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ["/Tencent-Hunyuan/Hy4", "hunyuan-hy4"], ["/Tencent-Hunyuan/Hy4-flash", "hunyuan-hy4-flash"], ["/MiniMax-AI/MiniMax-H3-Image/blob/main/LICENSE", "minimax-h3-image"], ["/openai/DALL-E", "dall-e"], ["/openai/dalle-2-preview/blob/main/system-card.md", "dall-e-2"], ["/CompVis/stable-diffusion", "stable-diffusion-1"], ["/Stability-AI/generative-models", "sdxl-1"], ["/QwenLM/Qwen-Image", "qwen-image"]]);
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
+    ['https://www.bjnews.com.cn/detail/1797907032129153.html', 'kimi-k3-2-flash'],
     ['https://www.infoq.cn/news/FtvUuyMoHeWqicIqL840', 'hunyuan-image-3-5'],
     ['https://www.vals.ai/models/perplexity_hydra-1-flash', 'hydra-1-flash'],
     ['https://artificialanalysis.ai/speech-to-text/non-streaming/', 'gemini-transcribe-1'],
@@ -318,7 +322,9 @@ test('organization ranking records a dated, comparable AA snapshot without score
   assert.equal(find('liquid'), undefined, 'A v5.0.2 score cannot stand in for a missing v5.1 score');
   assert.equal(find('mistral').model, 'Mistral 5 Flash (Max)');
   assert.equal(find('mistral').score, 37);
-  assert.equal(find('anthropic').model, 'Claude Fable 5.2 (max with fallback)');
+  assert.equal(find('anthropic').model, 'Claude Opus 5.6 (max with fallback)');
+  assert.equal(find('anthropic').score, 65);
+  assert.equal(find('subquadratic').score, 37);
   assert.equal(ranking.entries[0].company, 'anthropic');
   assert.equal(find('tencent').model, 'Tencent Hy4');
   assert.equal(find('amazon').model, 'Amazon Ergo');

@@ -37,7 +37,7 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['claude-haiku-5-5'].aa.score, 34);
   assert.equal(scores.entries['step-5'].aa.score, 36);
   assert.equal(scores.entries['step-5-preview'].aa.score, 29);
-  assert.deepEqual(Array.from(models.companyRanking.entries.slice(4, 10), row => row.company), ['moonshot', 'minimax', 'qwen', 'deepseek', 'zhipu', 'mistral']);
+  assert.deepEqual(Array.from(models.companyRanking.entries.slice(4, 11), row => row.company), ['moonshot', 'minimax', 'qwen', 'deepseek', 'subquadratic', 'zhipu', 'mistral']);
   assert.deepEqual([scores.entries['qwen-4-35b-a3b'].aa.score, scores.entries['glm-5-4'].aa.score, scores.entries['hunyuan-hy4-flash'].aa.score], [24, 37, 22]);
   assert.equal(scores.entries['qwen-4-max'].aa.score, 39);
   assert.equal(scores.entries['minimax-m4'].aa.model, 'MiniMax-M4 (Max)');
@@ -51,7 +51,7 @@ test('published scores exactly match dated public source snapshots and known rel
     assert.equal(result.version, previous.metric.version);
     for (const field of ['score', 'checkedAt', 'source']) assert.equal(result[field], saved[field]);
   }
-  assert.equal(scores.entries['gemini-helium'].arena.score, 1496);
+  assert.equal(scores.entries['gemini-helium'].arena.score, 1497);
   assert.equal(scores.entries['gemini-helium'].aa.score, 55);
   assert.equal(scores.entries['muse-ember'].arena.model, 'Muse Ember 1.0 (Max)');
   assert.equal(scores.entries['muse-glimmer'].arena.score, 1425);
@@ -59,8 +59,8 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['muse-glimmer-1-5'].aa.score, 31);
   assert.equal(scores.entries['muse-realtime-voice'], undefined);
   assert.equal(scores.entries['inkling-interaction'], undefined);
-  assert.equal(scores.benchmarks.aa.checkedAt, '2026-12-20');
-  assert.equal(scores.checkedAt, '2026-12-20');
+  assert.equal(scores.benchmarks.aa.checkedAt, '2026-12-22');
+  assert.equal(scores.checkedAt, '2026-12-22');
   assert.equal(models.companyRanking.checkedAt, scores.benchmarks.aa.checkedAt);
   assert.equal(scores.entries['gemini-4-neon'].aa.model, 'Gemini 4 Neon (xhigh)');
   assert.equal(scores.entries['gemini-4-neon'].aa.score, 59);
@@ -73,7 +73,7 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['glm-5-3-flash'].arena.model, 'GLM-5.3-Flash', 'Arena does not specify reasoning effort for this result');
   assert.equal(scores.entries['inkling-2-mini'].aa.score, 19);
   const mini = scores.entries['inkling-2-mini'].arena;
-  assert.deepEqual([mini.model, mini.score, mini.confidenceInterval, mini.votes], ['Inkling 2 Mini', 1369, 8, 10023]);
+  assert.deepEqual([mini.model, mini.score, mini.confidenceInterval, mini.votes], ['Inkling 2 Mini', 1369, 7, 10960]);
   assert.equal(scores.entries['ling-3-2-air'].aa.score, 23);
   assert.equal(scores.entries['ling-3-2-air'].arena, undefined);
   assert.equal(scores.entries['gpt-6-2-astra'].arena.model, 'GPT-6.2 Astra (Max)');
@@ -81,8 +81,8 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['claude-fable-5-2'].arena.model, 'Claude Fable 5.2 (Max)');
   assert.equal(scores.entries['lfm-3'].aa.model, 'LFM3-1.7B');
   assert.equal(scores.cardScopes['lfm-3'], 'variant');
-  assert.equal(scores.benchmarks.arena.checkedAt, '2026-12-20');
-  assert.equal(scores.benchmarks.arena.publishedAt, '2026-12-18', 'Dataset retrieval date is not the leaderboard publication date');
+  assert.equal(scores.benchmarks.arena.checkedAt, '2026-12-22');
+  assert.equal(scores.benchmarks.arena.publishedAt, '2026-12-20', 'Dataset retrieval date is not the leaderboard publication date');
   assert.equal(scores.entries['muse-wonder'].aa.model, 'Muse Wonder Full (max)');
   assert.equal(scores.cardScopes['muse-wonder'], 'variant');
   assert.equal(scores.entries['muse-wonder'].arena.model, 'Muse Wonder (Max)', 'Keep the Arena variant distinct from Wonder Full on AA');
@@ -102,7 +102,7 @@ test('published scores exactly match dated public source snapshots and known rel
   assert.equal(scores.entries['deepseek-v4-1-flash-1214'].arena, undefined);
   assert.equal(scores.agentEntries['deepseek-harness'].score, 49);
   assert.match(scores.agentEntries['deepseek-harness'].model, /1214/);
-  assert.equal(scores.entries['gpt-6-3-astra'].arena.score, 1550);
+  assert.equal(scores.entries['gpt-6-3-astra'].arena.score, 1552);
   assert.equal(scores.entries['deepseek-v4-1-flash'].aa, undefined);
   assert.equal(scores.entries['deepseek-v4-1-flash'].arena.model, 'DeepSeek-V4.1-Flash-20260910 (Max)');
   assert.equal(scores.entries['deepseek-v4-1-flash-1017'].arena, undefined);

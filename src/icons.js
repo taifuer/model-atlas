@@ -6,7 +6,7 @@
     perplexity: 'perplexity-color', aisphere: 'pixverse-color', krea: 'krea', meituan: 'meituan', 'sand-ai': 'sand-ai',
     canva: 'canva.ico', fal: 'fal-color', ideogram: 'ideogram', pika: 'pika',
     inception: 'inception', 'llm-d': 'llm-d.png',
-    stability: 'stability-color', midjourney: 'midjourney', bfl: 'bfl', liquid: 'liquid', kuaishou: 'kuaishou.ico', runway: 'runway.png', reflection: 'reflection',
+    stability: 'stability-color', midjourney: 'midjourney', bfl: 'bfl', liquid: 'liquid', kuaishou: 'kuaishou.ico', runway: 'runway.png', reflection: 'reflection', subquadratic: 'subquadratic',
     openai: 'openai', google: 'google-color', anthropic: 'anthropic', meta: 'meta-color',
     deepseek: 'deepseek-color', qwen: 'alibaba-color', thead: 'alibaba-color', mistral: 'mistral-color', xai: 'xai',
     moonshot: 'moonshot', zhipu: 'zai', minimax: 'minimax-color', xiaomi: 'xiaomi',

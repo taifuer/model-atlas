@@ -1,7 +1,7 @@
 /* Curated tool releases. Announcement, version, and paper dates are explicitly distinguished. */
 window.AGENT_ATLAS = {
-  "asOf": "2026-12-20",
-  "updatedAt": "2026-12-20",
+  "asOf": "2026-12-22",
+  "updatedAt": "2026-12-22",
   "codingRegions": {
     "anthropic": "us",
     "openai": "us",
@@ -2972,7 +2972,7 @@ window.AGENT_ATLAS = {
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-20",
+    "checkedAt": "2026-12-22",
     "scope": "编程 Agent、通用 Agent、Harness 及重要框架与协议的主要公开节点。",
     "method": "以原始公告、维护者文章与论文核对日期，区分预览、论文公开、改名和正式发布；按经典性、代表性或影响力筛选，不逐条收录常规版本更新。",
     "references": []

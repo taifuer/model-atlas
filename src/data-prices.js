@@ -2892,6 +2892,94 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
       ],
       "note": "标准模式下的未缓存输入和输出价格。",
       "noteEn": "Standard mode with uncached input."
+    },
+    "kimi-k3-2-flash": {
+      "checkedAt": "2026-12-22",
+      "variants": [
+        {
+          "name": "Kimi K3.2 Flash",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 0.3,
+              "output": 1.2,
+              "label": "海外 API 公布价",
+              "labelEn": "Announced international API rates"
+            }
+          ],
+          "sources": [
+            "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+          ],
+          "announced": true,
+          "note": "海外 API 尚未开放，公布的缓存命中输入价为每百万 token 0.006 美元。国内定价见发布说明。",
+          "noteEn": "International API access is forthcoming. Announced cached input is $0.006 per million tokens. See the release notes for rates in China."
+        }
+      ]
+    },
+    "claude-opus-5-6": {
+      "checkedAt": "2026-12-22",
+      "variants": [
+        {
+          "name": "Claude Opus 5.6",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 4,
+              "output": 20,
+              "label": "标准 API",
+              "labelEn": "Standard API"
+            }
+          ],
+          "sources": [
+            "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+          ]
+        }
+      ]
+    },
+    "claude-sonnet-5-6": {
+      "checkedAt": "2026-12-22",
+      "variants": [
+        {
+          "name": "Claude Sonnet 5.6",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 2,
+              "output": 10,
+              "label": "标准 API",
+              "labelEn": "Standard API"
+            }
+          ],
+          "sources": [
+            "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+          ]
+        }
+      ]
+    },
+    "subq-savant-1-5": {
+      "checkedAt": "2026-12-22",
+      "variants": [
+        {
+          "name": "SubQ Savant 1.5",
+          "currency": "USD",
+          "tiers": [
+            {
+              "input": 0.05,
+              "output": 0.25,
+              "label": "文本优惠价",
+              "labelEn": "Promotional text rates",
+              "validUntil": "2026-12-27"
+            }
+          ],
+          "sources": [
+            "https://docs.subq.ai/using-the-api/models/",
+            "https://subq.ai/subq-savant-1-5"
+          ],
+          "promotional": true,
+          "note": "优惠截至太平洋时间 12 月 27 日 23:59。优惠期间图片输入为每百万 token 0.10 美元，缓存输入为 0.005 美元。常规文本输入和输出分别为 0.10 和 0.50 美元。",
+          "noteEn": "The promotion ends December 27 at 11:59 pm PST. Promotional image and cached input cost $0.10 and $0.005 per million tokens. Standard text rates are $0.10 for input and $0.50 for output."
+        }
+      ]
     }
   }
 });

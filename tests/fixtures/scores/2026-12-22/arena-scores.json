@@ -1,0 +1,625 @@
+{
+  "metric": {
+    "name": "Arena Text · Overall · Style Control",
+    "publishedAt": "2026-12-20",
+    "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+    "category": "text-overall",
+    "adjustments": "style-control",
+    "checkedAt": "2026-12-22"
+  },
+  "records": [
+    {
+      "releaseId": "claude-opus-5-5",
+      "model": "Claude Opus 5.5 (High)",
+      "score": 1503,
+      "confidenceInterval": 5,
+      "votes": 24612,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "claude-sonnet-5-5",
+      "model": "Claude Sonnet 5.5 (xHigh)",
+      "score": 1473,
+      "confidenceInterval": 5,
+      "votes": 23275,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "claude-fable-5-1",
+      "model": "Claude Fable 5.1 (Max)",
+      "score": 1501,
+      "confidenceInterval": 5,
+      "votes": 27422,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gpt-6-astra",
+      "model": "GPT-6 Astra (Max)",
+      "score": 1478,
+      "confidenceInterval": 5,
+      "votes": 26797,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gpt-6-1-sol",
+      "model": "GPT-6.1 Sol (Max)",
+      "score": 1482,
+      "confidenceInterval": 5,
+      "votes": 21719,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gemini-4-argon",
+      "model": "Gemini 4 Argon (High)",
+      "score": 1523,
+      "confidenceInterval": 5,
+      "votes": 44426,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "muse-spark-1-3",
+      "model": "Muse Spark 1.3 (Max)",
+      "score": 1498,
+      "confidenceInterval": 4,
+      "votes": 39576,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "grok-4-7",
+      "model": "Grok 4.7 (xHigh)",
+      "score": 1441,
+      "confidenceInterval": 5,
+      "votes": 34820,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "mimo-v2-6",
+      "model": "MiMo-V2.6-Pro",
+      "score": 1481,
+      "confidenceInterval": 10,
+      "votes": 4024,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "priceVariant": "mimo-v2.6-pro"
+    },
+    {
+      "releaseId": "glm-5-3",
+      "model": "GLM-5.3 (Max)",
+      "score": 1483,
+      "confidenceInterval": 4,
+      "votes": 43393,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "kimi-k3",
+      "model": "Kimi K3 (Max)",
+      "score": 1487,
+      "confidenceInterval": 4,
+      "votes": 52544,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "glm-5-3-flash",
+      "model": "GLM-5.3-Flash",
+      "score": 1474,
+      "confidenceInterval": 4,
+      "votes": 75222,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gemini-3-8-flash",
+      "model": "Gemini 3.8 Flash (High)",
+      "score": 1497,
+      "confidenceInterval": 4,
+      "votes": 116289,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "deepseek-v4-1-flash",
+      "model": "DeepSeek-V4.1-Flash-20260910 (Max)",
+      "score": 1474,
+      "confidenceInterval": 6,
+      "votes": 13471,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/f6bfae69b6574261bc12ef1d80622d4cdfbde3bd/text_style_control",
+      "checkedAt": "2026-12-12",
+      "publishedAt": "2026-11-22",
+      "archived": true
+    },
+    {
+      "releaseId": "deepseek-v4-pro-0813",
+      "model": "DeepSeek-V4-Pro (High, 20260813)",
+      "score": 1464,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 7,
+      "votes": 9461
+    },
+    {
+      "releaseId": "minimax-m3",
+      "model": "MiniMax-M3",
+      "score": 1432,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 3,
+      "votes": 86076
+    },
+    {
+      "releaseId": "gpt-6-sol-luna",
+      "model": "GPT-6 Sol (Max)",
+      "score": 1460,
+      "confidenceInterval": 5,
+      "votes": 29489,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "priceVariant": "gpt-6-sol"
+    },
+    {
+      "releaseId": "mistral-large-4-preview",
+      "model": "Mistral Large 4",
+      "score": 1424,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 6,
+      "votes": 19459
+    },
+    {
+      "releaseId": "muse-wonder",
+      "model": "Muse Wonder (Max)",
+      "score": 1514,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 5,
+      "votes": 25614,
+      "contextVariant": "Muse Wonder (muse-wonder-1.0)"
+    },
+    {
+      "releaseId": "kimi-k3-1-pro",
+      "model": "Kimi K3.1 Pro (Max)",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1485,
+      "confidenceInterval": 6,
+      "votes": 14511,
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gpt-6-1-terra",
+      "model": "GPT-6.1 Terra (Max)",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1475,
+      "confidenceInterval": 7,
+      "votes": 16275,
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gemini-4-carbon",
+      "model": "Gemini 4 Carbon (High)",
+      "score": 1528,
+      "confidenceInterval": 6,
+      "votes": 12857,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "claude-fable-5-2",
+      "model": "Claude Fable 5.2 (Max)",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1506,
+      "confidenceInterval": 7,
+      "votes": 10635,
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "muse-ember",
+      "model": "Muse Ember 1.0 (Max)",
+      "score": 1476,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 6,
+      "votes": 14256
+    },
+    {
+      "releaseId": "gemini-4-hydrogen",
+      "model": "Gemini 4 Hydrogen (xHigh)",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1495,
+      "confidenceInterval": 6,
+      "votes": 13898,
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gpt-6-2-astra",
+      "model": "GPT-6.2 Astra (Max)",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1459,
+      "confidenceInterval": 6,
+      "votes": 22005,
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gpt-6-2-sol",
+      "model": "GPT-6.2 Sol (Max)",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1466,
+      "confidenceInterval": 6,
+      "votes": 24000,
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "gemini-4-neon",
+      "model": "Gemini 4 Neon (xHigh)",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1514,
+      "confidenceInterval": 6,
+      "votes": 14782,
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "inkling-2-mini",
+      "model": "Inkling 2 Mini",
+      "score": 1369,
+      "confidenceInterval": 7,
+      "votes": 10960,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "minimax-m4",
+      "model": "MiniMax-M4",
+      "score": 1459,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 10,
+      "votes": 4149
+    },
+    {
+      "releaseId": "gpt-6-3-astra",
+      "model": "GPT-6.3 Astra (Max)",
+      "score": 1552,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 10,
+      "votes": 5008
+    },
+    {
+      "releaseId": "deepseek-r1",
+      "model": "DeepSeek-R1",
+      "score": 1398,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 5,
+      "votes": 18524
+    },
+    {
+      "releaseId": "deepseek-r1-0528",
+      "model": "DeepSeek-R1 (0528)",
+      "score": 1421,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 6,
+      "votes": 18149
+    },
+    {
+      "releaseId": "deepseek-v3-1",
+      "model": "DeepSeek-V3.1",
+      "score": 1417,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 6,
+      "votes": 14550
+    },
+    {
+      "releaseId": "deepseek-v3-2",
+      "model": "DeepSeek-V3.2",
+      "score": 1425,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 47616
+    },
+    {
+      "releaseId": "claude-opus-4-5",
+      "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+      "score": 1474,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 37158
+    },
+    {
+      "releaseId": "claude-opus-4-6",
+      "model": "Claude Opus 4.6 (High)",
+      "score": 1503,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 3,
+      "votes": 83673
+    },
+    {
+      "releaseId": "claude-opus-4-7",
+      "model": "Claude Opus 4.7 (High)",
+      "score": 1501,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 63708
+    },
+    {
+      "releaseId": "claude-opus-4-8",
+      "model": "Claude Opus 4.8 (High)",
+      "score": 1482,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 62571
+    },
+    {
+      "releaseId": "claude-opus-5",
+      "model": "Claude Opus 5 (High)",
+      "score": 1490,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 72762
+    },
+    {
+      "releaseId": "claude-fable-5",
+      "model": "Claude Fable 5 (High)",
+      "score": 1504,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 44974
+    },
+    {
+      "releaseId": "claude-sonnet-5",
+      "model": "Claude Sonnet 5 (High)",
+      "score": 1461,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 52356
+    },
+    {
+      "releaseId": "claude-sonnet-4-6",
+      "model": "Claude Sonnet 4.6",
+      "score": 1472,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 69492
+    },
+    {
+      "releaseId": "gemini-3",
+      "model": "Gemini 3 Pro",
+      "score": 1486,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 41706
+    },
+    {
+      "releaseId": "gemini-3-flash",
+      "model": "Gemini 3 Flash",
+      "score": 1473,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 31050
+    },
+    {
+      "releaseId": "gemini-3-1",
+      "model": "Gemini 3.1 Pro Preview",
+      "score": 1487,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 3,
+      "votes": 131109
+    },
+    {
+      "releaseId": "gemini-3-5-flash",
+      "model": "Gemini 3.5 Flash (High)",
+      "score": 1478,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 47068
+    },
+    {
+      "releaseId": "gemini-3-6-flash",
+      "model": "Gemini 3.6 Flash (High)",
+      "score": 1482,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 34996
+    },
+    {
+      "releaseId": "gemini-3-7-flash",
+      "model": "Gemini 3.7 Flash (High)",
+      "score": 1490,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 5,
+      "votes": 32798
+    },
+    {
+      "releaseId": "muse-spark",
+      "model": "Muse Spark",
+      "score": 1490,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 6,
+      "votes": 13914
+    },
+    {
+      "releaseId": "muse-spark-1-1",
+      "model": "Muse Spark 1.1",
+      "score": 1491,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 45039
+    },
+    {
+      "releaseId": "gpt-5-2",
+      "model": "GPT-5.2 (High)",
+      "score": 1437,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 49059
+    },
+    {
+      "releaseId": "gpt-5-4",
+      "model": "GPT-5.4 (High)",
+      "score": 1475,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 63624
+    },
+    {
+      "releaseId": "gpt-5-5",
+      "model": "GPT-5.5 (High)",
+      "score": 1481,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 67675
+    },
+    {
+      "releaseId": "glm-4-7",
+      "model": "GLM-4.7",
+      "score": 1441,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 6,
+      "votes": 12132
+    },
+    {
+      "releaseId": "glm-5",
+      "model": "GLM-5",
+      "score": 1457,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 28866
+    },
+    {
+      "releaseId": "glm-5-1",
+      "model": "GLM-5.1",
+      "score": 1465,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 66401
+    },
+    {
+      "releaseId": "glm-5-2",
+      "model": "GLM-5.2 (Max)",
+      "score": 1475,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 53541
+    },
+    {
+      "releaseId": "kimi-k2-5",
+      "model": "Kimi K2.5 (Thinking)",
+      "score": 1449,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 3,
+      "votes": 73391
+    },
+    {
+      "releaseId": "grok-4-5",
+      "model": "Grok 4.5",
+      "score": 1465,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 38726
+    },
+    {
+      "releaseId": "grok-4-6",
+      "model": "Grok 4.6 (High)",
+      "score": 1457,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 5,
+      "votes": 34194
+    },
+    {
+      "releaseId": "mimo-v2-5",
+      "model": "MiMo-V2.5-Pro",
+      "score": 1466,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 4,
+      "votes": 76047,
+      "priceVariant": "mimo-v2.5-pro"
+    },
+    {
+      "releaseId": "gemini-helium",
+      "model": "Gemini Helium (xHigh)",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1497,
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 10,
+      "votes": 5576
+    },
+    {
+      "releaseId": "mistral-5",
+      "model": "Mistral 5 Flash (max)",
+      "score": 1443,
+      "confidenceInterval": 12,
+      "votes": 3501,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "priceVariant": "mistral-5-flash",
+      "contextVariant": "mistral-5-flash",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "mistral-5",
+      "model": "Mistral 5 Nano (max)",
+      "score": 1425,
+      "confidenceInterval": 12,
+      "votes": 3479,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "priceVariant": "mistral-5-nano",
+      "contextVariant": "mistral-5-nano",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "releaseId": "muse-glimmer",
+      "model": "Muse Glimmer",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "score": 1425,
+      "checkedAt": "2026-12-22",
+      "confidenceInterval": 10,
+      "votes": 3758
+    },
+    {
+      "releaseId": "muse-spark-1-2",
+      "model": "Muse Spark 1.2 (xHigh)",
+      "score": 1493,
+      "confidenceInterval": 5,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+      "checkedAt": "2026-12-22",
+      "votes": 24922
+    }
+  ]
+}

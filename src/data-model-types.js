@@ -2579,6 +2579,46 @@
         "https://dev.meta.ai/models/muse-spark-1-2",
         "https://dev.meta.ai/resources/blog/build-with-muse-code"
       ]
+    },
+    "kimi-k3-2-flash": {
+      "checkedAt": "2026-12-22",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+      ]
+    },
+    "claude-opus-5-6": {
+      "checkedAt": "2026-12-22",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+      ]
+    },
+    "claude-sonnet-5-6": {
+      "checkedAt": "2026-12-22",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+      ]
+    },
+    "subq-savant-1-5": {
+      "checkedAt": "2026-12-22",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://docs.subq.ai/using-the-api/models/"
+      ]
     }
   }
 };

@@ -6469,6 +6469,89 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
           "contextTokens": "1M"
         }
       ]
+    },
+    "kimi-k3-2-flash": {
+      "checkedAt": "2026-12-22",
+      "variants": [
+        {
+          "name": "Kimi K3.2 Flash",
+          "basis": "release",
+          "contextTokens": "1M",
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+          ]
+        }
+      ]
+    },
+    "claude-opus-5-6": {
+      "checkedAt": "2026-12-22",
+      "variants": [
+        {
+          "name": "Claude Opus 5.6",
+          "basis": "api",
+          "contextTokens": "1M",
+          "outputTokens": "128K",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+          ]
+        }
+      ]
+    },
+    "claude-sonnet-5-6": {
+      "checkedAt": "2026-12-22",
+      "variants": [
+        {
+          "name": "Claude Sonnet 5.6",
+          "basis": "api",
+          "contextTokens": "1M",
+          "outputTokens": "128K",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+          ]
+        }
+      ]
+    },
+    "subq-savant-1-5": {
+      "checkedAt": "2026-12-22",
+      "variants": [
+        {
+          "name": "SubQ Savant 1.5",
+          "basis": "api",
+          "contextTokens": "4M",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://docs.subq.ai/using-the-api/models/"
+          ]
+        }
+      ]
     }
   }
 });
