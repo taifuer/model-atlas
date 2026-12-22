@@ -849,6 +849,7 @@ body.modal-open .back-to-top { display: none; }
 
 /* Model filters and the compact, single-benchmark view. */
 @media (min-width: 761px) {
+  [data-page="models"] .company-chip { padding-inline: 8px; gap: 6px; }
   .filter-options:has(#region-select) select {
     min-width: 106px;
     field-sizing: content;
