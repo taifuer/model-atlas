@@ -3,7 +3,7 @@
   // Files are bundled locally. A product without a separate mark uses its organization.
   const companies = {
     'thinking-machines': 'thinking-machines.png',
-    perplexity: 'perplexity-color', aisphere: 'pixverse-color', krea: 'krea', meituan: 'meituan', 'sand-ai': 'sand-ai',
+    modelbest: 'modelbest.png', perplexity: 'perplexity-color', aisphere: 'pixverse-color', krea: 'krea', meituan: 'meituan', 'sand-ai': 'sand-ai',
     canva: 'canva.ico', fal: 'fal-color', ideogram: 'ideogram', pika: 'pika',
     inception: 'inception', 'llm-d': 'llm-d.png',
     stability: 'stability-color', midjourney: 'midjourney', bfl: 'bfl', liquid: 'liquid', kuaishou: 'kuaishou.ico', runway: 'runway.png', reflection: 'reflection', subquadratic: 'subquadratic',

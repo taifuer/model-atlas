@@ -1,27 +1,27 @@
 // Curated public benchmark snapshot. Exact configurations only; not launch scores.
 window.MODEL_ATLAS_SCORES = Object.freeze({
-  "checkedAt": "2026-12-22",
+  "checkedAt": "2026-12-24",
   "benchmarks": {
     "aa": {
       "name": "Artificial Analysis Intelligence Index",
       "version": "5.1",
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-24"
     },
     "arena": {
       "name": "Arena Text · Overall · Style Control",
-      "publishedAt": "2026-12-20",
+      "publishedAt": "2026-12-23",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
       "category": "text-overall",
       "adjustments": "style-control",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-24"
     },
     "agent": {
       "name": "Agent Arena · Capability",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
-      "publishedAt": "2026-12-21",
-      "checkedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "category": "overall"
     },
     "t2v": {
@@ -29,21 +29,21 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "version": "2.1",
       "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
       "audio": true,
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-24"
     },
     "i2v": {
       "name": "AA-Video-I2V",
       "version": "2.1",
       "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
       "audio": true,
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-24"
     },
     "coding": {
       "name": "Artificial Analysis Coding Agent Index",
       "version": "2.1",
       "source": "https://artificialanalysis.ai/agents/coding-agents",
       "methodology": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-24"
     }
   },
   "cardScopes": {
@@ -78,31 +78,31 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Opus 5.5 (max with fallback)",
         "score": 55,
         "source": "https://artificialanalysis.ai/models/claude-opus-5-5",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "modelPageOnly": true
       },
       "arena": {
         "model": "Claude Opus 5.5 (High)",
         "score": 1503,
         "confidenceInterval": 5,
-        "votes": 24612,
+        "votes": 24972,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Claude Opus 5.5 (Max)",
         "score": 1388,
         "sourceRank": 3,
         "confidenceInterval": 28,
-        "sessions": 10100,
+        "sessions": 10107,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "additionalResults": [
           {
             "model": "Claude Opus 5.5 (High)",
-            "score": 1288,
-            "sourceRank": 8,
+            "score": 1287,
+            "sourceRank": 10,
             "confidenceInterval": 15,
-            "sessions": 21165,
+            "sessions": 21175,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
           }
         ]
@@ -113,31 +113,31 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Sonnet 5.5 (max with fallback)",
         "score": 52,
         "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "modelPageOnly": true
       },
       "arena": {
         "model": "Claude Sonnet 5.5 (xHigh)",
         "score": 1473,
         "confidenceInterval": 5,
-        "votes": 23275,
+        "votes": 23629,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Claude Sonnet 5.5 (Max)",
-        "score": 1293,
-        "sourceRank": 7,
+        "score": 1290,
+        "sourceRank": 9,
         "confidenceInterval": 40,
-        "sessions": 6090,
+        "sessions": 6104,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "additionalResults": [
           {
             "model": "Claude Sonnet 5.5 (High)",
-            "score": 1230,
-            "sourceRank": 17,
+            "score": 1231,
+            "sourceRank": 18,
             "confidenceInterval": 28,
-            "sessions": 9287,
+            "sessions": 9300,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
           }
         ]
@@ -156,16 +156,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Fable 5.1 (Max)",
         "score": 1501,
         "confidenceInterval": 5,
-        "votes": 27422,
+        "votes": 27750,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Claude Fable 5.1 (Max)",
-        "score": 1255,
-        "sourceRank": 12,
+        "score": 1253,
+        "sourceRank": 14,
         "confidenceInterval": 29,
-        "sessions": 11818,
+        "sessions": 11824,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -182,16 +182,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-6 Astra (Max)",
         "score": 1478,
         "confidenceInterval": 5,
-        "votes": 26797,
+        "votes": 26911,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "GPT-6 Astra (Max)",
         "score": 1257,
-        "sourceRank": 11,
+        "sourceRank": 13,
         "confidenceInterval": 28,
-        "sessions": 12203,
+        "sessions": 12196,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -208,24 +208,24 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-6.1 Sol (Max)",
         "score": 1482,
         "confidenceInterval": 5,
-        "votes": 21719,
+        "votes": 21801,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "GPT-6.1 Sol (Max)",
-        "score": 1235,
-        "sourceRank": 16,
-        "confidenceInterval": 13,
-        "sessions": 28072,
+        "score": 1234,
+        "sourceRank": 17,
+        "confidenceInterval": 14,
+        "sessions": 28099,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "additionalResults": [
           {
             "model": "GPT-6.1 Sol (Medium)",
-            "score": 1204,
-            "sourceRank": 21,
+            "score": 1203,
+            "sourceRank": 23,
             "confidenceInterval": 12,
-            "sessions": 28581,
+            "sessions": 28601,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
           }
         ]
@@ -244,16 +244,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini 4 Argon (High)",
         "score": 1523,
         "confidenceInterval": 5,
-        "votes": 44426,
+        "votes": 44301,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Gemini 4 Argon (High)",
-        "score": 1229,
-        "sourceRank": 18,
+        "score": 1227,
+        "sourceRank": 19,
         "confidenceInterval": 11,
-        "sessions": 40955,
+        "sessions": 40943,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -270,16 +270,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Muse Spark 1.3 (Max)",
         "score": 1498,
         "confidenceInterval": 4,
-        "votes": 39576,
+        "votes": 40468,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Muse Spark 1.3 (Max)",
-        "score": 1116,
-        "sourceRank": 34,
+        "score": 1115,
+        "sourceRank": 36,
         "confidenceInterval": 10,
-        "sessions": 60523,
+        "sessions": 60496,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -288,22 +288,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Grok 4.7 (xhigh)",
         "score": 34,
         "source": "https://artificialanalysis.ai/models/grok-4-7",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "Grok 4.7 (xHigh)",
-        "score": 1441,
+        "score": 1442,
         "confidenceInterval": 5,
-        "votes": 34820,
+        "votes": 35765,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Grok 4.7 (xHigh)",
-        "score": 1100,
-        "sourceRank": 42,
+        "score": 1101,
+        "sourceRank": 44,
         "confidenceInterval": 20,
-        "sessions": 13504,
+        "sessions": 13521,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -312,34 +312,34 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "MiMo-V2.6-Pro",
         "score": 27,
         "source": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "priceVariant": "mimo-v2.6-pro"
       },
       "arena": {
         "model": "MiMo-V2.6-Pro",
         "score": 1481,
         "confidenceInterval": 10,
-        "votes": 4024,
+        "votes": 4025,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "priceVariant": "mimo-v2.6-pro"
       },
       "agent": {
         "model": "MiMo-V2.6-Pro",
-        "score": 1107,
-        "sourceRank": 36,
+        "score": 1108,
+        "sourceRank": 38,
         "confidenceInterval": 7,
-        "sessions": 79648,
+        "sessions": 81560,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "priceVariant": "mimo-v2.6-pro",
         "contextVariant": null,
         "additionalResults": [
           {
             "model": "MiMo-V2.6-Flash",
-            "score": 1094,
-            "sourceRank": 47,
+            "score": 1092,
+            "sourceRank": 49,
             "confidenceInterval": 5,
-            "sessions": 156426,
+            "sessions": 164901,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
             "priceVariant": "mimo-v2.6-flash",
             "contextVariant": null
@@ -368,18 +368,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       },
       "arena": {
         "model": "GLM-5.3 (Max)",
-        "score": 1483,
+        "score": 1482,
         "confidenceInterval": 4,
-        "votes": 43393,
+        "votes": 44214,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "GLM-5.3 (Max)",
-        "score": 1098,
-        "sourceRank": 46,
-        "confidenceInterval": 13,
-        "sessions": 62368,
+        "score": 1102,
+        "sourceRank": 43,
+        "confidenceInterval": 14,
+        "sessions": 62367,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -394,28 +394,28 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       },
       "agent": {
         "model": "Step 5 Preview",
-        "score": 1045,
-        "sourceRank": 60,
+        "score": 1047,
+        "sourceRank": 62,
         "confidenceInterval": 20,
-        "sessions": 12347,
+        "sessions": 12359,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "kimi-k3": {
       "arena": {
         "model": "Kimi K3 (Max)",
-        "score": 1487,
+        "score": 1488,
         "confidenceInterval": 4,
-        "votes": 52544,
+        "votes": 53361,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Kimi K3 (Max)",
-        "score": 1098,
-        "sourceRank": 45,
+        "score": 1100,
+        "sourceRank": 46,
         "confidenceInterval": 10,
-        "sessions": 100355,
+        "sessions": 100324,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -424,24 +424,24 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GLM-5.3-Flash (Max)",
         "score": 26,
         "source": "https://artificialanalysis.ai/models/glm-5-3-flash",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "note": "AA 模型页将 Max 列为默认推理档位。",
         "noteEn": "AA lists Max as the default reasoning effort on its model page."
       },
       "arena": {
         "model": "GLM-5.3-Flash",
-        "score": 1474,
+        "score": 1475,
         "confidenceInterval": 4,
-        "votes": 75222,
+        "votes": 78357,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "GLM-5.3-Flash",
-        "score": 1065,
-        "sourceRank": 55,
-        "confidenceInterval": 10,
-        "sessions": 70536,
+        "score": 1068,
+        "sourceRank": 56,
+        "confidenceInterval": 11,
+        "sessions": 70846,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -456,18 +456,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       },
       "arena": {
         "model": "Gemini 3.8 Flash (High)",
-        "score": 1497,
+        "score": 1498,
         "confidenceInterval": 4,
-        "votes": 116289,
+        "votes": 124009,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Gemini 3.8 Flash (High)",
-        "score": 1107,
-        "sourceRank": 37,
+        "score": 1106,
+        "sourceRank": 39,
         "confidenceInterval": 12,
-        "sessions": 36951,
+        "sessions": 36944,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -490,7 +490,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "DeepSeek V4.1 Flash 1017 (max)",
         "score": 31,
         "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "note": "对应 2026 年 10 月 17 日的 1017 快照。",
         "noteEn": "Evaluated on the October 17, 2026 (1017) checkpoint.",
         "modelPageOnly": true
@@ -498,9 +498,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "agent": {
         "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
         "score": 1103,
-        "sourceRank": 38,
+        "sourceRank": 40,
         "confidenceInterval": 5,
-        "sessions": 160898,
+        "sessions": 160731,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -517,9 +517,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "DeepSeek-V4-Pro (High, 20260813)",
         "score": 1464,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 7,
-        "votes": 9461
+        "votes": 9453
       }
     },
     "minimax-m3": {
@@ -535,16 +535,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "MiniMax-M3",
         "score": 1432,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 3,
-        "votes": 86076
+        "votes": 86968
       },
       "agent": {
         "model": "MiniMax-M3",
-        "score": 950,
-        "sourceRank": 72,
-        "confidenceInterval": 19,
-        "sessions": 25848,
+        "score": 952,
+        "sourceRank": 74,
+        "confidenceInterval": 20,
+        "sessions": 25878,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -553,17 +553,17 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-6 Sol (Max)",
         "score": 1460,
         "confidenceInterval": 5,
-        "votes": 29489,
+        "votes": 29574,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "priceVariant": "gpt-6-sol"
       },
       "agent": {
         "model": "GPT-6 Sol (Max)",
-        "score": 1177,
-        "sourceRank": 24,
+        "score": 1176,
+        "sourceRank": 26,
         "confidenceInterval": 22,
-        "sessions": 11126,
+        "sessions": 11143,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "priceVariant": "gpt-6-sol",
         "contextVariant": "gpt-6-sol",
@@ -572,18 +572,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
             "model": "GPT-6 Luna (Max)",
             "score": 1092,
             "sourceRank": 48,
-            "confidenceInterval": 4,
-            "sessions": 278985,
+            "confidenceInterval": 5,
+            "sessions": 279387,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
             "priceVariant": "gpt-6-luna",
             "contextVariant": "gpt-6-luna"
           },
           {
             "model": "GPT-6 Luna (Medium)",
-            "score": 1049,
-            "sourceRank": 59,
+            "score": 1050,
+            "sourceRank": 61,
             "confidenceInterval": 4,
-            "sessions": 264628,
+            "sessions": 266880,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
             "priceVariant": "gpt-6-luna",
             "contextVariant": "gpt-6-luna"
@@ -591,9 +591,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
           {
             "model": "GPT-6 Luna (Low)",
             "score": 1013,
-            "sourceRank": 64,
+            "sourceRank": 66,
             "confidenceInterval": 5,
-            "sessions": 143991,
+            "sessions": 146985,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
             "priceVariant": "gpt-6-luna",
             "contextVariant": "gpt-6-luna"
@@ -604,7 +604,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-6 Luna (Max)",
         "score": 24,
         "source": "https://artificialanalysis.ai/models/gpt-6-luna",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "contextVariant": "gpt-6-luna",
         "priceVariant": "gpt-6-luna"
       }
@@ -614,14 +614,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Haiku 5.5 (max)",
         "score": 34,
         "source": "https://artificialanalysis.ai/models/claude-haiku-5-5",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Claude Haiku 5.5 (High)",
         "score": 1111,
-        "sourceRank": 35,
+        "sourceRank": 37,
         "confidenceInterval": 12,
-        "sessions": 30417,
+        "sessions": 30542,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -630,24 +630,24 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Mistral Large 4 (high)",
         "score": 24,
         "source": "https://artificialanalysis.ai/models/mistral-large-4",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "note": "对应正式发布的 Mistral Large 4（high），不代表 10 月 6 日原始预览配置的成绩。",
         "noteEn": "Result for the released Mistral Large 4 (high), not the original October 6 preview configuration."
       },
       "arena": {
         "model": "Mistral Large 4",
-        "score": 1424,
+        "score": 1423,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 6,
-        "votes": 19459
+        "votes": 20496
       },
       "agent": {
         "model": "Mistral Large 4",
-        "score": 1024,
-        "sourceRank": 63,
-        "confidenceInterval": 20,
-        "sessions": 7268,
+        "score": 1025,
+        "sourceRank": 65,
+        "confidenceInterval": 21,
+        "sessions": 7297,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -668,7 +668,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Muse Wonder Full (max)",
         "score": 46,
         "source": "https://artificialanalysis.ai/models/muse-wonder-full",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "contextVariant": "Muse Wonder Full",
         "priceVariant": null,
         "additionalResults": [
@@ -676,7 +676,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
             "model": "Muse Wonder (Max)",
             "score": 40,
             "source": "https://artificialanalysis.ai/models/muse-wonder",
-            "checkedAt": "2026-12-22",
+            "checkedAt": "2026-12-24",
             "contextVariant": "Muse Wonder (muse-wonder-1.0)",
             "priceVariant": "muse-wonder-1.0"
           }
@@ -684,19 +684,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       },
       "arena": {
         "model": "Muse Wonder (Max)",
-        "score": 1514,
+        "score": 1513,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 5,
-        "votes": 25614,
+        "votes": 26526,
         "contextVariant": "Muse Wonder (muse-wonder-1.0)"
       },
       "agent": {
         "model": "Muse Wonder (Max)",
-        "score": 1117,
-        "sourceRank": 33,
-        "confidenceInterval": 15,
-        "sessions": 14349,
+        "score": 1121,
+        "sourceRank": 35,
+        "confidenceInterval": 16,
+        "sessions": 14368,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "contextVariant": "Muse Wonder (muse-wonder-1.0)"
       }
@@ -716,14 +716,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Beam 1.0",
         "score": 15,
         "source": "https://artificialanalysis.ai/models/reflection-beam",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Beam 1.0 501B A23B",
-        "score": 966,
-        "sourceRank": 71,
+        "score": 965,
+        "sourceRank": 73,
         "confidenceInterval": 21,
-        "sessions": 9065,
+        "sessions": 9056,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -732,15 +732,15 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Nemotron 3.5 Super VL",
         "score": 13,
         "source": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "contextVariant": "Nemotron 3.5 Super VL 120B-A12B"
       },
       "agent": {
         "model": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
         "score": 881,
-        "sourceRank": 75,
+        "sourceRank": 77,
         "confidenceInterval": 8,
-        "sessions": 52797,
+        "sessions": 52736,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "contextVariant": "Nemotron 3.5 Super VL 120B-A12B"
       }
@@ -757,9 +757,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "agent": {
         "model": "MiniMax-M3.1-Flash",
         "score": 1045,
-        "sourceRank": 61,
+        "sourceRank": 63,
         "confidenceInterval": 15,
-        "sessions": 14177,
+        "sessions": 14221,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -768,22 +768,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Kimi K3.1 Pro (Max)",
         "score": 43,
         "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "Kimi K3.1 Pro (Max)",
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "score": 1485,
+        "score": 1481,
         "confidenceInterval": 6,
-        "votes": 14511,
-        "checkedAt": "2026-12-22"
+        "votes": 15305,
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Kimi K3.1 Pro (Max)",
-        "score": 1157,
-        "sourceRank": 27,
+        "score": 1156,
+        "sourceRank": 29,
         "confidenceInterval": 12,
-        "sessions": 21741,
+        "sessions": 21719,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -792,30 +792,30 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-6.1 Terra (max)",
         "score": 47,
         "source": "https://artificialanalysis.ai/models/gpt-6-1-terra",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "GPT-6.1 Terra (Max)",
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "score": 1475,
         "confidenceInterval": 7,
-        "votes": 16275,
-        "checkedAt": "2026-12-22"
+        "votes": 16513,
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "GPT-6.1 Terra (Max)",
         "score": 1236,
-        "sourceRank": 15,
+        "sourceRank": 16,
         "confidenceInterval": 11,
-        "sessions": 33856,
+        "sessions": 33888,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "additionalResults": [
           {
             "model": "GPT-6.1 Terra (Medium)",
             "score": 1166,
-            "sourceRank": 26,
+            "sourceRank": 27,
             "confidenceInterval": 6,
-            "sessions": 102717,
+            "sessions": 102741,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
           }
         ]
@@ -826,22 +826,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini 4 Carbon (high)",
         "score": 55,
         "source": "https://artificialanalysis.ai/models/gemini-4-carbon",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "Gemini 4 Carbon (High)",
         "score": 1528,
         "confidenceInterval": 6,
-        "votes": 12857,
+        "votes": 13775,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Gemini 4 Carbon (High)",
         "score": 1314,
-        "sourceRank": 5,
+        "sourceRank": 7,
         "confidenceInterval": 8,
-        "sessions": 61714,
+        "sessions": 61646,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -850,14 +850,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Inkling 2 Small",
         "score": 28,
         "source": "https://artificialanalysis.ai/models/inkling-2-small",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Inkling 2 Small",
         "score": 1103,
-        "sourceRank": 39,
+        "sourceRank": 42,
         "confidenceInterval": 8,
-        "sessions": 50622,
+        "sessions": 50573,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -866,22 +866,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Fable 5.2 (max with fallback)",
         "score": 62,
         "source": "https://artificialanalysis.ai/models/claude-fable-5-2",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "Claude Fable 5.2 (Max)",
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "score": 1506,
+        "score": 1505,
         "confidenceInterval": 7,
-        "votes": 10635,
-        "checkedAt": "2026-12-22"
+        "votes": 11005,
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Claude Fable 5.2 (Max)",
-        "score": 1448,
+        "score": 1449,
         "sourceRank": 1,
         "confidenceInterval": 24,
-        "sessions": 15310,
+        "sessions": 15316,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -896,18 +896,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       },
       "arena": {
         "model": "Muse Ember 1.0 (Max)",
-        "score": 1476,
+        "score": 1477,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 6,
-        "votes": 14256
+        "votes": 15270
       },
       "agent": {
         "model": "Muse Ember 1.0 (Max)",
-        "score": 1102,
-        "sourceRank": 40,
+        "score": 1103,
+        "sourceRank": 41,
         "confidenceInterval": 5,
-        "sessions": 262854,
+        "sessions": 269307,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -916,38 +916,38 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Tencent Hy4",
         "score": 32,
         "source": "https://artificialanalysis.ai/models/tencent-hy4",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Hy4",
         "score": 1146,
-        "sourceRank": 30,
+        "sourceRank": 33,
         "confidenceInterval": 10,
-        "sessions": 38712,
+        "sessions": 38673,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "gemini-4-hydrogen": {
       "aa": {
         "model": "Gemini 4 Hydrogen (xhigh)",
-        "score": 50,
+        "score": 51,
         "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "Gemini 4 Hydrogen (xHigh)",
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "score": 1495,
         "confidenceInterval": 6,
-        "votes": 13898,
-        "checkedAt": "2026-12-22"
+        "votes": 14901,
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Gemini 4 Hydrogen (xHigh)",
         "score": 1265,
-        "sourceRank": 10,
+        "sourceRank": 12,
         "confidenceInterval": 15,
-        "sessions": 17766,
+        "sessions": 17739,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -956,14 +956,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Qwen4 Max",
         "score": 39,
         "source": "https://artificialanalysis.ai/models/qwen4-max",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Qwen4-Max (xHigh)",
         "score": 1166,
-        "sourceRank": 25,
+        "sourceRank": 28,
         "confidenceInterval": 15,
-        "sessions": 15523,
+        "sessions": 15506,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -981,15 +981,15 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "score": 1459,
         "confidenceInterval": 6,
-        "votes": 22005,
-        "checkedAt": "2026-12-22"
+        "votes": 22225,
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "GPT-6.2 Astra (Max)",
-        "score": 1248,
-        "sourceRank": 13,
+        "score": 1247,
+        "sourceRank": 15,
         "confidenceInterval": 18,
-        "sessions": 13049,
+        "sessions": 13057,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -998,22 +998,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-6.2 Sol (max)",
         "score": 54,
         "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "GPT-6.2 Sol (Max)",
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "score": 1466,
+        "score": 1465,
         "confidenceInterval": 6,
-        "votes": 24000,
-        "checkedAt": "2026-12-22"
+        "votes": 24221,
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "GPT-6.2 Sol (Max)",
-        "score": 1220,
-        "sourceRank": 19,
+        "score": 1222,
+        "sourceRank": 20,
         "confidenceInterval": 19,
-        "sessions": 11893,
+        "sessions": 11917,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1035,22 +1035,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini 4 Neon (xhigh)",
         "source": "https://artificialanalysis.ai/models/gemini-4-neon",
         "score": 59,
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "Gemini 4 Neon (xHigh)",
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "score": 1514,
+        "score": 1517,
         "confidenceInterval": 6,
-        "votes": 14782,
-        "checkedAt": "2026-12-22"
+        "votes": 15732,
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Gemini 4 Neon (xHigh)",
-        "score": 1337,
-        "sourceRank": 4,
-        "confidenceInterval": 16,
-        "sessions": 15668,
+        "score": 1336,
+        "sourceRank": 6,
+        "confidenceInterval": 17,
+        "sessions": 15676,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1059,22 +1059,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Inkling 2 Mini",
         "score": 19,
         "source": "https://artificialanalysis.ai/models/inkling-2-mini",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "Inkling 2 Mini",
         "score": 1369,
         "confidenceInterval": 7,
-        "votes": 10960,
+        "votes": 11967,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Inkling 2 Mini",
-        "score": 1003,
-        "sourceRank": 65,
-        "confidenceInterval": 17,
-        "sessions": 11990,
+        "score": 1007,
+        "sourceRank": 67,
+        "confidenceInterval": 16,
+        "sessions": 12837,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1091,9 +1091,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "step-5": {
       "aa": {
         "model": "Step 5",
-        "score": 36,
+        "score": 37,
         "source": "https://artificialanalysis.ai/models/step-5",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       }
     },
     "minimax-m4": {
@@ -1101,22 +1101,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "MiniMax-M4 (Max)",
         "score": 43,
         "source": "https://artificialanalysis.ai/models/minimax-m4",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "MiniMax-M4",
-        "score": 1459,
+        "score": 1456,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
-        "confidenceInterval": 10,
-        "votes": 4149
+        "checkedAt": "2026-12-24",
+        "confidenceInterval": 9,
+        "votes": 4987
       },
       "agent": {
         "model": "MiniMax-M4",
         "score": 1214,
-        "sourceRank": 20,
+        "sourceRank": 22,
         "confidenceInterval": 17,
-        "sessions": 21265,
+        "sessions": 21263,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1125,14 +1125,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GLM-5.4 (max)",
         "score": 37,
         "source": "https://artificialanalysis.ai/models/glm-5-4",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "GLM-5.4 (Max)",
-        "score": 1135,
-        "sourceRank": 32,
-        "confidenceInterval": 20,
-        "sessions": 9042,
+        "score": 1132,
+        "sourceRank": 34,
+        "confidenceInterval": 19,
+        "sessions": 9068,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1141,23 +1141,23 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Amazon Ergo",
         "score": 35,
         "source": "https://artificialanalysis.ai/models/amazon-ergo",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Ergo",
-        "score": 1085,
-        "sourceRank": 50,
+        "score": 1086,
+        "sourceRank": 52,
         "confidenceInterval": 16,
-        "sessions": 16733,
+        "sessions": 16758,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "ling-3-2-flash": {
       "aa": {
         "model": "Ling 3.2 Flash",
-        "score": 29,
+        "score": 30,
         "source": "https://artificialanalysis.ai/models/ling-3-2-flash",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       }
     },
     "qwen-4-35b-a3b": {
@@ -1165,14 +1165,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Qwen4 35B A3B (xhigh)",
         "score": 24,
         "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Qwen4-35B-A3B",
         "score": 1090,
-        "sourceRank": 49,
+        "sourceRank": 50,
         "confidenceInterval": 19,
-        "sessions": 9358,
+        "sessions": 9346,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1181,14 +1181,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Tencent Hy4 Flash",
         "score": 22,
         "source": "https://artificialanalysis.ai/models/tencent-hy4-flash",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Hy4 Flash",
-        "score": 1058,
-        "sourceRank": 56,
+        "score": 1057,
+        "sourceRank": 58,
         "confidenceInterval": 15,
-        "sessions": 13948,
+        "sessions": 13935,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1197,30 +1197,30 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-6.3 Astra (max)",
         "score": 61,
         "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "GPT-6.3 Astra (Max)",
         "score": 1552,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 10,
-        "votes": 5008
+        "votes": 5305
       },
       "agent": {
         "model": "GPT-6.3 Astra (Max)",
         "score": 1395,
         "sourceRank": 2,
         "confidenceInterval": 26,
-        "sessions": 9129,
+        "sessions": 9099,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "additionalResults": [
           {
             "model": "GPT-6.3 Astra (Medium)",
-            "score": 1312,
-            "sourceRank": 6,
+            "score": 1311,
+            "sourceRank": 8,
             "confidenceInterval": 25,
-            "sessions": 5831,
+            "sessions": 5851,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
           }
         ]
@@ -1231,32 +1231,32 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Muse Ember 1.1 (max)",
         "score": 37,
         "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Muse Ember 1.1 (Max)",
-        "score": 1099,
-        "sourceRank": 44,
-        "confidenceInterval": 12,
-        "sessions": 26405,
+        "score": 1089,
+        "sourceRank": 51,
+        "confidenceInterval": 10,
+        "sessions": 40730,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "deepseek-v4-1-flash-1214": {
       "aa": {
         "model": "DeepSeek V4.1 Flash 1214 (Max)",
-        "score": 38,
+        "score": 40,
         "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-        "checkedAt": "2026-12-22",
-        "note": "同为 Max 档，AA v5.1 对 1017 和 1214 两个版本的评分分别为 31 和 38。",
-        "noteEn": "At Max, AA v5.1 scored the 1017 and 1214 checkpoints at 31 and 38 respectively."
+        "checkedAt": "2026-12-24",
+        "note": "对应 2026 年 12 月 14 日的 1214 快照。",
+        "noteEn": "Evaluated on the December 14, 2026 (1214) checkpoint."
       },
       "agent": {
         "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
         "score": 1154,
-        "sourceRank": 29,
+        "sourceRank": 30,
         "confidenceInterval": 15,
-        "sessions": 16522,
+        "sessions": 16508,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1265,7 +1265,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "DeepSeek-R1",
         "score": 1398,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 5,
         "votes": 18524
       }
@@ -1275,9 +1275,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "DeepSeek-R1 (0528)",
         "score": 1421,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 6,
-        "votes": 18149
+        "votes": 18145
       }
     },
     "deepseek-v3-1": {
@@ -1285,9 +1285,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "DeepSeek-V3.1",
         "score": 1417,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 6,
-        "votes": 14550
+        "votes": 14551
       }
     },
     "deepseek-v3-2": {
@@ -1295,9 +1295,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "DeepSeek-V3.2",
         "score": 1425,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 47616
+        "votes": 47593
       }
     },
     "claude-opus-4-5": {
@@ -1305,9 +1305,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Opus 4.5 (High, 32K, 20251101)",
         "score": 1474,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 37158
+        "votes": 37148
       }
     },
     "claude-opus-4-6": {
@@ -1315,9 +1315,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Opus 4.6 (High)",
         "score": 1503,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 3,
-        "votes": 83673
+        "votes": 83645
       }
     },
     "claude-opus-4-7": {
@@ -1325,9 +1325,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Opus 4.7 (High)",
         "score": 1501,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 63708
+        "votes": 63704
       }
     },
     "claude-opus-4-8": {
@@ -1335,9 +1335,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Opus 4.8 (High)",
         "score": 1482,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 62571
+        "votes": 62540
       }
     },
     "claude-opus-5": {
@@ -1345,16 +1345,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Opus 5 (High)",
         "score": 1490,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 72762
+        "votes": 72699
       },
       "agent": {
         "model": "Claude Opus 5 (Max)",
-        "score": 1196,
-        "sourceRank": 22,
-        "confidenceInterval": 23,
-        "sessions": 17972,
+        "score": 1188,
+        "sourceRank": 24,
+        "confidenceInterval": 22,
+        "sessions": 17993,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1363,16 +1363,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Fable 5 (High)",
         "score": 1504,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 44974
+        "votes": 44934
       },
       "agent": {
         "model": "Claude Fable 5 (High)",
-        "score": 1181,
-        "sourceRank": 23,
-        "confidenceInterval": 18,
-        "sessions": 30315,
+        "score": 1185,
+        "sourceRank": 25,
+        "confidenceInterval": 19,
+        "sessions": 30316,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1381,16 +1381,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Sonnet 5 (High)",
         "score": 1461,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 52356
+        "votes": 52277
       },
       "agent": {
         "model": "Claude Sonnet 5 (High)",
-        "score": 1101,
-        "sourceRank": 41,
-        "confidenceInterval": 20,
-        "sessions": 23593,
+        "score": 1098,
+        "sourceRank": 47,
+        "confidenceInterval": 21,
+        "sessions": 23612,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1399,9 +1399,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Sonnet 4.6",
         "score": 1472,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 69492
+        "votes": 69494
       }
     },
     "gemini-3": {
@@ -1409,9 +1409,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini 3 Pro",
         "score": 1486,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 41706
+        "votes": 41695
       }
     },
     "gemini-3-flash": {
@@ -1419,9 +1419,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini 3 Flash",
         "score": 1473,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 31050
+        "votes": 31037
       }
     },
     "gemini-3-1": {
@@ -1429,16 +1429,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini 3.1 Pro Preview",
         "score": 1487,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 3,
-        "votes": 131109
+        "votes": 131016
       },
       "agent": {
         "model": "Gemini 3.1 Pro Preview",
-        "score": 1002,
-        "sourceRank": 66,
-        "confidenceInterval": 27,
-        "sessions": 42189,
+        "score": 997,
+        "sourceRank": 69,
+        "confidenceInterval": 28,
+        "sessions": 42194,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1447,19 +1447,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini 3.5 Flash (High)",
         "score": 1478,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 47068
+        "votes": 47049
       }
     },
     "gemini-3-6-flash": {
       "arena": {
         "model": "Gemini 3.6 Flash (High)",
-        "score": 1482,
+        "score": 1483,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 34996
+        "votes": 34959
       }
     },
     "gemini-3-7-flash": {
@@ -1467,16 +1467,16 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini 3.7 Flash (High)",
         "score": 1490,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 5,
-        "votes": 32798
+        "votes": 32750
       },
       "agent": {
         "model": "Gemini 3.7 Flash (High)",
-        "score": 1051,
-        "sourceRank": 58,
+        "score": 1052,
+        "sourceRank": 60,
         "confidenceInterval": 14,
-        "sessions": 43820,
+        "sessions": 43809,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1485,7 +1485,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Muse Spark",
         "score": 1490,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 6,
         "votes": 13914
       }
@@ -1495,9 +1495,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Muse Spark 1.1",
         "score": 1491,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 45039
+        "votes": 44981
       }
     },
     "gpt-5-2": {
@@ -1505,9 +1505,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-5.2 (High)",
         "score": 1437,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 49059
+        "votes": 49054
       }
     },
     "gpt-5-4": {
@@ -1515,9 +1515,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-5.4 (High)",
         "score": 1475,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 63624
+        "votes": 63588
       }
     },
     "gpt-5-5": {
@@ -1525,9 +1525,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GPT-5.5 (High)",
         "score": 1481,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 67675
+        "votes": 67650
       }
     },
     "glm-4-7": {
@@ -1535,9 +1535,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GLM-4.7",
         "score": 1441,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 6,
-        "votes": 12132
+        "votes": 12127
       }
     },
     "glm-5": {
@@ -1545,9 +1545,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GLM-5",
         "score": 1457,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 28866
+        "votes": 28858
       }
     },
     "glm-5-1": {
@@ -1555,9 +1555,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GLM-5.1",
         "score": 1465,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 66401
+        "votes": 66360
       }
     },
     "glm-5-2": {
@@ -1565,14 +1565,14 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "GLM-5.2 (Max)",
         "score": 1475,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 53541
+        "votes": 53502
       },
       "agent": {
         "model": "GLM-5.2 (Max)",
-        "score": 1079,
-        "sourceRank": 52,
+        "score": 1080,
+        "sourceRank": 54,
         "confidenceInterval": 14,
         "sessions": 53489,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
@@ -1583,36 +1583,36 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Kimi K2.5 (Thinking)",
         "score": 1449,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 3,
-        "votes": 73391
+        "votes": 73355
       }
     },
     "grok-4-5": {
       "arena": {
         "model": "Grok 4.5",
-        "score": 1465,
+        "score": 1466,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 38726
+        "votes": 38685
       }
     },
     "grok-4-6": {
       "arena": {
         "model": "Grok 4.6 (High)",
-        "score": 1457,
+        "score": 1456,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 5,
-        "votes": 34194
+        "votes": 34134
       },
       "agent": {
         "model": "Grok 4.6 (xHigh)",
-        "score": 1074,
-        "sourceRank": 53,
+        "score": 1076,
+        "sourceRank": 55,
         "confidenceInterval": 21,
-        "sessions": 21006,
+        "sessions": 20997,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1621,9 +1621,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "MiMo-V2.5-Pro",
         "score": 1466,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 4,
-        "votes": 76047,
+        "votes": 75993,
         "priceVariant": "mimo-v2.5-pro"
       }
     },
@@ -1632,22 +1632,22 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Gemini Helium (Xhigh)",
         "score": 55,
         "source": "https://artificialanalysis.ai/models/gemini-helium",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "arena": {
         "model": "Gemini Helium (xHigh)",
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "score": 1497,
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 10,
-        "votes": 5576
+        "votes": 5525
       },
       "agent": {
         "model": "Gemini Helium (xHigh)",
-        "score": 1282,
-        "sourceRank": 9,
+        "score": 1283,
+        "sourceRank": 11,
         "confidenceInterval": 23,
-        "sessions": 8033,
+        "sessions": 8025,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1656,7 +1656,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Muse Glimmer 1.5 (Xhigh)",
         "score": 31,
         "source": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       }
     },
     "mistral-5": {
@@ -1664,15 +1664,15 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Mistral 5 Flash (Max)",
         "score": 37,
         "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "priceVariant": "mistral-5-flash",
         "contextVariant": "mistral-5-flash",
         "additionalResults": [
           {
             "model": "Mistral 5 Nano (Max)",
-            "score": 33,
+            "score": 34,
             "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
-            "checkedAt": "2026-12-22",
+            "checkedAt": "2026-12-24",
             "priceVariant": "mistral-5-nano",
             "contextVariant": "mistral-5-nano"
           }
@@ -1680,20 +1680,20 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       },
       "agent": {
         "model": "Mistral 5 Flash (max)",
-        "score": 1155,
-        "sourceRank": 28,
+        "score": 1152,
+        "sourceRank": 31,
         "confidenceInterval": 19,
-        "sessions": 9536,
+        "sessions": 9640,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "priceVariant": "mistral-5-flash",
         "contextVariant": "mistral-5-flash",
         "additionalResults": [
           {
             "model": "Mistral 5 Nano (max)",
-            "score": 1080,
-            "sourceRank": 51,
-            "confidenceInterval": 17,
-            "sessions": 11179,
+            "score": 1085,
+            "sourceRank": 53,
+            "confidenceInterval": 16,
+            "sessions": 13038,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
             "priceVariant": "mistral-5-nano",
             "contextVariant": "mistral-5-nano"
@@ -1702,25 +1702,25 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       },
       "arena": {
         "model": "Mistral 5 Flash (max)",
-        "score": 1443,
-        "confidenceInterval": 12,
-        "votes": 3501,
+        "score": 1442,
+        "confidenceInterval": 10,
+        "votes": 4574,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
         "priceVariant": "mistral-5-flash",
         "contextVariant": "mistral-5-flash",
         "additionalResults": [
           {
             "model": "Mistral 5 Nano (max)",
-            "score": 1425,
-            "confidenceInterval": 12,
-            "votes": 3479,
+            "score": 1421,
+            "confidenceInterval": 11,
+            "votes": 4542,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
             "priceVariant": "mistral-5-nano",
             "contextVariant": "mistral-5-nano",
-            "checkedAt": "2026-12-22"
+            "checkedAt": "2026-12-24"
           }
         ],
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       }
     },
     "muse-glimmer": {
@@ -1728,33 +1728,33 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Muse Glimmer (High)",
         "score": 6,
         "source": "https://artificialanalysis.ai/models/muse-glimmer",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "modelPageOnly": true
       },
       "arena": {
         "model": "Muse Glimmer",
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "score": 1425,
-        "checkedAt": "2026-12-22",
+        "score": 1426,
+        "checkedAt": "2026-12-24",
         "confidenceInterval": 10,
-        "votes": 3758
+        "votes": 3763
       }
     },
     "gpt-5-6": {
       "agent": {
         "model": "GPT-5.6 Sol (xHigh)",
-        "score": 1146,
-        "sourceRank": 31,
+        "score": 1147,
+        "sourceRank": 32,
         "confidenceInterval": 17,
-        "sessions": 28253,
+        "sessions": 28265,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "additionalResults": [
           {
             "model": "GPT-5.6 Terra (xHigh)",
-            "score": 1065,
-            "sourceRank": 54,
-            "confidenceInterval": 12,
-            "sessions": 32933,
+            "score": 1066,
+            "sourceRank": 57,
+            "confidenceInterval": 13,
+            "sessions": 32961,
             "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
             "contextVariant": null,
             "priceVariant": null
@@ -1766,9 +1766,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "agent": {
         "model": "Qwen3.8-Max",
         "score": 1100,
-        "sourceRank": 43,
+        "sourceRank": 45,
         "confidenceInterval": 10,
-        "sessions": 59502,
+        "sessions": 59477,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
@@ -1776,9 +1776,9 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "agent": {
         "model": "Qwen3.8-27B",
         "score": 1037,
-        "sourceRank": 62,
+        "sourceRank": 64,
         "confidenceInterval": 12,
-        "sessions": 43856,
+        "sessions": 43806,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
         "contextVariant": "Qwen3.8-27B"
       }
@@ -1786,49 +1786,49 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "hunyuan-hy3": {
       "agent": {
         "model": "Hy3",
-        "score": 999,
-        "sourceRank": 67,
-        "confidenceInterval": 14,
-        "sessions": 33931,
+        "score": 1003,
+        "sourceRank": 68,
+        "confidenceInterval": 13,
+        "sessions": 38285,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "qwen-3-7-max": {
       "agent": {
         "model": "Qwen3.7-Max",
-        "score": 972,
-        "sourceRank": 69,
-        "confidenceInterval": 21,
-        "sessions": 24511,
+        "score": 967,
+        "sourceRank": 71,
+        "confidenceInterval": 22,
+        "sessions": 24528,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "mistral-medium-3-5": {
       "agent": {
         "model": "Mistral Medium 3.5",
-        "score": 914,
-        "sourceRank": 74,
+        "score": 919,
+        "sourceRank": 76,
         "confidenceInterval": 32,
-        "sessions": 9252,
+        "sessions": 9268,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "muse-video-2": {
       "t2v": {
         "model": "Muse Video 2 (720p)",
-        "score": 1260,
-        "sourceRank": 1,
+        "score": 1262,
+        "sourceRank": 2,
         "confidenceInterval": 13,
-        "samples": 6192,
+        "samples": 6289,
         "perMinute": 4.8,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "Muse Video 2 (720p)",
         "score": 1185,
-        "sourceRank": 3,
+        "sourceRank": 4,
         "confidenceInterval": 13,
-        "samples": 6414,
+        "samples": 6592,
         "perMinute": 4.8,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -1837,18 +1837,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "t2v": {
         "model": "PixVerse V7",
         "score": 1208,
-        "sourceRank": 2,
+        "sourceRank": 4,
         "confidenceInterval": 13,
-        "samples": 5854,
+        "samples": 5956,
         "perMinute": 8.45,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "PixVerse V7",
-        "score": 1187,
-        "sourceRank": 1,
+        "score": 1186,
+        "sourceRank": 3,
         "confidenceInterval": 13,
-        "samples": 6230,
+        "samples": 6422,
         "perMinute": 8.45,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -1857,18 +1857,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "t2v": {
         "model": "HappyWan",
         "score": 1197,
-        "sourceRank": 3,
+        "sourceRank": 5,
         "confidenceInterval": 14,
-        "samples": 4252,
+        "samples": 4350,
         "perMinute": 12,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "HappyWan",
-        "score": 1186,
-        "sourceRank": 2,
-        "confidenceInterval": 16,
-        "samples": 3585,
+        "score": 1184,
+        "sourceRank": 5,
+        "confidenceInterval": 15,
+        "samples": 3769,
         "perMinute": 12,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -1876,19 +1876,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "wan-3-0-video": {
       "t2v": {
         "model": "Wan 3.0",
-        "score": 1169,
-        "sourceRank": 6,
+        "score": 1168,
+        "sourceRank": 8,
         "confidenceInterval": 11,
-        "samples": 10905,
+        "samples": 10999,
         "perMinute": 12,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "Wan 3.0",
         "score": 1107,
-        "sourceRank": 20,
+        "sourceRank": 22,
         "confidenceInterval": 12,
-        "samples": 9060,
+        "samples": 9260,
         "perMinute": 12,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -1896,19 +1896,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "minimax-h3": {
       "t2v": {
         "model": "MiniMax H3 (768p)",
-        "score": 1161,
-        "sourceRank": 7,
+        "score": 1162,
+        "sourceRank": 9,
         "confidenceInterval": 11,
-        "samples": 11034,
+        "samples": 11139,
         "perMinute": 4.8,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "MiniMax H3 (768p)",
-        "score": 1132,
-        "sourceRank": 11,
+        "score": 1131,
+        "sourceRank": 13,
         "confidenceInterval": 12,
-        "samples": 8932,
+        "samples": 9092,
         "perMinute": 4.8,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -1916,19 +1916,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "seedance-2-5": {
       "t2v": {
         "model": "Dreamina Seedance 2.5",
-        "score": 1151,
-        "sourceRank": 9,
+        "score": 1152,
+        "sourceRank": 11,
         "confidenceInterval": 11,
-        "samples": 10936,
+        "samples": 11037,
         "perMinute": 34.12,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
         "additionalResults": [
           {
             "model": "Dreamina Seedance 2.5 Flash (720p)",
             "score": 1117,
-            "sourceRank": 22,
+            "sourceRank": 24,
             "confidenceInterval": 13,
-            "samples": 4966,
+            "samples": 5074,
             "perMinute": 9,
             "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
           }
@@ -1937,18 +1937,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "i2v": {
         "model": "Dreamina Seedance 2.5",
         "score": 1158,
-        "sourceRank": 4,
+        "sourceRank": 6,
         "confidenceInterval": 12,
-        "samples": 9007,
+        "samples": 9204,
         "perMinute": 34.12,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
         "additionalResults": [
           {
             "model": "Dreamina Seedance 2.5 Flash (720p)",
             "score": 1127,
-            "sourceRank": 13,
-            "confidenceInterval": 14,
-            "samples": 4970,
+            "sourceRank": 15,
+            "confidenceInterval": 13,
+            "samples": 5158,
             "perMinute": 9,
             "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
           }
@@ -1958,19 +1958,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "flux-3-max": {
       "t2v": {
         "model": "FLUX 3 Max",
-        "score": 1149,
-        "sourceRank": 10,
+        "score": 1150,
+        "sourceRank": 12,
         "confidenceInterval": 12,
-        "samples": 7342,
+        "samples": 7465,
         "perMinute": 8.7,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "FLUX 3 Max",
-        "score": 1066,
-        "sourceRank": 25,
+        "score": 1065,
+        "sourceRank": 27,
         "confidenceInterval": 12,
-        "samples": 9132,
+        "samples": 9324,
         "perMinute": 8.7,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -1978,19 +1978,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "magi-2": {
       "t2v": {
         "model": "MAGI-2",
-        "score": 1148,
-        "sourceRank": 12,
+        "score": 1149,
+        "sourceRank": 14,
         "confidenceInterval": 12,
-        "samples": 7136,
+        "samples": 7265,
         "perMinute": 4.8,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "MAGI-2",
-        "score": 1155,
-        "sourceRank": 5,
+        "score": 1156,
+        "sourceRank": 7,
         "confidenceInterval": 12,
-        "samples": 7461,
+        "samples": 7649,
         "perMinute": 4.8,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -1998,19 +1998,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "gemini-omni-1-2-flash": {
       "t2v": {
         "model": "Gemini Omni Flash 1.2",
-        "score": 1148,
-        "sourceRank": 11,
+        "score": 1149,
+        "sourceRank": 13,
         "confidenceInterval": 11,
-        "samples": 8460,
+        "samples": 8553,
         "perMinute": 6.26,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "Gemini Omni Flash 1.2",
         "score": 1082,
-        "sourceRank": 22,
+        "sourceRank": 24,
         "confidenceInterval": 12,
-        "samples": 7357,
+        "samples": 7545,
         "perMinute": 6.26,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -2018,19 +2018,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "kling-4": {
       "t2v": {
         "model": "Kling 4.0",
-        "score": 1142,
-        "sourceRank": 15,
+        "score": 1143,
+        "sourceRank": 17,
         "confidenceInterval": 13,
-        "samples": 5630,
+        "samples": 5722,
         "perMinute": 12.6,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "Kling 4.0",
-        "score": 1136,
-        "sourceRank": 10,
+        "score": 1134,
+        "sourceRank": 12,
         "confidenceInterval": 13,
-        "samples": 5218,
+        "samples": 5405,
         "perMinute": 12.6,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -2039,18 +2039,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "t2v": {
         "model": "Dreamina Seedance 2.0",
         "score": 1136,
-        "sourceRank": 16,
+        "sourceRank": 18,
         "confidenceInterval": 11,
-        "samples": 10011,
+        "samples": 10115,
         "perMinute": 22.45,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "Dreamina Seedance 2.0",
         "score": 1139,
-        "sourceRank": 9,
+        "sourceRank": 10,
         "confidenceInterval": 12,
-        "samples": 9038,
+        "samples": 9240,
         "perMinute": 22.45,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -2059,18 +2059,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "t2v": {
         "model": "Gemini Omni Flash 1.1",
         "score": 1119,
-        "sourceRank": 20,
+        "sourceRank": 22,
         "confidenceInterval": 11,
-        "samples": 11329,
+        "samples": 11441,
         "perMinute": 9.12,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "Gemini Omni Flash 1.1",
         "score": 1043,
-        "sourceRank": 28,
+        "sourceRank": 30,
         "confidenceInterval": 12,
-        "samples": 9002,
+        "samples": 9188,
         "perMinute": 9.12,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -2078,19 +2078,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "pika-h3-flex": {
       "t2v": {
         "model": "Pika H3 Flex",
-        "score": 1118,
-        "sourceRank": 21,
+        "score": 1119,
+        "sourceRank": 23,
         "confidenceInterval": 11,
-        "samples": 7946,
+        "samples": 8033,
         "perMinute": 2.1,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
       },
       "i2v": {
         "model": "Pika H3 Flex",
-        "score": 1111,
-        "sourceRank": 19,
+        "score": 1112,
+        "sourceRank": 21,
         "confidenceInterval": 12,
-        "samples": 6894,
+        "samples": 7086,
         "perMinute": 2.1,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
@@ -2098,19 +2098,19 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "kling-3": {
       "t2v": {
         "model": "Kling 3.0 Omni 1080p (Pro)",
-        "score": 1011,
-        "sourceRank": 31,
+        "score": 1012,
+        "sourceRank": 33,
         "confidenceInterval": 11,
-        "samples": 8443,
+        "samples": 8553,
         "perMinute": 8.4,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
         "additionalResults": [
           {
             "model": "Kling 3.0 1080p (Pro)",
             "score": 1000,
-            "sourceRank": 32,
+            "sourceRank": 34,
             "confidenceInterval": 0,
-            "samples": 9658,
+            "samples": 9739,
             "perMinute": 10.08,
             "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
           }
@@ -2119,18 +2119,18 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "i2v": {
         "model": "Kling 3.0 Omni 1080p (Pro)",
         "score": 1002,
-        "sourceRank": 33,
+        "sourceRank": 35,
         "confidenceInterval": 12,
-        "samples": 7255,
+        "samples": 7458,
         "perMinute": 8.4,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
         "additionalResults": [
           {
             "model": "Kling 3.0 1080p (Pro)",
             "score": 1000,
-            "sourceRank": 34,
+            "sourceRank": 36,
             "confidenceInterval": 0,
-            "samples": 7263,
+            "samples": 7431,
             "perMinute": 10.08,
             "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
           }
@@ -2140,28 +2140,28 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "veo-3-1": {
       "t2v": {
         "model": "Veo 3.1",
-        "score": 961,
-        "sourceRank": 35,
+        "score": 962,
+        "sourceRank": 37,
         "confidenceInterval": 12,
-        "samples": 8147,
+        "samples": 8248,
         "perMinute": 24,
         "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
         "additionalResults": [
           {
             "model": "Veo 3.1 Fast",
             "score": 950,
-            "sourceRank": 36,
+            "sourceRank": 38,
             "confidenceInterval": 12,
-            "samples": 9071,
+            "samples": 9171,
             "perMinute": 7.2,
             "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
           },
           {
             "model": "Veo 3.1 Lite",
-            "score": 949,
-            "sourceRank": 37,
+            "score": 950,
+            "sourceRank": 39,
             "confidenceInterval": 12,
-            "samples": 8044,
+            "samples": 8138,
             "perMinute": 4.8,
             "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
           }
@@ -2169,28 +2169,28 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       },
       "i2v": {
         "model": "Veo 3.1",
-        "score": 950,
-        "sourceRank": 36,
-        "confidenceInterval": 13,
-        "samples": 7240,
+        "score": 948,
+        "sourceRank": 38,
+        "confidenceInterval": 12,
+        "samples": 7423,
         "perMinute": 24,
         "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
         "additionalResults": [
           {
             "model": "Veo 3.1 Lite",
             "score": 933,
-            "sourceRank": 37,
+            "sourceRank": 39,
             "confidenceInterval": 13,
-            "samples": 7089,
+            "samples": 7279,
             "perMinute": 4.8,
             "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
           },
           {
             "model": "Veo 3.1 Fast",
-            "score": 928,
-            "sourceRank": 39,
+            "score": 927,
+            "sourceRank": 41,
             "confidenceInterval": 13,
-            "samples": 7111,
+            "samples": 7299,
             "perMinute": 7.2,
             "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
           }
@@ -2200,20 +2200,20 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     "muse-spark-1-2": {
       "arena": {
         "model": "Muse Spark 1.2 (xHigh)",
-        "score": 1493,
+        "score": 1494,
         "confidenceInterval": 5,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
-        "checkedAt": "2026-12-22",
-        "votes": 24922
+        "checkedAt": "2026-12-24",
+        "votes": 25359
       },
       "agent": {
         "model": "Muse Spark 1.2 (xHigh)",
-        "score": 983,
+        "score": 984,
         "confidenceInterval": 14,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
-        "checkedAt": "2026-12-22",
-        "sessions": 39193,
-        "sourceRank": 68
+        "checkedAt": "2026-12-24",
+        "sessions": 39198,
+        "sourceRank": 70
       }
     },
     "claude-opus-5-6": {
@@ -2221,7 +2221,15 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Opus 5.6 (max with fallback)",
         "score": 65,
         "source": "https://artificialanalysis.ai/models/claude-opus-5-6",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
+      },
+      "agent": {
+        "model": "Claude Opus 5.6 (High)",
+        "score": 1365,
+        "confidenceInterval": 23,
+        "sessions": 13773,
+        "sourceRank": 4,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "claude-sonnet-5-6": {
@@ -2229,31 +2237,87 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         "model": "Claude Sonnet 5.6 (max with fallback)",
         "score": 59,
         "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
+      },
+      "agent": {
+        "model": "Claude Sonnet 5.6 (Max)",
+        "score": 1341,
+        "confidenceInterval": 24,
+        "sessions": 12003,
+        "sourceRank": 5,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
       }
     },
     "kimi-k3-2-flash": {
       "aa": {
-        "model": "Kimi K3.2 Flash",
-        "score": 43,
+        "model": "Kimi K3.2 Flash (Max)",
+        "score": 44,
         "source": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "agent": {
         "model": "Kimi K3.2 Flash (Max)",
-        "score": 1245,
-        "confidenceInterval": 41,
-        "sessions": 2617,
-        "sourceRank": 14,
+        "score": 1221,
+        "confidenceInterval": 28,
+        "sessions": 6280,
+        "sourceRank": 21,
         "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest"
+      },
+      "arena": {
+        "model": "Kimi K3.2 Flash (Max)",
+        "score": 1456,
+        "confidenceInterval": 15,
+        "votes": 1715,
+        "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+        "checkedAt": "2026-12-24"
       }
     },
     "subq-savant-1-5": {
       "aa": {
         "model": "SubQ Savant 1.5",
-        "score": 37,
+        "score": 38,
         "source": "https://artificialanalysis.ai/models/subq-savant-1-5",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
+      }
+    },
+    "seedance-2-6": {
+      "t2v": {
+        "model": "Dreamina Seedance 2.6",
+        "score": 1238,
+        "sourceRank": 3,
+        "confidenceInterval": 14,
+        "samples": 4480,
+        "perMinute": 37.32,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Dreamina Seedance 2.6",
+        "score": 1217,
+        "sourceRank": 2,
+        "confidenceInterval": 15,
+        "samples": 4527,
+        "perMinute": 37.32,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+      }
+    },
+    "kling-4-5-preview": {
+      "t2v": {
+        "model": "Kling 4.5 Preview",
+        "score": 1269,
+        "sourceRank": 1,
+        "confidenceInterval": 15,
+        "samples": 4842,
+        "perMinute": 14.76,
+        "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+      },
+      "i2v": {
+        "model": "Kling 4.5 Preview",
+        "score": 1246,
+        "sourceRank": 1,
+        "confidenceInterval": 15,
+        "samples": 4942,
+        "perMinute": 14.76,
+        "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
       }
     }
   },
@@ -2266,7 +2330,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 3521,
       "source": "https://artificialanalysis.ai/agents/coding-agents/perplexity-cli",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-24"
     },
     "copilot-cli": {
       "model": "GitHub Copilot CLI · Copilot Fusion (max)",
@@ -2276,7 +2340,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 1787,
       "source": "https://artificialanalysis.ai/agents/coding-agents/copilot-cli",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "GitHub Copilot CLI · GLM-5.3-Flash (Max)",
@@ -2304,7 +2368,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 1829,
       "source": "https://artificialanalysis.ai/agents/coding-agents/antigravity-cli",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "Antigravity CLI · Gemini 4 Carbon (High)",
@@ -2388,7 +2452,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 3913,
       "source": "https://artificialanalysis.ai/agents/coding-agents/claude-code",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "Claude Code · Claude Opus 5.6 (Xhigh, Default Fallback)",
@@ -2600,7 +2664,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 1360,
       "source": "https://artificialanalysis.ai/agents/coding-agents/codex",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "Codex · GPT-6.3 Astra (Xhigh)",
@@ -2764,7 +2828,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 1163,
       "source": "https://artificialanalysis.ai/agents/coding-agents/deepseek-harness",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "DeepSeek Harness · DeepSeek V4.1 Flash 1214 (High)",
@@ -2794,7 +2858,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
           "model": "DeepSeek Harness · GPT-6 Luna (Max)",
           "score": 22,
           "toolVersion": "0.2.1rc2",
-          "cost": 0.35,
+          "cost": 0.36,
           "seconds": 1502,
           "source": "https://artificialanalysis.ai/agents/coding-agents/deepseek-harness"
         }
@@ -2808,7 +2872,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 2509,
       "source": "https://artificialanalysis.ai/agents/coding-agents/kimi-code-cli",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "Kimi Code CLI · Kimi K3.1 Pro (High)",
@@ -2844,7 +2908,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 3167,
       "source": "https://artificialanalysis.ai/agents/coding-agents/opencode",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-24"
     },
     "opencode-2": {
       "model": "OpenCode · GLM-5.3-Flash (Max)",
@@ -2854,7 +2918,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 4355,
       "source": "https://artificialanalysis.ai/agents/coding-agents/opencode",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "OpenCode · GPT-6 Luna (Max)",
@@ -2874,13 +2938,13 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 2734,
       "source": "https://artificialanalysis.ai/agents/coding-agents/zcode",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "ZCode · GPT-6 Luna (Max)",
           "score": 21,
           "toolVersion": "3.18.2",
-          "cost": 0.97,
+          "cost": 0.98,
           "seconds": 4540,
           "source": "https://artificialanalysis.ai/agents/coding-agents/zcode"
         }
@@ -2894,7 +2958,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 5269,
       "source": "https://artificialanalysis.ai/agents/coding-agents",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "Qwen Code · GPT-6 Luna (Max)",
@@ -2914,7 +2978,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 3450,
       "source": "https://artificialanalysis.ai/agents/coding-agents",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "Pi · GPT-6 Luna (Max)",
@@ -2934,7 +2998,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
       "seconds": 1220,
       "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "Muse Code · Muse Wonder (Max)",
@@ -2964,7 +3028,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
           "model": "Muse Code · Muse Glimmer 1.5 (Xhigh)",
           "score": 36,
           "toolVersion": "1.4.25-R9361.1",
-          "cost": null,
+          "cost": 2.25,
           "seconds": 2108,
           "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
         },
@@ -2980,7 +3044,7 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
           "model": "Muse Code · GPT-6 Luna (Max)",
           "score": 23,
           "toolVersion": "1.4.14-R7309.1",
-          "cost": 0.61,
+          "cost": 0.62,
           "seconds": 4238,
           "source": "https://artificialanalysis.ai/agents/coding-agents/muse-code"
         }
@@ -2988,13 +3052,13 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
     },
     "mistral-vibe": {
       "model": "Mistral Vibe · Mistral 5 Flash (Max)",
-      "score": 43,
-      "toolVersion": "2.26.0-ml5-5-0-flash-max-r13",
-      "cost": 0.67,
-      "seconds": 1815,
+      "score": 47,
+      "toolVersion": "3.2.7-w5rc1-flash-max",
+      "cost": 0.63,
+      "seconds": 1473,
       "source": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe",
       "name": "Artificial Analysis Coding Agent Index",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "additionalResults": [
         {
           "model": "Mistral Vibe · Mistral Large 4 (High)",
@@ -3014,10 +3078,10 @@ window.MODEL_ATLAS_SCORES = Object.freeze({
         },
         {
           "model": "Mistral Vibe · Mistral 5 Nano (Max)",
-          "score": 31,
-          "toolVersion": "2.26.0-ml5-5-0-nano-max-r13",
-          "cost": 0.35,
-          "seconds": 2027,
+          "score": 42,
+          "toolVersion": "3.2.7-w5rc1-nano-max",
+          "cost": 0.42,
+          "seconds": 1592,
           "source": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe"
         },
         {

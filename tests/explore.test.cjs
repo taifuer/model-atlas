@@ -42,6 +42,21 @@ const globals = localized.zh;
 const catalog = globals.ATLAS_CATALOG;
 const datasets = Object.fromEntries(Object.entries(definitions).map(([section, [global]]) => [section, globals[global]]));
 
+test('preview and audio models remain searchable without inheriting benchmark or API details', () => {
+  for (const query of ['GPT-Ada', 'GPT‑Ada', 'GPT Ada', 'Ada', 'Voyager']) {
+    assert.equal(catalog.search(query)[0].key, 'models:gpt-ada', query);
+  }
+  const ada = catalog.get('models:gpt-ada').release;
+  assert.equal(ada.kind, 'preview');
+  assert.equal(ada.date, '2026-12-21');
+  assert.equal(globals.MODEL_ATLAS_PRICES.entries[ada.id], undefined);
+  assert.equal(globals.MODEL_ATLAS_SPECS.entries[ada.id].variants[0].contextTokens, undefined);
+  const sound = catalog.get('models:openai-sound').release;
+  assert.equal(sound.category, 'text');
+  assert.deepEqual(Array.from(sound.tasks), ['audio-generation']);
+  assert.equal(catalog.search('可灵 4.5')[0].key, 'models:kling-4-5-preview');
+});
+
 test('cross-timeline search shares punctuation rules and both language titles', () => {
   const keys = (query, language) => Array.from(catalog.search(query, language), entry => entry.key);
   for (const language of ['zh', 'en']) {
@@ -500,7 +515,7 @@ test('the unfiltered timeline and Explore show every dated DeepSeek release exac
     }
   }
   assert.equal(globals.MODEL_ATLAS_PRICES.entries['deepseek-v4-1-flash'], undefined);
-  assert.equal(globals.MODEL_ATLAS_SCORES.entries['deepseek-v4-1-flash-1214'].aa.score, 38);
+  assert.equal(globals.MODEL_ATLAS_SCORES.entries['deepseek-v4-1-flash-1214'].aa.score, 40);
 });
 
 test('each related release matches its own attributes and contributes exactly once to filtered counts', () => {
@@ -640,7 +655,7 @@ test('model rankings keep independently tested versions, with no crossover betwe
   const ids = query => Array.from(f.ordered(f.read(query)), item => item.id);
   const aa = ids('sort=aa');
   const arena = ids('sort=arena');
-  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [43, 66, 85]);
+  assert.deepEqual([aa.length, arena.length, new Set([...aa, ...arena]).size], [43, 67, 85]);
   assert.ok(aa.includes('gpt-6-2-sol') || arena.includes('gpt-6-2-sol'));
   assert.ok(!arena.includes('deepseek-v4-1-flash') && !arena.includes('deepseek-v4-1-flash-1214'));
   assert.deepEqual(ids('sort=aa&q=deepseek+1214+max'), ['deepseek-v4-1-flash-1214']);
@@ -650,8 +665,8 @@ test('model rankings keep independently tested versions, with no crossover betwe
     const state = f.read('sort=aa&q=Mistral+5' + query);
     return Array.from(f.ordered(state), release => [f.score(release, 'aa').score, f.pricing(release, state).name]);
   };
-  assert.deepEqual(resultRows(''), [[37, 'mistral-5-flash'], [33, 'mistral-5-nano']]);
-  assert.deepEqual(resultRows('+nano'), [[33, 'mistral-5-nano']]);
+  assert.deepEqual(resultRows(''), [[37, 'mistral-5-flash'], [34, 'mistral-5-nano']]);
+  assert.deepEqual(resultRows('+nano'), [[34, 'mistral-5-nano']]);
   assert.deepEqual(resultRows('&best=1'), [[37, 'mistral-5-flash']]);
   assert.deepEqual(ids('sort=aa&best=1&companies=deepseek'), ['deepseek-v4-1-flash-1214']);
   assert.deepEqual(ids('sort=aa&best=1&region=cn&openness=open').slice(0, 2), ['kimi-k3-1-pro', 'deepseek-v4-1-flash-1214']);

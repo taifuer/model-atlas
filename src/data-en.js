@@ -250,7 +250,7 @@ window.MODEL_ATLAS_EN = {
   },
   "glm-5-4": {
     "summary": "Z.ai introduced its first flagship Loop Transformer, running a shared block of middle layers twice for long-running coding tasks and visual understanding.",
-    "details": "GLM-5.4 reuses 28 middle layers of the GLM-5 architecture. It launched through the GLM Coding Plan, ZCode and Z.ai Chat. The metered API opened on December 2 with a 1M context window and up to 128K output tokens.",
+    "details": "GLM-5.4 reuses 28 middle layers of the GLM-5 architecture. It launched through the GLM Coding Plan, ZCode and Z.ai Chat. The metered API opened on December 2 with a 1M context window and up to 128K output tokens. Z.ai released the model weights on December 23.",
     "dateNote": "Z.ai announced the model on November 23. ZCode 4.0.0 added it for Coding Plan users the same day."
   },
   "ling-3-2-air": {
@@ -1631,6 +1631,32 @@ window.MODEL_ATLAS_EN = {
     "summary": "SubQ Savant 1.5 retains a 4M-token context window and improves coding across files and tool use during long tasks.",
     "details": "It can process code, documents and images in one request and supports function calling and structured outputs. Access is available through the Subquadratic API and Vercel AI Gateway.",
     "dateNote": "The original Savant debuted on December 2. This entry covers version 1.5, listed as early access in the API documentation."
+  },
+  "hunyuan-hy4-1-flash": {
+    "summary": "Hy4.1 flash accepts text and images in a 1M-token context, with improvements in document processing, frontend development and computer use.",
+    "details": "The model activates about 12B of its 220B parameters per token. Tencent released the standard and INT4 weights and added computer use to WorkBuddy.",
+    "dateNote": "Dated to Tencent’s release of the model and its weights.",
+    "name": "Hunyuan Hy4.1 flash"
+  },
+  "minicpm-o-5-5": {
+    "summary": "MiniCPM-o 5.5 can keep listening and watching a live video feed while responding or calling tools.",
+    "details": "The full-duplex model activates about 3B of its 35B parameters per token. Developers can specify which changes in a camera or screen feed to track and when to speak.",
+    "dateNote": "The model and API launched on December 23. Model weights are planned separately."
+  },
+  "openai-sound": {
+    "summary": "Sound generates effects, ambience, instrumental music and dialogue from text in ChatGPT and Codex.",
+    "details": "A script can specify multiple speakers and when each sound should occur. The model takes text only and cannot edit existing audio.",
+    "dateNote": "Dated to publication of OpenAI’s Sound system card."
+  },
+  "gpt-ada": {
+    "summary": "GPT-Ada is the first model offered to selected enterprises through OpenAI Voyager. Early partners used it for software optimization and chip design.",
+    "details": "It takes text, images and audio as input and returns text. Projects include tuning heavily optimized programs and evaluating chip designs.",
+    "dateNote": "Dated to the Voyager announcement and GPT-Ada system card addendum. The preview is by invitation only."
+  },
+  "kling-4-5-preview": {
+    "summary": "Kling 4.5 Preview generates up to 45 seconds of video from text or an image in one pass, with synchronized dialogue, music and sound effects.",
+    "details": "Prompts can direct camera movement, character actions, changes in perspective and the timing of dialogue. Subscribers received early access.",
+    "dateNote": "Dated to the start of subscriber access in Kling’s release history."
   }
 };
 window.ATLAS_TAGS_EN = {

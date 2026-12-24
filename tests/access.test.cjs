@@ -95,13 +95,18 @@ test('weight commitments are scoped to an exact model version and excluded from 
   const filters = create(models, new Map());
   const planned = filters.select(filters.read('?openness=planned'));
   const ids = Array.from(planned, release => release.id);
-  for (const id of ['kimi-k3-2-flash', 'minimax-m4', 'step-5', 'glm-5-4', 'magi-2']) assert.ok(ids.includes(id), id);
+  for (const id of ['kimi-k3-2-flash', 'minimax-m4', 'step-5', 'minicpm-o-5-5', 'magi-2']) assert.ok(ids.includes(id), id);
   for (const release of planned) {
     assert.match(release.openness.note, /权重/);
     assert.ok(release.openness.noteEn);
     assert.ok(!release.openness.licenses?.length);
   }
   assert.equal(models.releases.find(r => r.id === 'step-5-preview').openness.status, 'open');
+  for (const id of ['glm-5-4', 'hunyuan-hy4-1-flash']) {
+    const entry = models.releases.find(r => r.id === id);
+    assert.equal(entry.openness.status, 'open');
+    assert.ok(entry.openness.licenses.some(license => license.objectEn === 'Model weights'));
+  }
   assert.ok(!ids.includes('groot-2'), 'A code announcement alone is insufficient');
   assert.equal(create(agents, new Map()).read('?openness=planned').openness, 'all');
 });

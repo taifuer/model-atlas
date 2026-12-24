@@ -29,6 +29,9 @@ test('every event has valid metadata and a primary source; supporting reports ar
   // These additional official/project/author pages were reviewed for the named event.
   // Keep community-hosted articles and personal author archives URL-specific.
   const reviewedPrimarySources = new Map([
+    ['https://hunyuan.tencent.com/model/hy-model/update-log', 'hunyuan-hy4-1-flash'],
+    ['https://kling.ai/release-note/release-history?r=203', 'kling-4-5-preview'],
+    ['https://kling.ai/feature/kling-4-5-preview', 'kling-4-5-preview'],
     ['https://subq.ai/subq-savant-1-5', 'subq-savant-1-5'],
     ['https://docs.subq.ai/using-the-api/models/', 'subq-savant-1-5'],
     ['https://vercel.com/changelog/subq-savant-1-5-now-available-on-ai-gateway', 'subq-savant-1-5'],
@@ -128,6 +131,8 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['https://platform.stepfun.ai/docs/en/guides/models/step-5-preview', 'step-5-preview'],
   ]);
   const reviewedHuggingFacePaths = new Map([
+    ['/tencent/Hy4.1-flash', 'hunyuan-hy4-1-flash'],
+    ['/zai-org/GLM-5.4', 'glm-5-4'],
     ['/meta-models/Muse-Glimmer-1.5-30B', 'muse-glimmer-1-5'],
     ['/perplexity-ai/hydra-1-flash', 'hydra-1-flash'],
     ['/XiaomiMiMo/MiMo-V2-Flash', 'mimo-v2-flash'],
@@ -193,6 +198,8 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ['/stepfun-ai/Step-3.5-Flash', 'step-3-5-flash'],
   ]);
   const reviewedRepositories = new Map([
+    ['/Tencent-Hunyuan/Hy4.1-flash', 'hunyuan-hy4-1-flash'],
+    ['/OpenBMB/MiniCPM-o', 'minicpm-o-5-5'],
     ['/AlibabaCloud-Official/HappyWan', 'happywan'],
     ['/MiniMax-AI/MiniMax-M4', 'minimax-m4'],
     ['/openai/whisper', 'whisper'],
@@ -206,6 +213,7 @@ test('every event has valid metadata and a primary source; supporting reports ar
     ["/Tencent-Hunyuan/Hy4", "hunyuan-hy4"], ["/Tencent-Hunyuan/Hy4-flash", "hunyuan-hy4-flash"], ["/MiniMax-AI/MiniMax-H3-Image/blob/main/LICENSE", "minimax-h3-image"], ["/openai/DALL-E", "dall-e"], ["/openai/dalle-2-preview/blob/main/system-card.md", "dall-e-2"], ["/CompVis/stable-diffusion", "stable-diffusion-1"], ["/Stability-AI/generative-models", "sdxl-1"], ["/QwenLM/Qwen-Image", "qwen-image"]]);
   const isPrimary = source => primaryHosts.has(new URL(source.url).hostname) || reviewedPrimarySources.has(source.url);
   const supportingReports = new Map([
+    ['https://www.ithome.com/1/046/442.htm', 'minicpm-o-5-5'],
     ['https://www.bjnews.com.cn/detail/1797907032129153.html', 'kimi-k3-2-flash'],
     ['https://www.infoq.cn/news/FtvUuyMoHeWqicIqL840', 'hunyuan-image-3-5'],
     ['https://www.vals.ai/models/perplexity_hydra-1-flash', 'hydra-1-flash'],
@@ -324,7 +332,7 @@ test('organization ranking records a dated, comparable AA snapshot without score
   assert.equal(find('mistral').score, 37);
   assert.equal(find('anthropic').model, 'Claude Opus 5.6 (max with fallback)');
   assert.equal(find('anthropic').score, 65);
-  assert.equal(find('subquadratic').score, 37);
+  assert.equal(find('subquadratic').score, 38);
   assert.equal(ranking.entries[0].company, 'anthropic');
   assert.equal(find('tencent').model, 'Tencent Hy4');
   assert.equal(find('amazon').model, 'Amazon Ergo');
@@ -332,9 +340,9 @@ test('organization ranking records a dated, comparable AA snapshot without score
   for (const company of ['bytedance', 'microsoft']) assert.equal(find(company), undefined, 'Earlier-version scores cannot fill missing v5 results');
   assert.equal(find('google').model, 'Gemini 4 Neon (xhigh)');
   assert.equal(find('google').score, 59);
-  assert.equal(find('moonshot').score, 43);
-  assert.equal(find('deepseek').score, 38);
-  assert.ok(ranking.entries.indexOf(find('moonshot')) < ranking.entries.indexOf(find('minimax')), 'Preserve the Current leaderboard order when displayed scores tie');
+  assert.equal(find('moonshot').score, 44);
+  assert.equal(find('deepseek').score, 40);
+  assert.ok(ranking.entries.indexOf(find('zhipu')) < ranking.entries.indexOf(find('mistral')), 'Preserve the Current leaderboard order when displayed scores tie');
 });
 
 test('English content covers every model and retains date clarifications', () => {

@@ -6552,6 +6552,113 @@ window.MODEL_ATLAS_SPECS = Object.freeze({
           ]
         }
       ]
+    },
+    "hunyuan-hy4-1-flash": {
+      "checkedAt": "2026-12-24",
+      "variants": [
+        {
+          "name": "Hunyuan Hy4.1 flash",
+          "basis": "release",
+          "parameters": "220B",
+          "activeParameters": "12B",
+          "contextTokens": "1M",
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+          ]
+        }
+      ]
+    },
+    "minicpm-o-5-5": {
+      "checkedAt": "2026-12-24",
+      "variants": [
+        {
+          "name": "MiniCPM-o 5.5",
+          "basis": "release",
+          "parameters": "35B",
+          "activeParameters": "3B",
+          "input": [
+            "text",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ],
+          "sources": [
+            "https://github.com/OpenBMB/MiniCPM-o"
+          ]
+        }
+      ]
+    },
+    "gpt-ada": {
+      "checkedAt": "2026-12-24",
+      "variants": [
+        {
+          "name": "GPT-Ada",
+          "basis": "release",
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ],
+          "sources": [
+            "https://deploymentsafety.openai.com/gpt-ada/overview"
+          ]
+        }
+      ]
+    },
+    "openai-sound": {
+      "checkedAt": "2026-12-24",
+      "variants": [
+        {
+          "name": "OpenAI Sound",
+          "basis": "release",
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ],
+          "sources": [
+            "https://deploymentsafety.openai.com/sound/"
+          ]
+        }
+      ]
+    },
+    "kling-4-5-preview": {
+      "checkedAt": "2026-12-24",
+      "variants": [
+        {
+          "name": "Kling 4.5 Preview",
+          "basis": "release",
+          "video": {
+            "maxDurationSeconds": 45,
+            "audio": "native"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ],
+          "sources": [
+            "https://kling.ai/feature/kling-4-5-preview"
+          ]
+        }
+      ]
     }
   }
 });

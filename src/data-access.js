@@ -1690,11 +1690,19 @@
       "noteEn": "Sand.ai plans to open the full model. The research weights currently available are for MAGI-2 Preview."
     },
     "glm-5-4": {
-      "checkedAt": "2026-12-22",
-      "status": "planned",
-      "source": "https://z.ai/blog/glm-5.4",
-      "note": "开放按量 API，首发渠道为 GLM Coding Plan、ZCode 和 Z.ai Chat。团队仍计划在完成安全加固后开放权重。",
-      "noteEn": "The metered API is available alongside the original GLM Coding Plan, ZCode and Z.ai Chat services. Z.ai plans to release the weights after further safety work."
+      "checkedAt": "2026-12-24",
+      "status": "open",
+      "source": "https://huggingface.co/zai-org/GLM-5.4",
+      "note": "12 月 23 日开放权重。许可对部分大规模模型服务商的商业使用设有安全审查要求。",
+      "noteEn": "Weights were released on December 23. The license requires a security review for commercial use by certain large model service providers.",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "GLM-5.4 License",
+          "source": "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE"
+        }
+      ]
     },
     "ling-3-2-air": {
       "checkedAt": "2026-11-25",
@@ -1830,6 +1838,43 @@
     }
   });
   Object.assign(models, {
+    "hunyuan-hy4-1-flash": {
+      "status": "open",
+      "checkedAt": "2026-12-24",
+      "source": "https://huggingface.co/tencent/Hy4.1-flash",
+      "licenses": [
+        {
+          "object": "模型权重",
+          "objectEn": "Model weights",
+          "name": "Tencent Hy License 1.0",
+          "source": "https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE"
+        }
+      ]
+    },
+    "minicpm-o-5-5": {
+      "status": "planned",
+      "checkedAt": "2026-12-24",
+      "source": "https://www.ithome.com/1/046/442.htm",
+      "note": "已开放 API，面壁智能计划另行公开 5.5 版的模型权重。",
+      "noteEn": "The API is available. ModelBest plans to release the 5.5 weights separately."
+    },
+    "gpt-ada": {
+      "status": "closed",
+      "checkedAt": "2026-12-24",
+      "source": "https://deploymentsafety.openai.com/gpt-ada/overview",
+      "note": "通过 Voyager 向获邀企业提供预览。",
+      "noteEn": "Available by invitation to enterprise partners through Voyager."
+    },
+    "openai-sound": {
+      "status": "closed",
+      "checkedAt": "2026-12-24",
+      "source": "https://deploymentsafety.openai.com/sound/"
+    },
+    "kling-4-5-preview": {
+      "status": "closed",
+      "checkedAt": "2026-12-24",
+      "source": "https://kling.ai/feature/kling-4-5-preview"
+    },
     "kimi-k3-2-flash": {
       "status": "planned",
       "checkedAt": "2026-12-22",

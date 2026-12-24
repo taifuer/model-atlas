@@ -22,6 +22,7 @@ window.MODEL_ATLAS = (() => {
     {"id": "bfl", "name": "Black Forest Labs", "nameEn": "Black Forest Labs", "aliases": "BFL FLUX 黑森林实验室", "color": "#6b7468"},
     { id: 'subquadratic', name: 'Subquadratic', nameEn: 'Subquadratic', aliases: 'SubQ Savant', color: '#3f7d31' },
     { id: 'reflection', name: 'Reflection', nameEn: 'Reflection', aliases: 'Reflection AI Beam', color: '#788f78' },
+    { id: 'modelbest', name: '面壁智能', nameEn: 'ModelBest', aliases: '面壁 ModelBest OpenBMB MiniCPM', color: '#454bbe' },
     { id: 'kuaishou', name: '快手', nameEn: 'Kuaishou', aliases: 'Kling 可灵', color: '#a87e61' },
     { id: 'runway', name: 'Runway', nameEn: 'Runway', aliases: 'Gen-1 Gen-2 Gen-3 Gen-4', color: '#798078' },
     {"id": "inclusionai", "name": "蚂蚁百灵", "nameEn": "InclusionAI", "aliases": "Ant Group AntLing 百灵 蚂蚁集团 Ling Ring", "color": "#709d8d"},
@@ -60,7 +61,7 @@ window.MODEL_ATLAS = (() => {
     perplexity: 'us', aisphere: 'cn', 'sand-ai': 'cn', meituan: 'cn', 'thinking-machines': 'us',
     krea: 'us', pika: 'us', ideogram: 'ca', fal: 'us', canva: 'au', inception: 'us',
     stability: 'gb', midjourney: 'us', liquid: 'us', bfl: 'de', reflection: 'us', subquadratic: 'us',
-    kuaishou: 'cn', runway: 'us', inclusionai: 'cn', eleutherai: 'intl', bigcode: 'intl',
+    modelbest: 'cn', kuaishou: 'cn', runway: 'us', inclusionai: 'cn', eleutherai: 'intl', bigcode: 'intl',
     allenai: 'us', openai: 'us', google: 'us', anthropic: 'us', meta: 'us', deepseek: 'cn',
     qwen: 'cn', mistral: 'fr', xai: 'us', moonshot: 'cn', zhipu: 'cn', minimax: 'cn',
     xiaomi: 'cn', stepfun: 'cn', microsoft: 'us', amazon: 'us', nvidia: 'us', tencent: 'cn',
@@ -69,7 +70,7 @@ window.MODEL_ATLAS = (() => {
   // Highest listed score per organization in the AA "Current" leaderboard.
   // Entry order preserves the source's order when displayed scores are tied.
   const companyRanking = {
-    "checkedAt": "2026-12-22",
+    "checkedAt": "2026-12-24",
     "source": "https://artificialanalysis.ai/leaderboards/models",
     "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
     "metric": "Artificial Analysis Intelligence Index",
@@ -98,8 +99,8 @@ window.MODEL_ATLAS = (() => {
       },
       {
         "company": "moonshot",
-        "model": "Kimi K3.1 Pro (Max)",
-        "score": 43
+        "model": "Kimi K3.2 Flash (Max)",
+        "score": 44
       },
       {
         "company": "minimax",
@@ -107,19 +108,19 @@ window.MODEL_ATLAS = (() => {
         "score": 43
       },
       {
+        "company": "deepseek",
+        "model": "DeepSeek V4.1 Flash 1214 (Max)",
+        "score": 40
+      },
+      {
         "company": "qwen",
         "model": "Qwen4 Max",
         "score": 39
       },
       {
-        "company": "deepseek",
-        "model": "DeepSeek V4.1 Flash 1214 (Max)",
-        "score": 38
-      },
-      {
         "company": "subquadratic",
         "model": "SubQ Savant 1.5",
-        "score": 37
+        "score": 38
       },
       {
         "company": "zhipu",
@@ -134,7 +135,7 @@ window.MODEL_ATLAS = (() => {
       {
         "company": "stepfun",
         "model": "Step 5",
-        "score": 36
+        "score": 37
       },
       {
         "company": "amazon",
@@ -154,7 +155,7 @@ window.MODEL_ATLAS = (() => {
       {
         "company": "inclusionai",
         "model": "Ling 3.2 Flash",
-        "score": 29
+        "score": 30
       },
       {
         "company": "thinking-machines",
@@ -194,6 +195,173 @@ window.MODEL_ATLAS = (() => {
     return { id, date, name, company, kind, summary, tags, sources: Array.isArray(sources) ? sources : [sources], milestone, details, dateNote };
   }
   const releases = [
+    {
+      "id": "hunyuan-hy4-1-flash",
+      "date": "2026-12-24",
+      "name": "混元 Hy4.1 flash",
+      "company": "tencent",
+      "kind": "release",
+      "summary": "混元 Hy4.1 flash 支持图文输入和 100 万 token 上下文，重点改进了文档处理、前端开发和电脑操作。",
+      "details": "模型约有 2200 亿参数，每个 token 激活约 120 亿参数。腾讯同步开放了标准版和 INT4 量化版的权重，并在 WorkBuddy 中接入了电脑操作功能。",
+      "dateNote": "按腾讯正式发布模型并开放权重的日期记录。",
+      "tags": [
+        "多模态",
+        "编程",
+        "开放权重"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "HY4.1-Flash",
+        "Hunyuan 4.1 Flash",
+        "混元 4.1 flash"
+      ],
+      "sources": [
+        {
+          "title": "腾讯混元 · 更新日志",
+          "titleEn": "Tencent Hunyuan · Changelog",
+          "url": "https://hunyuan.tencent.com/model/hy-model/update-log"
+        },
+        {
+          "title": "腾讯 · 模型架构与评测",
+          "titleEn": "Tencent · Architecture and evaluations",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+        },
+        {
+          "title": "腾讯 · 模型权重",
+          "titleEn": "Tencent · Model weights",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        }
+      ]
+    },
+    {
+      "id": "minicpm-o-5-5",
+      "date": "2026-12-23",
+      "name": "MiniCPM-o 5.5",
+      "company": "modelbest",
+      "kind": "release",
+      "summary": "对话时，MiniCPM-o 5.5 能一边听用户说话、观察画面，一边回答问题或调用工具。",
+      "details": "这款全双工模型采用混合专家架构，总参数量为 350 亿，每个 token 激活约 30 亿参数。开发者可指定模型关注哪些画面变化，以及何时出声提醒。",
+      "dateNote": "12 月 23 日发布模型并开放 API，权重计划另行发布。",
+      "tags": [
+        "实时语音",
+        "多模态",
+        "智能体"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "MiniCPM-o-5.5",
+        "MiniCPM o 5.5"
+      ],
+      "sources": [
+        {
+          "title": "OpenBMB · 模型与 API",
+          "titleEn": "OpenBMB · Model and API",
+          "url": "https://github.com/OpenBMB/MiniCPM-o"
+        },
+        {
+          "title": "IT之家 · 发布与权重计划交叉核验",
+          "titleEn": "IT Home · Launch and weight release plans",
+          "url": "https://www.ithome.com/1/046/442.htm"
+        }
+      ]
+    },
+    {
+      "id": "openai-sound",
+      "date": "2026-12-23",
+      "name": "OpenAI Sound",
+      "company": "openai",
+      "kind": "release",
+      "summary": "在 ChatGPT 和 Codex 中用文字描述场景和时间安排，生成音效、环境声、器乐或对白。",
+      "details": "模型可按脚本生成多角色对白，并控制不同声音出现的时间。输入仅限文本，暂不支持编辑已有音频。",
+      "dateNote": "采用 OpenAI 发布 Sound 系统卡的日期。",
+      "tags": [
+        "音频生成"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "ChatGPT Sound",
+        "Codex Sound",
+        "Sound"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · 系统卡",
+          "titleEn": "OpenAI · System card",
+          "url": "https://deploymentsafety.openai.com/sound/"
+        },
+        {
+          "title": "OpenAI · 功能说明",
+          "titleEn": "OpenAI · Usage guide",
+          "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+        }
+      ]
+    },
+    {
+      "id": "gpt-ada",
+      "date": "2026-12-21",
+      "name": "GPT-Ada",
+      "company": "openai",
+      "kind": "preview",
+      "summary": "GPT-Ada 是 OpenAI 通过 Voyager 计划向受邀企业开放的首个模型，已用于软件性能优化和芯片设计。",
+      "details": "模型可接收文本、图像和音频，输出文本。首批合作伙伴用它优化已有程序，并验证芯片设计方案。",
+      "dateNote": "按 OpenAI 公布 Voyager 计划和 GPT-Ada 系统卡补充说明的日期记录。首批预览仅限获邀企业。",
+      "tags": [
+        "多模态",
+        "编程",
+        "推理"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "GPT Ada",
+        "Ada",
+        "OpenAI Voyager",
+        "Voyager"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · Voyager 计划",
+          "titleEn": "OpenAI · Voyager program",
+          "url": "https://openai.com/index/voyager/"
+        },
+        {
+          "title": "OpenAI · GPT-Ada 系统卡补充说明",
+          "titleEn": "OpenAI · GPT-Ada system card addendum",
+          "url": "https://deploymentsafety.openai.com/gpt-ada/"
+        }
+      ]
+    },
+    {
+      "id": "kling-4-5-preview",
+      "date": "2026-12-14",
+      "name": "Kling 4.5 Preview",
+      "company": "kuaishou",
+      "kind": "preview",
+      "summary": "可灵 4.5 预览版可根据文字或图片一次生成最长 45 秒的视频，画面、对白、音乐和音效同步生成。",
+      "details": "提示词可以指定镜头移动、人物动作、视角变化和对白出现的时间。订阅用户可优先体验。",
+      "dateNote": "采用可灵版本记录中向订阅用户开放预览的日期。",
+      "tags": [
+        "视频生成",
+        "原生音频"
+      ],
+      "milestone": false,
+      "searchAliases": [
+        "可灵 4.5",
+        "可灵4.5预览版",
+        "Kling 4.5"
+      ],
+      "sources": [
+        {
+          "title": "可灵 · 版本记录",
+          "titleEn": "Kling · Release history",
+          "url": "https://kling.ai/release-note/release-history?r=203"
+        },
+        {
+          "title": "可灵 · 生成能力与时长",
+          "titleEn": "Kling · Features and duration",
+          "url": "https://kling.ai/feature/kling-4-5-preview"
+        }
+      ]
+    },
     {
       "id": "kimi-k3-2-flash",
       "date": "2026-12-22",
@@ -730,6 +898,9 @@ window.MODEL_ATLAS = (() => {
       "milestone": false,
       "searchAliases": [
         "Seedance 2.6 Flash",
+        "豆包视频生成 2.6"
+      ],
+      "rankingAliases": [
         "豆包视频生成 2.6"
       ],
       "sources": [
@@ -2137,7 +2308,7 @@ window.MODEL_ATLAS = (() => {
       "company": "zhipu",
       "kind": "release",
       "summary": "智谱首次在旗舰模型中采用循环 Transformer，让共享参数的中间层执行两次，用于长程编程任务与视觉理解。",
-      "details": "GLM-5.4 在 GLM-5 系列的基础上复用 28 个中间层。首发入口包括 GLM Coding Plan、ZCode 和 Z.ai Chat。12 月 2 日开放按量 API，提供 1M 上下文和最多 128K 输出。",
+      "details": "GLM-5.4 在 GLM-5 系列的基础上复用 28 个中间层。首发入口包括 GLM Coding Plan、ZCode 和 Z.ai Chat。12 月 2 日开放按量 API，提供 1M 上下文和最多 128K 输出。12 月 23 日，智谱开放模型权重。",
       "dateNote": "11 月 23 日，智谱发布模型，ZCode 4.0.0 同日向 Coding Plan 用户提供 GLM-5.4。",
       "tags": [
         "编程",
@@ -2170,6 +2341,11 @@ window.MODEL_ATLAS = (() => {
           "title": "Z.ai · API 型号与规格",
           "titleEn": "Z.ai · API specifications",
           "url": "https://docs.z.ai/guides/llm/glm-5.4"
+        },
+        {
+          "title": "智谱 · 模型权重",
+          "titleEn": "Z.ai · Model weights",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
         }
       ],
       "searchAliases": [
@@ -5122,7 +5298,7 @@ window.MODEL_ATLAS = (() => {
     },
   ].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const coverage = {
-    checkedAt: '2026-12-22',
+    checkedAt: '2026-12-24',
     scope: '语言与多模态模型，涵盖决策、语音识别、音频、图像、视频与 3D 生成、世界模拟和机器人动作，兼收具有历史影响的架构研究与产品发布。',
     method: '参考公开榜单、公告、论文与权威报道，记录证据和核对日期；推理档位与同日家族型号合并收录。',
     criteria: ['具有前沿表现、明确技术代表性或重要历史影响。', '收录首发、主要代际与实质能力更新；推理档位和平台副本合并记录，版本号大小不决定收录。', '必须有可核验的公开日期与可信来源；厂商知名度或出现在榜单上不自动构成收录理由。'],
@@ -5139,5 +5315,5 @@ window.MODEL_ATLAS = (() => {
       source('Terminal-Bench', 'https://www.tbench.ai/'),
     ],
   };
-  return Object.freeze({ asOf: '2026-12-22', updatedAt: '2026-12-22', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
+  return Object.freeze({ asOf: '2026-12-24', updatedAt: '2026-12-24', companies, regions, organizationRegions, companyRanking, kinds, themes, releases, coverage });
 })();

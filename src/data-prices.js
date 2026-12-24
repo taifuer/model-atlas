@@ -2980,6 +2980,29 @@ window.MODEL_ATLAS_PRICES = Object.freeze({
           "noteEn": "The promotion ends December 27 at 11:59 pm PST. Promotional image and cached input cost $0.10 and $0.005 per million tokens. Standard text rates are $0.10 for input and $0.50 for output."
         }
       ]
+    },
+    "hunyuan-hy4-1-flash": {
+      "checkedAt": "2026-12-24",
+      "variants": [
+        {
+          "name": "Hy4.1 flash · TokenHub",
+          "currency": "CNY",
+          "tiers": [
+            {
+              "label": "标准价",
+              "labelEn": "Standard",
+              "input": 0.5,
+              "output": 2
+            }
+          ],
+          "sources": [
+            "https://hunyuan.tencent.com/model/hy-model/update-log",
+            "https://cloud.tencent.com/document/product/1823/130055"
+          ],
+          "note": "沿用 Hy4 flash 的标准价，缓存命中输入每百万 token 为 ¥0.02。",
+          "noteEn": "Same rates as Hy4 flash. Cached input costs ¥0.02 per million tokens."
+        }
+      ]
     }
   }
 });

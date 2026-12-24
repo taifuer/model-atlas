@@ -37,7 +37,7 @@ button, input, select, a { outline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--accent); }
 [hidden] { display: none !important; }
 ::selection { background: #dde9df; }
-.wrap { width: calc(100% - 96px); max-width: 1120px; margin-inline: auto; }
+.wrap { width: calc(100% - 64px); max-width: 1120px; margin-inline: auto; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -185,7 +185,6 @@ select { height: 44px; padding: 0 32px 0 14px; border: 1px solid var(--line); bo
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 1050px) {
-  .wrap { width: calc(100% - 64px); }
   .timeline-layout { grid-template-columns: 100px minmax(0, 1fr); gap: 28px; }
   .company-chip { padding-inline: 10px; }
   .release-card { grid-template-columns: 66px minmax(0, 1fr); gap: 24px; }

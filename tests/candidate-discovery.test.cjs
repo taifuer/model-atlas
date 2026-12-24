@@ -25,6 +25,20 @@ test('discovery recognizes the original title and date of a grouped release', as
   assert.equal(matches[0].date, entries.find(entry => entry.id === 'gpt-6-2-astra').date);
 });
 
+test('system-card addenda find the exact preview even when the title mentions another model', async () => {
+  const { parseCandidates, matchCatalog, catalogEntries } = await modulePromise;
+  const { loadCatalog } = await import('../scripts/prerender.mjs');
+  const registry = require('../scripts/candidate-sources.json');
+  const hub = registry.sources.find(item => item.id === 'openai-system-cards');
+  const [card] = parseCandidates(`<rss><channel><item>
+    <title><![CDATA[Addendum to GPT-6.3 Astra System Card: GPT-Ada]]></title>
+    <link>https://deploymentsafety.openai.com/gpt-ada/</link>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item></channel></rss>`, hub);
+  assert.equal(card.dateMeaning, 'article-publication');
+  assert.deepEqual(matchCatalog(card, catalogEntries(await loadCatalog())).map(match => match.entryId), ['gpt-ada']);
+});
+
 test('RSS publication and GitHub Atom modification dates remain distinct', async () => {
   const { parseCandidates } = await modulePromise;
   const [news] = parseCandidates(rss, source('rss'));

@@ -173,7 +173,11 @@
         if (terms.some(term => !name.includes(term) && names.some(other => other.includes(term)))) return false;
       }
       // A model mentioned in a release description is not necessarily the one tested.
-      const identity = [name, record?.identity, record?.organization].filter(Boolean).join('\0');
+      // Grouped releases may reserve some aliases for editions without a published score.
+      const labels = release.rankingAliases
+        ? [release.id, ...release.rankingAliases, ...(record?.titles || [])].map(normalize).join('\0')
+        : record?.identity;
+      const identity = [name, labels, record?.organization].filter(Boolean).join('\0');
       return terms.every(term => identity.includes(term));
     }
     function matchingReleases(release, state, omitted) {

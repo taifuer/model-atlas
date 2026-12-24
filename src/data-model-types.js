@@ -2619,6 +2619,56 @@
       "sources": [
         "https://docs.subq.ai/using-the-api/models/"
       ]
+    },
+    "hunyuan-hy4-1-flash": {
+      "checkedAt": "2026-12-24",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+      ]
+    },
+    "minicpm-o-5-5": {
+      "checkedAt": "2026-12-24",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://github.com/OpenBMB/MiniCPM-o"
+      ]
+    },
+    "gpt-ada": {
+      "checkedAt": "2026-12-24",
+      "category": "multimodal",
+      "tasks": [
+        "language"
+      ],
+      "sources": [
+        "https://deploymentsafety.openai.com/gpt-ada/overview"
+      ]
+    },
+    "openai-sound": {
+      "checkedAt": "2026-12-24",
+      "category": "text",
+      "tasks": [
+        "audio-generation"
+      ],
+      "sources": [
+        "https://deploymentsafety.openai.com/sound/"
+      ]
+    },
+    "kling-4-5-preview": {
+      "checkedAt": "2026-12-24",
+      "category": "multimodal",
+      "tasks": [
+        "video-generation"
+      ],
+      "sources": [
+        "https://kling.ai/feature/kling-4-5-preview"
+      ]
     }
   }
 };

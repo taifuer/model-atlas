@@ -5,10 +5,14 @@ const route = (language, file) => `${language === 'en' ? '/en/' : '/'}${file}`;
 for (const language of ['zh', 'en']) {
   test(`${language}: dated checkpoints are visible without searching and keep their own scores`, async ({ page }) => {
     await page.goto(route(language, 'index.html'));
+    const ada = page.locator('#release-gpt-ada');
+    await expect(ada).toHaveAttribute('data-date', '2026-12-21');
+    await expect(ada.locator('.paper-link')).toHaveAttribute('href', 'https://deploymentsafety.openai.com/gpt-ada/');
+    await expect(ada.locator('[data-detail-section="scores"]')).toHaveCount(0);
     const latest = page.locator('#release-deepseek-v4-1-flash-1214');
     await expect(latest).toHaveAttribute('data-date', '2026-12-14');
     await expect(latest.locator('.card-title')).toHaveText('DeepSeek-V4.1-Flash-1214');
-    await expect(latest.locator('[data-detail-section="scores"]')).toContainText('38');
+    await expect(latest.locator('[data-detail-section="scores"]')).toContainText('40');
     await latest.locator('.card-title button').click();
     const dialog = page.locator('#detail-dialog');
     await expect(dialog.locator('.detail-specs')).toContainText('384K');
@@ -22,6 +26,7 @@ for (const language of ['zh', 'en']) {
     await page.keyboard.press('Escape');
     await expect(latest.locator('.card-title button')).toBeFocused();
     await page.goto(route(language, 'explore.html'));
+    await expect(page.locator('[data-entry-key="models:gpt-ada"]')).toHaveCount(1);
     await expect(page.locator('[data-entry-key="models:deepseek-v4-1-flash-1214"]')).toHaveCount(1);
   });
 
@@ -209,7 +214,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(page.locator('#detail-dialog')).toBeHidden();
   await search.fill('1214');
   await expect(rows).toHaveCount(1);
-  await expect(rows.first()).toHaveAttribute('data-score', '38');
+  await expect(rows.first()).toHaveAttribute('data-score', '40');
   await rows.locator('.rank-value button').click();
   await expect(page.locator('#detail-dialog .detail-scores')).toContainText('1214');
   await page.keyboard.press('Escape');
@@ -222,7 +227,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(rows).toHaveCount(1);
   await search.fill('');
   await sort.selectOption('arena');
-  await expect(rows).toHaveCount(66);
+  await expect(rows).toHaveCount(67);
   await expect(rows.first().locator('.rank-value')).toContainText('±');
   await expect(rows.first().locator('.rank-value')).toContainText('票');
   if (!isMobile) {
@@ -263,7 +268,7 @@ test('model rankings, board-specific search and shareable filters @smoke', async
   await expect(page.locator('#context-select')).toHaveValue('1M');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThan(2);
   await page.locator('#reset-filters').click();
-  await expect(rows).toHaveCount(66);
+  await expect(rows).toHaveCount(67);
   await sort.selectOption('desc');
   await expect(page.locator('#activity')).toBeVisible();
   await expect(page.locator('.view-switch')).toBeVisible();
@@ -281,7 +286,7 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(sort.locator('option[value="arena"]')).toHaveText('Arena 对话榜');
   await expect(sort.locator('optgroup')).toHaveCount(2);
   await page.locator('#reset-filters').click();
-  await expect(rows).toHaveCount(72);
+  await expect(rows).toHaveCount(74);
   await search.fill('DeepSeek 1214');
   await expect(rows).toHaveCount(1);
   await expect(rows.first().locator('.rank-value')).toContainText('1154');
@@ -295,16 +300,16 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   }));
   expect(nextFocus).toBe('rank-search');
   await search.fill('');
-  await expect(rows).toHaveCount(72);
+  await expect(rows).toHaveCount(74);
   await sort.selectOption('t2v');
-  await expect(rows).toHaveCount(19);
-  await expect(rows.first()).toContainText('Muse Video 2 (720p)');
-  await expect(rows.first()).toContainText('$4.80');
+  await expect(rows).toHaveCount(21);
+  await expect(rows.first()).toContainText('Kling 4.5 Preview');
+  await expect(rows.first()).toContainText('$14.76');
   await expect(page.locator('#rank-info')).toContainText('有声视频');
   await expect(page.locator('.score-table .rank-rate')).toHaveCount(0);
   await checkWidth();
   await sort.selectOption('i2v');
-  await expect(rows.first()).toContainText('PixVerse V7');
+  await expect(rows.first()).toContainText('Kling 4.5 Preview');
   await search.fill('Seedance 2.5');
   await expect(rows).toHaveCount(2);
   await expect(rows.last()).toContainText('1127');
@@ -325,7 +330,7 @@ test('video, agent model and coding rankings keep configurations distinct @smoke
   await expect(rows.first()).toContainText('Muse Code');
   await expect(rows.first()).not.toContainText('$0.00');
   await rows.first().locator('.rank-value button').click();
-  await expect(page.locator('#detail-dialog .detail-scores')).toContainText('Cost unavailable');
+  await expect(page.locator('#detail-dialog .detail-scores')).toContainText('$2.25');
   await page.keyboard.press('Escape');
   await expect(page.locator('#detail-dialog')).toBeHidden();
   await search.fill('');
@@ -366,7 +371,7 @@ test('planned weights stay separate across languages, ranking rows and details',
   await page.goto('/en/index.html?openness=planned&sort=aa');
   await expect(access).toHaveValue('planned');
   await expect(kimi.locator(isMobile ? '.rank-mobile' : 'td > small')).toContainText('Weights planned');
-  await expect(kimi.locator('.rank-value')).toContainText('43');
+  await expect(kimi.locator('.rank-value')).toContainText('44');
   await expect(page.locator('#release-claude-opus-5-6')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThan(2);
 });
